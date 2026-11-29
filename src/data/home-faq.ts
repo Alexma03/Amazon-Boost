@@ -15,7 +15,7 @@ export const homeFaqs = [
   },
   {
     question: "¿Cuánto cuesta contratar a Amznboost?",
-    answer: "La gestión mensual parte de 400 € + IVA al mes, que es el precio para una cuenta pequeña con un solo producto; en cuentas más grandes la cuota sube según productos, marketplaces y trabajo. La formación para equipos parte de 350 € + IVA al mes en un programa de 3 meses renovable. La inversión en Amazon Ads va aparte. El primer paso es una auditoría inicial gratuita y sin compromiso.",
+    answer: "La gestión mensual es desde 400 € + IVA al mes y la formación para equipos, desde 350 € + IVA al mes en un programa de 3 meses. El precio final según cada cuenta se concreta en la propuesta. La inversión en Amazon Ads va aparte. El primer paso es una auditoría inicial gratuita y sin compromiso.",
   },
   {
     question: "¿Sigo siendo titular de mi cuenta de Amazon?",

@@ -17,8 +17,8 @@ export const agencyFacts = {
   areaServed: ['ES', 'DE', 'EU'],
   // Commercial reference supplied by the owner on 29 November 2026.
   managementFromPrice: 400,
-  managementPriceSummary: 'Desde 400 € + IVA al mes, para una cuenta pequeña con un solo producto.',
-  managementPriceNote: 'Es el precio de partida. En cuentas más grandes, con más productos, más marketplaces o más trabajo, la cuota mensual sube y se concreta en la propuesta. La inversión en Amazon Ads va aparte y se paga directamente a Amazon.',
+  managementPriceSummary: 'Desde 400 € + IVA al mes.',
+  managementPriceNote: 'Es el precio de partida: según el tamaño de la cuenta, la cuota se concreta en la propuesta. La inversión en Amazon Ads va aparte.',
   independenceNotice: 'Amznboost es una agencia independiente, no afiliada ni respaldada por Amazon.',
 } as const;
 
