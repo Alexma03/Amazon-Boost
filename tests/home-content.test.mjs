@@ -125,9 +125,8 @@ test('full testimonials remain readable and carousel duplicates are not focusabl
   assert.equal(all(reviews, node => node.tagName === 'a' && attr(node, 'href') === '/dejar-resena').length, 3);
 });
 
-test('public reviews are newest first, verbatim and link to their individual originals', () => {
-  const dates = publicReviews.map(review => review.publishedAt);
-  assert.deepEqual([...dates].sort().reverse(), dates);
+test('public reviews follow the editorial order, are verbatim and link to their individual originals', () => {
+  assert.deepEqual(publicReviews.map(review => review.author), ['Mattia Gattesco', 'David Marcos', 'Alberto', 'Alberto Gonzalez Redondo']);
   for (const review of publicReviews.filter(review => review.platform === 'Trustpilot')) {
     assert.match(review.url, /^https:\/\/es\.trustpilot\.com\/reviews\/[0-9a-f]+$/);
     assert.ok(review.fullQuote.includes(review.quote));
@@ -135,7 +134,7 @@ test('public reviews are newest first, verbatim and link to their individual ori
   const mattia = publicReviews.find(review => review.author === 'Mattia Gattesco');
   assert.equal(mattia.publishedAt, '2026-11-12');
   const note = all(reviews, node => hasClass(node, 'ab-review-sources'))[0];
-  assert.match(text(note), /2 en Trustpilot, 1 recomendación en LinkedIn y 7 experiencias que los clientes nos han enviado directamente desde nuestra web/);
+  assert.match(text(note), /3 en Trustpilot, 1 recomendación en LinkedIn y 7 experiencias que los clientes nos han enviado directamente desde nuestra web/);
   assert.equal(all(reviews, node => hasClass(node, 'ab-review-source-list')).length, 0);
   assert.match(text(all(reviews, node => hasClass(node, 'ab-review-intro'))[0]), /clientes de Amznboost/);
 });

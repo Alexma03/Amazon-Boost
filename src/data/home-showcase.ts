@@ -80,7 +80,24 @@ const trustpilotMattia = {
   rating: 5,
 };
 
-export const publicReviews = [trustpilotMattia, ...homeShowcase.featuredCase.reviews];
+// David Marcos (client, pet supplements). Text approved by the reviewer as his own opinion (29 Nov 2026).
+const trustpilotDavid = {
+  platform: "Trustpilot",
+  author: "David Marcos",
+  initials: "DM",
+  meta: "ES",
+  date: "29 nov 2026",
+  publishedAt: "2026-11-29",
+  context: "Invitación de la empresa",
+  fullQuote: "Somos una marca de suplementos para animales y en Amazon íbamos bastante perdidos. Empezamos a trabajar con Amznboost hace 8 meses y seguimos con ellos, la verdad es que es una maravilla. Se encargan de toda la gestión del canal y nos reunimos dos veces al mes: nos cuentan cómo va la cuenta y cómo avanza, y ahí tomamos juntos las decisiones. Desde que estamos con ellos la facturación se ha multiplicado por 2,5 y el margen ha pasado del 10 % al 18 %. Si tienes una marca en Amazon y no llegas a todo, te los recomiendo 100 %.",
+  title: "Una maravilla, ya llevamos 8 meses con ellos",
+  quote: "Desde que estamos con ellos la facturación se ha multiplicado por 2,5 y el margen ha pasado del 10 % al 18 %.",
+  url: "https://es.trustpilot.com/reviews/6b0c497a0d4cb2277cdb0947",
+  rating: 5,
+};
+
+// Order chosen by Sergio: Mattia, David, then Alberto (Trustpilot and LinkedIn).
+export const publicReviews = [trustpilotMattia, trustpilotDavid, ...homeShowcase.featuredCase.reviews];
 
 export const trustpilotProfileUrl = "https://es.trustpilot.com/review/amznboost.es";
 
