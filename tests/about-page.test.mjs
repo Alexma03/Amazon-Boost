@@ -14,11 +14,13 @@ const attr = (node, name) => node?.attrs?.find((item) => item.name === name)?.va
 const text = (node) => node?.nodeName === '#text' ? node.value : (node?.childNodes ?? []).map(text).join('');
 const withClass = (name) => all(tree, (node) => (attr(node, 'class') ?? '').split(/\s+/).includes(name));
 
-test('about page remains a complete but non-indexable release draft', () => {
+test('about page is complete and indexable', () => {
   assert.equal(tag(tree, 'h1').length, 1);
   assert.match(text(tag(tree, 'h1')[0]), /Sobre Amznboost[\s\S]*Agencia Amazon para marcas privadas/);
   assert.equal(attr(tag(tree, 'link').find((node) => attr(node, 'rel') === 'canonical'), 'href'), 'https://amznboost.es/sobre-nosotros/');
-  assert.equal(attr(tag(tree, 'meta').find((node) => attr(node, 'name') === 'robots'), 'content'), 'noindex, nofollow');
+  assert.equal(tag(tree, 'meta').find((node) => attr(node, 'name') === 'robots'), undefined);
+  assert.doesNotMatch(text(tree), /PENDIENTE/);
+  assert.match(text(tree), /2022/);
   assert.match(text(tree), /Delegar la cuenta no debería significar dejar de entenderla/);
   assert.match(text(tree), /No vendemos atajos/);
   assert.doesNotMatch(text(tree), /garantizamos|resultados garantizados|agencia n[úu]mero 1/i);

@@ -39,7 +39,6 @@ test('IndexNow preview accepts only built, canonical, indexable changed URLs and
   });
   assert.deepEqual(indexNowPreview(['/']).urlList, ['https://amznboost.es/']);
   for (const path of [
-    '/sobre-nosotros/',
     '/admin/mensajes/',
     '/servicios/agencia-amazon-cosmetica/',
     '/guias/cuando-no-lanzar-en-amazon/?x=1',

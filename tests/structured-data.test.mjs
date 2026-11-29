@@ -87,6 +87,8 @@ test('indexable content connects to the same provider and only real blog dates a
   }
 });
 
-test('unpublished about page has no structured data', () => {
-  assert.deepEqual(schemas('/sobre-nosotros/'), []);
+test('about page has its own WebPage and no duplicate agency entity', () => {
+  const entities = schemas('/sobre-nosotros/');
+  assert.equal(entities.filter((entry) => entry['@type'] === 'WebPage').length, 1);
+  assert.equal(entities.filter((entry) => ['Organization', 'ProfessionalService'].includes(entry['@type'])).length, 0);
 });
