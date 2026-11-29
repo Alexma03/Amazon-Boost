@@ -1,3 +1,4 @@
+import { agencyFacts } from './agency-facts.ts';
 import { trainingService } from './training.ts';
 
 export type ServicePage = {
@@ -16,6 +17,7 @@ export type ServicePage = {
   guides: string[];
   related: string[];
   proof: 'organic' | 'team' | 'visual';
+  price?: { summary: string; note: string; offer: { name: string; description: string; minPrice: number; currency: string; billingDuration: string } };
 };
 
 export const servicePages: ServicePage[] = [
@@ -37,6 +39,7 @@ export const servicePages: ServicePage[] = [
     preparation: ['Enlace a tu marca o catálogo.', 'Países en los que vendes y modelo FBA o FBM.', 'Qué gestiona hoy tu equipo y qué quieres delegar.'],
     faqs: [
       { question: '¿Podéis gestionar toda la cuenta o solo una parte?', answer: 'Podemos abordar la gestión integral o un alcance concreto. Antes de empezar dejamos por escrito responsabilidades, entregables y coordinación con tu equipo.' },
+      { question: '¿Cuánto cuesta la gestión mensual?', answer: `${agencyFacts.managementPriceSummary} ${agencyFacts.managementPriceNote}` },
       { question: '¿La inversión en Amazon Ads está incluida?', answer: 'El presupuesto publicitario y los honorarios son conceptos distintos. Los concretamos en la propuesta según el catálogo, los mercados y el trabajo necesario.' },
       { question: '¿Sigo siendo titular de la cuenta?', answer: 'Sí. La cuenta y sus activos siguen siendo tuyos. Cuando se necesite acceso, trabajamos con permisos delegados, sin pedirte que compartas tu contraseña.' },
       { question: '¿Cómo sabré qué se está haciendo?', answer: 'Acordamos la frecuencia de seguimiento y los informes. Revisamos acciones, evolución de indicadores y decisiones pendientes; no solo la cifra de ventas.' },
@@ -44,6 +47,11 @@ export const servicePages: ServicePage[] = [
     guides: ['evitar-roturas-stock-amazon', 'variantes-amazon-parent-child', 'buy-box-amazon-oferta-destacada', 'inventario-varado-amazon', 'cambiar-agencia-amazon', 'suscribete-y-ahorra-amazon-vendedores', 'reducir-devoluciones-amazon', 'amazon-store-marca', 'vender-cosmetica-amazon', 'vender-complementos-alimenticios-amazon', 'vender-productos-mascotas-amazon', 'tarifas-fba-calcular-rentabilidad', 'indice-rendimiento-inventario-ipi-amazon', 'reembolsos-inventario-fba-perdido', 'tarifas-fba-bajo-precio-amazon', 'asin-duplicados-amazon', 'ventas-beneficio-amazon', 'inventario-fba-baja-rotacion', 'caida-ventas-amazon', 'plan-reposicion-fba-amazon', 'rentabilidad-amazon-coste-agencia', 'externalizar-amazon-ads-gestion-integral', 'distribuidores-venden-mi-marca-amazon', 'reponer-amazon-beneficio-sin-caja', 'variante-mas-vendida-margen-amazon', 'reactivar-producto-amazon-tras-agotado'],
     related: ['/servicios/gestion-de-ppc/', '/servicios/auditoria-de-cuenta/', '/consultoria-amazon/'],
     proof: 'organic',
+    price: {
+      summary: agencyFacts.managementPriceSummary,
+      note: agencyFacts.managementPriceNote,
+      offer: { name: 'Gestión mensual de cuenta de Amazon', description: `${agencyFacts.managementPriceSummary} ${agencyFacts.managementPriceNote}`, minPrice: agencyFacts.managementFromPrice, currency: 'EUR', billingDuration: 'P1M' },
+    },
   },
   {
     path: '/servicios/gestion-de-ppc/',

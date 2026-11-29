@@ -213,6 +213,12 @@ test('pricing and FAQ enrichment are scoped to this service, leaving the trainin
   for (const path of serviceDirectory.map(s => s.path).filter(path => path !== trainingService.path)) {
     const tree = parse(source('dist' + path + 'index.html'));
     const json = walk(tree, n => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json').map(text).join(' ');
-    assert.doesNotMatch(json, /UnitPriceSpecification|P6M|350/, path);
+    assert.doesNotMatch(json, /P6M|350/, path);
+    if (path === '/servicios/gestion-de-cuenta/') {
+      assert.match(json, /"minPrice":400/);
+      assert.match(json, /"billingDuration":"P1M"/);
+    } else {
+      assert.doesNotMatch(json, /UnitPriceSpecification/, path);
+    }
   }
 });

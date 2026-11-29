@@ -15,7 +15,7 @@ export const homeFaqs = [
   },
   {
     question: "¿Cuánto cuesta contratar a Amznboost?",
-    answer: "No hay una tarifa única. Los honorarios se concretan en una propuesta según el catálogo, los mercados y el trabajo necesario, y son independientes del presupuesto de Amazon Ads. El primer paso es una auditoría inicial gratuita y sin compromiso.",
+    answer: "La gestión mensual de la cuenta cuesta desde 400 € + IVA al mes; la formación para equipos, desde 350 € + IVA al mes. El precio final depende del número de productos, de los marketplaces y del alcance, y la inversión en Amazon Ads es aparte. El primer paso es una auditoría inicial gratuita y sin compromiso.",
   },
   {
     question: "¿Sigo siendo titular de mi cuenta de Amazon?",

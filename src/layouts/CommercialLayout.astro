@@ -11,7 +11,7 @@ import '../styles/growth-pages.css';
 interface Props { page: ServicePage }
 const { page } = Astro.props;
 const isUnlocking = page.path === unlockingService.path;
-const schemaData = { title: page.title, description: page.description, ...(isUnlocking ? { faqSchema: page.faqs, termsOfService: `${unlockingService.responseTime} ${unlockingService.responseNote} ${page.deliverable}` } : {}) };
+const schemaData = { title: page.title, description: page.description, ...(page.price ? { offer: page.price.offer } : {}), ...(isUnlocking ? { faqSchema: page.faqs, termsOfService: `${unlockingService.responseTime} ${unlockingService.responseNote} ${page.deliverable}` } : {}) };
 const proof = homeShowcase.featuredCase;
 const related = page.related.map((path) => serviceDirectory.find((item) => item.path === path)).filter(Boolean);
 const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === 'visual' ? '/images/1.3.png' : '/images/sergio-porras-amazon-boost-v2-800.webp';
@@ -26,6 +26,7 @@ const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === '
         {isUnlocking && <div class="unlock-response"><p>{unlockingService.responseTime}</p><small>{unlockingService.responseNote}</small></div>}
         <p class="growth-promise">{page.promise}</p>
         <p class="growth-lead">{page.intro}</p>
+        {page.price && <p class="growth-price"><strong>{page.price.summary}</strong> <span>{page.price.note}</span></p>}
         <div class="growth-actions">
           {isUnlocking ? <><a class="growth-button" href={unlockingService.whatsapp} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a><a class="growth-text-link" href="/#auditoria">Prefiero el formulario</a></> : <a class="growth-button" href="#contacto">Hablemos de tu cuenta <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>}
           <a class="growth-text-link" href="#alcance">Qué incluye el servicio</a>

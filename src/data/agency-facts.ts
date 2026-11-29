@@ -15,6 +15,10 @@ export const agencyFacts = {
   yearsOnAmazon: '+4',
   markets: ['España', 'Alemania', 'resto de Europa'],
   areaServed: ['ES', 'DE', 'EU'],
+  // Commercial reference supplied by the owner on 29 November 2026.
+  managementFromPrice: 400,
+  managementPriceSummary: 'Desde 400 € + IVA al mes.',
+  managementPriceNote: 'El precio final depende del número de productos, de los marketplaces y del alcance acordado. La inversión en Amazon Ads es aparte y se paga directamente a Amazon.',
   independenceNotice: 'Amznboost es una agencia independiente, no afiliada ni respaldada por Amazon.',
 } as const;
 
