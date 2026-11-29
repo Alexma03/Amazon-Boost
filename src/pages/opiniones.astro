@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import InfoCta from '../components/InfoCta.astro';
+import ReviewCard from '../components/ReviewCard.astro';
 import { publicReviews, websiteReviews, trustpilotProfileUrl } from '../data/home-showcase';
 import '../styles/growth-pages.css';
 import '../styles/info-pages.css';
@@ -23,7 +24,7 @@ const linkedinCount = publicReviews.filter((review) => review.platform === 'Link
         <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Opiniones', path: '/opiniones/' }]} />
         <p class="ip-overline"><span></span> Amznboost / Opiniones</p>
         <h1>Opiniones de clientes de <em>Amznboost</em></h1>
-        <p class="ip-lead">Aquí reunimos las reseñas públicas de clientes de Amznboost, cada una enlazada a su origen en Trustpilot o LinkedIn, y las experiencias que otras marcas nos han enviado directamente.</p>
+        <p class="ip-lead">Aquí reunimos las reseñas públicas de clientes de Amznboost, publicadas en Trustpilot y LinkedIn, y las experiencias que otras marcas nos han enviado directamente.</p>
         <div class="ip-actions">
           <a class="ip-button ip-button-orange" href={trustpilotProfileUrl} target="_blank" rel="noopener noreferrer">Ver el perfil en Trustpilot <Icon name="arrow-up-right" size={18} /></a>
           <a class="ip-link" href="/casos-de-exito/">Ver casos de éxito <Icon name="arrow-right" size={16} /></a>
@@ -39,24 +40,12 @@ const linkedinCount = publicReviews.filter((review) => review.platform === 'Link
     <section class="ip-band ip-band-dark" aria-labelledby="public-reviews-title">
       <div class="ip-shell">
         <div class="ip-intro">
-          <p class="ip-overline"><span></span> Reseñas públicas</p>
-          <h2 id="public-reviews-title">Verificables en su origen.</h2>
+          <p class="ip-overline"><span></span> Reseñas externas</p>
+          <h2 id="public-reviews-title">Reseñas externas.</h2>
+          <p>Reseñas publicadas en directorios externos: Trustpilot y LinkedIn.</p>
         </div>
-        <div class="ip-review-grid">
-          {publicReviews.map((review) => (
-            <figure class="ip-review">
-              <div class="ip-review-top">
-                <span class="ip-review-platform">{review.platform} · {review.date}</span>
-                {'rating' in review && <span class="ip-review-stars" aria-label="Cinco de cinco estrellas">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={15} filled />)}</span>}
-              </div>
-              <h3>{review.title}</h3>
-              <blockquote>«{review.fullQuote}»</blockquote>
-              <figcaption>
-                <div class="ip-review-author"><i aria-hidden="true">{review.initials}</i><div><strong>{review.author}</strong><span>{review.meta}</span></div></div>
-                <a class="ip-link" href={review.url} target="_blank" rel="noopener noreferrer">Ver la reseña original <Icon name="arrow-up-right" size={14} /></a>
-              </figcaption>
-            </figure>
-          ))}
+        <div class="ip-review-grid" data-review-grid>
+          {publicReviews.map((review, index) => <ReviewCard review={{ ...review, id: `externa-${index}` }} />)}
         </div>
       </div>
     </section>
@@ -66,11 +55,11 @@ const linkedinCount = publicReviews.filter((review) => review.platform === 'Link
         <div class="ip-intro">
           <p class="ip-overline ip-overline-dark"><span></span> Experiencias de clientes</p>
           <h2 id="private-reviews-title">Lo que nos cuentan otras marcas.</h2>
-          <p>Experiencias que los clientes nos han enviado directamente. Trabajan con acuerdo de confidencialidad, por lo que no publicamos el nombre de la marca.</p>
+          <p>Nos las han enviado directamente. Trabajan con acuerdo de confidencialidad, por lo que no publicamos el nombre de la marca.</p>
         </div>
         <div class="ip-quotes">
           {websiteReviews.map((review) => (
-            <figure class="ip-quote">
+            <figure class="ip-quote" data-quote>
               <span>{review.title}</span>
               <blockquote>{review.quote}</blockquote>
               <figcaption>{review.author} · {review.meta}</figcaption>
@@ -84,3 +73,30 @@ const linkedinCount = publicReviews.filter((review) => review.platform === 'Link
     <InfoCta title="¿Quieres ser el siguiente caso?" accent="Hablemos." />
   </article>
 </Layout>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-review-grid]');
+  if (grid && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    let lit: HTMLElement | null = null;
+    const reset = () => { lit?.style.removeProperty('--tilt-x'); lit?.style.removeProperty('--tilt-y'); lit?.classList.remove('is-lit'); lit = null; };
+    grid.addEventListener('pointermove', (event) => {
+      const card = (event.target as HTMLElement).closest<HTMLElement>('.ab-review-unified');
+      if (card !== lit) { reset(); lit = card; card?.classList.add('is-lit'); }
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width;
+      const y = (event.clientY - box.top) / box.height;
+      card.style.setProperty('--mx', `${x * 100}%`);
+      card.style.setProperty('--my', `${y * 100}%`);
+      card.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`);
+      card.style.setProperty('--tilt-y', `${(x - 0.5) * 6}deg`);
+    });
+    grid.addEventListener('pointerleave', reset);
+  }
+  const quotes = document.querySelectorAll<HTMLElement>('[data-quote]');
+  if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('ip-reveal-ready');
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); observer.unobserve(entry.target); } }), { threshold: .18 });
+    quotes.forEach((quote, index) => { quote.style.setProperty('--delay', `${(index % 2) * 90}ms`); observer.observe(quote); });
+  }
+</script>

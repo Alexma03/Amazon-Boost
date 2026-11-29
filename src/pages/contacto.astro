@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import { agencyFacts } from '../data/agency-facts';
 import '../styles/growth-pages.css';
+import '../styles/phone-form.css';
 import '../styles/info-pages.css';
 import Icon from '../components/Icon.astro';
 
@@ -47,22 +48,15 @@ const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent('Hola, qui
           <p class="ip-note">{agencyFacts.independenceNotice}</p>
         </div>
 
-        <form class="ip-form" id="contact-form" method="post">
-          <h2>Envíanos un mensaje</h2>
-          <p>Te respondemos por correo o por teléfono, como prefieras.</p>
-          <div class="ip-form-pair">
-            <label>Nombre<input type="text" name="name" autocomplete="name" required disabled /></label>
-            <label>Email<input type="email" name="email" autocomplete="email" required disabled /></label>
-          </div>
-          <div class="ip-form-pair">
-            <label>Teléfono (opcional)<input type="tel" name="phone" autocomplete="tel" disabled /></label>
-            <label>Marca o tienda (opcional)<input type="text" name="brand" autocomplete="organization" disabled /></label>
-          </div>
-          <label>Mensaje<textarea name="message" rows="5" required disabled></textarea></label>
-          <label class="ip-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amznboost contacte conmigo sobre esta consulta. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
-          <button type="submit" class="ip-button ip-button-orange" disabled>Enviar mensaje <Icon name="arrow-right" size={18} /></button>
-          <p class="ip-form-status" data-form-status aria-live="polite"></p>
-          <noscript><p>El formulario necesita JavaScript. También puedes escribir directamente a info@amznboost.es.</p></noscript>
+        <form class="audit-form ab-phone-form is-visible" id="contact-form" method="post">
+          <div class="ab-phone-speaker" aria-hidden="true"><i></i></div>
+          <div class="ab-phone-side ab-phone-action" aria-hidden="true"></div><div class="ab-phone-side ab-phone-volume" aria-hidden="true"></div>
+          <div class="ab-phone-title"><span>Amznboost</span><small>Envíanos un mensaje</small></div>
+          <div class="ab-field-pair"><label>Nombre<input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required disabled /></label><label>Email<input type="email" name="email" autocomplete="email" placeholder="tu@empresa.com" required disabled /></label></div>
+          <div class="ab-field-pair"><label>Teléfono<input type="tel" name="phone" autocomplete="tel" placeholder="+34 600 000 000" disabled /></label><label>Marca o tienda<input type="text" name="brand" autocomplete="organization" placeholder="Tu marca" disabled /></label></div>
+          <label>Mensaje<textarea name="message" rows="4" placeholder="Cuéntanos qué vendes y qué te preocupa de tu cuenta." required disabled></textarea></label>
+          <label class="ab-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amznboost contacte conmigo sobre esta consulta. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
+          <button type="submit" disabled>Enviar mensaje <Icon name="arrow-up-right" size={18} /></button><a class="ab-call-expert" href="tel:+34650606400"><span>Hablar con un experto</span><strong>+34 650 606 400</strong></a><p class="ab-form-note">Respuesta personal, no automática.</p><p class="ab-form-status" data-form-status aria-live="polite"></p><noscript><p class="ab-form-note">El formulario necesita JavaScript. También puedes escribir directamente a info@amznboost.es.</p></noscript><div class="ab-phone-home" aria-hidden="true"></div>
         </form>
       </div>
     </section>

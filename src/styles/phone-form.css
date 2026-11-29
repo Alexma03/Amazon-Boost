@@ -1,0 +1,63 @@
+/* Phone-style form shared with the home audit form. Generated from home-redesign.css on 29 Nov 2026; keep in sync. */
+.audit-form{display:grid;gap:14px;padding:28px;background:#11151b;color:#fff;border-radius:8px;box-shadow:0 30px 80px rgba(89,45,0,.2)}
+.ab-field-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.audit-form label{display:grid;gap:7px;color:#d8dadd;font-size:.72rem;font-weight:750}
+.audit-form input,.audit-form select,.audit-form textarea{width:100%;border:1px solid rgba(255,255,255,.17);border-radius:4px;background:#1c222c;color:#fff;padding:13px;outline:0}
+.audit-form input:focus,.audit-form select:focus,.audit-form textarea:focus{border-color:var(--ab-orange);box-shadow:0 0 0 3px rgba(255,153,0,.14)}
+.audit-form textarea{resize:vertical}
+.ab-consent{display:flex!important;grid-template-columns:auto 1fr;align-items:flex-start;gap:9px!important;color:#aeb2b8!important;font-weight:500!important}
+.ab-consent input{width:17px;height:17px;margin-top:1px}
+.audit-form button{min-height:52px;display:flex;align-items:center;justify-content:space-between;border:0;border-radius:4px;padding:0 18px;background:var(--ab-orange);color:#111;font-weight:850;cursor:pointer}
+.audit-form button:disabled{opacity:.65;cursor:wait}
+.ab-form-note,.ab-form-status{min-height:18px;margin:0;color:#8d939c;font-size:.62rem}
+.ab-form-status[data-state=sending]{color:#ffbf60}
+.ab-form-status[data-state=success]{color:#9ee9b9}
+.ab-form-status[data-state=error]{color:#ff9c91}
+@media (max-width:760px){.ab-field-pair{grid-template-columns:1fr}}
+@media (max-width:760px){.audit-form{padding:20px}}
+.ab-phone-form{position:relative;width:min(470px,100%);justify-self:center;margin-top:-32px;padding:44px 24px 26px;border:9px solid #080808;border-radius:38px;background:#161c25;box-shadow:0 36px 90px rgba(0,0,0,.28);opacity:.45;transform:translateY(150px);transition:transform .85s cubic-bezier(.18,.82,.22,1),opacity .55s ease}
+.ab-phone-form.is-visible{opacity:1;transform:translateY(72px)}
+.ab-phone-speaker{position:absolute;top:13px;left:50%;width:88px;height:20px;border:1px solid #2d3540;border-radius:14px;background:#050607;transform:translateX(-50%)}
+.ab-phone-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ab-phone-title span{font-size:.78rem;font-weight:850}
+.ab-phone-title small{color:var(--ab-orange);font-size:.6rem;font-weight:800;text-transform:uppercase}
+@media (max-width:760px){.ab-phone-form{width:100%;margin-top:0;padding:42px 16px 24px;border-width:7px;border-radius:32px;transform:translateY(110px)}}
+@media (max-width:760px){.ab-phone-form.is-visible{transform:translateY(48px)}}
+@media (prefers-reduced-motion:reduce){.ab-phone-form,.ab-phone-form.is-visible{opacity:1;transform:translateY(48px)}}
+.ab-phone-form{width:min(440px,100%);min-height:780px;padding:58px 28px 42px;border:10px solid #090a0c;border-radius:54px;background:#141b25;outline:3px solid #6d7073;box-shadow:0 42px 100px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.07)}
+.ab-phone-form .ab-field-pair{grid-template-columns:1fr;gap:10px}
+.ab-phone-form .ab-phone-title{margin-bottom:10px}
+.ab-phone-form input,.ab-phone-form select,.ab-phone-form textarea{padding:12px}
+.ab-phone-speaker{top:14px;width:118px;height:31px;border:0;border-radius:19px;background:#030405;box-shadow:inset 0 0 0 1px #222832}
+.ab-phone-speaker i{position:absolute;top:50%;right:12px;width:7px;height:7px;border-radius:50%;background:#111b2b;box-shadow:inset 0 0 0 2px #07090d;transform:translateY(-50%)}
+.ab-phone-side{position:absolute;left:-17px;width:5px;border-radius:3px 0 0 3px;background:#4f5357;box-shadow:inset 1px 0 rgba(255,255,255,.2)}
+.ab-phone-action{top:125px;height:38px}
+.ab-phone-volume{top:188px;height:64px;box-shadow:inset 1px 0 rgba(255,255,255,.2),0 78px 0 #4f5357}
+.ab-phone-home{position:absolute;bottom:14px;left:50%;width:116px;height:4px;border-radius:4px;background:#d5d8dc;opacity:.72;transform:translateX(-50%)}
+@media (max-width:760px){.ab-phone-form{min-height:790px;padding:56px 16px 40px;border-width:8px;border-radius:46px;outline-width:2px}}
+@media (max-width:760px){.ab-phone-side{left:-13px}}
+@media (max-width:760px){.ab-phone-speaker{top:13px;width:108px;height:29px}}
+.ab-phone-form{min-height:850px}
+.ab-call-expert{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:#0d1118;color:#fff;transition:border-color .2s ease,background .2s ease}
+.ab-call-expert:hover{border-color:#fff;background:#090c11}
+.ab-call-expert span{font-size:.76rem;font-weight:850}
+.ab-call-expert strong{color:var(--ab-orange);font-size:.68rem;white-space:nowrap}
+@media (max-width:760px){.ab-phone-form{min-height:850px}}
+@media (max-width:760px){.ab-call-expert{padding:0 12px}}
+@media (max-width:760px){.ab-call-expert span{font-size:.7rem}}
+@media (max-width:760px){.ab-call-expert strong{font-size:.62rem}}
+.ab-phone-form{min-height:720px;gap:10px;padding:52px 24px 34px}
+.ab-phone-form input,.ab-phone-form select,.ab-phone-form textarea{padding:10px}
+.ab-phone-form .ab-phone-title{margin-bottom:5px}
+.ab-phone-form .ab-field-pair{gap:8px}
+.ab-phone-form button{min-height:48px}
+.ab-phone-form .ab-call-expert{min-height:46px}
+@media (max-width:760px){.ab-phone-form{min-height:730px;padding:52px 14px 34px}}
+.audit-form{scroll-margin-top:84px}
+.ab-phone-form.is-audit-target{transform:none;transition:none;opacity:1}
+@media (max-width:760px){.ab-phone-form input:not([type=checkbox]),.ab-phone-form select,.ab-phone-form textarea{font-size:16px;min-height:44px}}
+@media (max-width:760px){.ab-phone-form .ab-consent{font-size:14px;line-height:1.5}}
+@media (max-width:760px){.ab-phone-form .ab-consent input{flex:none;width:20px;height:20px;min-height:20px}}
+@media (max-width:760px){.ab-phone-form .ab-call-expert{flex-wrap:wrap;gap:6px;padding:10px 12px}}
+@media (max-width:760px){.ab-phone-form .ab-call-expert strong{font-size:14px}}
+@media (max-width:760px){.ab-phone-form .ab-form-note{font-size:12px}}

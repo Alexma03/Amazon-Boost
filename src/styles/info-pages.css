@@ -1,5 +1,5 @@
 /* Shared look for /precios/, /opiniones/, /glosario/ and /contacto/. Follows the home: ink, paper, orange, heavy type. */
-.ip-page{--ip-ink:#080808;--ip-paper:#f4f4ef;--ip-orange:#ff9900;--ip-line:rgba(8,8,8,.14);--ip-dark-line:rgba(255,255,255,.14);background:var(--ip-paper);color:#111}
+.ip-page{--ab-orange:#ff9900;--ip-ink:#080808;--ip-paper:#f4f4ef;--ip-orange:#ff9900;--ip-line:rgba(8,8,8,.14);--ip-dark-line:rgba(255,255,255,.14);background:var(--ip-paper);color:#111}
 .ip-shell{width:min(1280px,calc(100% - 80px));margin-inline:auto}
 .ip-overline{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c9cbc6}
 .ip-overline span{width:34px;height:2px;background:var(--ip-orange);flex:none}
@@ -165,3 +165,31 @@
   .ip-letters{top:56px}
 }
 @media (prefers-reduced-motion:reduce){.ip-button,.ip-price-row,.ip-term{transition:none}}
+
+/* Home review cards reused on /opiniones/ */
+.ip-review-grid{perspective:1400px}
+.ip-review-grid .ab-client-review-card{width:auto;display:grid}
+.ip-review-grid .ab-client-review-card.ab-review-unified{height:auto;min-height:340px;grid-template-rows:28px 60px 24px 1fr 44px}
+.ip-review-grid .ab-review-unified blockquote p{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:.95rem;line-height:1.65}
+.ip-review-grid .ab-review-unified footer{display:flex;justify-content:space-between;margin-top:8px}
+.ip-review-grid:has(.is-lit) .ab-review-unified:not(.is-lit){opacity:.5}
+/* Client experiences: reveal on scroll and a hover that pulls the quote forward */
+.ip-quote{position:relative;padding:30px 18px 30px 0;transition:padding .35s cubic-bezier(.2,.8,.2,1),background .35s ease}
+.ip-quote:before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:3px;background:var(--ip-orange);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.ip-quote blockquote:before{transform-origin:left bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ip-quote span,.ip-quote figcaption{transition:color .3s ease}
+@media (hover:hover){
+  .ip-quote:hover{padding-left:24px;background:linear-gradient(90deg,rgba(255,153,0,.09),transparent 70%)}
+  .ip-quote:hover:before{transform:scaleY(1)}
+  .ip-quote:hover blockquote:before{transform:scale(1.35) rotate(-6deg)}
+  .ip-quote:hover figcaption{color:#111}
+  .ip-quotes:has(.ip-quote:hover) .ip-quote:not(:hover){opacity:.55}
+}
+.ip-quote{transition:padding .35s cubic-bezier(.2,.8,.2,1),background .35s ease,opacity .5s ease var(--delay,0ms),transform .6s cubic-bezier(.2,.8,.2,1) var(--delay,0ms)}
+.ip-reveal-ready .ip-quote{opacity:0;transform:translateY(26px)}
+.ip-reveal-ready .ip-quote.is-in{opacity:1;transform:none}
+.ip-reveal-ready .ip-quotes:has(.ip-quote:hover) .ip-quote.is-in:not(:hover){opacity:.55}
+/* Phone form on /contacto/ */
+.ip-contact-grid .ab-phone-form,.ip-contact-grid .ab-phone-form.is-visible{opacity:1;transform:none;margin-top:0;justify-self:center}
+.ip-contact-grid .ab-phone-form{min-height:0}
+@media (prefers-reduced-motion:reduce){.ip-quote,.ip-quote:before,.ip-quote blockquote:before{transition:none}}
