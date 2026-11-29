@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
+import InfoCta from '../components/InfoCta.astro';
 import { glossaryTerms } from '../data/glossary';
 import { guideBySlug } from '../data/guides';
 import '../styles/growth-pages.css';
@@ -11,6 +13,8 @@ export const prerender = true;
 const siteUrl = 'https://amznboost.es';
 const slugify = (value: string) => value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 const terms = glossaryTerms.map((term) => ({ ...term, id: slugify(term.term), guidePath: term.guide ? guideBySlug.get(term.guide)?.path : undefined }));
+const letterOf = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')[0].toUpperCase();
+const groups = [...new Set(terms.map((term) => letterOf(term.term)))].map((letter) => ({ letter, terms: terms.filter((term) => letterOf(term.term) === letter) }));
 const definedTermSet = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTermSet',
@@ -28,28 +32,40 @@ const definedTermSet = {
   canonicalPath="/glosario/"
 >
   <script type="application/ld+json" set:html={JSON.stringify(definedTermSet)} />
-  <article class="info-page">
-    <header class="growth-hero">
-      <div class="growth-shell">
+  <article class="ip-page">
+    <header class="ip-hero">
+      <div class="ip-shell">
         <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Glosario', path: '/glosario/' }]} />
-        <p class="growth-eyebrow">Amznboost / Glosario</p>
-        <h1>Glosario de Amazon para vendedores</h1>
-        <p class="info-lead">Definiciones breves de los {terms.length} términos que más aparecen al vender en Amazon, con enlace a la guía que lo explica en detalle cuando existe.</p>
+        <p class="ip-overline"><span></span> Amznboost / Glosario</p>
+        <h1>Glosario de Amazon <em>para vendedores</em></h1>
+        <p class="ip-lead">Definiciones breves de los {terms.length} términos que más aparecen al vender en Amazon, con enlace a la guía que lo explica en detalle cuando existe.</p>
       </div>
     </header>
-    <section class="growth-band info-band" aria-labelledby="glossary-title">
-      <div class="growth-shell">
-        <h2 id="glossary-title">Términos de la A a la Z</h2>
-        <ul class="glossary-index">{terms.map((term) => <li><a href={`#${term.id}`}>{term.term}</a></li>)}</ul>
-        <dl class="glossary-list">
-          {terms.map((term) => (
-            <div id={term.id}>
-              <dt>{term.term}</dt>
-              <dd>{term.definition}{term.guidePath && <> <a href={term.guidePath}>Leer la guía</a>.</>}</dd>
-            </div>
-          ))}
-        </dl>
+    <nav class="ip-letters" aria-label="Índice alfabético">
+      <div class="ip-shell">{groups.map((group) => <a href={`#letra-${group.letter.toLowerCase()}`}>{group.letter}</a>)}</div>
+    </nav>
+    <section class="ip-band" aria-labelledby="glossary-title">
+      <div class="ip-shell">
+        <div class="ip-intro">
+          <p class="ip-overline ip-overline-dark"><span></span> De la A a la Z</p>
+          <h2 id="glossary-title">El vocabulario de Amazon, sin rodeos.</h2>
+        </div>
+        {groups.map((group) => (
+          <div class="ip-glossary-group" id={`letra-${group.letter.toLowerCase()}`}>
+            <p class="ip-glossary-letter" aria-hidden="true">{group.letter}</p>
+            <dl>
+              {group.terms.map((term) => (
+                <div class="ip-term" id={term.id}>
+                  <dt>{term.term}</dt>
+                  <dd>{term.definition}</dd>
+                  <dd class="ip-term-link">{term.guidePath && <a href={term.guidePath} aria-label={`Leer la guía sobre ${term.term}`}>Leer la guía <Icon name="arrow-right" size={14} /></a>}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
       </div>
     </section>
+    <InfoCta title="¿Te suena todo, pero no llegas a todo?" accent="Lo llevamos contigo." />
   </article>
 </Layout>

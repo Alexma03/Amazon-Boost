@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props { title?: string; accent?: string; text?: string; message?: string }
+const { title = 'Cuéntanos tu caso.', accent = 'Te respondemos hoy.', text = 'La auditoría inicial es gratuita y sin compromiso. Responde personalmente Sergio Porras de Román.', message = 'Hola, quiero hablar con Amznboost sobre mi marca en Amazon.' } = Astro.props;
+const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent(message)}`;
+---
+<section class="ip-cta" aria-label="Contactar con Amznboost">
+  <div class="ip-shell">
+    <div>
+      <h2>{title} <em>{accent}</em></h2>
+      <p>{text}</p>
+    </div>
+    <div class="ip-actions">
+      <a class="ip-button ip-button-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
+      <a class="ip-link" href="/#auditoria">Solicitar auditoría gratuita <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </div>
+</section>

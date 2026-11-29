@@ -3,7 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import { agencyFacts } from '../data/agency-facts';
 import '../styles/growth-pages.css';
-import '../styles/contact-page.css';
+import '../styles/info-pages.css';
+import Icon from '../components/Icon.astro';
 
 export const prerender = true;
 
@@ -15,41 +16,53 @@ const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent('Hola, qui
   description="Contacta con Amznboost: escribe a info@amznboost.es, llama al +34 650 606 400 o envía el formulario. Respuesta personal de Sergio Porras."
   canonicalPath="/contacto/"
 >
-  <article class="contact-page">
-    <header class="growth-hero contact-hero">
-      <div class="growth-shell">
+  <article class="ip-page">
+    <header class="ip-hero">
+      <div class="ip-shell">
         <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Contacto', path: '/contacto/' }]} />
-        <p class="growth-eyebrow">Amznboost / Contacto</p>
-        <h1>Contacto</h1>
-        <p class="contact-lead">Cuéntanos qué vendes, en qué marketplaces y qué te preocupa de tu cuenta. Responde personalmente {agencyFacts.founder}, fundador de Amznboost.</p>
+        <p class="ip-overline"><span></span> Amznboost / Contacto</p>
+        <h1>Hablemos de <em>tu cuenta.</em></h1>
+        <p class="ip-lead">Cuéntanos qué vendes, en qué marketplaces y qué te preocupa de tu cuenta. Responde personalmente {agencyFacts.founder}, fundador de Amznboost.</p>
+        <div class="ip-actions">
+          <a class="ip-button ip-button-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
+          <a class="ip-link" href="#contact-form">Prefiero el formulario <Icon name="arrow-right" size={16} /></a>
+        </div>
       </div>
     </header>
 
-    <section class="growth-band contact-band" aria-labelledby="contact-direct-title">
-      <div class="growth-shell contact-grid">
-        <div class="contact-direct">
-          <h2 id="contact-direct-title">Datos de contacto</h2>
-          <dl class="contact-list">
+    <section class="ip-band" aria-labelledby="contact-direct-title">
+      <div class="ip-shell ip-contact-grid">
+        <div>
+          <div class="ip-intro">
+            <p class="ip-overline ip-overline-dark"><span></span> Datos de contacto</p>
+            <h2 id="contact-direct-title">Directo, sin intermediarios.</h2>
+          </div>
+          <dl class="ip-contact-rows">
             <div><dt>Correo electrónico</dt><dd><!--email_off--><a href={`mailto:${agencyFacts.email}`}>{agencyFacts.email}</a><!--/email_off--></dd></div>
             <div><dt>Teléfono</dt><dd><a href="tel:+34650606400">{agencyFacts.phone}</a></dd></div>
             <div><dt>WhatsApp</dt><dd><a href={whatsapp} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></dd></div>
-            <div><dt>Mercados</dt><dd>España, Alemania y resto de Europa</dd></div>
+            <div><dt>Mercados</dt><dd class="is-small">España, Alemania y resto de Europa</dd></div>
           </dl>
-          <p class="contact-note">No envíes contraseñas ni códigos de acceso de Seller Central. Si hace falta revisar la cuenta, se hace con permisos de usuario que tú controlas.</p>
-          <p class="contact-note">{agencyFacts.independenceNotice}</p>
+          <p class="ip-note">No envíes contraseñas ni códigos de acceso de Seller Central. Si hace falta revisar la cuenta, se hace con permisos de usuario que tú controlas.</p>
+          <p class="ip-note">{agencyFacts.independenceNotice}</p>
         </div>
 
-        <form class="contact-form" id="contact-form" method="post" novalidate={false}>
+        <form class="ip-form" id="contact-form" method="post">
           <h2>Envíanos un mensaje</h2>
-          <label>Nombre<input type="text" name="name" autocomplete="name" required disabled /></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required disabled /></label>
-          <label>Teléfono (opcional)<input type="tel" name="phone" autocomplete="tel" disabled /></label>
-          <label>Marca o tienda (opcional)<input type="text" name="brand" autocomplete="organization" disabled /></label>
+          <p>Te respondemos por correo o por teléfono, como prefieras.</p>
+          <div class="ip-form-pair">
+            <label>Nombre<input type="text" name="name" autocomplete="name" required disabled /></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required disabled /></label>
+          </div>
+          <div class="ip-form-pair">
+            <label>Teléfono (opcional)<input type="tel" name="phone" autocomplete="tel" disabled /></label>
+            <label>Marca o tienda (opcional)<input type="text" name="brand" autocomplete="organization" disabled /></label>
+          </div>
           <label>Mensaje<textarea name="message" rows="5" required disabled></textarea></label>
-          <label class="contact-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amznboost contacte conmigo sobre esta consulta. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
-          <button type="submit" class="growth-button" disabled>Enviar mensaje</button>
-          <p class="contact-status" data-form-status aria-live="polite"></p>
-          <noscript><p class="contact-note">El formulario necesita JavaScript. También puedes escribir directamente a info@amznboost.es.</p></noscript>
+          <label class="ip-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amznboost contacte conmigo sobre esta consulta. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
+          <button type="submit" class="ip-button ip-button-orange" disabled>Enviar mensaje <Icon name="arrow-right" size={18} /></button>
+          <p class="ip-form-status" data-form-status aria-live="polite"></p>
+          <noscript><p>El formulario necesita JavaScript. También puedes escribir directamente a info@amznboost.es.</p></noscript>
         </form>
       </div>
     </section>

@@ -195,3 +195,12 @@
 .about-facts-list a{text-decoration:underline;text-underline-offset:3px}
 .about-facts-note{margin:20px 0 0;color:#5b5d58;font-size:.9rem}
 @media (max-width:860px){.about-facts-list{grid-template-columns:1fr}.about-facts-list>div{grid-template-columns:1fr;gap:4px}}
+
+.about-direction-grid{align-items:center}
+.about-direction-portrait{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#0d1520}
+.about-direction-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+.about-direction-portrait figcaption{position:absolute;inset:auto 0 0 0;padding:70px 26px 24px;background:linear-gradient(180deg,transparent,rgba(5,8,13,.92))}
+.about-direction-portrait .about-eyebrow{margin-bottom:8px}
+.about-direction .about-direction-portrait h2{margin:0;font-size:1.7rem;line-height:1.15;font-weight:800}
+.about-direction-portrait span{display:block;margin-top:4px;color:#b6bec8;font-size:.9rem}
+@media (max-width:860px){.about-direction-portrait{max-width:440px}}
