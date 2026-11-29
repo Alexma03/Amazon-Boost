@@ -1,10 +1,11 @@
 // Central source for public proof, case studies and approved homepage imagery.
+import { agencyFacts } from "./agency-facts.ts";
 export const homeShowcase = {
   status: "pending-verification" as const,
   proofNote: "Cifras sujetas a la verificación previa a publicación definida en release-status.ts.",
   proof: [
-    { value: "+20", label: "empresas y marcas confían en Amazon Boost" },
-    { value: "+3 años", label: "escalando y gestionando marcas en Amazon" },
+    { value: agencyFacts.brandsWorkedWith, label: "marcas han trabajado con Amznboost" },
+    { value: `${agencyFacts.yearsOnAmazon} años`, label: "gestionando marcas en Amazon" },
     { value: "+50k €/año", label: "en publicidad Amazon gestionada" },
     { value: "FBA + FBM", label: "operativa y crecimiento conectados" },
   ],
@@ -79,7 +80,24 @@ const trustpilotMattia = {
   rating: 5,
 };
 
-export const publicReviews = [trustpilotMattia, ...homeShowcase.featuredCase.reviews];
+// David Marcos (client, pet supplements). Text approved by the reviewer as his own opinion (29 Nov 2026).
+const trustpilotDavid = {
+  platform: "Trustpilot",
+  author: "David Marcos",
+  initials: "DM",
+  meta: "ES",
+  date: "29 nov 2026",
+  publishedAt: "2026-11-29",
+  context: "Invitación de la empresa",
+  fullQuote: "Somos una marca de suplementos para animales y en Amazon íbamos bastante perdidos. Empezamos a trabajar con Amznboost hace 8 meses y seguimos con ellos, la verdad es que es una maravilla. Se encargan de toda la gestión del canal y nos reunimos dos veces al mes: nos cuentan cómo va la cuenta y cómo avanza, y ahí tomamos juntos las decisiones. Desde que estamos con ellos la facturación se ha multiplicado por 2,5 y el margen ha pasado del 10 % al 18 %. Si tienes una marca en Amazon y no llegas a todo, te los recomiendo 100 %.",
+  title: "Una maravilla, ya llevamos 8 meses con ellos",
+  quote: "Desde que estamos con ellos la facturación se ha multiplicado por 2,5 y el margen ha pasado del 10 % al 18 %.",
+  url: "https://es.trustpilot.com/reviews/6b0c497a0d4cb2277cdb0947",
+  rating: 5,
+};
+
+// Order chosen by Sergio: Mattia, David, then Alberto (Trustpilot and LinkedIn).
+export const publicReviews = [trustpilotMattia, trustpilotDavid, ...homeShowcase.featuredCase.reviews];
 
 export const trustpilotProfileUrl = "https://es.trustpilot.com/review/amznboost.es";
 
@@ -96,14 +114,14 @@ export const websiteReviews = [
     title: "Suplementación para animales",
     author: "Founder",
     meta: "Nutrición Animal Premium",
-    quote: "Antes de trabajar con Amazon Boost ya estábamos en Amazon, pero pagábamos más en publicidad de lo que facturábamos. Optimizaron los listados y reestructuraron toda la arquitectura de campañas PPC, consiguiendo un TACOS del 15%. Ahora el canal es predecible, rentable y, gracias a que fomentaron la compra recurrente, mucho más orgánico.",
+    quote: "Antes de trabajar con Amznboost ya estábamos en Amazon, pero pagábamos más en publicidad de lo que facturábamos. Optimizaron los listados y reestructuraron toda la arquitectura de campañas PPC, consiguiendo un TACOS del 15%. Ahora el canal es predecible, rentable y, gracias a que fomentaron la compra recurrente, mucho más orgánico.",
   },
   {
     id: "suplementacion-perros",
     title: "Suplementación para perros",
     author: "CEO",
     meta: "Marca de Salud Canina",
-    quote: "Lanzar un condroprotector canino en Amazon parecía un suicidio por el altísimo nivel de competencia. Amazon Boost preparó unos listings súper optimizados con unas imágenes tremendas y muy profesionales. En el primer mes ya estábamos en la primera página. Un trabajo excelente; ya estamos pensando en ampliar el catálogo con ellos.",
+    quote: "Lanzar un condroprotector canino en Amazon parecía un suicidio por el altísimo nivel de competencia. Amznboost preparó unos listings súper optimizados con unas imágenes tremendas y muy profesionales. En el primer mes ya estábamos en la primera página. Un trabajo excelente; ya estamos pensando en ampliar el catálogo con ellos.",
   },
   {
     id: "cosmetica-general",

@@ -18,7 +18,7 @@ export const tacticasResenasData: BlogPost = {
   ],
   tags: ['reseñas Amazon', 'Vine', 'opiniones', 'atención al cliente'],
   service: '/servicios/gestion-de-cuenta/',
-  guides: ['reducir-devoluciones-amazon', 'lanzar-producto-amazon-checklist', 'listing-amazon-visitas-sin-ventas'],
+  guides: ['resenas-negativas-amazon', 'amazon-vine-requisitos', 'reducir-devoluciones-amazon'],
   relatedPosts: ['aumentar-conversion-amazon', 'marketing-influencers'],
   sources: [
     { label: 'Amazon: Customer Reviews y pautas de comunicación', url: 'https://sell.amazon.com/tools/customer-reviews', note: 'Comprueba las políticas y herramientas disponibles en tu marketplace.' },

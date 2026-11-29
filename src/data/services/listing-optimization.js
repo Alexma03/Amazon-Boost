@@ -1,6 +1,6 @@
 export const listingOptimizationData = {
   title: "Optimización de Listados: Convierte Visitas en Ventas",
-  description: "Un listing bien optimizado es la diferencia entre un producto que vende y uno que pasa desapercibido. En AmazonBoost, mejoramos cada aspecto de tus fichas de producto para maximizar la conversión y el posicionamiento en Amazon.",
+  description: "Un listing bien optimizado es la diferencia entre un producto que vende y uno que pasa desapercibido. En Amznboost, mejoramos cada aspecto de tus fichas de producto para maximizar la conversión y el posicionamiento en Amazon.",
   benefits: {
     title: "¿Cómo optimizamos tus listados?",
     items: [
@@ -28,6 +28,6 @@ export const listingOptimizationData = {
   },
   conclusion: "Con una optimización profesional de tus listados, conseguimos que tu producto destaque entre la competencia y genere más ventas.",
   slug: "optimizacion-de-listados",
-  metaTitle: "Optimización de Listados Amazon | AmazonBoost",
+  metaTitle: "Optimización de Listados Amazon | Amznboost",
   metaDescription: "Servicio profesional de optimización de listados de producto en Amazon para mejorar posicionamiento, conversión y ventas con copywriting persuasivo."
 };

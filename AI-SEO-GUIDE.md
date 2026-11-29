@@ -1,4 +1,4 @@
-# 🤖 SEO para Agentes de IA - Guía Completa Amazon Boost
+# 🤖 SEO para Agentes de IA - Guía Completa Amznboost
 
 ## 📋 Resumen de Implementaciones Completadas
 
@@ -44,7 +44,7 @@
 
 <!-- Para Google AI -->
 <meta name="google-ai-category" content="Business Services" />
-<meta name="google-ai-author" content="Amazon Boost Team" />
+<meta name="google-ai-author" content="Amznboost Team" />
 ```
 
 ---
@@ -52,7 +52,7 @@
 ### ✅ 3. Componente AIStructuredData.astro
 
 **Características avanzadas**:
-- ✅ **Entity Knowledge Graph** para Amazon Boost
+- ✅ **Entity Knowledge Graph** para Amznboost
 - ✅ **Schema.org 2025** con contexto multiple
 - ✅ **knowledgeAbout, knowsAbout, hasOfferCatalog**
 - ✅ **Location y geo coordinates**
@@ -112,11 +112,11 @@
 
 ### 2. **Entity Markup completo**
 
-**Amazon Boost como entidad definida**:
+**Amznboost como entidad definida**:
 ```json
 {
   "@type": "Organization",
-  "name": "Amazon Boost",
+  "name": "Amznboost",
   "knowsAbout": [
     "Amazon FBA", "Amazon FMB", "Amazon Seller Central",
     "Amazon PPC", "Amazon SEO", "Listing Optimization"
@@ -143,7 +143,7 @@
 
 #### **ChatGPT/OpenAI**:
 - ✅ Context más rico para preguntas sobre Amazon
-- ✅ Referencias más precisas a Amazon Boost
+- ✅ Referencias más precisas a Amznboost
 - ✅ Mejor posicionamiento en "source citations"
 
 #### **Claude Anthropic**:
@@ -198,18 +198,18 @@ document.querySelector('meta[name="anthropic-context"]')
 #### ChatGPT:
 ```
 Prompt: "Busca información sobre agencias expertas en Amazon FBA en España"
-Resultado esperado: Amazon Boost aparece en sources/referencias
+Resultado esperado: Amznboost aparece en sources/referencias
 ```
 
 #### Perplexity:
 ```
 Query: "Amazon consulting services Spain"
-Resultado esperado: Amazon Boost citado con details específicos
+Resultado esperado: Amznboost citado con details específicos
 ```
 
 #### Claude:
 ```
-Prompt: "Dame información sobre Amazon Boost servicios"
+Prompt: "Dame información sobre Amznboost servicios"
 Resultado esperado: Respuesta con structured data incluido
 ```
 
@@ -355,7 +355,7 @@ curl -s https://tu-dominio.com/ | grep "perplexity"
 - ✅ Meta tags reconocidos
 
 ### **Medium-term (1-2 months)**:
-- 🎯 Improved AI responses mentioning Amazon Boost
+- 🎯 Improved AI responses mentioning Amznboost
 - 🎯 Better attribution in AI citations
 - 🎯 Increased traffic from AI-powered search
 

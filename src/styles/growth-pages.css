@@ -195,3 +195,6 @@
 @media(max-width:380px){.growth-hero h1{font-size:2.3rem}.guide-hero h1{font-size:2rem}.growth-section-head h2,.growth-contact h2{font-size:2rem}.growth-button{width:100%;padding-inline:14px}.growth-breadcrumbs li+li::before{margin-right:8px}.growth-breadcrumbs ol{gap:6px 8px}}
 @media(max-width:740px){.guide-answer>p:nth-child(2){font-size:1.04rem;line-height:1.58}}
 @media(prefers-reduced-motion:reduce){.growth-page *{scroll-behavior:auto!important;transition:none!important}.growth-button:hover,.growth-link-grid>a:hover{transform:none}}
+
+.growth-price{max-width:760px;margin:0 0 28px;color:#c9cbc6;line-height:1.6}
+.growth-price strong{display:block;color:#fff;font-size:1.25rem}

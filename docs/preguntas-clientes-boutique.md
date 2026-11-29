@@ -18,7 +18,7 @@ Estas son **hipótesis de intención de compra**, no un ranking de búsquedas ni
 ## Criterio editorial
 
 - Una pregunta debe tener una respuesta breve y concreta en la página que resuelve la decisión; la guía amplía el análisis, sin repetir una landing comercial entera.
-- Mantener la descripción real de Amazon Boost y sus límites. No inventar tarifas, resultados, tamaño del equipo, plazos ni condiciones contractuales.
+- Mantener la descripción real de Amznboost y sus límites. No inventar tarifas, resultados, tamaño del equipo, plazos ni condiciones contractuales.
 - Evitar páginas nuevas para pequeñas variaciones de la misma duda. Ampliar las páginas canónicas y sus enlaces internos cuando exista información propia que aporte valor.
 - Priorizar dudas observadas en Search Console y conversaciones comerciales. Medir impresiones, clics y solicitudes de auditoría por página tras el despliegue; no prometer una posición o aparición en respuestas de IA.
 

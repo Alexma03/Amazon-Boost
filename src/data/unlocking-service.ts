@@ -1,8 +1,8 @@
-// First response by Amazon Boost, supplied by the owner; not an Amazon resolution deadline.
+// First response by Amznboost, supplied by the owner; not an Amazon resolution deadline.
 export const unlockingService = {
   path: '/servicios/desbloqueos-amazon/',
   responseTime: 'Respondemos en menos de 24 horas laborables.',
-  responseNote: 'Primera respuesta de Amazon Boost. El plazo de revisión y la decisión sobre la cuenta dependen de Amazon.',
+  responseNote: 'Primera respuesta de Amznboost. El plazo de revisión y la decisión sobre la cuenta dependen de Amazon.',
   whatsapp: 'https://wa.me/34650606400?text=' + encodeURIComponent('Hola, tengo una cuenta de Amazon bloqueada y quisiera contaros mi caso. Puedo facilitar un resumen y el motivo de la notificación, sin datos sensibles.'),
   topics: ['verificación KYC Amazon', 'fondos retenidos Amazon', 'apelación Amazon'],
   firstSteps: [

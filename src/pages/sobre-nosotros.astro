@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import ServiceContact from '../components/ServiceContact.astro';
 import { homeShowcase, trustpilotProfileUrl } from '../data/home-showcase';
+import { agencyFacts } from '../data/agency-facts';
 import '../styles/growth-pages.css';
 import '../styles/about-page.css';
 
@@ -41,26 +42,21 @@ const serviceLinks = [
 ---
 
 <Layout
-  title="Quiénes somos | Agencia Amazon Boost para marcas privadas"
-  description="Conoce Amazon Boost, agencia Amazon boutique para marcas privadas. Sergio Porras dirige la estrategia junto a un equipo especializado en gestión integral."
-  canonicalPath="/quienes-somos/"
+  title="Sobre nosotros | Amznboost, agencia Amazon para marcas privadas"
+  description="Quiénes somos en Amznboost: agencia Amazon boutique para marcas privadas en España, Alemania y el resto de Europa, fundada por Sergio Porras de Román."
+  canonicalPath="/sobre-nosotros/"
   image="/images/sergio-porras-amazon-boost-v2-1440.webp"
   structuredData={{ type: 'organization' }}
 >
   <article class="about-page">
     <header class="about-hero">
-      <picture class="about-hero-media">
-        <!-- Sustituir estas fuentes por la futura fotografía de oficina aprobada. -->
-        <source media="(max-width: 760px)" srcset="/images/sergio-porras-amazon-boost-v2-800.webp" />
-        <img src="/images/sergio-porras-amazon-boost-v2-1440.webp" alt="Sergio Porras, fundador de la agencia Amazon Boost" width="1440" height="1440" fetchpriority="high" decoding="async" />
-      </picture>
       <div class="about-hero-shade" aria-hidden="true"></div>
       <div class="about-shell about-hero-content">
-        <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Quiénes somos', path: '/quienes-somos/' }]} />
-        <p class="about-eyebrow">Amazon Boost / Quiénes somos</p>
-        <h1>Amazon Boost.<br />Agencia Amazon para marcas privadas.</h1>
+        <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }]} />
+        <p class="about-eyebrow">Amznboost / Sobre nosotros</p>
+        <h1>Sobre Amznboost<br />Agencia Amazon para marcas privadas</h1>
         <p class="about-hero-promise">Dirección estratégica, gestión clara y un equipo al que puedes delegar Amazon sin perder el control.</p>
-        <p class="about-hero-lead">Trabajamos con marcas que venden o quieren crecer en España y Europa. Conectamos Seller Central, Amazon Ads, contenido, catálogo y stock para que cada decisión responda al mismo objetivo.</p>
+        <p class="about-hero-lead">Trabajamos con marcas que venden o quieren crecer en España, Alemania y el resto de Europa. Conectamos Seller Central, Amazon Ads, contenido, catálogo y stock para que cada decisión responda al mismo objetivo.</p>
         <div class="about-actions">
           <a class="about-button" href="/#auditoria">Solicitar auditoría <Icon name="arrow-right" size={19} /></a>
           <a class="about-text-link" href="/casos-de-exito/">Ver casos reales <Icon name="arrow-up-right" size={17} /></a>
@@ -68,8 +64,9 @@ const serviceLinks = [
       </div>
     </header>
 
-    <nav class="about-local-nav" aria-label="Contenido de quiénes somos">
+    <nav class="about-local-nav" aria-label="Contenido de sobre nosotros">
       <div class="about-shell">
+        <a href="#datos">Datos</a>
         <a href="#enfoque">Nuestro enfoque</a>
         <a href="#direccion">Dirección</a>
         <a href="#pruebas">Resultados</a>
@@ -77,27 +74,44 @@ const serviceLinks = [
       </div>
     </nav>
 
-    <section class="about-proof-strip" aria-label="Datos de Amazon Boost">
+    <section class="about-proof-strip" aria-label="Datos de Amznboost">
       <div class="about-shell about-proof-grid">
         {proof.map((item, index) => (
           <div class="about-proof-item">
             <strong>{item.value}</strong>
             <span>{item.label}</span>
-            {index === 0 && <span class="about-stars" aria-label="Cinco estrellas"><Icon name="star" size={14} filled /><Icon name="star" size={14} filled /><Icon name="star" size={14} filled /><Icon name="star" size={14} filled /><Icon name="star" size={14} filled /></span>}
           </div>
         ))}
+      </div>
+    </section>
+
+    <section class="about-band about-facts" id="datos" aria-labelledby="facts-title">
+      <div class="about-shell">
+        <p class="about-eyebrow">Amznboost en datos</p>
+        <h2 id="facts-title">Quiénes somos, en pocas líneas.</h2>
+        <dl class="about-facts-list">
+          <div><dt>Nombre</dt><dd>{agencyFacts.name}</dd></div>
+          <div><dt>Qué es</dt><dd>Agencia Amazon boutique para marcas privadas que venden o quieren vender en Amazon.</dd></div>
+          <div><dt>Fundador</dt><dd>{agencyFacts.founder}</dd></div>
+          <div><dt>Año de inicio</dt><dd>{agencyFacts.foundingYear}</dd></div>
+          <div><dt>Mercados</dt><dd>España, Alemania y resto de Europa</dd></div>
+          <div><dt>Experiencia</dt><dd>{agencyFacts.brandsWorkedWith} marcas y {agencyFacts.yearsOnAmazon} años en Amazon</dd></div>
+          <div><dt>Forma de trabajar</dt><dd>Un único interlocutor (Sergio), especialistas por área y accesos delegados de Seller Central que controla la marca.</dd></div>
+          <div><dt>Contacto</dt><dd><!--email_off--><a href={`mailto:${agencyFacts.email}`}>{agencyFacts.email}</a><!--/email_off--> · <a href="/contacto/">Página de contacto</a></dd></div>
+        </dl>
+        <p class="about-facts-note">{agencyFacts.independenceNotice}</p>
       </div>
     </section>
 
     <section class="about-band about-intro" id="enfoque">
       <div class="about-shell about-intro-grid">
         <div>
-          <p class="about-eyebrow">Por qué existe Amazon Boost</p>
+          <p class="about-eyebrow">Por qué existe Amznboost</p>
           <h2>Delegar la cuenta no debería significar dejar de entenderla.</h2>
         </div>
         <div class="about-intro-copy">
           <p>Amazon concentra demasiadas decisiones conectadas como para gestionarlas por separado. Una campaña cambia el margen. Una rotura de stock frena el posicionamiento. Un listing débil encarece cada clic.</p>
-          <p>Amazon Boost nace para reducir esa distancia entre lo que muestran los datos y lo que realmente se ejecuta. Como agencia boutique trabajamos con un número limitado de cuentas: leemos cada negocio, priorizamos y asumimos la gestión con una dirección clara.</p>
+          <p>Amznboost nace para reducir esa distancia entre lo que muestran los datos y lo que realmente se ejecuta. Como agencia boutique trabajamos con un número limitado de cuentas: leemos cada negocio, priorizamos y asumimos la gestión con una dirección clara.</p>
           <blockquote>Primero entendemos dónde está el margen. Después decidimos cómo crecer.</blockquote>
         </div>
       </div>
@@ -123,12 +137,12 @@ const serviceLinks = [
 
     <section class="about-band about-direction" id="direccion">
       <div class="about-shell about-direction-grid">
+        <figure class="about-direction-portrait">
+          <img src="/images/sergio-porras-amazon-boost-v2-800.webp" alt="Sergio Porras de Román, fundador de la agencia Amznboost" width="800" height="800" loading="lazy" decoding="async" />
+          <figcaption><p class="about-eyebrow">Dirección de Amznboost</p><h2>Sergio Porras de Román</h2><span>Fundador de Amznboost</span></figcaption>
+        </figure>
         <div>
-          <p class="about-eyebrow">Dirección de Amazon Boost</p>
-          <h2>Sergio Porras,<br />fundador de Amazon Boost.</h2>
-        </div>
-        <div>
-          <p class="about-direction-lead">Amazon Boost se construye con una idea sencilla: una marca debe poder delegar su cuenta sin perder visibilidad sobre las decisiones que afectan a su negocio.</p>
+          <p class="about-direction-lead">Amznboost se construye con una idea sencilla: una marca debe poder delegar su cuenta sin perder visibilidad sobre las decisiones que afectan a su negocio.</p>
           <p>Sergio dirige personalmente la estrategia de las cuentas junto al equipo y mantiene la conversación cerca del cliente y de Seller Central. Desde ahí coordinamos publicidad, conversión, catálogo, incidencias y operativa para que cada especialista trabaje sobre la misma prioridad.</p>
           <a class="about-linkedin" href="https://www.linkedin.com/in/sergio-deroman-amazon/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span> Conocer a Sergio en LinkedIn <Icon name="arrow-up-right" size={17} /></a>
         </div>
@@ -169,7 +183,7 @@ const serviceLinks = [
     <section class="about-band about-evidence" id="pruebas">
       <div class="about-shell about-evidence-grid">
         <div class="about-evidence-media">
-          <img src={featuredCase.lifestyleImage} alt="Producto del caso de éxito de Amazon Boost en la categoría bebé" width="1200" height="900" loading="lazy" decoding="async" />
+          <img src={featuredCase.lifestyleImage} alt="Producto del caso de éxito de Amznboost en la categoría bebé" width="1200" height="900" loading="lazy" decoding="async" />
         </div>
         <div class="about-evidence-copy">
           <p class="about-eyebrow">El trabajo se demuestra</p>
@@ -203,7 +217,7 @@ const serviceLinks = [
     </section>
 
     <ServiceContact
-      topic="conocer Amazon Boost y revisar mi cuenta"
+      topic="conocer Amznboost y revisar mi cuenta"
       preparation={[
         'Qué vendes y en qué marketplaces operas.',
         'Qué parte de la cuenta te preocupa hoy.',

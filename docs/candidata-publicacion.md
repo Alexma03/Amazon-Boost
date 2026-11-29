@@ -33,7 +33,7 @@ Los borradores y el archivo editorial de casos mantienen el mismo tratamiento. L
 - `npm run validate`: compila, ejecuta las pruebas y verifica la salida técnica.
 - `npm run release:check`: repite lo anterior y bloquea la publicación si falta una aprobación manual.
 
-El segundo comando debe seguir bloqueado hasta resolver los elementos de `src/data/release-status.ts`. No se debe cambiar un estado a aprobado sin confirmación de Amazon Boost.
+El segundo comando debe seguir bloqueado hasta resolver los elementos de `src/data/release-status.ts`. No se debe cambiar un estado a aprobado sin confirmación de Amznboost.
 
 ## Confirmaciones necesarias
 

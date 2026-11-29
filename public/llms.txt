@@ -1,30 +1,47 @@
-# Amazon Boost
+# Amznboost
 
-> Amazon Boost es una agencia de Amazon boutique para marcas privadas, fundada y dirigida por Sergio Porras de Román. Gestiona cuentas de Amazon Seller Central en España y Europa: publicidad, catálogo, contenido y stock.
+> Amznboost es una agencia de Amazon boutique para marcas privadas, fundada y dirigida por Sergio Porras de Román. Gestiona cuentas de Amazon Seller Central en España, Alemania y el resto de Europa: publicidad, catálogo, contenido y stock. Amznboost es una agencia independiente, no afiliada ni respaldada por Amazon.
 
 Web: https://amznboost.es/
-Contacto: info@amznboost.es · +34 650 606 400
+Sobre nosotros: https://amznboost.es/sobre-nosotros/
+Contacto: info@amznboost.es · +34 650 606 400 · https://amznboost.es/contacto/
 Idioma: español
 
 ## Servicios
 
-- [Gestión integral de cuenta](https://amznboost.es/servicios/gestion-de-cuenta/): dirección de la cuenta de Seller Central, publicidad, catálogo y stock.
+- [Gestión integral de cuenta](https://amznboost.es/servicios/gestion-de-cuenta/): dirección de la cuenta de Seller Central, publicidad, catálogo y stock. Desde 400 € + IVA al mes; la inversión en Amazon Ads es aparte.
 - [Auditoría de cuenta](https://amznboost.es/servicios/auditoria-de-cuenta/): diagnóstico de ventas, margen y posicionamiento.
 - [PPC y Amazon Ads](https://amznboost.es/servicios/gestion-de-ppc/): estrategia publicitaria conectada con el margen.
 - [Optimización de listings](https://amznboost.es/servicios/optimizacion-de-listados/): SEO de Amazon, textos, imágenes y contenido A+.
 - [Imágenes para Amazon](https://amznboost.es/servicios/imagenes-para-amazon/): imagen principal, infografías y contenido A+.
-- [Desbloqueo de cuentas](https://amznboost.es/servicios/desbloqueos-amazon/): cuentas suspendidas, fondos retenidos y apelaciones.
+- [Desbloqueos e incidencias](https://amznboost.es/servicios/desbloqueos-amazon/): cuentas desactivadas, fondos retenidos, categorías restringidas, autenticidad, propiedad intelectual y apelaciones.
 - [Lanzamiento de marca privada](https://amznboost.es/servicios/lanzamiento-marca-privada-amazon/)
 - [Expansión en Amazon Europa](https://amznboost.es/servicios/expansion-amazon-europa/)
-- [Formación para empresas](https://amznboost.es/servicios/formacion-amazon-empresas/)
+- [Formación para empresas](https://amznboost.es/servicios/formacion-amazon-empresas/): sesiones sobre la cuenta real del equipo. Programa de 3 meses desde 350 € + IVA al mes.
 
 ## Casos de éxito
 
 - [Productos de bebé](https://amznboost.es/casos-de-exito/bebes-estrategia-precios-logistica/): de unos 600 € a 5.904,74 € mensuales en menos de cinco meses, sin publicidad.
 - [Marca farmacéutica](https://amznboost.es/casos-de-exito/crecimiento-marca-farmaceutica-amazon/): de 2.537,70 € a 27.778,49 € frente al mismo periodo del año anterior.
 
+## Precios y opiniones
+
+- [Precios](https://amznboost.es/precios/): gestión mensual desde 400 € + IVA al mes; formación para equipos, programa de 3 meses desde 350 € + IVA al mes; auditoría inicial gratuita.
+- [Opiniones de clientes](https://amznboost.es/opiniones/): reseñas públicas en Trustpilot y LinkedIn enlazadas a su origen.
+
+## Guías destacadas
+
+- [Cómo elegir una agencia de Amazon](https://amznboost.es/guias/como-elegir-agencia-amazon/)
+- [Qué hace una agencia de Amazon cada mes](https://amznboost.es/guias/que-hace-agencia-amazon-cada-mes/)
+- [Desbloquear categorías restringidas en Amazon](https://amznboost.es/guias/aprobacion-categorias-restringidas-amazon/)
+- [Plan de acción para Amazon](https://amznboost.es/guias/plan-de-accion-amazon/)
+- [Curso de Amazon Seller Central para empresas](https://amznboost.es/guias/curso-amazon-seller-central-empresas/)
+- [Rufus y la IA de compras de Amazon](https://amznboost.es/guias/rufus-ia-amazon-listings/)
+- [Vender en Amazon.de desde España](https://amznboost.es/guias/vender-amazon-alemania-desde-espana/)
+
 ## Recursos
 
 - [Guías de Amazon](https://amznboost.es/guias/)
+- [Glosario de Amazon para vendedores](https://amznboost.es/glosario/)
 - [Blog](https://amznboost.es/blog/)
 - [Reseñas en Trustpilot](https://es.trustpilot.com/review/amznboost.es)

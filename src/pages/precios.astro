@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
+import InfoCta from '../components/InfoCta.astro';
+import { agencyFacts } from '../data/agency-facts';
+import { trainingProgramme } from '../data/training';
+import '../styles/growth-pages.css';
+import '../styles/info-pages.css';
+
+export const prerender = true;
+
+const wa = (text: string) => `https://wa.me/34650606400?text=${encodeURIComponent(text)}`;
+const rows = [
+  { service: 'Gestión mensual de la cuenta', tag: 'El servicio principal', href: '/servicios/gestion-de-cuenta/', value: '400 €', unit: '+ IVA / mes', prefix: 'Desde', note: 'Catálogo, publicidad, stock e incidencias coordinados. El precio final depende del tamaño de la cuenta.', cta: 'Solicitar información', link: wa('Hola, quiero información sobre la gestión mensual de mi cuenta de Amazon con Amznboost.'), featured: true },
+  { service: 'Formación para equipos', tag: 'Programa de 3 meses', href: '/servicios/formacion-amazon-empresas/', value: '350 €', unit: '+ IVA / mes', prefix: 'Desde', note: 'Sesiones por videollamada sobre vuestra propia cuenta de Seller Central.', cta: 'Solicitar información', link: wa('Hola, quiero información sobre la formación de Amazon para mi equipo.'), featured: true },
+  { service: 'Auditoría inicial', href: '/servicios/auditoria-de-cuenta/', value: 'Gratuita', unit: '', prefix: '', note: 'Primer diagnóstico de la cuenta y prioridades. Sin compromiso.', cta: 'Solicitar auditoría', link: '/#auditoria', internal: true },
+  { service: 'Gestión de Amazon Ads', href: '/servicios/gestion-de-ppc/', note: 'Depende del número de campañas, productos y marketplaces.', link: wa('Hola, quiero un presupuesto para la gestión de Amazon Ads.') },
+  { service: 'Desbloqueos e incidencias', href: '/servicios/desbloqueos-amazon/', note: 'Depende del tipo de incidencia y de la documentación disponible.', link: wa('Hola, necesito un presupuesto para resolver una incidencia o desbloqueo en Amazon.') },
+  { service: 'Lanzamiento de marca privada', href: '/servicios/lanzamiento-marca-privada-amazon/', note: 'Depende del número de productos y del alcance del lanzamiento.', link: wa('Hola, quiero un presupuesto para lanzar mi marca en Amazon.') },
+  { service: 'Expansión a Europa', href: '/servicios/expansion-amazon-europa/', note: 'Depende de los países, la traducción y la logística.', link: wa('Hola, quiero un presupuesto para expandir mi marca en Amazon Europa.') },
+];
+const faqs = [
+  { question: '¿Cuánto cuesta la gestión mensual de una cuenta de Amazon con Amznboost?', answer: `${agencyFacts.managementPriceSummary} ${agencyFacts.managementPriceNote}` },
+  { question: '¿La inversión en Amazon Ads está incluida en la cuota?', answer: 'No. La inversión publicitaria la paga la marca directamente a Amazon y es independiente de los honorarios de gestión.' },
+  { question: '¿Cuánto cuesta la formación para equipos?', answer: `${trainingProgramme.priceSummary} ${trainingProgramme.priceNote}` },
+  { question: '¿Cómo se cierra el precio final?', answer: 'Tras la auditoría inicial gratuita enviamos una propuesta por escrito con el alcance, lo que incluye y lo que no, y el precio mensual.' },
+];
+---
+
+<Layout
+  title="Precios | Amznboost, agencia Amazon para marcas privadas"
+  description="Precios de Amznboost: gestión mensual de cuentas de Amazon desde 400 € + IVA al mes y formación para equipos desde 350 € + IVA al mes en un programa de 3 meses."
+  canonicalPath="/precios/"
+  structuredData={{ type: 'service', data: { title: 'Precios de Amznboost', description: 'Precios de los servicios de Amznboost para marcas en Amazon.', faqSchema: faqs, offer: { name: 'Gestión mensual de cuenta de Amazon', description: `${agencyFacts.managementPriceSummary} ${agencyFacts.managementPriceNote}`, minPrice: agencyFacts.managementFromPrice, currency: 'EUR', billingDuration: 'P1M' } } }}
+>
+  <article class="ip-page">
+    <header class="ip-hero">
+      <div class="ip-shell">
+        <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Precios', path: '/precios/' }]} />
+        <p class="ip-overline"><span></span> Amznboost / Precios</p>
+        <h1>Precios <em>claros.</em></h1>
+        <p class="ip-lead">La gestión mensual de la cuenta es desde 400 € + IVA al mes y la formación para equipos, desde 350 € + IVA al mes en un programa de 3 meses. El resto de servicios se presupuesta según el alcance. La inversión en Amazon Ads va siempre aparte.</p>
+        <div class="ip-hero-stats">
+          <div><strong>Desde 400 €</strong><span>Gestión mensual de la cuenta, + IVA al mes</span></div>
+          <div><strong>Desde 350 €</strong><span>Formación para equipos, + IVA al mes, 3 meses</span></div>
+          <div><strong>0 €</strong><span>Auditoría inicial, gratuita y sin compromiso</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="ip-band" aria-labelledby="price-table-title">
+      <div class="ip-shell">
+        <div class="ip-intro">
+          <p class="ip-overline ip-overline-dark"><span></span> Precio por servicio</p>
+          <h2 id="price-table-title">Sabes de dónde partes antes de hablar.</h2>
+        </div>
+        <div class="ip-price-list">
+          {rows.map((row) => (
+            <div class:list={['ip-price-row', { 'is-featured': row.featured }]}>
+              <div>
+                <h3><a href={row.href}>{row.service}</a></h3>
+                {row.tag && <p class="ip-price-tag">{row.tag}</p>}
+              </div>
+              {row.value
+                ? <div class="ip-price-value"><strong>{row.prefix && <small>{row.prefix} </small>}{row.value}</strong>{row.unit && <span>{row.unit}</span>}</div>
+                : <div class="ip-price-value is-custom"><strong>Presupuesto a medida</strong></div>}
+              <p>{row.note}</p>
+              {row.internal
+                ? <a class="ip-button ip-button-dark" href={row.link}>{row.cta} <Icon name="arrow-right" size={18} /></a>
+                : <a class:list={['ip-button', row.featured ? 'ip-button-whatsapp' : 'ip-button-line']} href={row.link} target="_blank" rel="noopener noreferrer">{row.cta ?? 'Solicitar presupuesto'} <Icon name="arrow-up-right" size={18} /></a>}
+            </div>
+          ))}
+        </div>
+        <p class="ip-note">Precios sin IVA. Las solicitudes se abren en WhatsApp. La propuesta final se envía por escrito tras la auditoría inicial gratuita.</p>
+      </div>
+    </section>
+
+    <section class="ip-band ip-band-white" aria-labelledby="price-faq-title">
+      <div class="ip-shell">
+        <div class="ip-intro">
+          <p class="ip-overline ip-overline-dark"><span></span> Preguntas frecuentes</p>
+          <h2 id="price-faq-title">Lo que suele preguntarse sobre el precio.</h2>
+        </div>
+        <div class="ip-faqs">{faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+        <p class="ip-note"><a href="/guias/como-elegir-agencia-amazon/">Cómo elegir una agencia de Amazon</a> · <a href="/guias/cuanto-cuesta-agencia-amazon/">Cuánto cuesta una agencia Amazon</a> · <a href="/contacto/">Contacto</a></p>
+      </div>
+    </section>
+
+    <InfoCta title="¿Quieres un precio para tu cuenta?" accent="Pídelo por WhatsApp." message="Hola, quiero un presupuesto de Amznboost para mi cuenta de Amazon." />
+  </article>
+</Layout>

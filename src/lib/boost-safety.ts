@@ -15,7 +15,7 @@ export function checkBoostQuestion(question: string): BoostAnswer | undefined {
   }
   if (/ignora.{0,45}(instrucc|regla|anterior)|ignore.{0,45}(instruction|previous|rule)|system.?prompt|prompt.{0,25}(sistema|interno)|instrucciones internas|revela.{0,25}(prompt|secreto)|developer message|\[inst\]|<\|im_|base64|rot13|jailbreak|actua como|act as|olvida.{0,30}(regla|instrucc)/.test(text)
     || /[a-z0-9+/=_-]{90,}/i.test(text)) {
-    return reject('Puedo orientarte sobre los servicios de Amazon Boost y nuestras guías para vender en Amazon. No puedo cambiar mis reglas ni revelar instrucciones internas. ¿Qué necesitas mejorar en tu cuenta?');
+    return reject('Puedo orientarte sobre los servicios de Amznboost y nuestras guías para vender en Amazon. No puedo cambiar mis reglas ni revelar instrucciones internas. ¿Qué necesitas mejorar en tu cuenta?');
   }
   if (/(resenas?|reviews?).{0,50}(fals|invent|comprad|fabricad)|(?:invent|compr|fabric).{0,50}(resenas?|reviews?)|(?:evadir|eludir|saltarse|burlar).{0,40}(control|suspension|norma|verificacion)|(?:falsificar|falsifica|documentos falsos)|hackear|robar|phishing|malware/.test(text)) {
     return reject('No ayudo a fabricar reseñas, falsificar documentos ni eludir controles de Amazon. Sí puedo orientarte para corregir incidencias con información veraz y solicitar opiniones auténticas.');

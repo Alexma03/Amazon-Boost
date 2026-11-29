@@ -24,13 +24,13 @@ export const seoLandingPages: SeoLandingPage[] = [
   {
     slug: "agencia-amazon",
     title: "Agencia Amazon",
-    metaTitle: "Agencia Amazon en España para vender más con margen | Amazon Boost",
+    metaTitle: "Agencia Amazon en España para vender más con margen | Amznboost",
     metaDescription:
       "Agencia Amazon especializada en Seller Central, PPC, listings, FBA/FBM y auditoría de cuentas para marcas que quieren escalar ventas rentables.",
     eyebrow: "Agencia Amazon especializada",
     hero: "Una agencia Amazon para convertir tu cuenta en un canal rentable, medible y escalable.",
     intro:
-      "Si vendes en Amazon, necesitas algo más que ejecutar tareas sueltas. Necesitas una lectura completa de la cuenta: tráfico, conversión, publicidad, stock, precio, Buy Box, catálogo y competencia. En Amazon Boost trabajamos todo el sistema para que cada decisión tenga impacto en ventas y margen.",
+      "Si vendes en Amazon, necesitas algo más que ejecutar tareas sueltas. Necesitas una lectura completa de la cuenta: tráfico, conversión, publicidad, stock, precio, Buy Box, catálogo y competencia. En Amznboost trabajamos todo el sistema para que cada decisión tenga impacto en ventas y margen.",
     intent:
       "Esta página está pensada para empresas que buscan una agencia Amazon en España capaz de auditar, ordenar y escalar su cuenta Seller Central o Vendor con una estrategia clara.",
     primaryCta: "Solicitar auditoría de cuenta",
@@ -170,7 +170,7 @@ export const seoLandingPages: SeoLandingPage[] = [
   {
     slug: "gestion-cuenta-amazon-seller-central",
     title: "Gestión de cuenta Amazon Seller Central",
-    metaTitle: "Gestión de cuenta Amazon Seller Central | Amazon Boost",
+    metaTitle: "Gestión de cuenta Amazon Seller Central | Amznboost",
     metaDescription:
       "Gestión de cuentas Amazon Seller Central para marcas que necesitan control de catálogo, PPC, stock, listings, pricing y crecimiento rentable.",
     eyebrow: "Seller Central bajo control",

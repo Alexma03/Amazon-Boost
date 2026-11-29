@@ -73,7 +73,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Haz una corrección localizada y revisable",
         "paragraphs": [
           "Elige el grupo con evidencia de desajuste y define qué cambiarás, por qué y cuándo revisarás. Si el problema es de oferta o stock, reducir puja no lo resuelve. Evita modificar todo a la vez si quieres entender el efecto de cada actuación.",
-          "En una auditoría gratuita, Amazon Boost puede separar estos escenarios y acordar límites de inversión. La salida útil es una decisión por contexto, con sus datos y riesgos, no una regla automática aplicada al promedio de la cuenta."
+          "En una auditoría gratuita, Amznboost puede separar estos escenarios y acordar límites de inversión. La salida útil es una decisión por contexto, con sus datos y riesgos, no una regla automática aplicada al promedio de la cuenta."
         ]
       }
     ],
@@ -187,7 +187,7 @@ export const reviewedGuides: Guide[] = [
         "title": "La mejora debe continuar después del clic",
         "paragraphs": [
           "Contrasta qué sucede con los pedidos, la contribución y el coste. Una creatividad puede atraer curiosidad y reducir relevancia de compradores. Mantén registrados versión visual, precio, stock y promociones para interpretar el resultado.",
-          "Amazon Boost puede revisar anuncios e imágenes en una auditoría gratuita y decidir si el problema está antes o después del clic. No prometemos una mejora porcentual de CTR ni consideramos rentable una campaña solo porque gane atención."
+          "Amznboost puede revisar anuncios e imágenes en una auditoría gratuita y decidir si el problema está antes o después del clic. No prometemos una mejora porcentual de CTR ni consideramos rentable una campaña solo porque gane atención."
         ],
         "bullets": [
           "Contexto de impresiones identificado.",
@@ -307,7 +307,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Utiliza dudas y devoluciones como señales de revisión",
         "paragraphs": [
           "Agrupa motivos de consulta o devolución que mencionen cantidad, tamaño o accesorios, sin publicar datos personales. Son señales para revisar la claridad de la oferta, no una prueba automática de que una nueva infografía eliminará las devoluciones.",
-          "La auditoría gratuita de Amazon Boost puede identificar contradicciones entre imagen, contenido y variantes. El objetivo es que la oferta se entienda mejor; la producción de recursos y su validación se concretan según alcance."
+          "La auditoría gratuita de Amznboost puede identificar contradicciones entre imagen, contenido y variantes. El objetivo es que la oferta se entienda mejor; la producción de recursos y su validación se concretan según alcance."
         ],
         "bullets": [
           "Contenido del paquete confirmado.",
@@ -427,7 +427,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Revisa una muestra de publicación en móvil",
         "paragraphs": [
           "Comprueba reconocimiento del producto, legibilidad y coherencia de cantidades en el tamaño de uso. Contrasta las fotos con título, variantes e infografías. Un archivo nítido visto a pantalla completa puede no resolver la pregunta del comprador en una miniatura.",
-          "Amazon Boost puede revisar el briefing y la secuencia visual en una auditoría gratuita. El objetivo es representar mejor la oferta y reducir dudas; no garantizamos un aumento porcentual de conversión por producir una sesión."
+          "Amznboost puede revisar el briefing y la secuencia visual en una auditoría gratuita. El objetivo es representar mejor la oferta y reducir dudas; no garantizamos un aumento porcentual de conversión por producir una sesión."
         ]
       }
     ],
@@ -541,7 +541,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Pide hallazgos, límites y siguientes pasos",
         "paragraphs": [
           "El resultado debería diferenciar hechos observados, hipótesis y datos que faltan. Para cada prioridad, interesa saber por qué se propone, qué habría que validar y qué servicio o actuación puede abordarla. Una cifra sin contexto no es una recomendación.",
-          "Amazon Boost utiliza la auditoría gratuita y sin compromiso para entender el punto de partida y el encaje de la colaboración. No garantiza ventas ni presupone contratar gestión integral. Si el problema queda fuera de nuestro alcance, debe indicarse en lugar de ocultarlo detrás de un diagnóstico genérico."
+          "Amznboost utiliza la auditoría gratuita y sin compromiso para entender el punto de partida y el encaje de la colaboración. No garantiza ventas ni presupone contratar gestión integral. Si el problema queda fuera de nuestro alcance, debe indicarse en lugar de ocultarlo detrás de un diagnóstico genérico."
         ]
       }
     ],
@@ -564,7 +564,7 @@ export const reviewedGuides: Guide[] = [
       },
       {
         "question": "¿Pedir la auditoría obliga a contratar?",
-        "answer": "No. La auditoría inicial de Amazon Boost es gratuita y sin compromiso; sirve para entender prioridades y valorar el encaje."
+        "answer": "No. La auditoría inicial de Amznboost es gratuita y sin compromiso; sirve para entender prioridades y valorar el encaje."
       }
     ],
     "related": [
@@ -577,7 +577,7 @@ export const reviewedGuides: Guide[] = [
       {
         "label": "Amazon: informes de negocio y alcance de sus métricas",
         "url": "https://sell.amazon.com/blog/amazon-business-reports",
-        "note": "Referencia de informes, no lista obligatoria de documentos para contratar Amazon Boost. La preparación propuesta es criterio editorial propio."
+        "note": "Referencia de informes, no lista obligatoria de documentos para contratar Amznboost. La preparación propuesta es criterio editorial propio."
       },
       {
         "label": "Amazon: gestión de acceso y permisos de Seller Central",
@@ -660,7 +660,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Cierra la temporada con datos que sirvan al siguiente plan",
         "paragraphs": [
           "Registra disponibilidad real, cambios de precio, gasto, pedidos y stock restante. Distingue resultado observado de hipótesis sobre lo que lo causó. La caída posterior a una temporada puede ser esperable y no demuestra por sí sola un problema del canal.",
-          "Amazon Boost puede coordinar estas decisiones en una auditoría gratuita y en la gestión de cuenta. No publicamos fechas inventadas de próximos eventos ni garantizamos un volumen de pedidos por participar en una campaña estacional."
+          "Amznboost puede coordinar estas decisiones en una auditoría gratuita y en la gestión de cuenta. No publicamos fechas inventadas de próximos eventos ni garantizamos un volumen de pedidos por participar en una campaña estacional."
         ]
       }
     ],
@@ -774,7 +774,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Define qué revisarás antes de repetir la compra",
         "paragraphs": [
           "Construye escenarios de salida prudente y de mayor demanda, indicando supuestos y costes de exceso o rotura. Registra qué dato permitiría cambiar cantidad o reposición después de la prueba. No fijamos un número de días de cobertura válido para todo producto.",
-          "Amazon Boost puede revisar preparación y alcance del lanzamiento en una auditoría gratuita. No certificamos una cantidad rentable ni garantizamos vender el primer lote: ayudamos a ordenar datos, incógnitas y decisiones del canal."
+          "Amznboost puede revisar preparación y alcance del lanzamiento en una auditoría gratuita. No certificamos una cantidad rentable ni garantizamos vender el primer lote: ayudamos a ordenar datos, incógnitas y decisiones del canal."
         ]
       }
     ],
@@ -888,7 +888,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Prepara una prueba que permita decidir continuidad",
         "paragraphs": [
           "Acota el lanzamiento y registra los cambios del catálogo y publicidad. Observa resultado de la nueva referencia y del conjunto: una subida de ventas de una puede coincidir con caída de la otra. No atribuyas esa relación sin evidencia suficiente.",
-          "En la auditoría gratuita, Amazon Boost puede revisar si ampliar ahora tiene sentido o si primero conviene estabilizar la cuenta. La propuesta de nuestra agencia boutique debe justificar el siguiente producto, no recomendar catálogo nuevo por rutina."
+          "En la auditoría gratuita, Amznboost puede revisar si ampliar ahora tiene sentido o si primero conviene estabilizar la cuenta. La propuesta de nuestra agencia boutique debe justificar el siguiente producto, no recomendar catálogo nuevo por rutina."
         ]
       }
     ],
@@ -943,7 +943,7 @@ export const reviewedGuides: Guide[] = [
     ],
     "answer": "El inicio de gestión debe dejar un alcance compartido, acceso autorizado, datos de partida y pocas prioridades ejecutables. Acordad qué se revisa, quién aprueba y cómo se registra el trabajo. No evalúes el primer mes solo por facturación ni exijas cambiar todo para aparentar actividad. Los resultados dependen del punto de partida; una actuación o aprobación pendiente debe identificarse sin prometer que estará resuelta en treinta días.",
     "table": {
-      "caption": "Propuesta editorial de inicio; no calendario contractual de Amazon Boost",
+      "caption": "Propuesta editorial de inicio; no calendario contractual de Amznboost",
       "headings": [
         "Bloque",
         "Entrega que acordar",
@@ -1003,7 +1003,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Revisad trabajo, decisiones y resultados por separado",
         "paragraphs": [
           "Comprobad qué se ejecutó, qué quedó pendiente y qué datos permiten observar un cambio. Mantened periodos y definiciones comparables y contexto de promociones o falta de stock. Un primer periodo corto no demuestra causalidad ni una tendencia permanente.",
-          "Amazon Boost puede empezar por una auditoría gratuita y concretar un alcance adecuado a tu marca. No garantizamos aumento de facturación en el primer mes: buscamos claridad sobre prioridades, responsabilidades y evidencia antes de comprometer una estrategia de crecimiento."
+          "Amznboost puede empezar por una auditoría gratuita y concretar un alcance adecuado a tu marca. No garantizamos aumento de facturación en el primer mes: buscamos claridad sobre prioridades, responsabilidades y evidencia antes de comprometer una estrategia de crecimiento."
         ]
       }
     ],
@@ -1117,7 +1117,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Define límites y comprueba los cambios reales",
         "paragraphs": [
           "Si utilizas automatización de precios, verifica qué regla está activa y qué referencias afecta. Define límites a partir del cálculo de costes y prueba su comportamiento, sin suponer que un mínimo configurado incorpora por sí solo todos tus costes.",
-          "Amazon Boost puede revisar precio, publicidad y operativa en una auditoría gratuita de la cuenta. El objetivo es encontrar una oferta sostenible y entendible; no garantizar la oferta destacada ni fijar un precio idéntico para todo el catálogo."
+          "Amznboost puede revisar precio, publicidad y operativa en una auditoría gratuita de la cuenta. El objetivo es encontrar una oferta sostenible y entendible; no garantizar la oferta destacada ni fijar un precio idéntico para todo el catálogo."
         ],
         "bullets": [
           "Precio y condiciones con fecha de revisión.",
@@ -1237,7 +1237,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Actúa sobre una causa comprobable y mide después",
         "paragraphs": [
           "Corrige primero incidencias que impiden comprar. Para otras hipótesis, decide una acción, su alcance y la fecha de revisión. Cambiar precios, imágenes y campañas a la vez puede dificultar saber qué resolvió el problema.",
-          "En una auditoría gratuita, Amazon Boost revisa los datos de la marca junto con publicidad, catálogo y stock. Si la causa sigue abierta, lo indicamos como pendiente: no prometemos recuperar posiciones o ventas en un plazo fijo."
+          "En una auditoría gratuita, Amznboost revisa los datos de la marca junto con publicidad, catálogo y stock. Si la causa sigue abierta, lo indicamos como pendiente: no prometemos recuperar posiciones o ventas en un plazo fijo."
         ],
         "bullets": [
           "ASIN prioritario y cambio identificado.",
@@ -1354,7 +1354,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Revisa el plan cuando cambie la demanda o el suministro",
         "paragraphs": [
           "Actualiza el calendario si cambia precio, publicidad, promoción o plazo de entrega. Si vendes más rápido de lo previsto, no basta con repetir el último pedido; comprueba cuándo se agotaría el disponible y qué alternativas viables existen.",
-          "Amazon Boost revisa reposición junto con publicidad y margen en la auditoría gratuita. Podemos ayudarte a priorizar referencias y evitar decisiones de stock desconectadas de la demanda; no garantizamos que desaparezca todo riesgo de retraso o rotura."
+          "Amznboost revisa reposición junto con publicidad y margen en la auditoría gratuita. Podemos ayudarte a priorizar referencias y evitar decisiones de stock desconectadas de la demanda; no garantizamos que desaparezca todo riesgo de retraso o rotura."
         ],
         "bullets": [
           "Pedido propuesto, unidades y fecha objetivo.",
@@ -1474,7 +1474,7 @@ export const reviewedGuides: Guide[] = [
         "title": "Comprueba el resultado en catálogo y operativa",
         "paragraphs": [
           "Guarda el expediente y cada respuesta. Después de una corrección, verifica la ficha, las variantes, la oferta y el stock afectados. Confirma que el producto publicado sigue describiendo la referencia real y no una adaptación hecha solo para superar el mensaje.",
-          "Amazon Boost puede revisar este diagnóstico en una auditoría gratuita. No garantizamos aprobación ni plazo de soporte; sí podemos ayudarte a ordenar la evidencia y separar el conflicto de identidad de una incidencia distinta."
+          "Amznboost puede revisar este diagnóstico en una auditoría gratuita. No garantizamos aprobación ni plazo de soporte; sí podemos ayudarte a ordenar la evidencia y separar el conflicto de identidad de una incidencia distinta."
         ],
         "bullets": [
           "Versión enviada e informe de error conservados.",

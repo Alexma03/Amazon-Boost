@@ -47,7 +47,7 @@ test('starters and natural Spanish queries select the relevant topic without fic
     ['Quiero vender cosmética', 'vender-cosmetica-amazon'],
     ['Tengo suplementos para perros', 'vender-productos-mascotas-amazon'],
     ['Cómo mejorar el posicionamiento SEO', 'como-redactar-listings-amazon'],
-    ['Qué hace Amazon Boost', 'servicios'],
+    ['Qué hace Amznboost', 'servicios'],
     ['Quiero una AUDITORIA gratis', 'auditoria'],
   ];
   for (const [question, id] of cases) assert.equal(answerBoostQuestion(question, entries).entry?.id, id, question);
@@ -75,9 +75,9 @@ test('knowledge validation rejects unexpected payloads and external or executabl
 });
 
 test('knowledge accommodates the reviewed catalogue while retaining a bounded size', () => {
-  assert.ok(entries.length <= 400);
-  const bounded = Array.from({ length: 400 }, (_, i) => ({ ...entries[0], id: `capacity-${i}` }));
-  assert.equal(validBoostEntries({ version: 1, entries: bounded }).length, 400);
+  assert.ok(entries.length <= 600);
+  const bounded = Array.from({ length: 600 }, (_, i) => ({ ...entries[0], id: `capacity-${i}` }));
+  assert.equal(validBoostEntries({ version: 1, entries: bounded }).length, 600);
   assert.throws(() => validBoostEntries({ version: 1, entries: [...bounded, entries[0]] }));
 });
 

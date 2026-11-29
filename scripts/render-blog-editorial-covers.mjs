@@ -34,7 +34,7 @@ if (requestedSlug && !definitions.some((definition) => definition.slug === reque
 for (const definition of definitions.filter((definition) => !requestedSlug || definition.slug === requestedSlug)) {
   const layers = [];
   let geometry = `<rect width="1200" height="630" fill="${ink}"/><path d="M64 105H1136M64 550H1136" stroke="#363636" stroke-width="2"/>`;
-  layers.push(await text('Amazon Boost.', 64, 40, 26, '#ffffff', 360));
+  layers.push(await text('Amznboost.', 64, 40, 26, '#ffffff', 360));
   layers.push(await text(definition.label, 64, 136, 18, orange, 1072));
   layers.push(await text(definition.title, 64, 180, 49, '#ffffff', 1072));
   if (definition.type === 'flow') {

@@ -8,7 +8,7 @@ const productImage = original.lifestyleImage === '/images/caso-exito-bebe-produc
 const euro = (amount: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" }).format(amount);
 ---
 
-<section class="ab-case-section ab-case-carousel" id="caso-real" data-case-carousel role="region" aria-roledescription="carrusel" aria-label="Casos de éxito de Amazon Boost">
+<section class="ab-case-section ab-case-carousel" id="caso-real" data-case-carousel role="region" aria-roledescription="carrusel" aria-label="Casos de éxito de Amznboost">
   <div class="ab-case-navigation">
     <div class="ab-case-selector" role="group" aria-label="Elegir caso de éxito">
       <button type="button" data-case-select="0" aria-controls="caso-organico" aria-pressed="true">Crecimiento orgánico</button>
@@ -35,7 +35,7 @@ const euro = (amount: number) => new Intl.NumberFormat("es-ES", { style: "curren
             <p>{original.reviews[0].title}. {original.reviews[0].quote}</p>
             <span class="ab-client-quote-mark ab-client-quote-close" aria-hidden="true">”</span>
           </blockquote>
-          <p>{original.reviews[1].author} · Cliente de Amazon Boost <a class="ab-case-review-source" href={original.reviews[0].url} target="_blank" rel="noreferrer">Reseña en Trustpilot <Icon name="arrow-up-right" size={14} /></a></p>
+          <p>{original.reviews[1].author} · Cliente de Amznboost <a class="ab-case-review-source" href={original.reviews[0].url} target="_blank" rel="noreferrer">Reseña en Trustpilot <Icon name="arrow-up-right" size={14} /></a></p>
         </div>
         <a href={original.reviews[1].url} target="_blank" rel="noreferrer">Leer su experiencia en LinkedIn <Icon name="arrow-up-right" size={17} /></a>
       </div>

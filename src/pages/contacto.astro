@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
+import { agencyFacts } from '../data/agency-facts';
+import '../styles/growth-pages.css';
+import '../styles/phone-form.css';
+import '../styles/info-pages.css';
+import Icon from '../components/Icon.astro';
+
+export const prerender = true;
+
+const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent('Hola, quiero hablar con Amznboost sobre mi marca en Amazon.')}`;
+---
+
+<Layout
+  title="Contacto | Amznboost, agencia Amazon para marcas privadas"
+  description="Contacta con Amznboost: escribe a info@amznboost.es, llama al +34 650 606 400 o envía el formulario. Respuesta personal de Sergio Porras."
+  canonicalPath="/contacto/"
+>
+  <article class="ip-page">
+    <header class="ip-hero">
+      <div class="ip-shell">
+        <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Contacto', path: '/contacto/' }]} />
+        <p class="ip-overline"><span></span> Amznboost / Contacto</p>
+        <h1>Hablemos de <em>tu cuenta.</em></h1>
+        <p class="ip-lead">Cuéntanos qué vendes, en qué marketplaces y qué te preocupa de tu cuenta. Responde personalmente {agencyFacts.founder}, fundador de Amznboost.</p>
+        <div class="ip-actions">
+          <a class="ip-button ip-button-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
+          <a class="ip-link" href="#contact-form">Prefiero el formulario <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="ip-band" aria-labelledby="contact-direct-title">
+      <div class="ip-shell ip-contact-grid">
+        <div>
+          <div class="ip-intro">
+            <p class="ip-overline ip-overline-dark"><span></span> Datos de contacto</p>
+            <h2 id="contact-direct-title">Directo, sin intermediarios.</h2>
+          </div>
+          <dl class="ip-contact-rows">
+            <div><dt>Correo electrónico</dt><dd><!--email_off--><a href={`mailto:${agencyFacts.email}`}>{agencyFacts.email}</a><!--/email_off--></dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34650606400">{agencyFacts.phone}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href={whatsapp} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></dd></div>
+            <div><dt>Mercados</dt><dd class="is-small">España, Alemania y resto de Europa</dd></div>
+          </dl>
+          <p class="ip-note">No envíes contraseñas ni códigos de acceso de Seller Central. Si hace falta revisar la cuenta, se hace con permisos de usuario que tú controlas.</p>
+          <p class="ip-note">{agencyFacts.independenceNotice}</p>
+        </div>
+
+        <form class="audit-form ab-phone-form is-visible" id="contact-form" method="post">
+          <div class="ab-phone-speaker" aria-hidden="true"><i></i></div>
+          <div class="ab-phone-side ab-phone-action" aria-hidden="true"></div><div class="ab-phone-side ab-phone-volume" aria-hidden="true"></div>
+          <div class="ab-phone-title"><span>Amznboost</span><small>Envíanos un mensaje</small></div>
+          <div class="ab-field-pair"><label>Nombre<input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required disabled /></label><label>Email<input type="email" name="email" autocomplete="email" placeholder="tu@empresa.com" required disabled /></label></div>
+          <div class="ab-field-pair"><label>Teléfono<input type="tel" name="phone" autocomplete="tel" placeholder="+34 600 000 000" disabled /></label><label>Marca o tienda<input type="text" name="brand" autocomplete="organization" placeholder="Tu marca" disabled /></label></div>
+          <label>Mensaje<textarea name="message" rows="4" placeholder="Cuéntanos qué vendes y qué te preocupa de tu cuenta." required disabled></textarea></label>
+          <label class="ab-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amznboost contacte conmigo sobre esta consulta. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
+          <button type="submit" disabled>Enviar mensaje <Icon name="arrow-up-right" size={18} /></button><a class="ab-call-expert" href="tel:+34650606400"><span>Hablar con un experto</span><strong>+34 650 606 400</strong></a><p class="ab-form-note">Respuesta personal, no automática.</p><p class="ab-form-status" data-form-status aria-live="polite"></p><noscript><p class="ab-form-note">El formulario necesita JavaScript. También puedes escribir directamente a info@amznboost.es.</p></noscript><div class="ab-phone-home" aria-hidden="true"></div>
+        </form>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>('input, textarea, button').forEach((control) => { control.disabled = false; });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!status || !submit || submit.disabled || !form.reportValidity()) return;
+      const values = Object.fromEntries(new FormData(form).entries());
+      status.textContent = 'Enviando mensaje...'; status.dataset.state = 'sending'; submit.disabled = true;
+      try {
+        const [{ db }, { collection, addDoc }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
+        await addDoc(collection(db, 'email_submissions'), {
+          name: values.name,
+          email: values.email,
+          phone: values.phone || null,
+          brand: values.brand || null,
+          subject: 'Consulta desde la página de contacto',
+          message: values.message,
+          source: 'contact-page-2026',
+          status: 'unread',
+          created_at: new Date().toISOString(),
+        });
+        status.textContent = 'Mensaje recibido. Te respondemos muy pronto.'; status.dataset.state = 'success'; form.reset();
+      } catch (error) {
+        console.error('Error al enviar el mensaje:', error);
+        status.textContent = 'No se ha podido enviar. Escríbenos a info@amznboost.es.'; status.dataset.state = 'error';
+      } finally { submit.disabled = false; }
+    });
+  }
+</script>

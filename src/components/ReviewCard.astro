@@ -20,7 +20,7 @@ interface Props {
 
 const { review, duplicate = false } = Astro.props;
 const trustpilot = review.platform === "Trustpilot";
-const internal = review.platform === "Amazon Boost";
+const internal = review.platform === "Amznboost";
 const Card = internal ? "article" : "a";
 const source = internal ? null : trustpilot ? review.context : "Recomendación en LinkedIn";
 ---

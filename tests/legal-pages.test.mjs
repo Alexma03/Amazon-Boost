@@ -48,7 +48,7 @@ test('legal notice has no public identity placeholders or invented owner details
   const notice = page('/aviso-legal/');
   const main = tag(notice, 'main')[0];
   const terms = all(main, (item) => item.nodeName === '#text').map((item) => item.value).join(' ');
-  assert.match(terms, /Amazon Boost/);
+  assert.match(terms, /Amznboost/);
   assert.match(terms, /info@amznboost\.es/);
   assert.match(terms, /Sergio Porras de Román/);
   assert.doesNotMatch(terms, /NIF o CIF|Domicilio profesional|Borrador pendiente de publicación/);

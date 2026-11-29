@@ -1,6 +1,6 @@
 export const testimonials = [
   {
-    quote: "Amazon Boost transformó nuestro negocio con su optimización de PPC. Nuestro ROAS aumentó un 150% en los 3 primeros meses, y hemos mantenido un crecimiento constante desde entonces.",
+    quote: "Amznboost transformó nuestro negocio con su optimización de PPC. Nuestro ROAS aumentó un 150% en los 3 primeros meses, y hemos mantenido un crecimiento constante desde entonces.",
     author: "Alberto Gómez",
     role: "CEO"
   },

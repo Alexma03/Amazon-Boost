@@ -41,7 +41,7 @@ test('only the three approved training pages are public, with correct metadata a
   assert.ok(allBlogPosts.some((post) => post.slug === trainingBlog.slug));
   assert.ok(source('dist/servicios/index.html').includes('href="' + trainingService.path + '"'));
   assert.doesNotMatch(source('dist/servicios/index.html'), /href="\/borradores\//);
-  assert.equal(indexablePaths.length, 116);
+  assert.equal(indexablePaths.length, 140);
 });
 
 test('service reflects approved programme terms, personalized training and limited support without client identities', () => {
@@ -58,7 +58,7 @@ test('service reflects approved programme terms, personalized training and limit
   assert.match(publicCopy, /No pedimos contraseñas/);
   assert.match(publicCopy, /aprobación/);
   assert.match(publicCopy, /por separado/);
-  assert.match(publicCopy, /independiente de Amazon Boost/);
+  assert.match(publicCopy, /independiente de Amznboost/);
   const whatsapp = new URL(trainingService.whatsapp);
   assert.equal(whatsapp.hostname, 'wa.me');
   assert.match(whatsapp.searchParams.get('text'), /formación y acompañamiento/);
@@ -131,7 +131,7 @@ test('accompaniment includes the client preferred channel, distinct from the Wha
   const page = source('src/components/TrainingServicePage.astro');
   assert.match(page, /id="whatsapp-acompanamiento"/);
   assert.match(page, /href="#whatsapp-acompanamiento"/);
-  assert.match(page, /Incluimos un canal directo entre vuestro equipo y Amazon Boost/);
+  assert.match(page, /Incluimos un canal directo entre vuestro equipo y Amznboost/);
   assert.match(page, /WhatsApp, email u otro canal que prefiráis y acordemos juntos/);
   assert.doesNotMatch(page, /Seguimos a vuestro lado por WhatsApp|Os orientamos por WhatsApp/);
   assert.match(page, /durante el acompañamiento/);
@@ -176,10 +176,10 @@ test('training Service and FAQ schema reflect monthly minimum before VAT and the
   const services = graph.filter(n => n['@type'] === 'Service');
   assert.equal(services.length, 1);
   const service = services[0];
-  assert.match(service.termsOfService, /3 o 6 meses.*1 o 2 sesiones semanales de 1 hora/);
+  assert.match(service.termsOfService, /3 meses renovable, o de 6 meses.*1 o 2 sesiones semanales de 1 hora/);
   assert.equal(service.offers.price, undefined, 'Do not present the reference as a fixed package total');
-  assert.deepEqual(service.offers.priceSpecification, { '@type': 'UnitPriceSpecification', minPrice: 350, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitCode: 'MON', unitText: 'mes', billingDuration: 'P6M' });
-  assert.match(service.offers.description, /6 meses, 1 sesión semanal/);
+  assert.deepEqual(service.offers.priceSpecification, { '@type': 'UnitPriceSpecification', minPrice: 350, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitCode: 'MON', unitText: 'mes', billingDuration: 'P3M' });
+  assert.match(service.offers.description, /3 meses, 1 sesión semanal/);
   const faqs = graph.filter(n => n['@type'] === 'FAQPage');
   assert.equal(faqs.length, 1);
   const faqSection = walk(tree, n => attr(n, 'id') === 'preguntas')[0];
@@ -194,7 +194,7 @@ test('instructor facts are visible, unconfirmed figures and future student testi
   const instructor = walk(tree, n => attr(n, 'id') === 'quien-os-forma')[0];
   const copy = text(instructor);
   assert.match(copy, /Sergio Porras/);
-  assert.match(copy, /AmazonBoost, agencia especializada en Amazon España/);
+  assert.match(copy, /Amznboost, agencia especializada en Amazon España/);
   assert.match(copy, /lanzamientos, fichas, Amazon Ads, incidencias y desbloqueos/);
   const links = walk(instructor, n => n.tagName === 'a').map(n => attr(n, 'href'));
   assert.ok(links.includes('/casos-de-exito/'));
@@ -213,6 +213,12 @@ test('pricing and FAQ enrichment are scoped to this service, leaving the trainin
   for (const path of serviceDirectory.map(s => s.path).filter(path => path !== trainingService.path)) {
     const tree = parse(source('dist' + path + 'index.html'));
     const json = walk(tree, n => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json').map(text).join(' ');
-    assert.doesNotMatch(json, /UnitPriceSpecification|P6M|350/, path);
+    assert.doesNotMatch(json, /P3M|350/, path);
+    if (path === '/servicios/gestion-de-cuenta/') {
+      assert.match(json, /"minPrice":400/);
+      assert.match(json, /"billingDuration":"P1M"/);
+    } else {
+      assert.doesNotMatch(json, /UnitPriceSpecification/, path);
+    }
   }
 });

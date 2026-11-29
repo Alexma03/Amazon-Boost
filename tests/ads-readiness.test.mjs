@@ -27,6 +27,6 @@ test('home prioritizes WhatsApp without removing the audit form or its anchor', 
   assert.match(home, /ab-audit-whatsapp[^>]*href=\{whatsappUrl\}/);
   const float = readFileSync(new URL('../src/components/WhatsAppFloat.astro', import.meta.url), 'utf8');
   assert.match(float, /Hablemos de tu marca/);
-  assert.match(float, /Habla con Amazon Boost/);
+  assert.match(float, /Habla con Amznboost/);
   assert.doesNotMatch(float, /is-in-header|data-whatsapp-header-slot/);
 });

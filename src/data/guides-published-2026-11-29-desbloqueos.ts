@@ -1,0 +1,203 @@
+import type { Guide } from './guides';
+
+const unlocking = '/servicios/desbloqueos-amazon/';
+
+export const unlockingGuides20261129: Guide[] = [
+  {
+    slug: 'aprobacion-categorias-restringidas-amazon', path: '/guias/aprobacion-categorias-restringidas-amazon/', updatedAt: '2026-11-29',
+    title: 'Desbloquear categorías restringidas en Amazon: cómo pedir la aprobación',
+    metaTitle: 'Desbloquear categorías restringidas en Amazon (ungating)',
+    description: 'Qué significa que un producto o una categoría requiera aprobación en Amazon, cómo se solicita desde Seller Central y qué documentos preparar para no recibir un rechazo.',
+    category: 'Cuenta, incidencias y desbloqueos', service: unlocking,
+    answer: 'Algunas categorías, marcas y tipos de producto solo se pueden vender en Amazon después de una aprobación. Se solicita desde Seller Central, al intentar añadir el producto, con el botón de solicitar aprobación. Amazon indica en esa pantalla qué pruebas acepta: normalmente facturas de un fabricante o distribuidor, documentación del producto y datos de la cuenta coherentes. Prepara exactamente lo que pide antes de enviarlo.',
+    table: { caption: 'Tres tipos de restricción que conviene distinguir', headings: ['Restricción', 'Qué limita', 'Qué suele pedir Amazon'], rows: [
+      ['Categoría o subcategoría', 'Todo un grupo de productos en un marketplace.', 'Información de la cuenta, del producto y, a veces, facturas de compra.'],
+      ['Marca', 'Los productos de una marca concreta.', 'Facturas de la cadena de suministro o autorización del titular de la marca.'],
+      ['Tipo de producto', 'Artículos con riesgo de seguridad o regulación específica.', 'Documentación de cumplimiento, fichas de seguridad o certificados.'],
+    ] },
+    sections: [
+      { id: 'que-es', title: 'Qué significa que un producto requiera aprobación', paragraphs: ['Amazon restringe algunas categorías, marcas y productos para reducir el riesgo de falsificaciones, de artículos inseguros o de incumplimientos legales. La lista cambia según el marketplace y con el tiempo, así que no sirve una relación copiada de otro país o de otro año.', 'En la práctica lo descubres al intentar crear o vincular una oferta: Seller Central muestra que se aplican limitaciones a la publicación. Ese aviso es la puerta de entrada a la solicitud, y es también la forma más fiable de saber qué te exige Amazon en tu cuenta.'], source: 0 },
+      { id: 'solicitar', title: 'Cómo se solicita paso a paso', paragraphs: ['Busca el producto desde Añadir un producto, abre el aviso de limitaciones y pulsa el botón para solicitar la aprobación. El formulario indica los marketplaces, el tipo de prueba aceptada y los datos que deben coincidir con tu cuenta. En algunos casos la aprobación es inmediata; en otros, Amazon revisa los documentos.', 'Lee la pantalla de requisitos antes de pedir papeles a tu proveedor. Una solicitud enviada con documentos que no responden a lo que se pide suele terminar en rechazo, y cada intento queda en el historial del caso.'], bullets: ['Inventario > Añadir un producto.', 'Buscar el ASIN o el producto.', 'Abrir «Se aplican limitaciones a la publicación».', 'Solicitar aprobación y seguir el formulario de ese caso.'] },
+      { id: 'documentos', title: 'Qué documentos marcan la diferencia', paragraphs: ['Cuando Amazon pide facturas, deben venir de un fabricante o distribuidor, no de un minorista, y mostrar con claridad proveedor, comprador, fecha, productos y cantidades. El nombre y la dirección de la factura deben coincidir con los de tu cuenta de vendedor.', 'Para marcas propias, el camino suele ser distinto: inscribir la marca en Brand Registry y tener preparada la documentación de cumplimiento del producto. En cosmética, complementos alimenticios o alimentación, esa documentación es la que exige la normativa europea y española, no un documento creado para Amazon.'], bullets: ['Facturas legibles, recientes y sin datos tachados.', 'Datos de la factura idénticos a los de la cuenta.', 'Productos y referencias identificables en el documento.', 'Documentación regulatoria propia de la categoría.'] },
+      { id: 'rechazo', title: 'Si la solicitud se rechaza', paragraphs: ['Lee el motivo exacto del rechazo y corrige solo eso: una factura de minorista, un dato que no coincide, una cantidad insuficiente o un documento ilegible. Volver a enviar lo mismo rara vez cambia la respuesta.', 'Si la restricción afecta a tu propia marca, revisa primero que la marca está registrada y que el catálogo está asociado a ella. En Amznboost empezamos por esa comprobación antes de preparar una nueva solicitud, porque muchas veces el bloqueo viene del catálogo y no de la categoría.'] },
+    ],
+    checklist: ['He visto el aviso de limitaciones en mi propia cuenta.', 'Sé si la restricción es de categoría, marca o producto.', 'Tengo facturas de fabricante o distribuidor, no de minorista.', 'Los datos de las facturas coinciden con la cuenta.', 'Tengo la documentación regulatoria del producto.', 'Si hubo rechazo, he corregido el motivo concreto.'],
+    faqs: [
+      { question: '¿Puedo vender en una categoría restringida sin aprobación si el producto es mío?', answer: 'No. La aprobación se aplica a la cuenta que vende. Si eres el titular de la marca, el registro en Brand Registry y la documentación del producto suelen facilitar el proceso, pero la solicitud sigue siendo necesaria cuando Amazon la exige.' },
+      { question: '¿Sirve comprar unas unidades en un supermercado para conseguir la factura?', answer: 'No es lo que Amazon pide. Cuando exige facturas, espera documentos de un fabricante o distribuidor que demuestren una cadena de suministro legítima. Los tiques de compra minorista suelen rechazarse.' },
+      { question: '¿La aprobación vale para todos los marketplaces europeos?', answer: 'No siempre. El formulario indica para qué marketplaces se solicita y la restricción puede variar entre países. Comprueba el estado en cada tienda donde quieras vender.' },
+    ],
+    related: ['brand-registry-amazon-requisitos', 'vender-cosmetica-amazon', 'vender-complementos-alimenticios-amazon', 'cuenta-amazon-suspendida', 'listing-suprimido-amazon'],
+    sources: [
+      { label: 'Foros de vendedores de Amazon: por qué algunas marcas, productos y categorías requieren aprobación', url: 'https://sellercentral.amazon.com/seller-forums/discussions/t/35d722f0-7c37-427a-8d35-8e125b5c37e2', note: 'Publicación de Amazon en sus foros oficiales. Los requisitos concretos se ven en Seller Central para cada producto.' },
+      { label: 'Amazon España: verificación y cumplimiento de los datos del vendedor', url: 'https://sell.amazon.es/verificacion-cumplimiento' },
+    ],
+  },
+  {
+    slug: 'plan-de-accion-amazon', path: '/guias/plan-de-accion-amazon/', updatedAt: '2026-11-29',
+    title: 'Plan de acción para Amazon: cómo redactarlo para que lo acepten',
+    metaTitle: 'Plan de acción Amazon (POA): estructura y errores',
+    description: 'Cómo escribir un plan de acción para reactivar una cuenta o un listing en Amazon: causa raíz, acciones correctivas, medidas preventivas y los errores que provocan el rechazo.',
+    category: 'Cuenta, incidencias y desbloqueos', service: unlocking,
+    answer: 'Un plan de acción es una explicación breve y objetiva de qué causó el problema, qué has corregido ya y qué has cambiado para que no se repita. Debe responder a la notificación concreta de Amazon, citar hechos verificables y adjuntar documentos que lo respalden. Se envía desde Salud de la cuenta, en la incidencia correspondiente.',
+    table: { caption: 'Las tres partes de un plan de acción', headings: ['Parte', 'Pregunta que responde', 'Qué debe incluir'], rows: [
+      ['Causa raíz', '¿Por qué ocurrió?', 'El motivo real y concreto, sin culpar a terceros ni a Amazon.'],
+      ['Acciones correctivas', '¿Qué has hecho ya?', 'Cambios realizados, con fechas y pruebas.'],
+      ['Medidas preventivas', '¿Por qué no volverá a pasar?', 'Procesos, controles y responsables nuevos, vinculados a la causa.'],
+    ] },
+    sections: [
+      { id: 'antes', title: 'Antes de escribir: entiende qué se te pide', paragraphs: ['Abre la notificación en Salud de la cuenta y copia el motivo exacto, los ASIN afectados y los documentos solicitados. Un plan de acción genérico, que no responde a esa notificación, es la causa de rechazo más habitual.', 'Distingue si se trata de una cuenta desactivada o de un listing retirado. El recorrido es parecido, pero el alcance de las pruebas cambia: una desactivación de cuenta pide demostrar que el problema está resuelto en toda la operativa, no solo en un producto.'], source: 0 },
+      { id: 'estructura', title: 'Cómo redactar cada parte', paragraphs: ['Empieza por la causa raíz en una o dos frases claras: qué falló, dónde y por qué. Después enumera las acciones correctivas ya realizadas, con fecha, y las medidas preventivas que has puesto en marcha. Cada medida preventiva debería responder a una causa concreta.', 'Escribe en un tono objetivo y sin justificaciones emocionales. Amazon revisa hechos: un proceso nuevo, un control de proveedores, una revisión de catálogo o una persona responsable con una tarea definida.'], bullets: ['Frases cortas y numeradas.', 'Fechas en cada acción realizada.', 'Un documento de apoyo por cada afirmación importante.', 'Nada que no puedas demostrar.'] },
+      { id: 'errores', title: 'Errores que suelen provocar el rechazo', paragraphs: ['Culpar a Amazon, al cliente o a un competidor; prometer sin haber hecho nada; copiar una plantilla de internet; o enviar facturas que no cubren lo que se pide. También es frecuente mezclar varias incidencias en un solo texto sin dejar claro a cuál responde cada parte.', 'Si te rechazan el plan, la respuesta suele indicar qué falta. Corrige esa parte concreta en lugar de reescribirlo todo. Mantén un registro de cada versión enviada y de su respuesta.'] },
+      { id: 'despues', title: 'Después del envío', paragraphs: ['Sigue el caso desde Salud de la cuenta y responde dentro de los plazos que indique Amazon. Mientras tanto, aplica de verdad las medidas preventivas: si la cuenta se reactiva y el problema se repite, la siguiente revisión será más exigente.', 'En Amznboost revisamos la notificación, ordenamos las pruebas y redactamos el plan con la marca, que es quien conoce sus procesos. No prometemos plazos ni resultados: la decisión es de Amazon.'] },
+    ],
+    checklist: ['Tengo el motivo exacto de la notificación.', 'He identificado una causa raíz concreta.', 'Cada acción correctiva tiene fecha y prueba.', 'Cada medida preventiva responde a una causa.', 'El texto no culpa a terceros.', 'Guardo copia de cada versión enviada.'],
+    faqs: [
+      { question: '¿Cuánto debe ocupar un plan de acción?', answer: 'Lo justo para responder a la notificación con hechos. Un texto breve, numerado y con documentos adjuntos se revisa mejor que uno largo con explicaciones generales.' },
+      { question: '¿Puedo enviar varios planes de acción?', answer: 'Sí, puedes corregir y volver a enviar. Conviene que cada nueva versión resuelva lo que Amazon indicó en la respuesta anterior, en lugar de repetir el mismo texto.' },
+      { question: '¿Sirve una plantilla de plan de acción?', answer: 'Como esquema de las tres partes, sí. Como texto, no: Amazon busca la causa y las medidas de tu caso concreto, y las plantillas genéricas suelen rechazarse.' },
+    ],
+    related: ['cuenta-amazon-suspendida', 'salud-cuenta-amazon-metricas', 'fondos-retenidos-amazon', 'listing-suprimido-amazon', 'asin-retirado-autenticidad-amazon'],
+    sources: [
+      { label: 'Amazon Seller Central: apelar una desactivación de cuenta o la retirada de un listing', url: 'https://sellercentral.amazon.com/gp/help/external/200370560', note: 'Página de ayuda de Amazon (Estados Unidos). El recorrido desde Salud de la cuenta es equivalente en Amazon.es.' },
+    ],
+  },
+  {
+    slug: 'verificacion-identidad-vendedor-amazon', path: '/guias/verificacion-identidad-vendedor-amazon/', updatedAt: '2026-11-29',
+    title: 'Verificación de identidad en Amazon: documentos y videollamada',
+    metaTitle: 'Verificación de identidad del vendedor en Amazon',
+    description: 'Qué documentos pide Amazon para verificar a un vendedor, cómo prepararse para la videollamada y los fallos más habituales: nombre, dirección y extracto bancario.',
+    category: 'Cuenta, incidencias y desbloqueos', service: unlocking,
+    answer: 'Amazon verifica la identidad de los vendedores al registrarse y, a veces, en otros momentos. Suele pedir un documento de identidad en vigor y un justificante de domicilio, como un extracto bancario o de tarjeta reciente. En algunos casos programa una videollamada en la que hay que mostrar los originales. La causa más común de rechazo es que los datos no coinciden exactamente entre cuenta, documento y banco.',
+    table: { caption: 'Qué revisar antes de enviar o de la videollamada', headings: ['Documento', 'Qué comprobar', 'Fallo frecuente'], rows: [
+      ['Identidad (DNI o pasaporte)', 'En vigor, completo y legible por ambas caras si procede.', 'Documento caducado o foto cortada.'],
+      ['Extracto bancario o de tarjeta', 'Reciente, con nombre del banco, titular y dirección.', 'Extracto antiguo o titular distinto al de la cuenta.'],
+      ['Datos de la cuenta', 'Nombre y dirección idénticos a los documentos.', 'Abreviaturas o direcciones escritas de otra forma.'],
+    ] },
+    sections: [
+      { id: 'que-pide', title: 'Qué documentos pide Amazon', paragraphs: ['Amazon España indica que puede solicitar un pasaporte, un documento nacional de identidad u otros documentos oficiales como prueba de identidad. Como justificante de domicilio acepta, entre otros, extractos bancarios o de tarjeta.', 'Para empresas puede pedir además documentación mercantil. Los requisitos exactos aparecen en Seller Central durante el proceso, y son los que mandan sobre cualquier lista general.'], source: 0 },
+      { id: 'videollamada', title: 'Cómo prepararse para la videollamada', paragraphs: ['Si Amazon programa una videollamada, tendrás que mostrar los originales de los documentos que enviaste. En sus foros oficiales, Amazon recuerda que el documento debe estar en vigor, que la información debe verse completa y que el extracto bancario no debe tener más de 180 días.', 'Conéctate desde un dispositivo con cámara y conexión estables, en el idioma que elegiste como preferido, y ten los documentos a mano antes de empezar. No se puede grabar ni fotografiar la llamada.'], source: 1, bullets: ['Originales de los mismos documentos enviados.', 'Extracto con menos de 180 días.', 'Cámara, micrófono y conexión probados.', 'Idioma de la llamada confirmado.'] },
+      { id: 'coincidencias', title: 'El error más habitual: datos que no coinciden', paragraphs: ['Un nombre con un apellido de menos, una dirección escrita de otra forma o una cuenta bancaria a nombre de otra persona bastan para que la verificación se retrase. Revisa carácter a carácter que el nombre y la dirección sean iguales en la cuenta, el documento y el extracto.', 'Si la cuenta es de una empresa, la cuenta bancaria debería estar a nombre de esa empresa. Cambiar datos a mitad del proceso suele reiniciarlo, así que conviene corregirlos antes de enviar nada.'] },
+      { id: 'rechazo', title: 'Si la verificación se rechaza o se queda parada', paragraphs: ['Lee el motivo indicado y aporta exactamente lo que falta. Si el estado no cambia tras completar la llamada, abre un caso con Soporte para vendedores citando la fecha de la videollamada y el resultado recibido.', 'Una cuenta desactivada por verificación no se resuelve con un plan de acción comercial: se resuelve con documentos correctos. Si además hay otras incidencias abiertas, ordénalas por separado.'] },
+    ],
+    checklist: ['Documento de identidad en vigor y legible.', 'Extracto bancario o de tarjeta reciente.', 'Nombre y dirección idénticos en todo.', 'Cuenta bancaria a nombre del titular de la cuenta.', 'Originales preparados para la videollamada.', 'Idioma y dispositivo comprobados.'],
+    faqs: [
+      { question: '¿Puedo usar una factura de luz como justificante de domicilio?', answer: 'Depende de lo que pida Amazon en tu caso. Las guías de Amazon para Europa mencionan facturas de suministros y extractos bancarios entre los documentos posibles; sigue lo que indique Seller Central durante tu verificación.' },
+      { question: '¿Cuánto tarda la verificación?', answer: 'Varía según el caso y la carga de revisión. No hay un plazo garantizado. Enviar los documentos correctos a la primera es lo que más reduce las esperas.' },
+    ],
+    related: ['cuenta-amazon-suspendida', 'plan-de-accion-amazon', 'salud-cuenta-amazon-metricas', 'fondos-retenidos-amazon'],
+    sources: [
+      { label: 'Amazon España: verificación y cumplimiento', url: 'https://sell.amazon.es/verificacion-cumplimiento' },
+      { label: 'Foros de vendedores de Amazon (Europa): cómo prepararse para la videollamada de verificación', url: 'https://sellercentral-europe.amazon.com/seller-forums/discussions/t/03a80cda-d340-4823-aeab-792a27300eb5', note: 'Publicación de Amazon en sus foros oficiales.' },
+      { label: 'Amazon Seller Central: verificación de identidad global del vendedor', url: 'https://sellercentral.amazon.com/help/hub/reference/external/GQRP483PDN88Q3M9' },
+    ],
+  },
+  {
+    slug: 'asin-retirado-autenticidad-amazon', path: '/guias/asin-retirado-autenticidad-amazon/', updatedAt: '2026-11-29',
+    title: 'Producto retirado por autenticidad en Amazon: qué facturas preparar',
+    metaTitle: 'Reclamación de autenticidad en Amazon: facturas y pasos',
+    description: 'Qué hacer cuando Amazon retira un producto por una queja de autenticidad: qué facturas acepta, cuántas unidades deben cubrir y cómo documentar la cadena de suministro.',
+    category: 'Cuenta, incidencias y desbloqueos', service: unlocking,
+    answer: 'Una queja de autenticidad puede retirar un listing y afectar a la salud de la cuenta. Para resolverla, Amazon suele pedir facturas o documentos de la cadena de suministro emitidos en los últimos 365 días que cubran las unidades vendidas en ese periodo, con los datos completos del proveedor. Si eres el fabricante o el titular de la marca, las pruebas son de fabricación y de registro de marca.',
+    table: { caption: 'Qué comprobar en cada factura', headings: ['Elemento', 'Qué debe mostrar', 'Por qué importa'], rows: [
+      ['Fecha', 'Emitida dentro de los últimos 365 días.', 'Amazon compara compras y ventas del mismo periodo.'],
+      ['Cantidades', 'Unidades suficientes para cubrir las ventas del ASIN.', 'Si compras menos de lo vendido, la factura no prueba el origen.'],
+      ['Proveedor', 'Nombre, dirección, teléfono y correo o web.', 'Amazon necesita poder verificar al proveedor.'],
+      ['Comprador', 'Tus datos, coincidentes con la cuenta.', 'Demuestra que la compra es tuya.'],
+    ] },
+    sections: [
+      { id: 'que-ocurre', title: 'Qué ocurre tras una queja de autenticidad', paragraphs: ['Una queja de un cliente o una revisión interna puede marcar un producto como posiblemente no auténtico. Amazon puede mantener el listing activo y registrar una infracción, o retirarlo hasta que demuestres su origen. Todo aparece en Salud de la cuenta.', 'No respondas solo con una explicación: la incidencia se resuelve con documentos. Antes de enviar nada, calcula cuántas unidades del ASIN has vendido en los últimos 365 días en todos los marketplaces.'] },
+      { id: 'facturas', title: 'Qué facturas acepta Amazon', paragraphs: ['En sus respuestas oficiales, Amazon indica que las facturas deben estar emitidas en los últimos 365 días, reflejar el volumen de ventas de ese periodo y mostrar los datos del proveedor. En otros casos pide documentar la cadena de suministro completa, hasta el fabricante.', 'Si compras a un distribuidor, puede pedirse también la factura o autorización del proveedor de tu proveedor. Las facturas de minoristas y los documentos editados suelen rechazarse.'], source: 0, bullets: ['Unidades vendidas en 365 días calculadas por ASIN.', 'Facturas que suman al menos esas unidades.', 'Datos de contacto completos del proveedor.', 'Referencias del producto identificables.'] },
+      { id: 'marca-propia', title: 'Si el producto es de tu propia marca', paragraphs: ['El titular de la marca no tiene un proveedor del que presentar facturas, así que las pruebas son otras: facturas del fabricante que produce para ti, registro de la marca y su inscripción en Brand Registry. Explica la relación entre la marca, el fabricante y la cuenta de forma breve y documentada.', 'Revisa también la causa: una queja de autenticidad en una marca propia puede venir de una diferencia entre lo que muestra el listing y lo que recibe el cliente, como un envase distinto o una variante mal asociada.'] },
+      { id: 'prevenir', title: 'Cómo reducir el riesgo de que se repita', paragraphs: ['Archiva por ASIN las facturas de compra y de fabricación, revisa que el listing describe exactamente el producto que envías y controla el estado del producto en FBA. Si trabajas con distribuidores, pide autorización por escrito del titular de la marca.', 'Si la queja vuelve con frecuencia, revisa las reseñas y los motivos de devolución: suelen señalar el detalle que hace pensar al cliente que el producto no es original.'] },
+    ],
+    checklist: ['Ventas de 365 días calculadas por ASIN.', 'Facturas que cubren esas unidades.', 'Datos de proveedor completos y verificables.', 'Datos del comprador iguales a los de la cuenta.', 'Pruebas de fabricación si la marca es propia.', 'Listing revisado frente al producto real.'],
+    faqs: [
+      { question: '¿Vale una factura de hace dos años?', answer: 'Normalmente no basta. Amazon suele pedir documentos emitidos en los últimos 365 días que cubran las ventas de ese periodo.' },
+      { question: '¿Puedo tachar los precios de la factura?', answer: 'Amazon permite en algunos casos ocultar precios, pero no los datos que identifican al proveedor, los productos ni las cantidades. Ante la duda, sigue las instrucciones de la notificación y no alteres el documento.' },
+    ],
+    related: ['plan-de-accion-amazon', 'reclamacion-propiedad-intelectual-amazon', 'brand-registry-amazon-requisitos', 'distribuidores-venden-mi-marca-amazon', 'cuenta-amazon-suspendida'],
+    sources: [
+      { label: 'Foros de vendedores de Amazon (Europa): requisitos de cantidad de las facturas en quejas de autenticidad', url: 'https://sellercentral-europe.amazon.com/seller-forums/discussions/t/35941b9b4c51ec65720994e274f6388d', note: 'Respuesta de Amazon en sus foros oficiales.' },
+      { label: 'Foros de vendedores de Amazon: facturas que reflejen las ventas de 365 días y la cadena de suministro', url: 'https://sellercentral.amazon.ca/seller-forums/discussions/t/78c5a6c3-ca39-441f-b44f-1ab54e112fda' },
+    ],
+  },
+  {
+    slug: 'reclamacion-propiedad-intelectual-amazon', path: '/guias/reclamacion-propiedad-intelectual-amazon/', updatedAt: '2026-11-29',
+    title: 'Reclamación de propiedad intelectual en Amazon: qué hacer',
+    metaTitle: 'Reclamación de propiedad intelectual en Amazon: pasos',
+    description: 'Cómo actuar ante una reclamación de marca, derechos de autor o patente en Amazon: revisar la queja, pedir la retractación al titular y cuándo preparar una apelación.',
+    category: 'Cuenta, incidencias y desbloqueos', service: unlocking,
+    answer: 'Cuando un titular de derechos presenta una reclamación de propiedad intelectual, Amazon puede retirar el listing y registrar la infracción en Salud de la cuenta. Lo primero es leer la queja completa: tipo de derecho, titular y ASIN. Si fue un error o se resuelve, la salida más limpia es que el titular envíe una retractación a Amazon. Si no, valora corregir el listing o apelar con pruebas.',
+    sections: [
+      { id: 'leer', title: 'Lee la queja en Salud de la cuenta', paragraphs: ['En la sección de cumplimiento de políticas de producto aparecen las reclamaciones recibidas, con el número de queja, el ASIN, el tipo de derecho y los datos de contacto del titular. Trabaja desde esa ficha, no solo desde el correo.', 'Distingue el tipo de reclamación: marca, derechos de autor (por ejemplo, imágenes o textos copiados) o patente. Cada una se resuelve de forma distinta.'] },
+      { id: 'retractacion', title: 'La retractación del titular', paragraphs: ['Si la reclamación se debió a un error o llegáis a un acuerdo, el titular puede retirarla. Amazon indica en sus notificaciones que el titular debe enviar la retractación a la dirección indicada o usar la función de retractación de Brand Registry.', 'Contacta con el titular de forma profesional y documentada. No ofrezcas pagos ni presiones: limítate a aportar pruebas de que el producto es original o de que has corregido el contenido.'], source: 0 },
+      { id: 'corregir', title: 'Cuándo corregir y cuándo apelar', paragraphs: ['Si usabas una marca ajena en el título, imágenes de otra empresa o textos copiados, corrige el listing y elimina ese contenido. Si vendes producto original comprado a un proveedor autorizado, reúne las facturas y la autorización antes de apelar.', 'No reactives un producto retirado creando un listing nuevo: puede agravar la incidencia. Antes de volver a vender, confirma que el problema está resuelto.'], bullets: ['Marca ajena en el contenido: corregir.', 'Imágenes o textos de terceros: sustituir por propios.', 'Producto original de proveedor autorizado: documentar y apelar.', 'Reclamación abusiva: guardar pruebas y apelar a Amazon.'] },
+      { id: 'proteger', title: 'Si tú eres el titular de la marca', paragraphs: ['Brand Registry permite denunciar infracciones y gestionar retractaciones. Úsalo con criterio: una denuncia sin base puede terminar en conflicto con distribuidores que venden producto legítimo.', 'En Amznboost revisamos el caso, el listing y las pruebas antes de decidir si se corrige, se negocia una retractación o se apela. No somos un despacho de abogados: si el conflicto es legal, conviene un abogado de propiedad industrial.'] },
+    ],
+    checklist: ['Tengo el número de queja y el tipo de derecho.', 'He revisado el listing frente a la reclamación.', 'He corregido el contenido que no es mío.', 'He contactado al titular de forma documentada.', 'Tengo facturas y autorización si vendo producto original.', 'No he duplicado el listing retirado.'],
+    faqs: [
+      { question: '¿Desaparece la infracción al recibir la retractación?', answer: 'Amazon puede retirar la restricción y el registro de la infracción cuando recibe la retractación válida del titular. Comprueba después Salud de la cuenta y abre un caso si el registro sigue apareciendo.' },
+      { question: '¿Puedo apelar sin contactar al titular?', answer: 'Sí, si tienes pruebas de que la reclamación no es válida. Aun así, la retractación del titular suele ser la vía más rápida cuando la queja se debió a un error.' },
+    ],
+    related: ['asin-retirado-autenticidad-amazon', 'plan-de-accion-amazon', 'brand-registry-amazon-requisitos', 'distribuidores-venden-mi-marca-amazon', 'amazon-transparency-marca'],
+    sources: [
+      { label: 'Foros de vendedores de Amazon: cómo se retracta una reclamación de propiedad intelectual', url: 'https://sellercentral.amazon.co.uk/seller-forums/discussions/t/6cd65d679ac4785975250f3a37e87572', note: 'Incluye el texto de la notificación de Amazon con la vía de retractación.' },
+      { label: 'Amazon Seller Central: política de propiedad intelectual', url: 'https://sellercentral.amazon.com/gp/help/521' },
+    ],
+  },
+  {
+    slug: 'precio-justo-listing-desactivado-amazon', path: '/guias/precio-justo-listing-desactivado-amazon/', updatedAt: '2026-11-29',
+    title: 'Listing desactivado por precio en Amazon: política de precios justos',
+    metaTitle: 'Listing desactivado por precio en Amazon: qué hacer',
+    description: 'Por qué Amazon desactiva ofertas por un posible error de precio o por su política de precios justos, cómo revisarlo en Estado de los precios y cómo evitar que se repita.',
+    category: 'Cuenta, incidencias y desbloqueos', service: unlocking,
+    answer: 'Amazon puede desactivar una oferta si detecta un posible error de precio o un precio que considera contrario a su política de precios justos. Revisa la oferta en Estado de los precios, compara tu precio con la referencia que muestra Amazon y corrígelo o confirma que es correcto. Para evitar que se repita, configura precios mínimos y máximos coherentes.',
+    sections: [
+      { id: 'por-que', title: 'Por qué se desactiva una oferta por precio', paragraphs: ['Amazon compara el precio con referencias como el precio de la oferta destacada y su historial. Si detecta una diferencia que parece un error, puede desactivar la oferta y avisarte. La política de precios justos prohíbe, entre otras prácticas, precios significativamente superiores a los recientes.', 'La desactivación por precio no siempre implica una infracción grave, pero sí deja el producto sin vender hasta que se resuelve.'], source: 0 },
+      { id: 'revisar', title: 'Cómo revisarlo y reactivarlo', paragraphs: ['Entra en Estado de los precios, localiza la oferta y revisa la referencia que indica Amazon. Si tu precio era un error, corrígelo. Si es correcto y está justificado, por ejemplo por un nuevo formato o por un aumento de costes, puedes confirmarlo según las opciones que ofrezca la herramienta.', 'Revisa también la configuración de precio mínimo y máximo de la oferta: un límite mal definido puede desactivarla automáticamente.'], source: 1, bullets: ['Abrir Estado de los precios.', 'Comparar con el precio de referencia.', 'Corregir o confirmar según el caso.', 'Revisar los límites de precio de la oferta.'] },
+      { id: 'reglas', title: 'Reglas automáticas de precio', paragraphs: ['Las reglas de precio automáticas y las herramientas externas pueden subir el precio sin que nadie lo revise, sobre todo cuando desaparece la competencia. Define siempre un techo razonable y revisa los cambios grandes antes de aplicarlos.', 'En las subidas de precio necesarias, hazlas de forma escalonada y documentada. Un salto brusco es lo que más se parece a un error para un sistema automático.'] },
+      { id: 'reincidencia', title: 'Si la desactivación se repite o afecta a la cuenta', paragraphs: ['Las desactivaciones repetidas pueden terminar en un aviso de política. Si recibes una notificación que afecta a la cuenta, responde con un plan de acción que explique la causa (por ejemplo, una regla automática) y el control que has añadido.', 'En Amznboost revisamos las reglas y los límites de precio por producto, junto con el margen, para que el precio no dependa solo de una herramienta.'] },
+    ],
+    checklist: ['He revisado la oferta en Estado de los precios.', 'Conozco el precio de referencia que usa Amazon.', 'He corregido o confirmado el precio.', 'Los límites mínimo y máximo son coherentes.', 'Las reglas automáticas tienen un techo.', 'Las subidas grandes se revisan antes.'],
+    faqs: [
+      { question: '¿Puedo subir el precio si han subido mis costes?', answer: 'Sí, puedes fijar tu precio. Conviene hacerlo de forma razonable y escalonada, y revisar si Amazon marca la oferta; si lo hace, confirma el precio o ajústalo desde Estado de los precios.' },
+      { question: '¿Afecta a la Buy Box aunque no se desactive la oferta?', answer: 'Sí. Un precio muy alejado de la referencia puede hacer que la oferta pierda la posición de oferta destacada, aunque siga activa.' },
+    ],
+    related: ['buy-box-amazon-oferta-destacada', 'precio-producto-amazon-margen', 'listing-suprimido-amazon', 'plan-de-accion-amazon'],
+    sources: [
+      { label: 'Amazon Seller Central: política de precios justos del marketplace', url: 'https://sellercentral.amazon.co.uk/gp/help/G5TUVJKZHUVMN77V', note: 'Enlace citado por Amazon en sus notificaciones de precio.' },
+      { label: 'Foros de vendedores de Amazon: Estado de los precios y ofertas desactivadas', url: 'https://sellercentral.amazon.com/seller-forums/discussions/t/92de4727e9ac97de9cf8111b86dc4222', note: 'Anuncio de Amazon en sus foros oficiales.' },
+    ],
+  },
+  {
+    slug: 'productos-peligrosos-hazmat-amazon', path: '/guias/productos-peligrosos-hazmat-amazon/', updatedAt: '2026-11-29',
+    title: 'Productos peligrosos en Amazon: ficha de seguridad y hoja de exención',
+    metaTitle: 'Mercancías peligrosas en Amazon: FDS y exención',
+    description: 'Qué hacer cuando Amazon clasifica tu producto como mercancía peligrosa (hazmat) o pide una ficha de datos de seguridad o una hoja de exención. Pasos, documentos y errores.',
+    category: 'Cuenta, incidencias y desbloqueos', service: unlocking,
+    answer: 'Amazon revisa los productos que pueden contener sustancias o baterías peligrosas. Si tu producto queda en revisión, te pedirá una ficha de datos de seguridad (FDS) o una hoja de exención que demuestre que no es peligroso. Ese documento lo emite el fabricante, no Amazon, y se sube desde Gestionar la clasificación de mercancías peligrosas. Sin él, el producto puede quedar bloqueado o sin poder enviarse a FBA.',
+    table: { caption: 'Qué documento corresponde en cada caso', headings: ['Situación', 'Documento', 'Quién lo emite'], rows: [
+      ['Producto con sustancias químicas reguladas', 'Ficha de datos de seguridad (FDS).', 'Fabricante o responsable del producto.'],
+      ['Producto que parece peligroso pero no lo es', 'Hoja de exención.', 'Fabricante o responsable del producto.'],
+      ['Producto con baterías', 'Información de baterías y FDS u hoja de exención.', 'Fabricante del producto o de la batería.'],
+    ] },
+    sections: [
+      { id: 'por-que', title: 'Por qué Amazon revisa tu producto', paragraphs: ['Amazon aplica una revisión de mercancías peligrosas a productos que pueden ser inflamables, corrosivos, presurizados o llevar baterías. La revisión protege a sus almacenes, a los transportistas y a los clientes. Muchos productos cotidianos entran en revisión: perfumes, aerosoles, cosméticos con alcohol o dispositivos con batería.', 'Si cambias información del catálogo, como ingredientes o baterías, puede iniciarse una nueva revisión.'], source: 0 },
+      { id: 'documentos', title: 'Ficha de seguridad u hoja de exención', paragraphs: ['Amazon puede pedir una ficha de datos de seguridad o una hoja de exención tras crear el listing. No facilitarla puede retrasar envíos y cancelar entregas. La ficha debe ser completa, coherente con el producto y estar actualizada.', 'Pide el documento al fabricante con tiempo. Una ficha genérica, de otro producto o con datos contradictorios es uno de los motivos más comunes de rechazo.'], source: 1, bullets: ['Documento del fabricante, no hecho a medida.', 'Nombre y referencia del producto coincidentes.', 'Secciones completas y fecha de revisión.', 'Información de baterías si las hay.'] },
+      { id: 'subir', title: 'Cómo subirlo y qué pasa después', paragraphs: ['El documento se sube desde Gestionar la clasificación de mercancías peligrosas en Seller Central. Tras la revisión, el producto puede clasificarse como no peligroso, como peligroso con condiciones de almacenamiento y envío, o quedar sin clasificar si la información es insuficiente.', 'Si no estás de acuerdo con la clasificación, puedes aportar una nueva ficha u hoja de exención o disputar el resultado desde la misma herramienta.'], source: 2 },
+      { id: 'prevenir', title: 'Prepararlo antes de lanzar', paragraphs: ['En productos con riesgo de revisión, ten la ficha de seguridad antes de crear el listing y del primer envío a FBA. Encaja con la documentación que ya exige la normativa europea, como la GPSR para la seguridad general de los productos.', 'En Amznboost lo incluimos en la revisión previa al lanzamiento para que el primer envío no se quede parado en el almacén.'] },
+    ],
+    checklist: ['Sé si mi producto puede entrar en revisión.', 'Tengo la FDS u hoja de exención del fabricante.', 'El documento coincide con el producto y la referencia.', 'Incluye la información de baterías si procede.', 'Lo he subido en Gestionar la clasificación de mercancías peligrosas.', 'Reviso de nuevo si cambio ingredientes o baterías.'],
+    faqs: [
+      { question: '¿Puedo descargar una ficha de seguridad de Amazon?', answer: 'No. Amazon no emite fichas de seguridad: debe facilitarlas el fabricante o el responsable del producto.' },
+      { question: '¿Un producto peligroso puede venderse en FBA?', answer: 'Depende de su clasificación y del marketplace. Algunos productos peligrosos pueden almacenarse con condiciones específicas y otros no. La revisión indica qué opciones tienes.' },
+    ],
+    related: ['gpsr-amazon-requisitos-europa', 'listing-suprimido-amazon', 'vender-cosmetica-amazon', 'lanzar-producto-amazon-checklist'],
+    sources: [
+      { label: 'Amazon: lo que deben saber los vendedores FBA sobre mercancías peligrosas', url: 'https://sell.amazon.com/blog/amazon-hazmat-dangerous-goods' },
+      { label: 'Amazon Seller Central: información y documentación requerida para mercancías peligrosas', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G34151' },
+      { label: 'Amazon Seller Central: proceso de revisión de mercancías peligrosas', url: 'https://sellercentral.amazon.com/gp/help/external/G201749580' },
+    ],
+  },
+];

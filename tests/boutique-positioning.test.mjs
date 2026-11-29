@@ -28,8 +28,8 @@ test('boutique positioning supports existing commercial search terms', () => {
   assert.match(text(agency), /desde el lanzamiento hasta el escalado/);
 });
 
-test('about page keeps boutique copy in draft without becoming indexable', () => {
-  const about = page('/quienes-somos/');
+test('about page keeps boutique copy and is indexable', () => {
+  const about = page('/sobre-nosotros/');
   assert.match(text(about), /agencia boutique/);
-  assert.equal(attr(tag(about, 'meta').find((item) => attr(item, 'name') === 'robots'), 'content'), 'noindex, nofollow');
+  assert.equal(tag(about, 'meta').find((item) => attr(item, 'name') === 'robots'), undefined);
 });

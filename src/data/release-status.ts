@@ -1,10 +1,13 @@
-export const releasePendingPages = [
+import { agencyFactsComplete } from './agency-facts.ts';
+
+// /sobre-nosotros/ stays out of the index until the agency figures marked [PENDIENTE] are filled in.
+export const releasePendingPages: readonly { path: string; label: string; reason: string }[] = agencyFactsComplete ? [] : [
   {
-    path: '/quienes-somos/',
-    label: 'Quiénes somos',
-    reason: 'Pendiente de fotografías reales del equipo y revisión final del texto.',
+    path: '/sobre-nosotros/',
+    label: 'Sobre nosotros',
+    reason: 'Faltan el año de inicio, el número de marcas y los años en Amazon (src/data/agency-facts.ts).',
   },
-] as const;
+];
 
 export const releaseApprovals = [
   {
@@ -29,6 +32,6 @@ export const releaseApprovals = [
     id: 'visual-signoff',
     ready: true,
     label: 'Aprobación visual final',
-    detail: 'Amazon Boost ha solicitado expresamente publicar todos los cambios preparados.',
+    detail: 'Amznboost ha solicitado expresamente publicar todos los cambios preparados.',
   },
 ] as const;

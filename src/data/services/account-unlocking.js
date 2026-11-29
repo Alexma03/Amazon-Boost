@@ -24,6 +24,6 @@ export const accountUnlockingData = {
   },
   conclusion: "Cuando la cuenta se bloquea, cada respuesta importa. Construimos un caso sólido, documentado y orientado a recuperar la operativa.",
   slug: "desbloqueos-amazon",
-  metaTitle: "Desbloqueo de Cuenta Amazon y Fondos Retenidos | Amazon Boost",
+  metaTitle: "Desbloqueo de Cuenta Amazon y Fondos Retenidos | Amznboost",
   metaDescription: "Ayuda especializada para desbloquear cuentas Amazon, recuperar fondos retenidos y resolver suspensiones o problemas de verificación en Seller Central."
 };

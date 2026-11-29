@@ -136,7 +136,7 @@ test('blog library includes every article once with consistent count and working
   }
   for (const [path, active] of [['blog', '/blog/'], ['guias', '/guias/']]) {
     const page = parse(source('dist/' + path + '/index.html'));
-    const nav = tag(page, 'nav').find((node) => attr(node, 'aria-label') === 'Recursos de Amazon Boost');
+    const nav = tag(page, 'nav').find((node) => attr(node, 'aria-label') === 'Recursos de Amznboost');
     assert.ok(nav);
     assert.deepEqual(tag(nav, 'a').map((node) => attr(node, 'href')), ['/blog/', '/guias/']);
     assert.equal(attr(tag(nav, 'a').find((node) => attr(node, 'aria-current') === 'page'), 'href'), active);

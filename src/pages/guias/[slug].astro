@@ -17,6 +17,8 @@ const { guide } = Astro.props;
   <aside slot="early-contact" class="training-guide-link"><span>Lo preparamos contigo</span><a href={trainingService.path}>Conocer la formación para tu equipo</a></aside>
   <TrainingDiagram slot="content-visual" variant="guide" />
   <TrainingContact slot="contact" />
+</GuideLayout> : guide.service === trainingService.path ? <GuideLayout guide={guide}>
+  <TrainingContact slot="contact" />
 </GuideLayout> : <GuideLayout guide={guide} />}
 
 <style>

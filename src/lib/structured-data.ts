@@ -2,6 +2,7 @@ import { siteUrl } from '../data/site-index';
 import { publicReviews } from '../data/home-showcase';
 import { homeFaqs } from '../data/home-faq';
 import { serviceDirectory } from '../data/service-pages';
+import { agencyFacts } from '../data/agency-facts.ts';
 
 export const schemaIds = {
   organization: `${siteUrl}/#organization`,
@@ -20,6 +21,7 @@ export interface PageData {
   termsOfService?: string;
   offer?: { name: string; description: string; minPrice: number; currency: string; billingDuration: string };
   faqSchema?: { question: string; answer: string }[];
+  authorIsFounder?: boolean;
 }
 
 interface SchemaOptions {
@@ -53,10 +55,13 @@ export function buildPageSchema({ url, title, description, type, pageType, image
 
   if (url === `${siteUrl}/`) {
     graph.push({
-      '@type': 'Organization',
+      '@type': 'ProfessionalService',
       '@id': schemaIds.organization,
-      name: 'Amazon Boost',
+      name: agencyFacts.name,
+      // Former spellings so search engines and AI assistants join old mentions to the current name.
+      alternateName: [...agencyFacts.formerNames],
       url: `${siteUrl}/`,
+      email: agencyFacts.email,
       description: 'Agencia Amazon para marcas privadas en Espa\u00f1a y Europa.',
       logo: {
         '@type': 'ImageObject',
@@ -65,7 +70,7 @@ export function buildPageSchema({ url, title, description, type, pageType, image
         height: 800,
       },
       address: { '@type': 'PostalAddress', addressCountry: 'ES' },
-      areaServed: ['Espa\u00f1a', 'Europa'],
+      areaServed: [...agencyFacts.areaServed],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer service',
@@ -76,7 +81,7 @@ export function buildPageSchema({ url, title, description, type, pageType, image
       knowsAbout: ['Amazon Seller Central', 'Amazon Ads', 'Amazon PPC', 'SEO en Amazon', 'Amazon FBA', 'Amazon FBM', 'Contenido A+', 'Marcas privadas en Amazon'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Servicios de Amazon Boost',
+        name: 'Servicios de Amznboost',
         itemListElement: serviceDirectory.map((service) => ({
           '@type': 'Offer',
           name: service.title,
@@ -84,7 +89,7 @@ export function buildPageSchema({ url, title, description, type, pageType, image
           itemOffered: ref(schemaId(absolute(service.path), 'service')),
         })),
       },
-      founder: ref(schemaIds.founder),
+      founder: { '@type': 'Person', '@id': schemaIds.founder, name: agencyFacts.founder },
       // Only public reviews that link to their original. No aggregateRating:
       // the rating summary belongs to Trustpilot, not to our own markup.
       review: publicReviews.map((review) => ({
@@ -108,7 +113,7 @@ export function buildPageSchema({ url, title, description, type, pageType, image
       '@id': schemaIds.founder,
       name: 'Sergio Porras de Román',
       url: schemaIds.founder,
-      jobTitle: 'Fundador de Amazon Boost',
+      jobTitle: 'Fundador de Amznboost',
       worksFor: ref(schemaIds.organization),
       sameAs: ['https://www.linkedin.com/in/sergio-deroman-amazon/'],
     });
@@ -126,7 +131,7 @@ export function buildPageSchema({ url, title, description, type, pageType, image
     graph.push({
       '@type': 'WebSite',
       '@id': schemaIds.website,
-      name: 'Amazon Boost',
+      name: 'Amznboost',
       url: `${siteUrl}/`,
       inLanguage: 'es-ES',
       publisher: ref(schemaIds.organization),
@@ -186,12 +191,25 @@ export function buildPageSchema({ url, title, description, type, pageType, image
       headline: data.title || title,
       description: data.description || description,
       mainEntityOfPage: ref(pageId),
-      author: ref(schemaIds.organization),
+      author: data.authorIsFounder
+        ? { '@type': 'Person', '@id': schemaIds.founder, name: agencyFacts.founder, url: `${siteUrl}/sobre-nosotros/`, worksFor: ref(schemaIds.organization) }
+        : ref(schemaIds.organization),
       publisher: ref(schemaIds.organization),
       inLanguage: 'es-ES',
       ...(data.image || image ? { image: absolute(data.image || image!) } : {}),
       ...(data.date ? { datePublished: data.date } : {}),
       ...(data.dateModified ? { dateModified: data.dateModified } : {}),
+    });
+    if (data.faqSchema?.length) graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      isPartOf: ref(pageId),
+      inLanguage: 'es-ES',
+      mainEntity: data.faqSchema.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
     });
   }
 

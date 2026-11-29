@@ -1,7 +1,7 @@
 {
-  "name": "Amazon Boost",
-  "short_name": "Amazon Boost",
-  "description": "Agencia de Amazon España FBA/FBM - AmazonBoost expertos en Seller/Vendor",
+  "name": "Amznboost",
+  "short_name": "Amznboost",
+  "description": "Agencia de Amazon España FBA/FBM - Amznboost expertos en Seller/Vendor",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

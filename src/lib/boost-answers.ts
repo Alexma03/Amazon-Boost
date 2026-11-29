@@ -54,7 +54,7 @@ const topics: [RegExp, string][] = [
   [/\b(visitas|conversion|ventas|pedidos)\b/, 'listing-amazon-visitas-sin-ventas'],
 ];
 const fallback = (entries: BoostEntry[]): BoostAnswer => ({
-  kind: 'clarify', text: 'Puedo ayudarte a conocer Amazon Boost y a resolver dudas sobre vender en Amazon: lanzamiento, publicidad, SEO, imágenes, catálogo, logística e incidencias. Para orientarte bien, ¿qué quieres saber o mejorar?',
+  kind: 'clarify', text: 'Puedo ayudarte a conocer Amznboost y a resolver dudas sobre vender en Amazon: lanzamiento, publicidad, SEO, imágenes, catálogo, logística e incidencias. Para orientarte bien, ¿qué quieres saber o mejorar?',
   alternatives: entries.filter((entry) => ['acos-tacos-amazon', 'listing-amazon-visitas-sin-ventas', 'cuenta-amazon-suspendida'].includes(entry.id)),
 });
 
@@ -133,6 +133,6 @@ export function validBoostEntries(payload: unknown): BoostEntry[] {
   const safeLink = (value: any) => value && typeof value.label === 'string' && typeof value.href === 'string' && /^\/(?!\/)[a-z0-9/#-]*$/.test(value.href);
   if (!payload || typeof payload !== 'object' || (payload as any).version !== 1 || !Array.isArray((payload as any).entries)) throw new Error('Invalid knowledge');
   const entries = (payload as any).entries;
-  if (!entries.length || entries.length > 400 || !entries.every((entry: any) => entry && ['id', 'question', 'answer', 'keywords'].every(key => typeof entry[key] === 'string' && entry[key].length < 3000) && safeLink(entry.source) && (!entry.related || safeLink(entry.related)))) throw new Error('Invalid entries');
+  if (!entries.length || entries.length > 600 || !entries.every((entry: any) => entry && ['id', 'question', 'answer', 'keywords'].every(key => typeof entry[key] === 'string' && entry[key].length < 3000) && safeLink(entry.source) && (!entry.related || safeLink(entry.related)))) throw new Error('Invalid entries');
   return entries;
 }

@@ -1,10 +1,10 @@
-# Amazon Boost
+# Amznboost
 
-Web comercial y biblioteca SEO de Amazon Boost, construida con Astro y preparada para Cloudflare Pages.
+Web comercial y biblioteca SEO de Amznboost, construida con Astro y preparada para Cloudflare Pages.
 
 ## Estado de publicación
 
-El proyecto está en fase de candidata de publicación. No debe desplegarse hasta que `npm run release:check` finalice correctamente y Amazon Boost confirme la revisión visual.
+El proyecto está en fase de candidata de publicación. No debe desplegarse hasta que `npm run release:check` finalice correctamente y Amznboost confirme la revisión visual.
 
 - 69 URL canónicas preparadas para indexación.
 - Portada, servicios, guías, blog y casos documentados incluidos.

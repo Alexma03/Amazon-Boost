@@ -317,7 +317,7 @@ async function handleRequest(request) {
   if (isAIAgent && url.pathname === '/ai-info') {
     // Servir AI endpoint con structured data
     return new Response(JSON.stringify({
-      entity: "Amazon Boost",
+      entity: "Amznboost",
       type: "Organization",
       expertise: ["Amazon FBA", "Amazon PPC", "Listing Optimization"],
       contact: "contact@amazon-boost.com",
@@ -414,11 +414,11 @@ curl -H "User-Agent: GPTBot" -I https://amazon-boost.com/manifest.json
 // Split testing for AI optimal content
 const aiVariants = {
   control: {
-    Title: "Amazon Boost - Expert Services",
+    Title: "Amznboost - Expert Services",
     Description: "Professional Amazon management"
   },
   variantA: {
-    Title: "¿Cómo funciona el servicio de Amazon Boost?",
+    Title: "¿Cómo funciona el servicio de Amznboost?",
     Description: "Expertos en optimización de cuentas FBA/FMB con auditorías gratuitas"
   }
 };

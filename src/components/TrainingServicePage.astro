@@ -17,7 +17,7 @@ const structuredService = { ...service, offer: trainingProgramme.offer, termsOfS
     <header class="training-hero"><div class="training-shell">
       <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Servicios', path: '/servicios/' }, { name: 'Formación Amazon', path }]} />
       {draft && <p class="training-preview">Borrador local · No publicado</p>}
-      <p class="training-eyebrow">Amazon Boost / Formación para empresas</p>
+      <p class="training-eyebrow">Amznboost / Formación para empresas</p>
       <h1>Formación Amazon<br />para tu equipo.</h1>
       <p class="training-hero-promise">Vosotros queréis gestionarlo.<br /><strong>Nosotros os enseñamos cómo.</strong></p>
       <p class="training-lead">No todas las marcas necesitan delegar Amazon. Si quieres trabajarlo dentro de tu empresa, formamos a tu equipo con sesiones prácticas sobre vuestra propia cuenta y acompañamiento entre reuniones por el canal que prefiráis.</p>
@@ -46,7 +46,8 @@ const structuredService = { ...service, offer: trainingProgramme.offer, termsOfS
         {trainingProgramme.months.map((months) => <article class="training-programme-card" aria-labelledby={`training-plan-${months}`}>
           <p class="training-eyebrow">Programa de {months} meses</p><h3 id={`training-plan-${months}`}>{months} meses</h3>
           <dl><div><dt>Sesiones en directo</dt><dd>1 o 2 sesiones semanales de 1 hora cada una, por videollamada.</dd></div><div><dt>Sobre vuestra cuenta</dt><dd>Trabajamos con vuestra propia cuenta de Seller Central, vuestros productos y vuestros datos.</dd></div><div><dt>Entre sesiones</dt><dd>Canal directo por WhatsApp o email para dudas, con resumen de cada sesión y tareas para la semana.</dd></div><div><dt>A medida del equipo</dt><dd>Contenido, ritmo y prioridades acordados antes de empezar.</dd></div></dl>
-          {months === 6 && <p class="training-fit-note">Con 1 sesión semanal, desde 350 € al mes, más IVA.</p>}
+          {months === 3 && <p class="training-fit-note">Con 1 sesión semanal, desde 350 € al mes, más IVA. Renovable al terminar.</p>}
+          {months === 6 && <p class="training-fit-note">Precio ajustado en la propuesta según sesiones y equipo.</p>}
         </article>)}
       </div>
       <div class="training-programme-blocks"><p class="training-eyebrow">Temario por bloques</p><ol><li><span>01</span>Gestión del día a día</li><li aria-hidden="true" class="training-programme-arrow">→</li><li><span>02</span>Expansión</li><li aria-hidden="true" class="training-programme-arrow">→</li><li><span>03</span>Escalado</li></ol></div>
@@ -69,7 +70,7 @@ const structuredService = { ...service, offer: trainingProgramme.offer, termsOfS
       <p class="training-fit-note">Cuando una cuestión requiere asesoramiento jurídico, fiscal o de conformidad de producto, la diferenciamos del aprendizaje operativo de la cuenta.</p>
     </div></section>
     <section class="training-band training-session" id="whatsapp-acompanamiento"><div class="training-shell training-control">
-      <div><p class="training-eyebrow">Entre sesiones, por vuestro canal</p><h2>La sesión termina.<br />El acompañamiento sigue.</h2><p>Incluimos un canal directo entre vuestro equipo y Amazon Boost durante el acompañamiento: WhatsApp, email u otro canal que prefiráis y acordemos juntos.</p></div>
+      <div><p class="training-eyebrow">Entre sesiones, por vuestro canal</p><h2>La sesión termina.<br />El acompañamiento sigue.</h2><p>Incluimos un canal directo entre vuestro equipo y Amznboost durante el acompañamiento: WhatsApp, email u otro canal que prefiráis y acordemos juntos.</p></div>
       <div><h3>No tienes que esperar a la próxima clase para preguntar.</h3><p>Consultad las dudas que surjan al aplicar lo aprendido, explicad una incidencia que os esté frenando o preguntad por el siguiente paso. Os orientamos por el canal elegido y llevamos a una sesión lo que necesite una revisión más profunda.</p><p>Podéis escribir cuando os surja la duda. Los horarios y tiempos de respuesta se acuerdan en la propuesta; no significa respuesta inmediata ni atención de urgencias permanente.</p><h3>Tu cuenta sigue bajo vuestro control.</h3><p>Trabajamos con pantalla compartida o con acceso delegado autorizado y permisos mínimos. Nunca pedimos contraseñas, códigos ni datos bancarios.</p></div>
     </div></section>
     <section class="training-band"><div class="training-shell">
@@ -78,7 +79,7 @@ const structuredService = { ...service, offer: trainingProgramme.offer, termsOfS
     </div></section>
     <section class="training-band training-instructor" id="quien-os-forma"><div class="training-shell">
       <div class="training-heading"><p class="training-eyebrow">Aprender con quien trabaja las cuentas</p><h2>Quién os forma</h2></div>
-      <div class="training-instructor-body"><h3>Sergio Porras</h3><p>Fundador de AmazonBoost, agencia especializada en Amazon España.</p><p>Experiencia gestionando cuentas de marcas en Amazon.es: lanzamientos, fichas, Amazon Ads, incidencias y desbloqueos.</p>
+      <div class="training-instructor-body"><h3>Sergio Porras</h3><p>Fundador de Amznboost, agencia especializada en Amazon España.</p><p>Experiencia gestionando cuentas de marcas en Amazon.es: lanzamientos, fichas, Amazon Ads, incidencias y desbloqueos.</p>
         <!-- Completar únicamente con cifras reales aportadas por Sergio: años de experiencia / número de marcas. -->
         {(trainingInstructorFigures.yearsExperience !== null || trainingInstructorFigures.brandsManaged !== null) && <dl class="training-instructor-figures">{trainingInstructorFigures.yearsExperience !== null && <div><dt>Años de experiencia</dt><dd>{trainingInstructorFigures.yearsExperience}</dd></div>}{trainingInstructorFigures.brandsManaged !== null && <div><dt>Marcas gestionadas</dt><dd>{trainingInstructorFigures.brandsManaged}</dd></div>}</dl>}
         <div class="training-actions"><a class="training-text-link" href="/casos-de-exito/">Casos de éxito <Icon name="arrow-up-right" size={16} /></a><a class="training-text-link" href="https://www.linkedin.com/in/sergio-deroman-amazon/" target="_blank" rel="noopener noreferrer">LinkedIn de Sergio <Icon name="arrow-up-right" size={16} /></a></div>
@@ -86,7 +87,7 @@ const structuredService = { ...service, offer: trainingProgramme.offer, termsOfS
       {/* Espacio reservado para testimonios de alumnos: añadir aquí solo contenido real y autorizado. No renderizar reseñas ni marcado Review hasta entonces. */}
     </div></section>
     <section class="training-band training-faq-band" id="preguntas"><div class="training-shell"><div class="training-heading"><p class="training-eyebrow">Antes de empezar</p><h2>Lo que quizá te estás preguntando.</h2></div><div class="training-faqs">{service.faqs.map((faq) => <details><summary>{faq.question}<Icon name="plus" size={18} /></summary><p>{faq.answer}</p></details>)}</div></div></section>
-    <section class="training-band"><div class="training-shell"><div class="training-heading"><p class="training-eyebrow">Para seguir entendiendo</p><h2>¿Cómo encajaría en tu empresa?</h2></div><div class="training-reading"><a href={draft ? trainingGuidePreview : trainingGuide.path}><span>El proceso explicado</span><h3>Cómo formamos a tu equipo.</h3><p>Lo que haríamos contigo antes, durante y entre las sesiones.</p><Icon name="arrow-up-right" /></a><a href={draft ? trainingBlogPreview : '/blog/' + trainingBlog.slug + '/'}><span>Elegir el tipo de ayuda</span><h3>Formar, delegar o combinar.</h3><p>Qué necesita tu empresa y quién puede hacerse cargo del trabajo.</p><Icon name="arrow-up-right" /></a></div></div></section>
+    <section class="training-band"><div class="training-shell"><div class="training-heading"><p class="training-eyebrow">Para seguir entendiendo</p><h2>¿Cómo encajaría en tu empresa?</h2></div><div class="training-reading"><a href={draft ? trainingGuidePreview : trainingGuide.path}><span>El proceso explicado</span><h3>Cómo formamos a tu equipo.</h3><p>Lo que haríamos contigo antes, durante y entre las sesiones.</p><Icon name="arrow-up-right" /></a><a href={draft ? trainingBlogPreview : '/blog/' + trainingBlog.slug + '/'}><span>Elegir el tipo de ayuda</span><h3>Formar, delegar o combinar.</h3><p>Qué necesita tu empresa y quién puede hacerse cargo del trabajo.</p><Icon name="arrow-up-right" /></a>{!draft && <><a href="/guias/curso-amazon-seller-central-empresas/"><span>Comparar opciones</span><h3>Curso, máster o formación a medida.</h3><p>Qué forma de aprender encaja con lo que hará tu equipo.</p><Icon name="arrow-up-right" /></a><a href="/guias/formacion-amazon-ads-equipos/"><span>Publicidad</span><h3>Formación en Amazon Ads.</h3><p>Qué debe aprender cada persona para gestionar campañas.</p><Icon name="arrow-up-right" /></a><a href="/guias/equipo-interno-amazon-roles/"><span>Organización</span><h3>Roles y tareas del equipo.</h3><p>Quién lleva qué y con qué frecuencia.</p><Icon name="arrow-up-right" /></a></>}</div></div></section>
     <TrainingContact showPrice />
   </article>
 </Layout>
