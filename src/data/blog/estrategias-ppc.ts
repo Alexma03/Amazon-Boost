@@ -18,7 +18,7 @@ export const estrategiasPpcData: BlogPost = {
   ],
   tags: ['PPC', 'Amazon Ads', 'campañas', 'publicidad'],
   service: '/servicios/gestion-de-ppc/',
-  guides: ['acos-tacos-amazon', 'amazon-ads-sin-impresiones', 'palabras-clave-negativas-amazon'],
+  guides: ['acos-tacos-amazon', 'campanas-automaticas-manuales-amazon', 'palabras-clave-negativas-amazon'],
   relatedPosts: ['optimizacion-listings-amazon', 'aumentar-conversion-amazon'],
   sources: [{ label: 'Amazon Ads: segmentación con Sponsored Products', url: 'https://advertising.amazon.com/es-es/library/guides/targeting-with-sponsored-products', note: 'Mecanismos de segmentación. La estructura, los objetivos y los límites de inversión deben adaptarse a tu cuenta.' }],
   seo: {

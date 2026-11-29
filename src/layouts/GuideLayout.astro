@@ -17,14 +17,14 @@ const minutes = Math.max(3, Math.ceil(words / 200));
 const updatedAt = guide.updatedAt ?? '2026-08-29';
 const updatedLabel = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${updatedAt}T00:00:00Z`));
 ---
-<Layout title={guide.metaTitle} description={guide.description} image={null} canonicalPath={pagePath} noindex={draft} type="article" pageType="blog" aiOptimized={false} structuredData={{ type: 'article', data: { title: guide.title, description: guide.description, ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}) } }}>
+<Layout title={guide.metaTitle} description={guide.description} image={null} canonicalPath={pagePath} noindex={draft} type="article" pageType="blog" aiOptimized={false} structuredData={{ type: 'article', data: { title: guide.title, description: guide.description, authorIsFounder: true, faqSchema: guide.faqs, ...(guide.publishedAt ? { date: guide.publishedAt } : {}), ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}) } }}>
   <article class="growth-page guide-page">
     <header class="growth-hero guide-hero"><div class="growth-shell">
       <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Guías Amazon', path: '/guias/' }, { name: guide.title, path: pagePath }]} />
       <p class="growth-eyebrow">{guide.category} / Guía práctica</p>
       {draft && <slot name="draft-notice"><p class="guide-draft-notice"><a href="/borradores/guias/">Biblioteca de borradores</a> / <a href="/borradores/revision/">Selección de 20 contenidos</a> / No publicada. Pendiente de aprobación editorial.</p></slot>}
       <h1>{guide.title}</h1>
-      <div class="guide-meta"><a href="/agencia-amazon/">Amznboost</a><span>{minutes} min de lectura</span><span>Actualizado <time datetime={updatedAt}>{updatedLabel}</time></span></div>
+      <div class="guide-meta"><span>Por <a href="/sobre-nosotros/">Sergio Porras de Román</a>, <a href="/agencia-amazon/">Amznboost</a></span><span>{minutes} min de lectura</span><span>Actualizado <time datetime={updatedAt}>{updatedLabel}</time></span></div>
     </div></header>
     <div class="growth-shell guide-layout">
       <aside class="guide-sidebar">

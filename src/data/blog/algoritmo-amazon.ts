@@ -18,7 +18,7 @@ export const algoritmoAmazonData: BlogPost = {
   ],
   tags: ['algoritmo Amazon', 'A9', 'A10', 'posicionamiento', 'SEO'],
   service: '/servicios/optimizacion-de-listados/',
-  guides: ['brand-analytics-amazon', 'como-redactar-listings-amazon', 'buy-box-amazon-oferta-destacada'],
+  guides: ['brand-analytics-amazon', 'como-redactar-listings-amazon', 'rufus-ia-amazon-listings'],
   relatedPosts: ['herramientas-seo-amazon', 'optimizacion-listings-amazon'],
   sources: [{ label: 'Amazon: SEO y funcionamiento de la búsqueda', url: 'https://sell.amazon.com/blog/amazon-seo', note: 'Orientación oficial, no una fórmula de ranking con ponderaciones públicas. Comprueba las reglas de contenido vigentes en tu cuenta.' }],
   seo: {

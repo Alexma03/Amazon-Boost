@@ -18,7 +18,7 @@ export const herramientasSeoData: BlogPost = {
   ],
   tags: ['herramientas SEO', 'Helium 10', 'Jungle Scout', 'Brand Analytics'],
   service: '/consultoria-amazon/',
-  guides: ['brand-analytics-amazon', 'como-redactar-listings-amazon', 'cambiar-agencia-amazon'],
+  guides: ['brand-analytics-amazon', 'como-redactar-listings-amazon', 'curso-amazon-seller-central-empresas'],
   relatedPosts: ['algoritmo-amazon', 'optimizacion-listings-amazon'],
   sources: [
     { label: 'Amazon: Brand Analytics', url: 'https://sell.amazon.com/tools/amazon-brand-analytics', note: 'Acceso y alcance de los paneles de Amazon.' },

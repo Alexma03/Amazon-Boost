@@ -1,10 +1,15 @@
 import { reviewedGuides } from './guides-reviewed-2026-10-11.ts';
 import { publishedGuides20261020 } from './guides-reviewed-2026-10-20.ts';
 import { trainingGuide } from './training.ts';
+import { unlockingGuides20261129 } from './guides-published-2026-11-29-desbloqueos.ts';
+import { teamGuides20261129 } from './guides-published-2026-11-29-equipo.ts';
+import { growthGuides20261129 } from './guides-published-2026-11-29-crecimiento.ts';
+import { guidePublishedAt } from './guide-dates.ts';
 
 export type Guide = {
   slug: string;
   updatedAt?: string;
+  publishedAt?: string;
   path: string;
   title: string;
   metaTitle: string;
@@ -1535,6 +1540,51 @@ export const guides: Guide[] = [
   },
 ];
 
-guides.push(...reviewedGuides, ...publishedGuides20261020, trainingGuide);
+guides.push(...reviewedGuides, ...publishedGuides20261020, trainingGuide, ...unlockingGuides20261129, ...teamGuides20261129, ...growthGuides20261129);
+
+// Eight reader-facing topics instead of the historical 27 categories.
+export const guideTopics: Record<string, string> = {
+  'Publicidad': 'Publicidad',
+  'Conversión': 'Catálogo y conversión', 'Contenido visual': 'Catálogo y conversión', 'Catálogo': 'Catálogo y conversión', 'SEO Amazon': 'Catálogo y conversión', 'Contenido y conversión': 'Catálogo y conversión', 'Experiencia de compra': 'Catálogo y conversión',
+  'Inventario': 'Inventario y logística', 'FBA e inventario': 'Inventario y logística', 'Operativa': 'Inventario y logística',
+  'Rentabilidad': 'Rentabilidad y estrategia', 'Estrategia': 'Rentabilidad y estrategia', 'Crecimiento': 'Rentabilidad y estrategia', 'Análisis de cuenta': 'Rentabilidad y estrategia', 'Venta a empresas': 'Rentabilidad y estrategia', 'Compra recurrente': 'Rentabilidad y estrategia',
+  'Lanzamiento': 'Lanzamiento, marca y sectores', 'Marca': 'Lanzamiento, marca y sectores', 'Protección de marca': 'Lanzamiento, marca y sectores', 'Contenido de marca': 'Lanzamiento, marca y sectores', 'Sectores': 'Lanzamiento, marca y sectores',
+  'Incidencias': 'Cuenta, incidencias y desbloqueos', 'Cuenta y bloqueos': 'Cuenta, incidencias y desbloqueos',
+  'Europa': 'Europa e internacional', 'Amazon Europa': 'Europa e internacional',
+  'Contratar una agencia': 'Contratar ayuda y formación', 'Formación y equipo': 'Contratar ayuda y formación',
+};
+// Links from existing guides to the 29 Nov 2026 pages (added after the originals, so they never replace an editorial choice).
+const extraRelated: Record<string, string[]> = {
+  'cuenta-amazon-suspendida': ['plan-de-accion-amazon', 'verificacion-identidad-vendedor-amazon'],
+  'fondos-retenidos-amazon': ['plan-de-accion-amazon', 'verificacion-identidad-vendedor-amazon'],
+  'salud-cuenta-amazon-metricas': ['plan-de-accion-amazon', 'asin-retirado-autenticidad-amazon'],
+  'listing-suprimido-amazon': ['productos-peligrosos-hazmat-amazon', 'precio-justo-listing-desactivado-amazon'],
+  'error-8541-amazon': ['plan-de-accion-amazon'],
+  'brand-registry-amazon-requisitos': ['reclamacion-propiedad-intelectual-amazon', 'aprobacion-categorias-restringidas-amazon'],
+  'vender-cosmetica-amazon': ['aprobacion-categorias-restringidas-amazon', 'productos-peligrosos-hazmat-amazon'],
+  'vender-complementos-alimenticios-amazon': ['aprobacion-categorias-restringidas-amazon'],
+  'brand-analytics-amazon': ['formacion-amazon-ads-equipos'],
+  'amazon-store-marca': ['sponsored-brands-display-video-amazon'],
+  'externalizar-amazon-ads-gestion-integral': ['equipo-interno-amazon-roles', 'formacion-amazon-ads-equipos'],
+  'agencia-amazon-vs-consultor': ['como-elegir-agencia-amazon', 'curso-amazon-seller-central-empresas'],
+  'cuanto-cuesta-agencia-amazon': ['como-elegir-agencia-amazon', 'que-hace-agencia-amazon-cada-mes'],
+  'cambiar-agencia-amazon': ['como-elegir-agencia-amazon'],
+  'primer-mes-agencia-amazon-prioridades': ['que-hace-agencia-amazon-cada-mes', 'informe-mensual-agencia-amazon'],
+  'preparar-catalogo-amazon-europa': ['vender-amazon-alemania-desde-espana', 'obligaciones-envases-amazon-europa'],
+  'amazon-paneuropeo-o-efn': ['vender-amazon-alemania-desde-espana'],
+  'gpsr-amazon-requisitos-europa': ['obligaciones-envases-amazon-europa', 'productos-peligrosos-hazmat-amazon'],
+  'calendario-estacional-amazon': ['prime-day-black-friday-vendedores-amazon'],
+  'campanas-automaticas-manuales-amazon': ['sponsored-brands-display-video-amazon'],
+  'como-redactar-listings-amazon': ['rufus-ia-amazon-listings'],
+  'amazon-vine-requisitos': ['resenas-negativas-amazon'],
+  'plan-formacion-equipo-amazon': ['curso-amazon-seller-central-empresas', 'equipo-interno-amazon-roles'],
+};
+
+for (const guide of guides) {
+  for (const slug of extraRelated[guide.slug] ?? []) if (!guide.related.includes(slug)) guide.related.push(slug);
+  guide.category = guideTopics[guide.category] ?? guide.category;
+  guide.publishedAt = guide.publishedAt ?? guidePublishedAt[guide.slug] ?? guide.updatedAt;
+  guide.updatedAt = guide.updatedAt ?? guide.publishedAt;
+}
 
 export const guideBySlug = new Map(guides.map((guide) => [guide.slug, guide]));

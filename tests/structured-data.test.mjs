@@ -70,12 +70,18 @@ test('indexable content connects to the same provider and only real blog dates a
     const article = entities.find((entry) => ['Article', 'BlogPosting'].includes(entry['@type']));
     if (article) {
       assert.equal(article.publisher['@id'], `${siteUrl}/#organization`);
-      assert.equal(article.author['@id'], `${siteUrl}/#organization`);
+      if (guides.some((entry) => entry.path === path) || path.startsWith('/blog/')) {
+        assert.equal(article.author['@id'], `${siteUrl}/#fundador`, path);
+        assert.equal(article.author.name, 'Sergio Porras de Román');
+      } else {
+        assert.equal(article.author['@id'], `${siteUrl}/#organization`, path);
+      }
       assert.equal(page.mainEntity['@id'], article['@id']);
       if (path.startsWith('/guias/') || path.startsWith('/casos-de-exito/')) {
         const guide = guides.find((entry) => entry.path === path);
         assert.equal(article.dateModified, guide?.updatedAt, path);
-        assert.equal(article.datePublished, undefined, path);
+        assert.equal(article.datePublished, guide?.publishedAt, path);
+        if (guide) assert.ok(article.datePublished <= article.dateModified, path);
       }
     }
     const breadcrumb = entities.find((entry) => entry['@type'] === 'BreadcrumbList');
@@ -83,7 +89,8 @@ test('indexable content connects to the same provider and only real blog dates a
       assert.equal(breadcrumb['@id'], `${siteUrl}${path}#breadcrumb`);
       assert.equal(breadcrumb.itemListElement.at(-1).item, siteUrl + path);
     }
-    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/'].includes(path) ? 1 : 0, path);
+    const guideWithFaq = guides.some((entry) => entry.path === path && entry.faqs.length);
+    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/', '/precios/'].includes(path) || guideWithFaq ? 1 : 0, path);
   }
 });
 

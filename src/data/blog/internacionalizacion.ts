@@ -18,7 +18,7 @@ export const internacionalizacionData: BlogPost = {
   ],
   tags: ['Amazon Europa', 'internacionalización', 'expansión', 'Global Selling'],
   service: '/servicios/expansion-amazon-europa/',
-  guides: ['preparar-catalogo-amazon-europa', 'amazon-paneuropeo-o-efn', 'amazon-fba-fbm'],
+  guides: ['preparar-catalogo-amazon-europa', 'amazon-paneuropeo-o-efn', 'vender-amazon-alemania-desde-espana'],
   relatedPosts: ['estrategias-ppc', 'tendencias-ecommerce'],
   sources: [{ label: 'Amazon España: guía de venta global', url: 'https://sell.amazon.es/venta-global/guia', note: 'Orientación general. La configuración del mercado y las obligaciones concretas deben validarse con los responsables correspondientes.' }],
   seo: {

@@ -51,6 +51,11 @@ test('all guides offer a visible free audit and a service-to-home journey in sta
     const links = all(nav, (node) => node.tagName === 'a');
     assert.deepEqual(links.map((node) => attr(node, 'href')), [guide.service, '/']);
     assert.ok(content(links[1]).includes('Conocer Amznboost'));
+    if (guide.service === '/servicios/formacion-amazon-empresas/') {
+      const contact = all(tree, (node) => attr(node, 'class')?.split(/\s+/).includes('training-contact'))[0];
+      assert.match(content(contact), /primera conversación es gratuita/i, guide.slug);
+      continue;
+    }
     const final = all(tree, (node) => attr(node, 'data-audit-contact') !== undefined)[0];
     assert.match(content(final), /Gratuita y sin compromiso/);
     assert.equal(attr(all(final, (node) => attr(node, 'data-audit-primary') !== undefined)[0], 'href'), '/#auditoria');

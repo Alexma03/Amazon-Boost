@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
+import { glossaryTerms } from '../data/glossary';
+import { guideBySlug } from '../data/guides';
+import '../styles/growth-pages.css';
+import '../styles/info-pages.css';
+
+export const prerender = true;
+
+const siteUrl = 'https://amznboost.es';
+const slugify = (value: string) => value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const terms = glossaryTerms.map((term) => ({ ...term, id: slugify(term.term), guidePath: term.guide ? guideBySlug.get(term.guide)?.path : undefined }));
+const definedTermSet = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': `${siteUrl}/glosario/#glosario`,
+  name: 'Glosario de Amazon para vendedores',
+  inLanguage: 'es-ES',
+  publisher: { '@id': `${siteUrl}/#organization` },
+  hasDefinedTerm: terms.map((term) => ({ '@type': 'DefinedTerm', '@id': `${siteUrl}/glosario/#${term.id}`, name: term.term, description: term.definition, inDefinedTermSet: `${siteUrl}/glosario/#glosario` })),
+};
+---
+
+<Layout
+  title="Glosario de Amazon para vendedores | Amznboost"
+  description="Definiciones claras de los términos de Amazon que más se usan al vender: ACOS, TACOS, Buy Box, ASIN, FBA, FBM, IPI, Brand Registry, Sponsored Products y más."
+  canonicalPath="/glosario/"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(definedTermSet)} />
+  <article class="info-page">
+    <header class="growth-hero">
+      <div class="growth-shell">
+        <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Glosario', path: '/glosario/' }]} />
+        <p class="growth-eyebrow">Amznboost / Glosario</p>
+        <h1>Glosario de Amazon para vendedores</h1>
+        <p class="info-lead">Definiciones breves de los {terms.length} términos que más aparecen al vender en Amazon, con enlace a la guía que lo explica en detalle cuando existe.</p>
+      </div>
+    </header>
+    <section class="growth-band info-band" aria-labelledby="glossary-title">
+      <div class="growth-shell">
+        <h2 id="glossary-title">Términos de la A a la Z</h2>
+        <ul class="glossary-index">{terms.map((term) => <li><a href={`#${term.id}`}>{term.term}</a></li>)}</ul>
+        <dl class="glossary-list">
+          {terms.map((term) => (
+            <div id={term.id}>
+              <dt>{term.term}</dt>
+              <dd>{term.definition}{term.guidePath && <> <a href={term.guidePath}>Leer la guía</a>.</>}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  </article>
+</Layout>

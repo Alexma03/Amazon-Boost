@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
+import { publicReviews, websiteReviews, trustpilotProfileUrl } from '../data/home-showcase';
+import '../styles/growth-pages.css';
+import '../styles/info-pages.css';
+
+export const prerender = true;
+---
+
+<Layout
+  title="Opiniones de Amznboost | Reseñas de clientes en Trustpilot y LinkedIn"
+  description="Opiniones de clientes sobre Amznboost, agencia Amazon para marcas privadas: reseñas públicas en Trustpilot y LinkedIn enlazadas a su origen y casos de éxito documentados."
+  canonicalPath="/opiniones/"
+>
+  <article class="info-page">
+    <header class="growth-hero">
+      <div class="growth-shell">
+        <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Opiniones', path: '/opiniones/' }]} />
+        <p class="growth-eyebrow">Amznboost / Opiniones</p>
+        <h1>Opiniones de clientes de Amznboost</h1>
+        <p class="info-lead">Aquí reunimos las reseñas públicas de clientes de Amznboost, cada una enlazada a su origen en Trustpilot o LinkedIn, y los testimonios que nos han dado marcas que prefieren no aparecer con su nombre. Puedes ver todas las reseñas en <a href={trustpilotProfileUrl} target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline">nuestro perfil de Trustpilot</a>.</p>
+      </div>
+    </header>
+
+    <section class="growth-band info-band" aria-labelledby="public-reviews-title">
+      <div class="growth-shell">
+        <h2 id="public-reviews-title">Reseñas públicas verificables</h2>
+        <div class="info-reviews">
+          {publicReviews.map((review) => (
+            <figure class="info-review">
+              <blockquote>«{review.fullQuote}»</blockquote>
+              <figcaption><p>{review.author} · {review.meta} · {review.platform}, {review.date} · <a href={review.url} target="_blank" rel="noopener noreferrer">Ver la reseña original</a></p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="growth-band" aria-labelledby="private-reviews-title">
+      <div class="growth-shell">
+        <h2 id="private-reviews-title">Testimonios de marcas con acuerdo de confidencialidad</h2>
+        <p class="info-note">Testimonios recogidos por Amznboost de marcas con acuerdos de confidencialidad, por lo que no publicamos su nombre.</p>
+        <div class="info-reviews">
+          {websiteReviews.map((review) => (
+            <figure class="info-review">
+              <blockquote>«{review.quote}»</blockquote>
+              <figcaption><p>{review.author}, {review.meta} · {review.title}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="info-note"><a href="/casos-de-exito/">Ver casos de éxito documentados</a> · <a href="/sobre-nosotros/">Sobre nosotros</a> · <a href="/contacto/">Contacto</a></p>
+      </div>
+    </section>
+  </article>
+</Layout>

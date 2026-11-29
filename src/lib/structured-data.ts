@@ -21,6 +21,7 @@ export interface PageData {
   termsOfService?: string;
   offer?: { name: string; description: string; minPrice: number; currency: string; billingDuration: string };
   faqSchema?: { question: string; answer: string }[];
+  authorIsFounder?: boolean;
 }
 
 interface SchemaOptions {
@@ -190,12 +191,25 @@ export function buildPageSchema({ url, title, description, type, pageType, image
       headline: data.title || title,
       description: data.description || description,
       mainEntityOfPage: ref(pageId),
-      author: ref(schemaIds.organization),
+      author: data.authorIsFounder
+        ? { '@type': 'Person', '@id': schemaIds.founder, name: agencyFacts.founder, url: `${siteUrl}/sobre-nosotros/`, worksFor: ref(schemaIds.organization) }
+        : ref(schemaIds.organization),
       publisher: ref(schemaIds.organization),
       inLanguage: 'es-ES',
       ...(data.image || image ? { image: absolute(data.image || image!) } : {}),
       ...(data.date ? { datePublished: data.date } : {}),
       ...(data.dateModified ? { dateModified: data.dateModified } : {}),
+    });
+    if (data.faqSchema?.length) graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      isPartOf: ref(pageId),
+      inLanguage: 'es-ES',
+      mainEntity: data.faqSchema.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
     });
   }
 
