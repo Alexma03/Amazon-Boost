@@ -28,6 +28,6 @@ export const bellezaData = {
   },
   conclusion: "Con imágenes profesionales especializadas en belleza, tu producto destacará en Amazon y generará más ventas gracias a la confianza y deseo que transmitimos.",
   slug: "belleza",
-  metaTitle: "Servicios de Belleza Amazon | Imágenes Optimizadas | AmazonBoost",
+  metaTitle: "Servicios de Belleza Amazon | Imágenes Optimizadas | Amznboost",
   metaDescription: "Especialistas en fotografía y diseño para productos de belleza en Amazon. Creamos imágenes profesionales que aumentan conversiones y ventas."
 };

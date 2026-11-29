@@ -25,11 +25,11 @@ export const ganhuData = {
     ]
   },
   testimonial: {
-    quote: "Amazon Boost logró lo que creíamos imposible: posicionar nuestra marca de pañales entre los gigantes de la industria sin gastar un solo euro en publicidad. Su enfoque en la optimización orgánica nos ha permitido crecer de manera sostenible y mantener márgenes saludables.",
+    quote: "Amznboost logró lo que creíamos imposible: posicionar nuestra marca de pañales entre los gigantes de la industria sin gastar un solo euro en publicidad. Su enfoque en la optimización orgánica nos ha permitido crecer de manera sostenible y mantener márgenes saludables.",
     author: "Alberto Sánchez",
     position: "Fundador, Ganhu"
   },
   conclusion: "Este caso demuestra que es posible alcanzar un excelente posicionamiento en Amazon sin depender de costosas campañas publicitarias. Con una estrategia de optimización orgánica meticulosa y enfocada en el valor para el cliente, ayudamos a Ganhu a aumentar sus ventas en un 250% y a posicionar todos sus productos en las primeras posiciones de búsqueda. Este enfoque no solo mejoró la visibilidad de la marca, sino que también permitió mantener márgenes de beneficio significativamente más altos al eliminar la dependencia de la publicidad pagada.",
-  metaTitle: "Caso de Éxito: Posicionamiento Orgánico en Productos para Bebé | Amazon Boost",
+  metaTitle: "Caso de Éxito: Posicionamiento Orgánico en Productos para Bebé | Amznboost",
   metaDescription: "Descubre cómo ayudamos a Ganhu a posicionar sus pañales para bebé en las primeras posiciones de Amazon sin usar PPC, logrando un aumento de ventas del 250%."
 };

@@ -1,10 +1,11 @@
 // Central source for public proof, case studies and approved homepage imagery.
+import { agencyFacts } from "./agency-facts.ts";
 export const homeShowcase = {
   status: "pending-verification" as const,
   proofNote: "Cifras sujetas a la verificación previa a publicación definida en release-status.ts.",
   proof: [
-    { value: "+20", label: "empresas y marcas confían en Amazon Boost" },
-    { value: "+3 años", label: "escalando y gestionando marcas en Amazon" },
+    { value: agencyFacts.brandsWorkedWith, label: "marcas han trabajado con Amznboost" },
+    { value: `${agencyFacts.yearsOnAmazon} años`, label: "gestionando marcas en Amazon" },
     { value: "+50k €/año", label: "en publicidad Amazon gestionada" },
     { value: "FBA + FBM", label: "operativa y crecimiento conectados" },
   ],
@@ -96,14 +97,14 @@ export const websiteReviews = [
     title: "Suplementación para animales",
     author: "Founder",
     meta: "Nutrición Animal Premium",
-    quote: "Antes de trabajar con Amazon Boost ya estábamos en Amazon, pero pagábamos más en publicidad de lo que facturábamos. Optimizaron los listados y reestructuraron toda la arquitectura de campañas PPC, consiguiendo un TACOS del 15%. Ahora el canal es predecible, rentable y, gracias a que fomentaron la compra recurrente, mucho más orgánico.",
+    quote: "Antes de trabajar con Amznboost ya estábamos en Amazon, pero pagábamos más en publicidad de lo que facturábamos. Optimizaron los listados y reestructuraron toda la arquitectura de campañas PPC, consiguiendo un TACOS del 15%. Ahora el canal es predecible, rentable y, gracias a que fomentaron la compra recurrente, mucho más orgánico.",
   },
   {
     id: "suplementacion-perros",
     title: "Suplementación para perros",
     author: "CEO",
     meta: "Marca de Salud Canina",
-    quote: "Lanzar un condroprotector canino en Amazon parecía un suicidio por el altísimo nivel de competencia. Amazon Boost preparó unos listings súper optimizados con unas imágenes tremendas y muy profesionales. En el primer mes ya estábamos en la primera página. Un trabajo excelente; ya estamos pensando en ampliar el catálogo con ellos.",
+    quote: "Lanzar un condroprotector canino en Amazon parecía un suicidio por el altísimo nivel de competencia. Amznboost preparó unos listings súper optimizados con unas imágenes tremendas y muy profesionales. En el primer mes ya estábamos en la primera página. Un trabajo excelente; ya estamos pensando en ampliar el catálogo con ellos.",
   },
   {
     id: "cosmetica-general",

@@ -7,7 +7,8 @@ import { releasePendingPages } from './release-status.ts';
 export const siteUrl = 'https://amznboost.es';
 export const pendingReleasePaths = releasePendingPages.map((page) => page.path);
 export const indexablePaths = [...new Set([
-  '/', '/servicios/', '/guias/', '/blog/', '/casos-de-exito/',
+  '/', '/servicios/', '/guias/', '/blog/', '/casos-de-exito/', '/contacto/',
+  ...(pendingReleasePaths.includes('/sobre-nosotros/') ? [] : ['/sobre-nosotros/']),
   ...serviceDirectory.map((page) => page.path),
   ...guides.map((guide) => guide.path),
   ...allBlogPosts.map((post) => `/blog/${post.slug}/`),

@@ -33,7 +33,7 @@ Cada artículo enlaza piezas de esta tanda y contenido anterior pertinente. Las 
 
 ## Datos y fuentes
 
-Reconsultadas las catorce referencias oficiales el 20 de octubre. Los ejemplos son ficticios y así se identifican; no son precios de Amazon Boost ni resultados de clientes. Comprobados: resultado del canal de 1.300 €, desfase de caja de -1.000 €, dos contribuciones de 1.200 €, diferencia promocional de 110 € y ACOS agregado del 25 %, no del 35 %.
+Reconsultadas las catorce referencias oficiales el 20 de octubre. Los ejemplos son ficticios y así se identifican; no son precios de Amznboost ni resultados de clientes. Comprobados: resultado del canal de 1.300 €, desfase de caja de -1.000 €, dos contribuciones de 1.200 €, diferencia promocional de 110 € y ACOS agregado del 25 %, no del 35 %.
 
 - [Costes en España](https://sell.amazon.es/precios), [catálogo y ofertas](https://sell.amazon.com/blog/amazon-product-listings), [roles de marca](https://sell.amazon.com/blog/brand-registry-roles).
 - [Segmentación de Sponsored Products](https://advertising.amazon.com/es-es/library/guides/targeting-with-sponsored-products), [ACOS y ROAS](https://advertising.amazon.com/es-es/library/guides/acos-advertising-cost-of-sales), [informes y alcance](https://sell.amazon.com/blog/amazon-business-reports).

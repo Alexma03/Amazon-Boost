@@ -23,7 +23,7 @@ const schemas = (path) => {
 test('home identifies the agency, its own logo, founder and website consistently', () => {
   const entities = schemas('/');
   const one = (type) => entities.find((entry) => entry['@type'] === type);
-  const organization = one('Organization');
+  const organization = one('ProfessionalService');
   const founder = one('Person');
   const website = one('WebSite');
   const webpage = one('WebPage');
@@ -33,6 +33,11 @@ test('home identifies the agency, its own logo, founder and website consistently
   assert.equal(founder.worksFor['@id'], organization['@id']);
   assert.equal(founder.url, `${siteUrl}/#fundador`);
   assert.equal(founder.name, 'Sergio Porras de Román');
+  assert.equal(organization.name, 'Amznboost');
+  assert.deepEqual(organization.alternateName, ['Amazon Boost', 'AmazonBoost']);
+  assert.deepEqual(organization.areaServed, ['ES', 'DE', 'EU']);
+  assert.equal(organization.email, 'info@amznboost.es');
+  assert.equal(organization.founder.name, 'Sergio Porras de Román');
   assert.deepEqual(organization.sameAs, ['https://www.linkedin.com/company/amznboost/', 'https://es.trustpilot.com/review/amznboost.es']);
   assert.deepEqual(founder.sameAs, ['https://www.linkedin.com/in/sergio-deroman-amazon/']);
   assert.equal(website.url, `${siteUrl}/`);
@@ -56,7 +61,7 @@ test('indexable content connects to the same provider and only real blog dates a
     const page = entities.find((entry) => entry['@type'] === 'WebPage');
     assert.ok(page, path);
     assert.equal(page.publisher['@id'], `${siteUrl}/#organization`);
-    assert.equal(entities.filter((entry) => entry['@type'] === 'Organization').length, path === '/' ? 1 : 0);
+    assert.equal(entities.filter((entry) => ['Organization', 'ProfessionalService'].includes(entry['@type'])).length, path === '/' ? 1 : 0);
     const service = entities.find((entry) => entry['@type'] === 'Service');
     if (service) {
       assert.equal(service.provider['@id'], `${siteUrl}/#organization`);
@@ -83,5 +88,5 @@ test('indexable content connects to the same provider and only real blog dates a
 });
 
 test('unpublished about page has no structured data', () => {
-  assert.deepEqual(schemas('/quienes-somos/'), []);
+  assert.deepEqual(schemas('/sobre-nosotros/'), []);
 });

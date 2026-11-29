@@ -16,21 +16,21 @@ export const boostStarters = [
 
 export const boostEssentials: BoostEntry[] = [
   {
-    id: 'agencia', question: '¿Qué es Amazon Boost?',
-    answer: 'Amazon Boost es una agencia especializada en ayudar a marcas privadas a vender y crecer en Amazon en España y Europa. Conectamos estrategia, publicidad Amazon Ads, SEO, imágenes, catálogo y stock para trabajar el crecimiento y la rentabilidad del canal. Puedes delegar la gestión completa o una parte: empezamos con una auditoría inicial gratuita para identificar las prioridades de tu cuenta.',
+    id: 'agencia', question: '¿Qué es Amznboost?',
+    answer: 'Amznboost es una agencia especializada en ayudar a marcas privadas a vender y crecer en Amazon en España y Europa. Conectamos estrategia, publicidad Amazon Ads, SEO, imágenes, catálogo y stock para trabajar el crecimiento y la rentabilidad del canal. Puedes delegar la gestión completa o una parte: empezamos con una auditoría inicial gratuita para identificar las prioridades de tu cuenta.',
     keywords: 'amazon boost amznboost agencia quienes somos quienes sois empresa informacion conoceis dedicais presentacion',
-    source: { label: 'Conocer Amazon Boost', href: '/agencia-amazon/' },
+    source: { label: 'Conocer Amznboost', href: '/agencia-amazon/' },
     related: { label: 'Explorar nuestros servicios', href: '/servicios/' },
   },
   {
-    id: 'equipo', question: '¿Quién está detrás de Amazon Boost?',
-    answer: 'Sergio Porras de Román es el fundador de Amazon Boost. Creó la agencia para que marcas y vendedores puedan delegar la operativa y la estrategia de su cuenta en un equipo, sin perder visibilidad sobre lo que ocurre. Trabajamos con prioridades claras, decisiones explicadas e informes que dan contexto al crecimiento.',
+    id: 'equipo', question: '¿Quién está detrás de Amznboost?',
+    answer: 'Sergio Porras de Román es el fundador de Amznboost. Creó la agencia para que marcas y vendedores puedan delegar la operativa y la estrategia de su cuenta en un equipo, sin perder visibilidad sobre lo que ocurre. Trabajamos con prioridades claras, decisiones explicadas e informes que dan contexto al crecimiento.',
     keywords: 'equipo fundador sergio porras quien fundo creo dirige detras nosotros',
     source: { label: 'Conocer al fundador', href: '/#fundador' },
     related: { label: 'Hablar con el equipo', href: '/#auditoria' },
   },
   {
-    id: 'enfoque', question: '¿Cómo trabajáis en Amazon Boost?',
+    id: 'enfoque', question: '¿Cómo trabajáis en Amznboost?',
     answer: 'Primero entendemos dónde está el margen y qué frena la cuenta. Después conectamos publicidad, listings, imágenes, catálogo y stock en un mismo plan, con prioridades y responsabilidades acordadas. Los informes explican qué cambia y por qué, para que puedas delegar la ejecución sin perder el control. Podemos trabajar una necesidad concreta o la gestión integral.',
     keywords: 'metodo enfoque trabajo trabajais diferencia diferente elegir contratar informes seguimiento delegar control',
     source: { label: 'Nuestra dirección estratégica', href: '/#direccion-estrategica' },
@@ -52,19 +52,19 @@ export const boostEssentials: BoostEntry[] = [
   },
   {
     id: 'contacto', question: '¿Cómo puedo hablar con el equipo?',
-    answer: 'Puedes hablar con el equipo de Amazon Boost por WhatsApp o llamar al 650 606 400. Si prefieres explicar primero tu situación, tienes el formulario de auditoría inicial.',
+    answer: 'Puedes hablar con el equipo de Amznboost por WhatsApp o llamar al 650 606 400. Si prefieres explicar primero tu situación, tienes el formulario de auditoría inicial.',
     keywords: 'contacto contactar hablar persona humano experto equipo sergio telefono llamar whatsapp',
     source: { label: 'Solicitar auditoría inicial', href: '/#auditoria' },
   },
   {
-    id: 'honorarios', question: '¿Cuánto cuesta trabajar con Amazon Boost?',
+    id: 'honorarios', question: '¿Cuánto cuesta trabajar con Amznboost?',
     answer: 'No hay una tarifa única publicada: la propuesta depende del catálogo, los países y el alcance que necesites. Los honorarios de gestión y la inversión en publicidad son conceptos distintos. Podemos empezar por revisar tu situación.',
     keywords: 'coste costo precio precios cuesta cuanto cobrais vale tarifa honorarios contratar presupuesto agencia',
     source: { label: 'Cómo comparar presupuestos', href: '/guias/cuanto-cuesta-agencia-amazon/' },
     related: { label: 'Solicitar una propuesta', href: '/#auditoria' },
   },
   {
-    id: 'servicios', question: '¿Qué hace Amazon Boost?',
+    id: 'servicios', question: '¿Qué hace Amznboost?',
     answer: 'Ayudamos a marcas privadas a gestionar Amazon en España y Europa: publicidad, listings, imágenes, catálogo, stock e incidencias. Podemos abordar la cuenta completa o una necesidad concreta, con responsabilidades y alcance acordados.',
     keywords: 'servicios hace haceis ofrecen ofreceis ayudar ayudais amazon boost agencia gestion integral delegar cuenta',
     source: { label: 'Explorar los servicios', href: '/servicios/' },
@@ -78,9 +78,9 @@ export const boostEssentials: BoostEntry[] = [
   },
   {
     id: 'asistente', question: '¿Eres una IA o una persona?',
-    answer: 'Soy Boost, el asistente virtual de Amazon Boost, no una persona ni un representante de Amazon. Puedo combinar respuestas de nuestras guías con IA a través de OpenRouter cuando está disponible y autorizas el envío. No tengo acceso a Seller Central y puedo equivocarme. Para valorar tu cuenta, puedes hablar con nuestro equipo.',
+    answer: 'Soy Boost, el asistente virtual de Amznboost, no una persona ni un representante de Amazon. Puedo combinar respuestas de nuestras guías con IA a través de OpenRouter cuando está disponible y autorizas el envío. No tengo acceso a Seller Central y puedo equivocarme. Para valorar tu cuenta, puedes hablar con nuestro equipo.',
     keywords: 'eres ia inteligencia artificial bot robot chatgpt asistente humano persona oficial amazon',
-    source: { label: 'Hablar con Amazon Boost', href: '/#auditoria' },
+    source: { label: 'Hablar con Amznboost', href: '/#auditoria' },
   },
 ];
 
@@ -90,20 +90,20 @@ export const boostCompanyEntryIds = new Set(boostEssentials.map(entry => entry.i
 export const boostFundamentals: BoostEntry[] = [
   {
     id: 'amazon-general', question: '¿Qué es Amazon y cómo se vende allí?',
-    answer: 'Amazon es una plataforma de comercio electrónico en la que también pueden vender otras empresas y marcas. Para una marca, abrir el canal implica preparar la cuenta de vendedor, las fichas de producto, la oferta, la logística y la atención a la operativa. En Amazon Boost ayudamos a conectar esas piezas, desde el lanzamiento hasta la gestión de una cuenta que ya está vendiendo.',
+    answer: 'Amazon es una plataforma de comercio electrónico en la que también pueden vender otras empresas y marcas. Para una marca, abrir el canal implica preparar la cuenta de vendedor, las fichas de producto, la oferta, la logística y la atención a la operativa. En Amznboost ayudamos a conectar esas piezas, desde el lanzamiento hasta la gestión de una cuenta que ya está vendiendo.',
     keywords: 'amazon marketplace plataforma comercio electronico vender funciona funcionamiento',
     source: { label: 'Cómo preparar un lanzamiento en Amazon', href: '/guias/lanzar-producto-amazon-checklist/' },
     related: { label: 'Lanzamiento de marca privada', href: '/servicios/lanzamiento-marca-privada-amazon/' },
   },
   {
     id: 'seller-central', question: '¿Qué es Seller Central?',
-    answer: 'Seller Central es el panel desde el que un vendedor gestiona su actividad en Amazon: catálogo, inventario, pedidos, pagos, informes y estado de cuenta, entre otras funciones. No es una agencia ni este chat tiene acceso a él. Amazon Boost puede encargarse de la gestión acordada con permisos delegados; la cuenta sigue siendo tuya.',
+    answer: 'Seller Central es el panel desde el que un vendedor gestiona su actividad en Amazon: catálogo, inventario, pedidos, pagos, informes y estado de cuenta, entre otras funciones. No es una agencia ni este chat tiene acceso a él. Amznboost puede encargarse de la gestión acordada con permisos delegados; la cuenta sigue siendo tuya.',
     keywords: 'seller central panel vendedor gestionar cuenta acceso',
     source: { label: 'Gestión de cuentas y Seller Central', href: '/servicios/gestion-de-cuenta/' },
   },
   {
     id: 'marca-privada', question: '¿Qué es una marca privada en Amazon?',
-    answer: 'Una marca privada vende productos bajo su propia marca, en lugar de limitarse a revender referencias de otras marcas. En Amazon eso exige trabajar la propuesta del producto, el catálogo, el contenido, la captación y la disponibilidad de forma coherente. Es el tipo de negocio en el que se especializa Amazon Boost, tanto para lanzar como para mejorar una cuenta existente.',
+    answer: 'Una marca privada vende productos bajo su propia marca, en lugar de limitarse a revender referencias de otras marcas. En Amazon eso exige trabajar la propuesta del producto, el catálogo, el contenido, la captación y la disponibilidad de forma coherente. Es el tipo de negocio en el que se especializa Amznboost, tanto para lanzar como para mejorar una cuenta existente.',
     keywords: 'marca privada private label producto propio marca propia',
     source: { label: 'Lanzar una marca privada en Amazon', href: '/servicios/lanzamiento-marca-privada-amazon/' },
   },

@@ -25,5 +25,4 @@ test('public controls use Lucide SVG icons instead of platform-dependent glyphs'
   const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(home, inconsistentGlyphs);
   assert.match(home, /lucide-arrow-up-right/);
-  assert.match(home, /lucide-star/);
 });

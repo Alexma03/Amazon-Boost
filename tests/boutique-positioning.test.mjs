@@ -29,7 +29,7 @@ test('boutique positioning supports existing commercial search terms', () => {
 });
 
 test('about page keeps boutique copy in draft without becoming indexable', () => {
-  const about = page('/quienes-somos/');
+  const about = page('/sobre-nosotros/');
   assert.match(text(about), /agencia boutique/);
   assert.equal(attr(tag(about, 'meta').find((item) => attr(item, 'name') === 'robots'), 'content'), 'noindex, nofollow');
 });

@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
+import { agencyFacts } from '../data/agency-facts';
+import '../styles/growth-pages.css';
+import '../styles/contact-page.css';
+
+export const prerender = true;
+
+const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent('Hola, quiero hablar con Amznboost sobre mi marca en Amazon.')}`;
+---
+
+<Layout
+  title="Contacto | Amznboost, agencia Amazon para marcas privadas"
+  description="Contacta con Amznboost: escribe a info@amznboost.es, llama al +34 650 606 400 o envía el formulario. Respuesta personal de Sergio Porras."
+  canonicalPath="/contacto/"
+>
+  <article class="contact-page">
+    <header class="growth-hero contact-hero">
+      <div class="growth-shell">
+        <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Contacto', path: '/contacto/' }]} />
+        <p class="growth-eyebrow">Amznboost / Contacto</p>
+        <h1>Contacto</h1>
+        <p class="contact-lead">Cuéntanos qué vendes, en qué marketplaces y qué te preocupa de tu cuenta. Responde personalmente {agencyFacts.founder}, fundador de Amznboost.</p>
+      </div>
+    </header>
+
+    <section class="growth-band contact-band" aria-labelledby="contact-direct-title">
+      <div class="growth-shell contact-grid">
+        <div class="contact-direct">
+          <h2 id="contact-direct-title">Datos de contacto</h2>
+          <dl class="contact-list">
+            <div><dt>Correo electrónico</dt><dd><!--email_off--><a href={`mailto:${agencyFacts.email}`}>{agencyFacts.email}</a><!--/email_off--></dd></div>
+            <div><dt>Teléfono</dt><dd><a href="tel:+34650606400">{agencyFacts.phone}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href={whatsapp} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></dd></div>
+            <div><dt>Mercados</dt><dd>España, Alemania y resto de Europa</dd></div>
+          </dl>
+          <p class="contact-note">No envíes contraseñas ni códigos de acceso de Seller Central. Si hace falta revisar la cuenta, se hace con permisos de usuario que tú controlas.</p>
+          <p class="contact-note">{agencyFacts.independenceNotice}</p>
+        </div>
+
+        <form class="contact-form" id="contact-form" method="post" novalidate={false}>
+          <h2>Envíanos un mensaje</h2>
+          <label>Nombre<input type="text" name="name" autocomplete="name" required disabled /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required disabled /></label>
+          <label>Teléfono (opcional)<input type="tel" name="phone" autocomplete="tel" disabled /></label>
+          <label>Marca o tienda (opcional)<input type="text" name="brand" autocomplete="organization" disabled /></label>
+          <label>Mensaje<textarea name="message" rows="5" required disabled></textarea></label>
+          <label class="contact-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amznboost contacte conmigo sobre esta consulta. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
+          <button type="submit" class="growth-button" disabled>Enviar mensaje</button>
+          <p class="contact-status" data-form-status aria-live="polite"></p>
+          <noscript><p class="contact-note">El formulario necesita JavaScript. También puedes escribir directamente a info@amznboost.es.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>('input, textarea, button').forEach((control) => { control.disabled = false; });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!status || !submit || submit.disabled || !form.reportValidity()) return;
+      const values = Object.fromEntries(new FormData(form).entries());
+      status.textContent = 'Enviando mensaje...'; status.dataset.state = 'sending'; submit.disabled = true;
+      try {
+        const [{ db }, { collection, addDoc }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
+        await addDoc(collection(db, 'email_submissions'), {
+          name: values.name,
+          email: values.email,
+          phone: values.phone || null,
+          brand: values.brand || null,
+          subject: 'Consulta desde la página de contacto',
+          message: values.message,
+          source: 'contact-page-2026',
+          status: 'unread',
+          created_at: new Date().toISOString(),
+        });
+        status.textContent = 'Mensaje recibido. Te respondemos muy pronto.'; status.dataset.state = 'success'; form.reset();
+      } catch (error) {
+        console.error('Error al enviar el mensaje:', error);
+        status.textContent = 'No se ha podido enviar. Escríbenos a info@amznboost.es.'; status.dataset.state = 'error';
+      } finally { submit.disabled = false; }
+    });
+  }
+</script>

@@ -25,11 +25,11 @@ export const techLifeSolutionsData = {
     ]
   },
   testimonial: {
-    quote: "Amazon Boost transformó completamente nuestro negocio. No solo aumentaron nuestras ventas más allá de nuestras expectativas, sino que nos ayudaron a construir una presencia de marca en Amazon que será sostenible a largo plazo.",
+    quote: "Amznboost transformó completamente nuestro negocio. No solo aumentaron nuestras ventas más allá de nuestras expectativas, sino que nos ayudaron a construir una presencia de marca en Amazon que será sostenible a largo plazo.",
     author: "Miguel Torres",
     position: "Director de E-commerce"
   },
   conclusion: "Este caso demuestra cómo una estrategia integral y basada en datos puede transformar un negocio en dificultades en un líder de categoría en Amazon. Al optimizar todos los aspectos de su presencia en la plataforma y adoptar un enfoque científico hacia la publicidad PPC, ayudamos a nuestro cliente a más que duplicar sus ingresos y establecerse como un competidor dominante en su nicho, con una estructura escalable que continúa generando crecimiento.",
-  metaTitle: "Caso de Éxito: Dominación en Electrónicos | Amazon Boost",
+  metaTitle: "Caso de Éxito: Dominación en Electrónicos | Amznboost",
   metaDescription: "Descubre cómo transformamos un vendedor de electrónicos en Amazon en un líder de categoría con un aumento del 245% en ingresos y posicionamiento Top 3."
 };

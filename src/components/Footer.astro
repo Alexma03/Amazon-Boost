@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { agencyFacts } from "../data/agency-facts";
 
 const currentYear = new Date().getFullYear();
 
@@ -22,7 +23,7 @@ const strategicLinks = [
 
 <footer class="ab-footer">
   <div class="ab-footer-top">
-    <a class="ab-footer-brand" href="/">Amazon Boost<span>.</span></a>
+    <a class="ab-footer-brand" href="/">Amznboost</a>
     <p>Cuenta, publicidad, catálogo y operativa trabajando en la misma dirección.</p>
     <a class="ab-footer-audit" href="/#auditoria">Solicitar auditoría <Icon name="arrow-up-right" size={17} /></a>
   </div>
@@ -30,10 +31,11 @@ const strategicLinks = [
   <div class="ab-footer-grid">
     <div><span class="ab-footer-label">Servicios</span>{serviceLinks.map(([label, href]) => <a href={href}>{label}</a>)}</div>
     <div><span class="ab-footer-label">Explorar</span>{strategicLinks.map(([label, href]) => <a href={href}>{label}</a>)}</div>
-    <div><span class="ab-footer-label">Contacto</span><a href="mailto:info@amznboost.es">info@amznboost.es</a><a href="tel:+34650606400">+34 650 606 400</a><span>España / Amazon Europa</span></div>
+    <div><span class="ab-footer-label">Contacto</span><a href="mailto:info@amznboost.es"><!--email_off-->info@amznboost.es<!--/email_off--></a><a href="tel:+34650606400">+34 650 606 400</a><a href="/contacto/">Formulario de contacto</a><a href="/sobre-nosotros/">Sobre nosotros</a><span>España, Alemania y resto de Europa</span></div>
   </div>
 
-  <div class="ab-footer-bottom"><span>© {currentYear} Amazon Boost</span><nav aria-label="Información legal"><a href="/aviso-legal/">Aviso legal</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></nav></div>
+  <p class="ab-footer-independence">{agencyFacts.independenceNotice}</p>
+  <div class="ab-footer-bottom"><span>© {currentYear} Amznboost</span><nav aria-label="Información legal"><a href="/aviso-legal/">Aviso legal</a><a href="/politica-de-privacidad/">Privacidad</a><a href="/politica-de-cookies/">Cookies</a></nav></div>
 </footer>
 
 <style>
@@ -51,6 +53,7 @@ const strategicLinks = [
   .ab-footer-label { margin-bottom: 12px; color: #ff9900 !important; font-size: .62rem !important; font-weight: 850; text-transform: uppercase; }
   .ab-footer-grid a, .ab-footer-grid span { color: #b8bab5; font-size: .82rem; }
   .ab-footer-grid a:hover { color: #fff; }
+  .ab-footer-independence { width: min(1280px,100%); margin: 0 auto; padding-top: 22px; color: #8f918c; font-size: .74rem; line-height: 1.5; }
   .ab-footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; color: #777a75; font-size: .62rem; text-transform: uppercase; }
   .ab-footer-bottom nav { display:flex; flex-wrap:wrap; gap:12px 22px; }
   .ab-footer-bottom nav a { color:#aeb0ad; text-decoration:none; }

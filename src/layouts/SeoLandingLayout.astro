@@ -19,7 +19,7 @@ const primaryBullets = page.sections.flatMap((section) => section.bullets).slice
       <div class="sub-hero-grid" aria-hidden="true"></div>
       <div class="sub-shell sub-hero-shell">
         <div class="sub-hero-copy">
-          <p class="sub-kicker"><i></i> Amazon Boost / {page.eyebrow}</p>
+          <p class="sub-kicker"><i></i> Amznboost / {page.eyebrow}</p>
           <h1>{page.hero}</h1>
           <p class="sub-lead">{page.intro}</p>
           <div class="sub-actions">
@@ -29,7 +29,7 @@ const primaryBullets = page.sections.flatMap((section) => section.bullets).slice
         </div>
 
         <aside class="sub-diagnostic" data-diagnostic>
-          <div class="sub-tool-top"><div><span>Lectura inicial</span><strong>{page.title}</strong></div><small>Amazon Boost</small></div>
+          <div class="sub-tool-top"><div><span>Lectura inicial</span><strong>{page.title}</strong></div><small>Amznboost</small></div>
           <p>Marca las señales que reconoces en tu cuenta.</p>
           <div class="sub-checklist">
             {diagnosticSignals.map((signal, index) => <label><input type="checkbox" data-diagnostic-check /><span>{String(index + 1).padStart(2, "0")}</span><strong>{signal}</strong></label>)}

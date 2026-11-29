@@ -1,6 +1,6 @@
 export const accountManagementData = {
   title: "Gestión de la Cuenta en Amazon: Maximiza tu Potencial de Venta",
-  description: "La gestión eficiente de una cuenta de Amazon es clave para garantizar un crecimiento sostenible y evitar problemas que puedan afectar tus ventas. En AmazonBoost, nos encargamos de administrar tu cuenta de manera profesional, asegurando que cada aspecto de tu negocio en Amazon esté optimizado y cumpla con las normativas de la plataforma.",
+  description: "La gestión eficiente de una cuenta de Amazon es clave para garantizar un crecimiento sostenible y evitar problemas que puedan afectar tus ventas. En Amznboost, nos encargamos de administrar tu cuenta de manera profesional, asegurando que cada aspecto de tu negocio en Amazon esté optimizado y cumpla con las normativas de la plataforma.",
   benefits: {
     title: "¿Qué incluye nuestra gestión de cuenta?",
     items: [
@@ -24,6 +24,6 @@ export const accountManagementData = {
   },
   conclusion: "Con nuestra gestión de cuenta, puedes enfocarte en hacer crecer tu negocio mientras nosotros nos encargamos del día a día en Amazon.",
   slug: "gestion-de-cuenta",
-  metaTitle: "Gestión de Cuenta Amazon | AmazonBoost",
+  metaTitle: "Gestión de Cuenta Amazon | Amznboost",
   metaDescription: "Servicio de gestión profesional de cuentas de Amazon para maximizar ventas, evitar problemas y garantizar un crecimiento sostenible de tu negocio."
 };

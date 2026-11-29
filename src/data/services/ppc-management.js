@@ -1,6 +1,6 @@
 export const ppcManagementData = {
   title: "Gestión de Publicidad PPC en Amazon: Aumenta tu Visibilidad y Ventas",
-  description: "Amazon es un marketplace altamente competitivo y, sin una estrategia publicitaria efectiva, es difícil destacar. En AmazonBoost, optimizamos tus campañas de Pay-Per-Click (PPC) para maximizar tu rentabilidad y mejorar el posicionamiento de tus productos.",
+  description: "Amazon es un marketplace altamente competitivo y, sin una estrategia publicitaria efectiva, es difícil destacar. En Amznboost, optimizamos tus campañas de Pay-Per-Click (PPC) para maximizar tu rentabilidad y mejorar el posicionamiento de tus productos.",
   benefits: {
     title: "Beneficios de nuestra gestión de PPC:",
     items: [
@@ -24,6 +24,6 @@ export const ppcManagementData = {
   },
   conclusion: "Nuestra gestión de PPC está enfocada en aumentar tu visibilidad y rentabilidad en Amazon, asegurando que cada inversión publicitaria genere el mayor retorno posible.",
   slug: "gestion-de-ppc",
-  metaTitle: "Gestión de PPC en Amazon | AmazonBoost",
+  metaTitle: "Gestión de PPC en Amazon | Amznboost",
   metaDescription: "Optimización profesional de campañas publicitarias en Amazon para aumentar visibilidad, mejorar posicionamiento y maximizar el retorno de inversión (ROI)."
 };

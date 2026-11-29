@@ -10,7 +10,7 @@ Cuenta autorizada: `300-314-3097`. Etiqueta: `AW-11354063574`.
 | AB - Clic en WhatsApp | AW-11354063574/kiA2CJLTrZkdENaFhaYq | Secundaria: clic, no conversacion |
 | AB - Clic en telefono | AW-11354063574/LRtaCJXTrZkdENaFhaYq | Secundaria: clic, no llamada atendida |
 
-Las tres acciones usan recuento Una, ventana post-clic de 30 dias y sin valor monetario. No se incorporaron a los objetivos predeterminados de la cuenta para no modificar la campana antigua. Al crear la campana de Amazon Boost hay que seleccionar expresamente Auditoria recibida, no el objetivo antiguo Vista de una pagina. No se lanzaron anuncios ni se modifico facturacion.
+Las tres acciones usan recuento Una, ventana post-clic de 30 dias y sin valor monetario. No se incorporaron a los objetivos predeterminados de la cuenta para no modificar la campana antigua. Al crear la campana de Amznboost hay que seleccionar expresamente Auditoria recibida, no el objetivo antiguo Vista de una pagina. No se lanzaron anuncios ni se modifico facturacion.
 
 ## Consentimiento y datos
 
@@ -28,7 +28,7 @@ Las tres acciones usan recuento Una, ventana post-clic de 30 dias y sin valor mo
 
 Tag Assistant detecto que la etiqueta de Google tenia habilitada la deteccion automatica de datos proporcionados por usuarios. Se desactivaron y guardaron tanto la deteccion automatica como las funciones de datos proporcionados por usuarios. Conversiones mejoradas tambien quedan desactivadas en el codigo.
 
-Se desactivo la deteccion automatica de scroll, clics externos, interacciones con formularios, videos, descargas y vistas por cambios de historial. Google mantiene su vista inicial de pagina, cuyo control aparece deshabilitado en la interfaz. No se vinculo la propiedad GA4 antigua ajena a Amazon Boost.
+Se desactivo la deteccion automatica de scroll, clics externos, interacciones con formularios, videos, descargas y vistas por cambios de historial. Google mantiene su vista inicial de pagina, cuyo control aparece deshabilitado en la interfaz. No se vinculo la propiedad GA4 antigua ajena a Amznboost.
 
 ## Formulario y enlaces
 

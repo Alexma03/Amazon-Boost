@@ -21,7 +21,7 @@ test('the twenty previously approved pages remain public alongside the approved 
   assert.equal(publishedBlogPosts20261020.length, 10);
   assert.equal(guides.length, 78);
   assert.equal(allBlogPosts.length, 20);
-  assert.equal(indexablePaths.length, 116);
+  assert.equal(indexablePaths.length, 117);
   for (const path of ['src/data/guides.ts', 'src/data/blog/index.ts', 'src/data/guides-reviewed-2026-10-20.ts', 'src/data/blog/published-2026-10-20.ts']) {
     assert.doesNotMatch(read(path), /from\s+['"][^'"]*(?:guide-drafts|blog-drafts)/);
   }
@@ -36,8 +36,8 @@ test('the twenty previously approved pages remain public alongside the approved 
 
 test('twenty pages have canonical HTML, sources, contact and sitemap discovery', () => {
   const sitemap = read('dist/sitemap-0.xml');
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 116);
-  assert.doesNotMatch(sitemap, /borradores|admin|politica|quienes-somos/);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 117);
+  assert.doesNotMatch(sitemap, /borradores|admin|politica|sobre-nosotros/);
   for (const entry of entries) {
     const html = read('dist' + entry.path + 'index.html');
     const tree = parse(html);

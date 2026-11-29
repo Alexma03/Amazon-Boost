@@ -26,11 +26,11 @@ export const petJoyData = {
     ]
   },
   testimonial: {
-    quote: "La transformación ha sido increíble. No solo lanzamos nuevos productos con éxito, sino que nuestras líneas originales experimentaron un renacimiento. El equipo de Amazon Boost entendió perfectamente cómo aprovechar nuestra base de clientes existente mientras atraíamos a nuevas audiencias.",
+    quote: "La transformación ha sido increíble. No solo lanzamos nuevos productos con éxito, sino que nuestras líneas originales experimentaron un renacimiento. El equipo de Amznboost entendió perfectamente cómo aprovechar nuestra base de clientes existente mientras atraíamos a nuevas audiencias.",
     author: "Carlos Velázquez",
     position: "CEO, PetJoy"
   },
   conclusion: "Este caso demuestra el poder de una estrategia de expansión bien ejecutada en Amazon. Al aprovechar la equidad de marca existente mientras exploramos nuevos nichos de mercado, ayudamos a PetJoy a más que triplicar sus ingresos y establecerse como un líder en múltiples subcategorías del mercado de productos para mascotas. Su éxito ilustra cómo un enfoque estratégico para la expansión de catálogo puede transformar un negocio de Amazon de un vendedor de nicho a una marca dominante con múltiples líneas de productos exitosas.",
-  metaTitle: "Caso de Éxito: Expansión en Productos para Mascotas | Amazon Boost",
+  metaTitle: "Caso de Éxito: Expansión en Productos para Mascotas | Amznboost",
   metaDescription: "Descubre cómo ayudamos a una marca de productos para mascotas a expandir su catálogo y triplicar sus ingresos, alcanzando el estatus de 'Más Vendido' en Amazon."
 };

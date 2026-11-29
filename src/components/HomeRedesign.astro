@@ -45,7 +45,7 @@ const reviewRail = [
   })),
   ...websiteReviews.map((review) => ({
     ...review,
-    platform: "Amazon Boost",
+    platform: "Amznboost",
     initials: "AB",
     date: null,
     url: null,
@@ -56,7 +56,7 @@ const reviewRail = [
   {
     id: "invitation",
     platform: "Tu experiencia",
-    author: "Cliente Amazon Boost",
+    author: "Cliente Amznboost",
     initials: "+",
     meta: "Trustpilot o LinkedIn",
     date: null,
@@ -72,7 +72,7 @@ const reviewRail = [
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 const trustpilotCount = publicReviews.filter((review) => review.platform === "Trustpilot").length;
 const linkedinCount = publicReviews.filter((review) => review.platform === "LinkedIn").length;
-const reviewSourceNote = `Reseñas de clientes de Amazon Boost: ${trustpilotCount} en Trustpilot, ${plural(linkedinCount, "recomendación", "recomendaciones")} en LinkedIn y ${plural(websiteReviews.length, "experiencia", "experiencias")} que los clientes nos han enviado directamente desde nuestra web. Las de Trustpilot y LinkedIn enlazan a su original y se muestran sin cambios.`;
+const reviewSourceNote = `Reseñas de clientes de Amznboost: ${trustpilotCount} en Trustpilot, ${plural(linkedinCount, "recomendación", "recomendaciones")} en LinkedIn y ${plural(websiteReviews.length, "experiencia", "experiencias")} que los clientes nos han enviado directamente desde nuestra web. Las de Trustpilot y LinkedIn enlazan a su original y se muestran sin cambios.`;
 
 const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 26, 36, 100, 31, 22, 36, 36, 63, 30, 53, 41, 68, 73];
 ---
@@ -260,9 +260,9 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
   <div class="ab-hero-shell">
     <div class="ab-hero-copy" data-reveal>
       <p class="ab-overline"><span data-hero-axis></span> España · Europa · FBA · FBM</p>
-      <h1><small>Agencia Amazon para marcas privadas</small><span>Amazon</span><em>Boost.</em></h1>
+      <h1><small>Agencia Amazon para marcas privadas</small><span>Amzn</span><em>boost</em></h1>
       <p class="ab-hero-statement">Convertimos Amazon en un canal rentable.</p>
-      <p class="ab-hero-description">Amazon Boost es una agencia de Amazon boutique para marcas privadas. Gestionamos publicidad, catálogo y stock en Seller Central, en España y Europa, para vender más sin perder rentabilidad.</p>
+      <p class="ab-hero-description">Amznboost es una agencia de Amazon boutique para marcas privadas. Gestionamos publicidad, catálogo y stock en Seller Central, en España y Europa, para vender más sin perder rentabilidad.</p>
       <div class="ab-hero-actions">
         <a class="ab-button ab-button-primary ab-button-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
         <a class="ab-button ab-button-ghost" href="#auditoria">Solicitar auditoría <Icon name="arrow-down" size={18} /></a>
@@ -319,9 +319,8 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
         <strong>{item.value}</strong>
         <span>{item.label}</span>
         {index === 0 && (
-          <a class="ab-proof-rating" href="#resenas" aria-label="Ver opiniones de clientes de Amazon Boost">
-            <span class="ab-proof-stars" aria-label="Cinco estrellas">{[0, 1, 2, 3, 4].map(() => <Icon name="star" size={12} strokeWidth={1.8} filled />)}</span>
-            <small>5/5 en reseñas</small>
+          <a class="ab-proof-rating" href={trustpilotProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="Ver las reseñas de Amznboost en Trustpilot (se abre en otra pestaña)">
+            <small>Ver reseñas en Trustpilot</small>
             <Icon name="arrow-up-right" size={13} />
           </a>
         )}
@@ -350,7 +349,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 <section class="ab-client-reviews" id="resenas">
   <div class="ab-client-reviews-heading is-unified" data-reveal>
     <p class="ab-overline ab-overline-dark"><span></span> Voces de clientes</p><h2>El resultado importa. La experiencia hasta llegar a él, también.</h2>
-    <p class="ab-review-intro">Opiniones y experiencias reales de clientes de Amazon Boost.</p>
+    <p class="ab-review-intro">Opiniones y experiencias reales de clientes de Amznboost.</p>
   </div>
   <div class="ab-review-marquee" data-reveal aria-label="Opiniones y experiencias de clientes" style={`--review-duration:${reviewRail.length * 12}s`}>
     <div class="ab-review-track">
@@ -383,7 +382,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 </section>
 
 <section class="ab-services-section" id="services">
-  <div class="ab-section-intro ab-services-intro" data-reveal><p class="ab-overline ab-overline-dark"><span></span> El sistema Amazon Boost</p><h2 data-reflection="No gestionamos piezas sueltas. Gestionamos el mecanismo completo.">No gestionamos piezas sueltas. Gestionamos el mecanismo completo.</h2><div class="ab-services-answer"><h3>¿Qué servicios ofrece Amazon Boost como agencia de Amazon?</h3><p>Amazon Boost ofrece siete servicios a marcas privadas que venden en Amazon España y Europa: auditoría de cuenta, desbloqueo de cuentas e incidencias, gestión de PPC y Amazon Ads, optimización de listings, imágenes de producto, formación para equipos y gestión integral de Seller Central. Se pueden contratar por separado o como gestión completa de la cuenta.</p><small><strong>De dónde sale esta información:</strong> descripción propia de Amazon Boost sobre sus servicios. El detalle de cada uno está en su página.</small></div></div>
+  <div class="ab-section-intro ab-services-intro" data-reveal><p class="ab-overline ab-overline-dark"><span></span> El sistema Amznboost</p><h2 data-reflection="No gestionamos piezas sueltas. Gestionamos el mecanismo completo.">No gestionamos piezas sueltas. Gestionamos el mecanismo completo.</h2><div class="ab-services-answer"><h3>¿Qué servicios ofrece Amznboost como agencia de Amazon?</h3><p>Amznboost ofrece siete servicios a marcas privadas que venden en Amazon España y Europa: auditoría de cuenta, desbloqueo de cuentas e incidencias, gestión de PPC y Amazon Ads, optimización de listings, imágenes de producto, formación para equipos y gestión integral de Seller Central. Se pueden contratar por separado o como gestión completa de la cuenta.</p><small><strong>De dónde sale esta información:</strong> descripción propia de Amznboost sobre sus servicios. El detalle de cada uno está en su página.</small></div></div>
   <div class="ab-service-list">{services.map((service) => <a class="ab-service-row" href={service.href} data-reveal><div class="ab-service-title"><span class="ab-service-step"><i></i>{service.step}</span><h3>{service.name}</h3></div><p>{service.copy}</p><div class="ab-service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div><span class="ab-service-go" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span></a>)}</div>
   <p class="ab-services-more" data-reveal><a href="/servicios/">Ver todos los servicios, incluidos lanzamiento de marca y expansión en Europa <Icon name="arrow-up-right" size={17} /></a></p>
 </section>
@@ -393,7 +392,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     <div class="ab-strategy-copy" data-reveal>
       <p class="ab-overline"><span aria-hidden="true"></span> Dirección estratégica</p>
       <h2 id="ab-strategy-title"><span>Datos que importan.</span> <span>Decisiones con criterio.</span> <span>Crecimiento con margen.</span></h2>
-      <p class="ab-strategy-description">Así trabaja Amazon Boost una cuenta de Amazon: leer los datos, priorizar, ejecutar y escalar. Los informes dan contexto y la estrategia marca el siguiente paso. Sabes qué ocurre, qué hacemos y por qué.</p>
+      <p class="ab-strategy-description">Así trabaja Amznboost una cuenta de Amazon: leer los datos, priorizar, ejecutar y escalar. Los informes dan contexto y la estrategia marca el siguiente paso. Sabes qué ocurre, qué hacemos y por qué.</p>
       <a class="ab-strategy-cta" href="#auditoria">Quiero una auditoría <Icon name="arrow-up-right" size={17} /></a>
     </div>
     <ol class="ab-strategy-flow" role="list" aria-label="De los datos al crecimiento">
@@ -413,18 +412,18 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     <h2 id="ab-founder-heading">Tu cuenta, dirigida como una parte más de tu negocio.</h2>
   </header>
   <div class="ab-founder-portrait" data-reveal>
-    <img src="/images/sergio-porras-amazon-boost-v2-1440.webp" srcset="/images/sergio-porras-amazon-boost-v2-800.webp 800w, /images/sergio-porras-amazon-boost-v2-1440.webp 1440w" sizes="(max-width: 1100px) 100vw, 41vw" width="1440" height="1440" alt="Sergio Porras de Román, fundador de Amazon Boost" loading="lazy" decoding="async" />
+    <img src="/images/sergio-porras-amazon-boost-v2-1440.webp" srcset="/images/sergio-porras-amazon-boost-v2-800.webp 800w, /images/sergio-porras-amazon-boost-v2-1440.webp 1440w" sizes="(max-width: 1100px) 100vw, 41vw" width="1440" height="1440" alt="Sergio Porras de Román, fundador de Amznboost" loading="lazy" decoding="async" />
     <div class="ab-portrait-label">
-      <div class="ab-portrait-identity"><strong>Sergio Porras de Román</strong><span>Fundador / Amazon Boost</span></div>
+      <div class="ab-portrait-identity"><strong>Sergio Porras de Román</strong><span>Fundador / Amznboost</span></div>
       <a class="ab-founder-linkedin" href="https://www.linkedin.com/in/sergio-deroman-amazon/" target="_blank" rel="noopener noreferrer" aria-label="Ver el perfil de Sergio Porras de Román en LinkedIn (se abre en una pestaña nueva)" title="Ver perfil en LinkedIn"><span aria-hidden="true">in</span></a>
     </div>
   </div>
-  <div class="ab-founder-copy ab-founder-details" data-reveal><p>Creé Amazon Boost como agencia Amazon boutique para marcas privadas. Dirijo la estrategia de cada cuenta junto al equipo, cerca de las decisiones que afectan a las ventas y al margen.</p><blockquote>“Primero entendemos el negocio. Después construimos cómo hacerlo crecer.”</blockquote><a href="#auditoria">Hablar con Sergio <Icon name="arrow-up-right" size={17} /></a></div>
+  <div class="ab-founder-copy ab-founder-details" data-reveal><p>Creé Amznboost como agencia Amazon boutique para marcas privadas. Dirijo la estrategia de cada cuenta junto al equipo, cerca de las decisiones que afectan a las ventas y al margen.</p><blockquote>“Primero entendemos el negocio. Después construimos cómo hacerlo crecer.”</blockquote><a href="#auditoria">Hablar con Sergio <Icon name="arrow-up-right" size={17} /></a></div>
 </section>
 
 <section class="ab-faq-section" id="preguntas" aria-labelledby="ab-faq-title">
   <div class="ab-faq-shell">
-    <div class="ab-faq-heading" data-reveal><p class="ab-overline ab-overline-dark"><span></span> Preguntas frecuentes</p><h2 id="ab-faq-title">Preguntas frecuentes sobre Amazon Boost</h2><p>Respuestas directas sobre la agencia, sus servicios y cómo trabaja.</p><p class="ab-faq-source"><strong>De dónde sale esta información:</strong> las respuestas son de Amazon Boost. Las cifras de resultados proceden de los <a href="/casos-de-exito/">casos de éxito publicados</a>, con datos de Seller Central, y las opiniones de clientes están en <a href="https://es.trustpilot.com/review/amznboost.es" target="_blank" rel="noopener noreferrer">Trustpilot</a>.</p></div>
+    <div class="ab-faq-heading" data-reveal><p class="ab-overline ab-overline-dark"><span></span> Preguntas frecuentes</p><h2 id="ab-faq-title">Preguntas frecuentes sobre Amznboost</h2><p>Respuestas directas sobre la agencia, sus servicios y cómo trabaja.</p><p class="ab-faq-source"><strong>De dónde sale esta información:</strong> las respuestas son de Amznboost. Las cifras de resultados proceden de los <a href="/casos-de-exito/">casos de éxito publicados</a>, con datos de Seller Central, y las opiniones de clientes están en <a href="https://es.trustpilot.com/review/amznboost.es" target="_blank" rel="noopener noreferrer">Trustpilot</a>.</p></div>
     <div class="ab-faq-list" data-reveal>
       {homeFaqs.map((faq, index) => (
         <details open={index === 0}>
@@ -438,15 +437,15 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 
 <section class="ab-audit-section" id="auditoria">
   <div class="ab-audit-shell">
-    <div class="ab-audit-copy" data-reveal><p class="ab-overline"><span></span> Auditoría gratuita</p><h2>Tu marca ya tiene la respuesta. Vamos a encontrarla.</h2><p>La auditoría inicial de Amazon Boost es gratuita y sin compromiso. Solicítala con el formulario o hablemos por WhatsApp sobre tu marca.</p><a class="ab-button ab-button-primary ab-button-whatsapp ab-audit-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">Habla con Amazon Boost <Icon name="arrow-up-right" size={18} /></a><div class="ab-audit-contact"><a href="mailto:info@amznboost.es">info@amznboost.es</a><a href="tel:+34650606400">+34 650 606 400</a></div></div>
+    <div class="ab-audit-copy" data-reveal><p class="ab-overline"><span></span> Auditoría gratuita</p><h2>Tu marca ya tiene la respuesta. Vamos a encontrarla.</h2><p>La auditoría inicial de Amznboost es gratuita y sin compromiso. Solicítala con el formulario o hablemos por WhatsApp sobre tu marca.</p><a class="ab-button ab-button-primary ab-button-whatsapp ab-audit-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">Habla con Amznboost <Icon name="arrow-up-right" size={18} /></a><div class="ab-audit-contact"><a href="mailto:info@amznboost.es">info@amznboost.es</a><a href="tel:+34650606400">+34 650 606 400</a></div></div>
     <form class="audit-form ab-phone-form" method="post" data-phone-rise>
       <div class="ab-phone-speaker" aria-hidden="true"><i></i></div>
       <div class="ab-phone-side ab-phone-action" aria-hidden="true"></div><div class="ab-phone-side ab-phone-volume" aria-hidden="true"></div>
-      <div class="ab-phone-title"><span>Amazon Boost</span><small>Auditoría gratuita</small></div>
+      <div class="ab-phone-title"><span>Amznboost</span><small>Auditoría gratuita</small></div>
       <div class="ab-field-pair"><label>Nombre<input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required disabled /></label><label>Email<input type="email" name="email" autocomplete="email" placeholder="tu@empresa.com" required disabled /></label></div>
       <div class="ab-field-pair"><label>Teléfono<input type="tel" name="phone" autocomplete="tel" placeholder="+34 600 000 000" disabled /></label><label>Ventas mensuales<select name="monthly_sales" disabled><option value="">Selecciona un rango</option><option value="0-5k">0 – 5.000 €</option><option value="5k-25k">5.000 – 25.000 €</option><option value="25k-100k">25.000 – 100.000 €</option><option value="100k+">Más de 100.000 €</option></select></label></div>
       <label>¿Qué te preocupa ahora?<textarea name="message" rows="3" placeholder="PPC, listings, stock, catálogo, lanzamiento..." disabled></textarea></label>
-      <label class="ab-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amazon Boost contacte conmigo sobre esta solicitud. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
+      <label class="ab-consent"><input type="checkbox" name="consent" required disabled /><span>Acepto que Amznboost contacte conmigo sobre esta solicitud. <a href="/politica-de-privacidad/">Política de Privacidad</a>.</span></label>
       <button type="submit" disabled>Solicitar auditoría gratuita <Icon name="arrow-up-right" size={18} /></button><a class="ab-call-expert" href="tel:+34650606400"><span>Hablar con un experto</span><strong>+34 650 606 400</strong></a><p class="ab-form-note">Gratis y sin compromiso. Respuesta personal, no automática.</p><p class="ab-form-status" data-form-status aria-live="polite"></p><noscript><p class="ab-form-note">Activa JavaScript para enviar el formulario, o <a href="mailto:info@amznboost.es">escríbenos por correo</a> o <a href="tel:+34650606400">llámanos</a>.</p></noscript><div class="ab-phone-home" aria-hidden="true"></div>
     </form>
   </div>

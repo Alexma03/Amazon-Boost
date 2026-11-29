@@ -41,7 +41,7 @@ test('only the three approved training pages are public, with correct metadata a
   assert.ok(allBlogPosts.some((post) => post.slug === trainingBlog.slug));
   assert.ok(source('dist/servicios/index.html').includes('href="' + trainingService.path + '"'));
   assert.doesNotMatch(source('dist/servicios/index.html'), /href="\/borradores\//);
-  assert.equal(indexablePaths.length, 116);
+  assert.equal(indexablePaths.length, 117);
 });
 
 test('service reflects approved programme terms, personalized training and limited support without client identities', () => {
@@ -58,7 +58,7 @@ test('service reflects approved programme terms, personalized training and limit
   assert.match(publicCopy, /No pedimos contraseñas/);
   assert.match(publicCopy, /aprobación/);
   assert.match(publicCopy, /por separado/);
-  assert.match(publicCopy, /independiente de Amazon Boost/);
+  assert.match(publicCopy, /independiente de Amznboost/);
   const whatsapp = new URL(trainingService.whatsapp);
   assert.equal(whatsapp.hostname, 'wa.me');
   assert.match(whatsapp.searchParams.get('text'), /formación y acompañamiento/);
@@ -131,7 +131,7 @@ test('accompaniment includes the client preferred channel, distinct from the Wha
   const page = source('src/components/TrainingServicePage.astro');
   assert.match(page, /id="whatsapp-acompanamiento"/);
   assert.match(page, /href="#whatsapp-acompanamiento"/);
-  assert.match(page, /Incluimos un canal directo entre vuestro equipo y Amazon Boost/);
+  assert.match(page, /Incluimos un canal directo entre vuestro equipo y Amznboost/);
   assert.match(page, /WhatsApp, email u otro canal que prefiráis y acordemos juntos/);
   assert.doesNotMatch(page, /Seguimos a vuestro lado por WhatsApp|Os orientamos por WhatsApp/);
   assert.match(page, /durante el acompañamiento/);
@@ -194,7 +194,7 @@ test('instructor facts are visible, unconfirmed figures and future student testi
   const instructor = walk(tree, n => attr(n, 'id') === 'quien-os-forma')[0];
   const copy = text(instructor);
   assert.match(copy, /Sergio Porras/);
-  assert.match(copy, /AmazonBoost, agencia especializada en Amazon España/);
+  assert.match(copy, /Amznboost, agencia especializada en Amazon España/);
   assert.match(copy, /lanzamientos, fichas, Amazon Ads, incidencias y desbloqueos/);
   const links = walk(instructor, n => n.tagName === 'a').map(n => attr(n, 'href'));
   assert.ok(links.includes('/casos-de-exito/'));

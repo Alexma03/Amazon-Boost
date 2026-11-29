@@ -187,3 +187,11 @@
 .about-team-person { display: flex; align-items: center; gap: 14px; margin: 14px 0 10px; }
 .about-team-person img { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #ff9900; }
 .about-team-person h3 { margin: 0; }
+
+.about-facts-list{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid rgba(0,0,0,.12)}
+.about-facts-list>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.about-facts-list dt{color:#5b5d58;font-size:.78rem;font-weight:800;text-transform:uppercase}
+.about-facts-list dd{margin:0;line-height:1.55}
+.about-facts-list a{text-decoration:underline;text-underline-offset:3px}
+.about-facts-note{margin:20px 0 0;color:#5b5d58;font-size:.9rem}
+@media (max-width:860px){.about-facts-list{grid-template-columns:1fr}.about-facts-list>div{grid-template-columns:1fr;gap:4px}}

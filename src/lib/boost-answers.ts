@@ -54,7 +54,7 @@ const topics: [RegExp, string][] = [
   [/\b(visitas|conversion|ventas|pedidos)\b/, 'listing-amazon-visitas-sin-ventas'],
 ];
 const fallback = (entries: BoostEntry[]): BoostAnswer => ({
-  kind: 'clarify', text: 'Puedo ayudarte a conocer Amazon Boost y a resolver dudas sobre vender en Amazon: lanzamiento, publicidad, SEO, imágenes, catálogo, logística e incidencias. Para orientarte bien, ¿qué quieres saber o mejorar?',
+  kind: 'clarify', text: 'Puedo ayudarte a conocer Amznboost y a resolver dudas sobre vender en Amazon: lanzamiento, publicidad, SEO, imágenes, catálogo, logística e incidencias. Para orientarte bien, ¿qué quieres saber o mejorar?',
   alternatives: entries.filter((entry) => ['acos-tacos-amazon', 'listing-amazon-visitas-sin-ventas', 'cuenta-amazon-suspendida'].includes(entry.id)),
 });
 

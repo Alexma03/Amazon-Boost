@@ -15,7 +15,7 @@
 - Las guias y el blog enlazan fuentes primarias y terminan con una llamada a la auditoria.
 - Firebase Analytics no se carga mientras no exista una decision y un consentimiento de analitica.
 
-## Datos que debe confirmar Amazon Boost
+## Datos que debe confirmar Amznboost
 
 - Nombre y apellidos publicos del fundador.
 - URL definitiva del perfil de LinkedIn.

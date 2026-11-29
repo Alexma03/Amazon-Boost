@@ -47,7 +47,7 @@ test('starters and natural Spanish queries select the relevant topic without fic
     ['Quiero vender cosmética', 'vender-cosmetica-amazon'],
     ['Tengo suplementos para perros', 'vender-productos-mascotas-amazon'],
     ['Cómo mejorar el posicionamiento SEO', 'como-redactar-listings-amazon'],
-    ['Qué hace Amazon Boost', 'servicios'],
+    ['Qué hace Amznboost', 'servicios'],
     ['Quiero una AUDITORIA gratis', 'auditoria'],
   ];
   for (const [question, id] of cases) assert.equal(answerBoostQuestion(question, entries).entry?.id, id, question);

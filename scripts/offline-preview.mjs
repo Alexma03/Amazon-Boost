@@ -116,7 +116,7 @@ server.on('error', (error) => {
 server.on('listening', () => {
   const address = `http://${host}:${port}/`;
   console.log('');
-  console.log('Amazon Boost esta disponible sin Internet en:');
+  console.log('Amznboost esta disponible sin Internet en:');
   console.log(address);
   console.log('');
   console.log('Manten esta ventana abierta. Pulsa Ctrl+C para cerrar la web.');

@@ -19,14 +19,12 @@ test('social proof is integrated into the first metric without a floating hero c
 
   const proof = all(home, node => hasClass(node, 'ab-proof-rail'))[0];
   const reviewMetric = all(proof, node => hasClass(node, 'ab-proof-reviews'))[0];
-  assert.match(text(reviewMetric), /\+20/);
-  assert.match(text(reviewMetric), /5\/5 en reseñas/);
+  assert.match(text(reviewMetric), /marcas han trabajado con Amznboost/);
+  assert.doesNotMatch(text(home), /5\/5 en reseñas/);
   const rating = all(reviewMetric, node => hasClass(node, 'ab-proof-rating'))[0];
-  assert.equal(attr(rating, 'href'), '#resenas');
-  const stars = all(reviewMetric, node => hasClass(node, 'ab-proof-stars'));
-  assert.equal(stars.length, 1);
-  assert.equal(attr(stars[0], 'aria-label'), 'Cinco estrellas');
-  assert.equal(all(stars[0], node => node.tagName === 'svg').length, 5);
+  assert.equal(attr(rating, 'href'), 'https://es.trustpilot.com/review/amznboost.es');
+  assert.match(text(rating), /Ver reseñas en Trustpilot/);
+  assert.equal(all(reviewMetric, node => hasClass(node, 'ab-proof-stars')).length, 0);
 
   assert.equal(proof.childNodes.filter(node => node.tagName === 'div').length, homeShowcase.proof.length);
   for (const item of homeShowcase.proof) assert.ok(text(proof).includes(item.value));
@@ -139,5 +137,5 @@ test('public reviews are newest first, verbatim and link to their individual ori
   const note = all(reviews, node => hasClass(node, 'ab-review-sources'))[0];
   assert.match(text(note), /2 en Trustpilot, 1 recomendación en LinkedIn y 7 experiencias que los clientes nos han enviado directamente desde nuestra web/);
   assert.equal(all(reviews, node => hasClass(node, 'ab-review-source-list')).length, 0);
-  assert.match(text(all(reviews, node => hasClass(node, 'ab-review-intro'))[0]), /clientes de Amazon Boost/);
+  assert.match(text(all(reviews, node => hasClass(node, 'ab-review-intro'))[0]), /clientes de Amznboost/);
 });

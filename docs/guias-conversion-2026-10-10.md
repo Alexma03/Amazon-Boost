@@ -23,7 +23,7 @@ El directorio, el sitemap y el HTML se generan desde los registros existentes. L
 
 1. Respuesta útil y directa para la consulta, sin obligar a contactar.
 2. Invitación temprana a una auditoría gratuita y sin compromiso, con el contexto del servicio correspondiente. El texto del botón se ve también en móvil.
-3. Enlaces explícitos al servicio relevante y a la portada para conocer Amazon Boost.
+3. Enlaces explícitos al servicio relevante y a la portada para conocer Amznboost.
 4. Invitación final contextual a la auditoría, WhatsApp y teléfono. No se obliga a pasar por la portada para pedir ayuda.
 
 Se utiliza el formulario existente `/#auditoria`; no se duplican formularios, no se modifica el receptor de mensajes y no se envían solicitudes de prueba a clientes. Las reseñas y los casos mantienen su salida anterior: las variantes del componente de contacto se activan únicamente desde las guías.

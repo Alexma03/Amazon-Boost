@@ -24,7 +24,7 @@ const updatedLabel = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: '
       <p class="growth-eyebrow">{guide.category} / Guía práctica</p>
       {draft && <slot name="draft-notice"><p class="guide-draft-notice"><a href="/borradores/guias/">Biblioteca de borradores</a> / <a href="/borradores/revision/">Selección de 20 contenidos</a> / No publicada. Pendiente de aprobación editorial.</p></slot>}
       <h1>{guide.title}</h1>
-      <div class="guide-meta"><a href="/agencia-amazon/">Amazon Boost</a><span>{minutes} min de lectura</span><span>Actualizado <time datetime={updatedAt}>{updatedLabel}</time></span></div>
+      <div class="guide-meta"><a href="/agencia-amazon/">Amznboost</a><span>{minutes} min de lectura</span><span>Actualizado <time datetime={updatedAt}>{updatedLabel}</time></span></div>
     </div></header>
     <div class="growth-shell guide-layout">
       <aside class="guide-sidebar">
@@ -41,7 +41,7 @@ const updatedLabel = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: '
         <section class="guide-checklist" id="comprobacion"><h2>Antes de dar el siguiente paso</h2><fieldset><legend class="sr-only">Lista de comprobación</legend>{guide.checklist.map((item) => <label><input type="checkbox" /><span>{item}</span></label>)}</fieldset></section>
         <section class="guide-section"><h2>Preguntas frecuentes</h2><div class="growth-faqs">{guide.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
         <details class="guide-sources"><summary>Fuentes y contexto</summary><div><ul>{guide.sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>{source.note && <p>{source.note}</p>}</li>)}</ul><p>Comprueba siempre las políticas y condiciones vigentes en la documentación de Amazon y en tu cuenta.</p></div></details>
-        <nav class="guide-business-links" aria-label="Ayuda profesional para tu marca"><p>¿Prefieres que lo revisemos contigo?</p><a href={service.path}>Ver {service.title} <img src="/icons/lucide/arrow-right.svg" width="18" height="18" alt="" /></a><a href="/">Conocer Amazon Boost <img src="/icons/lucide/arrow-right.svg" width="18" height="18" alt="" /></a></nav>
+        <nav class="guide-business-links" aria-label="Ayuda profesional para tu marca"><p>¿Prefieres que lo revisemos contigo?</p><a href={service.path}>Ver {service.title} <img src="/icons/lucide/arrow-right.svg" width="18" height="18" alt="" /></a><a href="/">Conocer Amznboost <img src="/icons/lucide/arrow-right.svg" width="18" height="18" alt="" /></a></nav>
       </div>
     </div>
     <GuideLinks slugs={guide.related} entries={relatedGuides} title="Otras preguntas que conviene resolver." />

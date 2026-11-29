@@ -31,7 +31,7 @@ interface Props {
 }
 
 const { 
-  title = "Amazon Boost | Agencia Amazon para marcas privadas",
+  title = "Amznboost | Agencia Amazon para marcas privadas",
   description = "Transforma tu negocio de Amazon con nuestros servicios expertos de gestión de cuentas. Obtén una auditoría gratuita de tu cuenta hoy y aumenta tus ventas.",
   image = "/og-image.png", // Imagen que ya tienes en public/
   type = "website",
@@ -97,7 +97,7 @@ const boostAssistantEnabled = import.meta.env.PUBLIC_BOOST_ASSISTANT_ENABLED ===
     {ogImageURL && !canonicalPath && <meta property="og:image:width" content="1200" />}
     {ogImageURL && !canonicalPath && <meta property="og:image:height" content="630" />}
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Amazon Boost" />
+    <meta property="og:site_name" content="Amznboost" />
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content={ogImageURL ? 'summary_large_image' : 'summary'} />

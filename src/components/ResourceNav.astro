@@ -2,7 +2,7 @@
 interface Props { current: 'blog' | 'guides' }
 const { current } = Astro.props;
 ---
-<nav class="resource-nav" aria-label="Recursos de Amazon Boost">
+<nav class="resource-nav" aria-label="Recursos de Amznboost">
   <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>Análisis del blog</a>
   <a href="/guias/" aria-current={current === 'guides' ? 'page' : undefined}>Guías prácticas</a>
 </nav>

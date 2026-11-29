@@ -22,7 +22,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/gestion-de-cuenta/',
     title: 'Gestión de cuentas Amazon',
-    metaTitle: 'Gestión de cuentas Amazon Seller Central | Amazon Boost',
+    metaTitle: 'Gestión de cuentas Amazon Seller Central | Amznboost',
     description: 'Delega la gestión de tu cuenta Amazon: catálogo, publicidad, contenido y stock conectados con una misma estrategia. Solicita un diagnóstico inicial.',
     promise: 'Delega la cuenta. Conserva el control.',
     category: 'Gestión integral',
@@ -48,7 +48,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/gestion-de-ppc/',
     title: 'Agencia PPC Amazon',
-    metaTitle: 'Agencia PPC Amazon para marcas privadas | Amazon Boost',
+    metaTitle: 'Agencia PPC Amazon para marcas privadas | Amznboost',
     description: 'Gestión de Amazon Ads para marcas privadas: estrategia, campañas, términos de búsqueda y seguimiento del margen. Solicita una revisión de tu publicidad.',
     promise: 'Publicidad con dirección. Crecimiento con criterio.',
     category: 'Amazon Ads',
@@ -74,7 +74,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/auditoria-de-cuenta/',
     title: 'Auditoría de cuenta Amazon',
-    metaTitle: 'Auditoría de cuenta Amazon: diagnóstico inicial | Amazon Boost',
+    metaTitle: 'Auditoría de cuenta Amazon: diagnóstico inicial | Amznboost',
     description: 'Identifica qué frena tu cuenta Amazon: campañas, conversión, catálogo y stock. Solicita una auditoría inicial y conoce las prioridades de tu cuenta.',
     promise: 'Antes de invertir más, entiende qué está pasando.',
     category: 'Diagnóstico',
@@ -100,7 +100,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/optimizacion-de-listados/',
     title: 'Optimización de listings Amazon',
-    metaTitle: 'Optimización de listings y SEO Amazon | Amazon Boost',
+    metaTitle: 'Optimización de listings y SEO Amazon | Amznboost',
     description: 'SEO, títulos, contenido A+ e imágenes para fichas de Amazon que se entienden y convierten. Revisamos tus listings y definimos qué mejorar primero.',
     promise: 'Ganar el clic es solo el principio.',
     category: 'SEO y conversión',
@@ -125,7 +125,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/desbloqueos-amazon/',
     title: 'Desbloqueo de cuentas Amazon',
-    metaTitle: 'Desbloqueo de cuentas Amazon y fondos retenidos | Amazon Boost',
+    metaTitle: 'Desbloqueo de cuentas Amazon y fondos retenidos | Amznboost',
     description: 'Ayuda con cuentas Amazon suspendidas, verificaciones y fondos retenidos. Revisamos el motivo, la documentación y los siguientes pasos de tu incidencia.',
     promise: 'Cuando la cuenta se para, cada respuesta importa.',
     category: 'Resolución de incidencias',
@@ -153,11 +153,11 @@ export const servicePages: ServicePage[] = [
   {
     path: '/agencia-amazon/',
     title: 'Agencia Amazon para marcas privadas',
-    metaTitle: 'Agencia Amazon para marcas privadas en España | Amazon Boost',
-    description: 'Amazon Boost, agencia Amazon boutique para marcas privadas. Gestión integral, PPC y catálogo con una estrategia adaptada a tu marca y orientada a la rentabilidad.',
+    metaTitle: 'Agencia Amazon para marcas privadas en España | Amznboost',
+    description: 'Amznboost, agencia Amazon boutique para marcas privadas. Gestión integral, PPC y catálogo con una estrategia adaptada a tu marca y orientada a la rentabilidad.',
     promise: 'Tu marca. Un plan. Una dirección clara.',
     category: 'España y Europa',
-    intro: 'Amazon Boost es una agencia boutique para marcas privadas que venden o quieren empezar a vender en Amazon. Sergio Porras de Román dirige la estrategia de la agencia: revisamos la cuenta, acordamos prioridades y ejecutamos el trabajo que tu marca necesita, desde el lanzamiento hasta el escalado.',
+    intro: 'Amznboost es una agencia boutique para marcas privadas que venden o quieren empezar a vender en Amazon. Sergio Porras de Román dirige la estrategia de la agencia: revisamos la cuenta, acordamos prioridades y ejecutamos el trabajo que tu marca necesita, desde el lanzamiento hasta el escalado.',
     needs: ['Quieres un equipo al que delegar la cuenta.', 'Necesitas conectar marketing y operativa.', 'Buscas una dirección clara para la siguiente etapa.'],
     scope: [
       { title: 'Una visión completa', text: 'No aislamos la publicidad de lo que ocurre en la ficha o en el almacén. El plan parte del conjunto.', items: ['Auditoría de cuenta y prioridades.', 'Dirección estratégica con tu equipo.', 'Alcance adaptado a la fase de la marca.'] },
@@ -167,14 +167,14 @@ export const servicePages: ServicePage[] = [
     deliverable: 'Una propuesta que explica qué necesita tu cuenta, qué asumimos y cómo mediremos el trabajo. Empezamos por conocer la marca, no por encajarte en un paquete.',
     preparation: ['Enlace a tu marca y productos.', 'Situación actual en Amazon.', 'Qué esperas de una agencia y de tu equipo.'],
     faqs: [
-      { question: '¿Qué hace una agencia Amazon para una marca privada?', answer: 'Ayuda a decidir y ejecutar lo que necesita el canal: cuenta, publicidad, fichas, catálogo y disponibilidad. En Amazon Boost empezamos por revisar la situación de la marca y acordar prioridades; no aplicamos el mismo plan a todos los productos.' },
-      { question: '¿Cómo sé si Amazon Boost encaja con mi marca?', answer: 'Trabajamos con marcas privadas que ya venden en Amazon o preparan su entrada. En la primera conversación revisamos catálogo, mercado, recursos y objetivo. Si el problema requiere otro tipo de ayuda, lo decimos antes de proponer un servicio.' },
+      { question: '¿Qué hace una agencia Amazon para una marca privada?', answer: 'Ayuda a decidir y ejecutar lo que necesita el canal: cuenta, publicidad, fichas, catálogo y disponibilidad. En Amznboost empezamos por revisar la situación de la marca y acordar prioridades; no aplicamos el mismo plan a todos los productos.' },
+      { question: '¿Cómo sé si Amznboost encaja con mi marca?', answer: 'Trabajamos con marcas privadas que ya venden en Amazon o preparan su entrada. En la primera conversación revisamos catálogo, mercado, recursos y objetivo. Si el problema requiere otro tipo de ayuda, lo decimos antes de proponer un servicio.' },
       { question: '¿Qué significa que seáis una agencia boutique?', answer: 'Trabajamos con un número limitado de cuentas para conocer cada marca. Acordamos el alcance, explicamos las decisiones y mantenemos una comunicación cercana, con la dirección estratégica de Sergio Porras de Román.' },
       { question: '¿Cuándo necesito una agencia y cuándo una consultoría?', answer: 'Si buscas una dirección externa pero tu equipo ejecutará el plan, una consultoría puede ser suficiente. Si necesitas que también asumamos tareas de publicidad, contenido o gestión de cuenta, delimitamos ese trabajo en una propuesta de agencia.' },
       { question: '¿Puedo contratar solo un servicio?', answer: 'Sí. Puedes empezar con una auditoría, PPC, listings, imágenes o una incidencia concreta, sin delegar toda la cuenta. El alcance se acuerda antes de comenzar.' },
       { question: '¿Cómo empezamos y cuánto cuesta?', answer: 'La auditoría inicial es gratuita y sin compromiso. Nos cuentas qué vendes y qué quieres resolver; después delimitamos el trabajo y su precio en una propuesta. No damos una tarifa universal sin conocer la cuenta.' },
       { question: '¿La cuenta y los datos siguen siendo míos?', answer: 'Sí. Tu empresa conserva la titularidad de Seller Central y de sus activos. Cuando necesitamos acceso, acordamos permisos delegados y compartimos el seguimiento de acciones, indicadores y decisiones.' },
-      { question: '¿Sois Amazon o una agencia independiente?', answer: 'Amazon Boost es una agencia independiente. Trabajamos sobre el canal Amazon, pero las decisiones de la plataforma y sus políticas no dependen de nosotros.' },
+      { question: '¿Sois Amazon o una agencia independiente?', answer: 'Amznboost es una agencia independiente. Trabajamos sobre el canal Amazon, pero las decisiones de la plataforma y sus políticas no dependen de nosotros.' },
     ],
     guides: ['acos-tacos-amazon', 'amazon-fba-fbm', 'listing-amazon-visitas-sin-ventas', 'cuanto-cuesta-agencia-amazon', 'agencia-amazon-vs-consultor', 'primer-mes-agencia-amazon-prioridades'],
     related: ['/servicios/gestion-de-cuenta/', '/servicios/gestion-de-ppc/', '/consultoria-amazon/', '/servicios/optimizacion-de-listados/', '/servicios/lanzamiento-marca-privada-amazon/', '/servicios/expansion-amazon-europa/'],
@@ -183,7 +183,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/consultoria-amazon/',
     title: 'Consultoría Amazon',
-    metaTitle: 'Consultoría Amazon para marcas y equipos internos | Amazon Boost',
+    metaTitle: 'Consultoría Amazon para marcas y equipos internos | Amznboost',
     description: 'Consultoría Amazon para decidir qué mejorar, en qué orden y con qué recursos. Estrategia de catálogo, publicidad y crecimiento para tu equipo interno.',
     promise: 'Tu equipo ejecuta. La dirección se decide con criterio.',
     category: 'Dirección estratégica',
@@ -208,7 +208,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/lanzamiento-marca-privada-amazon/',
     title: 'Lanzamiento de marca privada en Amazon',
-    metaTitle: 'Lanzamiento de marca privada en Amazon | Amazon Boost',
+    metaTitle: 'Lanzamiento de marca privada en Amazon | Amznboost',
     description: 'Lanza tu marca privada en Amazon desde cero con un plan de viabilidad, Seller Central, listings, logística y Amazon Ads. Del primer ASIN al escalado.',
     promise: 'De la primera decisión al crecimiento de la cuenta.',
     category: 'Lanzamiento de marcas',
@@ -239,7 +239,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/expansion-amazon-europa/',
     title: 'Expansión en Amazon Europa',
-    metaTitle: 'Expansión en Amazon Europa para marcas | Amazon Boost',
+    metaTitle: 'Expansión en Amazon Europa para marcas | Amznboost',
     description: 'Prepara tu expansión desde España a otros mercados de Amazon: catálogo, contenido local, publicidad y coordinación logística. Un plan por país y producto.',
     promise: 'Otra tienda. Otra demanda. La misma marca.',
     category: 'Crecimiento internacional',

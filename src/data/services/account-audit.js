@@ -1,6 +1,6 @@
 export const accountAuditData = {
   title: "Auditoría de Cuenta y Estudio de Mercado: Encuentra Oportunidades de Crecimiento",
-  description: "Si ya vendes en Amazon pero no estás obteniendo los resultados esperados, una auditoría puede revelar qué está fallando y cómo solucionarlo. En AmazonBoost, realizamos auditorías de cuenta y estudios de mercado para ayudarte a mejorar tu rendimiento y expandir tu negocio.",
+  description: "Si ya vendes en Amazon pero no estás obteniendo los resultados esperados, una auditoría puede revelar qué está fallando y cómo solucionarlo. En Amznboost, realizamos auditorías de cuenta y estudios de mercado para ayudarte a mejorar tu rendimiento y expandir tu negocio.",
   benefits: {
     title: "Nuestro servicio incluye:",
     items: [
@@ -40,6 +40,6 @@ export const accountAuditData = {
   },
   conclusion: "Con nuestra auditoría de cuenta y estudio de mercado, obtienes un análisis profundo de tu situación en Amazon y estrategias efectivas para mejorar tu rendimiento.",
   slug: "auditoria-de-cuenta",
-  metaTitle: "Auditoría de Cuenta Amazon | AmazonBoost",
+  metaTitle: "Auditoría de Cuenta Amazon | Amznboost",
   metaDescription: "Análisis exhaustivo de tu cuenta de Amazon con estudio de mercado para identificar oportunidades de crecimiento y mejorar el rendimiento."
 };

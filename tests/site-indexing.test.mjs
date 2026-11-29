@@ -76,7 +76,12 @@ test('Cloudflare redirects old addresses with HTTP 301 on both slash variants', 
     assert.equal(status, '301', line);
     return [from, to];
   }));
-  assert.equal(rules.size, Object.keys(serviceAliases).length * 2);
+  const pageRedirects = { '/quienes-somos/': '/sobre-nosotros/' };
+  for (const [from, to] of Object.entries(pageRedirects)) {
+    assert.equal(rules.get(from), to);
+    assert.equal(rules.get(from.slice(0, -1)), to);
+  }
+  assert.equal(rules.size, (Object.keys(serviceAliases).length + Object.keys(pageRedirects).length) * 2);
   for (const [from, to] of Object.entries(serviceAliases)) {
     assert.equal(rules.get(from), to);
     assert.equal(rules.get(from.slice(0, -1)), to);
@@ -166,12 +171,12 @@ test('all generated public pages expose one matching canonical, title, main head
   }
   const home = builtPages.get('/');
   const schemas = tag(home, 'script').filter((node) => attr(node, 'type') === 'application/ld+json').flatMap((node) => JSON.parse(content(node))['@graph']);
-  assert.equal(schemas.filter((schema) => schema['@type'] === 'Organization').length, 1);
-  assert.equal(schemas.find((schema) => schema['@type'] === 'Organization').contactPoint.telephone, '+34650606400');
+  assert.equal(schemas.filter((schema) => schema['@type'] === 'ProfessionalService').length, 1);
+  assert.equal(schemas.find((schema) => schema['@type'] === 'ProfessionalService').contactPoint.telephone, '+34650606400');
 });
 
 test('public content can be discovered from home using HTML links without alias detours or broken fragments', () => {
-  const known = new Set([...indexablePaths, ...excludedCasePaths, ...legalPagePaths, '/dejar-resena/']);
+  const known = new Set([...indexablePaths, ...excludedCasePaths, ...legalPagePaths, ...pendingReleasePaths, '/dejar-resena/']);
   const graph = new Map();
   for (const [path, tree] of builtPages) {
     const links = [];

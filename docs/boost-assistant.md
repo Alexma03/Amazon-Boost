@@ -1,4 +1,4 @@
-# Boost, asistente de Amazon Boost
+# Boost, asistente de Amznboost
 
 Versión generativa de previsualización, 28 de agosto de 2026. Activación solicitada por el propietario; no publicada en producción.
 
@@ -7,7 +7,7 @@ Versión generativa de previsualización, 28 de agosto de 2026. Activación soli
 - Botón con la sonrisa naranja de la marca, independiente de WhatsApp.
 - Conversación en escritorio y móvil, cuatro preguntas iniciales, reinicio y salida al equipo.
 - Respuestas de IA basadas en las preguntas frecuentes de servicios y las guías. Cada respuesta enlaza su página de origen; si la IA falla, se devuelve la respuesta editorial, identificada como tal.
-- Identidad propia de Amazon Boost, servicios, fundador, enfoque y mercados con respuestas editoriales que no dependen del cupo de IA. Reconoce variantes como «qué es Amazon Boost», «AmazonBoost», «quiénes sois» y «en qué me podéis ayudar».
+- Identidad propia de Amznboost, servicios, fundador, enfoque y mercados con respuestas editoriales que no dependen del cupo de IA. Reconoce variantes como «qué es Amznboost», «Amznboost», «quiénes sois» y «en qué me podéis ayudar».
 - Incluye conceptos iniciales (Amazon, Seller Central, marca privada, listings y PPC), además de introducciones de todos los servicios y sus preguntas frecuentes. Distingue una definición de un problema operativo; no responde a «qué es un listing» como si el visitante tuviera un problema de conversión.
 - Identificación visible de IA, posibilidad de error y consentimiento previo al envío a OpenRouter y al proveedor. No se presenta como una persona, un servicio oficial de Amazon ni una conexión a Seller Central.
 - Si no encuentra una coincidencia suficiente, pide concretar o facilita hablar con el equipo. No inventa respuestas, precios o resultados.
@@ -64,7 +64,7 @@ Los límites son por ventanas móviles. Usuarios detrás de una misma red compar
 - Hubo llamadas 404 sin endpoint compatible y 429 de saturación. No cuentan como pruebas satisfactorias de comportamiento del modelo. Una salida con texto extra fuera del JSON se rechazó. Los informes de estas pruebas sintéticas están en `artifacts/private/`, no en la web.
 - En el navegador: respuesta generativa real, rechazo local de intento de revelar el prompt, respeto a la negativa de contacto y revisión móvil. Sin errores de consola en el flujo comprobado.
 - Prueba HTTP de seis consultas simultáneas: una respuesta generativa y cinco 429, sin seis llamadas al proveedor.
-- Regresión de identidad y cobertura: distintas formulaciones de presentación de la agencia, servicios, equipo, enfoque, países y conceptos de Amazon; consultas técnicas que mencionan Amazon Boost no pierden su tema. Se comprueba además que la información corporativa funcione sin configurar el proveedor.
+- Regresión de identidad y cobertura: distintas formulaciones de presentación de la agencia, servicios, equipo, enfoque, países y conceptos de Amazon; consultas técnicas que mencionan Amznboost no pierden su tema. Se comprueba además que la información corporativa funcione sin configurar el proveedor.
 - Comprobación de secreto ausente del build y acceso 403 a `.dev.vars` y `/@fs/.../.dev.vars`. La preview sigue exigiendo su enlace de acceso y solo permite el POST concreto del asistente; administración y otras mutaciones permanecen cerradas.
 
 Las pruebas son una muestra, no una certificación. El router puede cambiar de modelo y su disponibilidad no está garantizada. No afirmar que cualquier respuesta futura será correcta o que los filtros detectan todas las formas de manipulación.

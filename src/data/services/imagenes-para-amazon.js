@@ -69,6 +69,6 @@ export const imagenesParaAmazonData = {
     ]
   },
   slug: "imagenes-para-amazon",
-  metaTitle: "Imágenes para Amazon 100% a Medida | Amazon Boost",
+  metaTitle: "Imágenes para Amazon 100% a Medida | Amznboost",
   metaDescription: "Transformamos tu foto básica en un carrusel optimizado para Amazon. Diseño personalizado sin plantillas. Agendar llamada para tu proyecto."
 };
