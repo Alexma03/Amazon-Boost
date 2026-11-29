@@ -46,7 +46,8 @@ const structuredService = { ...service, offer: trainingProgramme.offer, termsOfS
         {trainingProgramme.months.map((months) => <article class="training-programme-card" aria-labelledby={`training-plan-${months}`}>
           <p class="training-eyebrow">Programa de {months} meses</p><h3 id={`training-plan-${months}`}>{months} meses</h3>
           <dl><div><dt>Sesiones en directo</dt><dd>1 o 2 sesiones semanales de 1 hora cada una, por videollamada.</dd></div><div><dt>Sobre vuestra cuenta</dt><dd>Trabajamos con vuestra propia cuenta de Seller Central, vuestros productos y vuestros datos.</dd></div><div><dt>Entre sesiones</dt><dd>Canal directo por WhatsApp o email para dudas, con resumen de cada sesión y tareas para la semana.</dd></div><div><dt>A medida del equipo</dt><dd>Contenido, ritmo y prioridades acordados antes de empezar.</dd></div></dl>
-          {months === 6 && <p class="training-fit-note">Con 1 sesión semanal, desde 350 € al mes, más IVA.</p>}
+          {months === 3 && <p class="training-fit-note">Con 1 sesión semanal, desde 350 € al mes, más IVA. Renovable al terminar.</p>}
+          {months === 6 && <p class="training-fit-note">Precio ajustado en la propuesta según sesiones y equipo.</p>}
         </article>)}
       </div>
       <div class="training-programme-blocks"><p class="training-eyebrow">Temario por bloques</p><ol><li><span>01</span>Gestión del día a día</li><li aria-hidden="true" class="training-programme-arrow">→</li><li><span>02</span>Expansión</li><li aria-hidden="true" class="training-programme-arrow">→</li><li><span>03</span>Escalado</li></ol></div>

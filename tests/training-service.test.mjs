@@ -176,10 +176,10 @@ test('training Service and FAQ schema reflect monthly minimum before VAT and the
   const services = graph.filter(n => n['@type'] === 'Service');
   assert.equal(services.length, 1);
   const service = services[0];
-  assert.match(service.termsOfService, /3 o 6 meses.*1 o 2 sesiones semanales de 1 hora/);
+  assert.match(service.termsOfService, /3 meses renovable, o de 6 meses.*1 o 2 sesiones semanales de 1 hora/);
   assert.equal(service.offers.price, undefined, 'Do not present the reference as a fixed package total');
-  assert.deepEqual(service.offers.priceSpecification, { '@type': 'UnitPriceSpecification', minPrice: 350, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitCode: 'MON', unitText: 'mes', billingDuration: 'P6M' });
-  assert.match(service.offers.description, /6 meses, 1 sesión semanal/);
+  assert.deepEqual(service.offers.priceSpecification, { '@type': 'UnitPriceSpecification', minPrice: 350, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitCode: 'MON', unitText: 'mes', billingDuration: 'P3M' });
+  assert.match(service.offers.description, /3 meses, 1 sesión semanal/);
   const faqs = graph.filter(n => n['@type'] === 'FAQPage');
   assert.equal(faqs.length, 1);
   const faqSection = walk(tree, n => attr(n, 'id') === 'preguntas')[0];
@@ -213,7 +213,7 @@ test('pricing and FAQ enrichment are scoped to this service, leaving the trainin
   for (const path of serviceDirectory.map(s => s.path).filter(path => path !== trainingService.path)) {
     const tree = parse(source('dist' + path + 'index.html'));
     const json = walk(tree, n => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json').map(text).join(' ');
-    assert.doesNotMatch(json, /P6M|350/, path);
+    assert.doesNotMatch(json, /P3M|350/, path);
     if (path === '/servicios/gestion-de-cuenta/') {
       assert.match(json, /"minPrice":400/);
       assert.match(json, /"billingDuration":"P1M"/);

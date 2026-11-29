@@ -4,15 +4,15 @@ import type { BlogPost } from './blog/index';
 // Commercial reference supplied by the owner on 1 November 2026; not a fixed price for every plan.
 export const trainingProgramme = {
   months: [3, 6],
-  priceSummary: 'Desde 350 € + IVA al mes (programa de 6 meses, 1 sesión semanal).',
-  priceNote: 'El precio final depende de la duración, el número de sesiones semanales y el número de personas del equipo. Te enviamos una propuesta cerrada tras una primera conversación gratuita.',
-  terms: 'Programa de 3 o 6 meses, con 1 o 2 sesiones semanales de 1 hora por videollamada sobre vuestra propia cuenta de Seller Central. Contenido, ritmo y prioridades acordados antes de empezar.',
+  priceSummary: 'Desde 350 € + IVA al mes (programa de 3 meses, 1 sesión semanal).',
+  priceNote: 'Al terminar, el programa se puede renovar. Si preferís un programa más largo desde el principio o más sesiones semanales, el precio se ajusta en la propuesta. Te enviamos una propuesta cerrada tras una primera conversación gratuita.',
+  terms: 'Programa de 3 meses renovable, o de 6 meses, con 1 o 2 sesiones semanales de 1 hora por videollamada sobre vuestra propia cuenta de Seller Central. Contenido, ritmo y prioridades acordados antes de empezar.',
   offer: {
-    name: 'Referencia para el programa de 6 meses con 1 sesión semanal',
-    description: 'Desde 350 € + IVA al mes (programa de 6 meses, 1 sesión semanal). El precio final depende de la duración, el número de sesiones semanales y el número de personas del equipo.',
+    name: 'Referencia para el programa de 3 meses con 1 sesión semanal',
+    description: 'Desde 350 € + IVA al mes (programa de 3 meses, 1 sesión semanal). Se puede renovar; para programas más largos o con más sesiones, el precio se ajusta en la propuesta.',
     minPrice: 350,
     currency: 'EUR',
-    billingDuration: 'P6M',
+    billingDuration: 'P3M',
   },
 };
 
@@ -40,7 +40,7 @@ export const trainingService = {
   faqs: [
     { question: '¿Para quién es esta formación?', answer: 'Para empresas que quieren gestionar Amazon de forma interna y necesitan preparar a la persona o al equipo que lo llevará. Puede encajar si vais a asumir el canal, os atascáis en tareas concretas o queréis ampliar conocimientos en un área.' },
     { question: '¿Trabajamos con nuestra propia cuenta?', answer: 'Sí. Preparamos las sesiones con vuestros productos, fichas, campañas y datos disponibles. Explicamos qué estamos revisando y por qué. Vuestra información no se utiliza para formar a otras marcas.' },
-    { question: '¿Cuánto dura el programa y cuántas horas dedicamos?', answer: 'Partimos de un programa de 3 o 6 meses, con 1 o 2 sesiones semanales de 1 hora en directo por videollamada sobre vuestra propia cuenta de Seller Central. El contenido, el ritmo y las prioridades se acuerdan antes de empezar y se adaptan al equipo. La frecuencia y cualquier adaptación del plazo se concretan en la propuesta.' },
+    { question: '¿Cuánto dura el programa y cuántas horas dedicamos?', answer: 'Partimos de un programa de 3 meses, renovable, o de 6 meses, con 1 o 2 sesiones semanales de 1 hora en directo por videollamada sobre vuestra propia cuenta de Seller Central. El contenido, el ritmo y las prioridades se acuerdan antes de empezar y se adaptan al equipo. La frecuencia y cualquier adaptación del plazo se concretan en la propuesta.' },
     { question: '¿Podemos resolver problemas durante las clases?', answer: 'Sí. Podemos revisar una ficha, interpretar una campaña o trabajar una incidencia concreta. Si procede y lo aprobáis, aplicamos los cambios juntos y explicamos el proceso. Algunas incidencias dependen de documentación, de Amazon o de una intervención específica; no garantizamos resolverlas en una sesión.' },
     { question: '¿Podemos elegir el canal de acompañamiento?', answer: 'Sí. El acompañamiento incluye un canal directo con Amznboost para dudas entre sesiones: WhatsApp, email u otro canal que prefiráis y acordemos juntos. Podéis consultar dudas al aplicar lo aprendido y recibir orientación sobre incidencias y siguientes pasos sin esperar a la próxima sesión. Lo que requiera una revisión más profunda se trabaja en una reunión. Los horarios y tiempos de atención se concretan en la propuesta. No prometemos respuesta inmediata ni atención de urgencias permanente.' },
     { question: '¿Cómo accedéis a Seller Central?', answer: 'Acordamos un acceso delegado autorizado por Amazon con los permisos mínimos necesarios, o trabajamos con pantalla compartida. No pedimos contraseñas, códigos de acceso ni datos bancarios. Las actuaciones sobre la cuenta se realizan con vuestra aprobación.' },
