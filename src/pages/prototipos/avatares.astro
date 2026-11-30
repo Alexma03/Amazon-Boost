@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import { publicReviews } from '../../data/home-showcase';
+import '../../styles/growth-pages.css';
+import '../../styles/info-pages.css';
+
+export const prerender = true;
+const variants = [
+  { id: 'marble', label: 'Marble: manchas de color difuminadas' },
+  { id: 'beam', label: 'Beam: cara esquemática (la menos recomendable)' },
+  { id: 'ring', label: 'Ring: anillos concéntricos' },
+] as const;
+---
+<Layout title="Prototipo: avatares de reseñas" description="Comparativa interna de variantes de avatar." canonicalPath="/prototipos/avatares/" noindex>
+  <div class="ip-page">
+    {variants.map((variant) => (
+      <section style="padding:48px 0;background:#080808">
+        <div class="ip-shell">
+          <h2 style="color:#fff;margin-bottom:24px">{variant.label}</h2>
+          <div class="ip-review-grid">
+            {publicReviews.map((review, index) => <ReviewCard review={{ ...review, id: `${variant.id}-${index}` }} avatarVariant={variant.id} />)}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>
