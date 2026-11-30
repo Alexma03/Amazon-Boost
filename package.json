@@ -25,6 +25,7 @@
     "firebase-admin": "^13.3.0",
     "gsap": "^3.13.0",
     "marked": "^11.1.1",
+    "posthog-js": "^1.456.2",
     "react": "^18.2.0",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18.2.0",

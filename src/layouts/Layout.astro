@@ -6,6 +6,7 @@ import '@fontsource/inter/700.css';
 import interBold from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PostHogAnalytics from '../components/PostHogAnalytics.astro';
 import StructuredData from '../components/StructuredData.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import BoostAssistant from '../components/BoostAssistant.astro';
@@ -130,6 +131,7 @@ const boostAssistantEnabled = import.meta.env.PUBLIC_BOOST_ASSISTANT_ENABLED ===
     </main>
     <Footer />
     {!isAdminPage && <WhatsAppFloat />}
+    {!isAdminPage && <PostHogAnalytics />}
     {boostAssistantEnabled && !excludeFromIndex && isIndexablePath(Astro.url.pathname) && <BoostAssistant />}
   </body>
 </html>
