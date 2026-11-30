@@ -1,0 +1,41 @@
+---
+import { posthogKey } from '../data/analytics';
+---
+{posthogKey && (
+  <script>
+    import { posthogKey, posthogHost, posthogUiHost } from '../data/analytics';
+    import { contactKind } from '../lib/google-ads.mjs';
+
+    // Se carga cuando el navegador está libre, para no competir con el pintado de la página.
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      import('posthog-js').then(({ default: posthog }) => {
+        posthog.init(posthogKey, {
+          api_host: posthogHost,
+          ui_host: posthogUiHost,
+          defaults: '2026-08-30',
+          // Sin cookies ni almacenamiento en el navegador: no requiere aviso de consentimiento.
+          cookieless_mode: 'always',
+          disable_session_recording: true,
+          disable_surveys: true,
+          advanced_disable_feature_flags: true,
+        });
+        // Clics de contacto: lo que más interesa medir en una web de captación.
+        document.addEventListener('click', (event) => {
+          const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+          if (!link) return;
+          const kind = contactKind(link.getAttribute('href'), window.location.href)
+            ?? (link.protocol === 'mailto:' ? 'email' : null);
+          if (kind) posthog.capture('contact_click', { kind, page: window.location.pathname });
+        }, { capture: true });
+      }).catch(() => { /* La analítica nunca debe romper la página. */ });
+    };
+    const idle = () => ('requestIdleCallback' in window
+      ? window.requestIdleCallback(start, { timeout: 4000 })
+      : setTimeout(start, 2000));
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+  </script>
+)}
