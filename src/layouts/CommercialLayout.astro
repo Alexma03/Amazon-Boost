@@ -17,24 +17,31 @@ const schemaData = { title: page.title, description: page.description, ...(page.
 const proof = homeShowcase.featuredCase;
 const situationParent = page.path === unlockingService.path ? 'unlocking' : ['/agencia-amazon/', '/servicios/gestion-de-cuenta/'].includes(page.path) ? 'agency' : undefined;
 const situations = situationParent ? situationPages.filter((item) => item.parent === situationParent) : [];
+const flagship = ['/agencia-amazon/', '/servicios/gestion-de-cuenta/'].includes(page.path);
+const cut = page.accent ? page.title.indexOf(page.accent) : -1;
 const related = page.related.map((path) => serviceDirectory.find((item) => item.path === path)).filter(Boolean);
 const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === 'visual' ? '/images/1.3.png' : '/images/sergio-porras-amazon-boost-v2-800.webp';
 ---
 <Layout title={page.metaTitle} description={page.description} image={image} canonicalPath={page.path} pageType="service" aiOptimized={false} structuredData={{ type: 'service', data: schemaData }}>
-  <article class="growth-page">
-    <header class="growth-hero">
+  <article class:list={['growth-page', { 'sx sx-flagship': flagship }]}>
+    <header class:list={['growth-hero', { 'sx-hero': flagship }]}>
       <div class="growth-shell">
         <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Servicios', path: '/servicios/' }, { name: page.title, path: page.path }]} />
-        <p class="growth-eyebrow">Amznboost / {page.category}</p>
-        <h1>{page.title}</h1>
+        {flagship ? <p class="sx-overline"><span></span>Amznboost / {page.category}</p> : <p class="growth-eyebrow">Amznboost / {page.category}</p>}
+        <h1>{flagship && cut >= 0 ? <>{page.title.slice(0, cut)}<em>{page.accent}</em>{page.title.slice(cut + page.accent!.length)}</> : page.title}</h1>
         {isUnlocking && <div class="unlock-response"><p>{unlockingService.responseTime}</p><small>{unlockingService.responseNote}</small></div>}
         <p class="growth-promise">{page.promise}</p>
         <p class="growth-lead">{page.intro}</p>
-        {page.price && <p class="growth-price"><strong>{page.price.summary}</strong> <span>{page.price.note}</span></p>}
+        {page.price && !flagship && <p class="growth-price"><strong>{page.price.summary}</strong> <span>{page.price.note}</span></p>}
         <div class="growth-actions">
           {isUnlocking ? <><a class="growth-button" href={unlockingService.whatsapp} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a><a class="growth-text-link" href="/#auditoria">Prefiero el formulario</a></> : <a class="growth-button" href="#contacto">Hablemos de tu cuenta <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>}
           <a class="growth-text-link" href="#alcance">Qué incluye el servicio</a>
         </div>
+        {flagship && <dl class="sx-stats">
+          <div><dd>Desde 400 €</dd><dt>Gestión de cuenta, + IVA al mes</dt></div>
+          <div><dd>Sin permanencia</dd><dt>Preaviso de 15 días para terminar</dt></div>
+          <div><dd>0 €</dd><dt>Auditoría inicial, gratuita y sin compromiso</dt></div>
+        </dl>}
       </div>
     </header>
     <nav class="growth-jump" aria-label="En esta página"><div class="growth-shell">
@@ -47,6 +54,12 @@ const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === '
       </div>
     </section>
     {isUnlocking && <AccountUnlockFirstSteps />}
+    {situations.length > 0 && <section class="growth-band situation-links" id="segun-tu-situacion">
+      <div class="growth-shell">
+        <div class="growth-section-head"><p class="growth-eyebrow">{situationParent === 'unlocking' ? 'Según el problema' : 'Según tu marca o tu situación'}</p><h2>{situationParent === 'unlocking' ? <>Cada incidencia,<br /><span>su respuesta.</span></> : <>Tu caso,<br /><span>con respuesta concreta.</span></>}</h2></div>
+        <ul>{situations.map((item, index) => <li><a href={item.path}><small>{String(index + 1).padStart(2, '0')}</small><strong>{item.navLabel}</strong><span>{item.question}</span><img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a></li>)}</ul>
+      </div>
+    </section>}
     <section class="growth-band growth-scope-band" id="alcance">
       <div class="growth-shell">
         <div class="growth-section-head"><p class="growth-eyebrow">Qué trabajamos</p><h2>El alcance.<br /><span>Sin letra pequeña.</span></h2></div>
@@ -54,11 +67,6 @@ const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === '
           {page.scope.map((part) => <section><h3>{part.title}</h3><div><p>{part.text}</p><ul>{part.items.map((item) => <li>{item}</li>)}</ul></div></section>)}
         </div>
         <div class="growth-deliverable"><p class="growth-eyebrow">Qué te llevas</p><p>{page.deliverable}</p></div>
-        {situations.length > 0 && <div class="situation-links" id="segun-tu-situacion">
-          <h3>{situationParent === 'unlocking' ? 'Según el problema' : 'Según tu marca o tu situación'}</h3>
-          <p>{situationParent === 'unlocking' ? 'Cada incidencia se trabaja de una forma. Elige la tuya para ver qué revisamos y cómo.' : 'Respuestas concretas para cada tipo de marca y de problema, con precio, plazos y de dónde sale cada dato.'}</p>
-          <ul>{situations.map((item) => <li><a href={item.path}>{item.navLabel}<img src="/icons/lucide/arrow-right.svg" width="18" height="18" alt="" /></a></li>)}</ul>
-        </div>}
       </div>
     </section>
     <section class="growth-proof growth-band">

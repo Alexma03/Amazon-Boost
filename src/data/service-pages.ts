@@ -17,6 +17,7 @@ export type ServicePage = {
   guides: string[];
   related: string[];
   proof: 'organic' | 'team' | 'visual';
+  accent?: string;
   price?: { summary: string; note: string; offer: { name: string; description: string; minPrice: number; currency: string; billingDuration: string } };
 };
 
@@ -24,6 +25,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/gestion-de-cuenta/',
     title: 'Gestión de cuentas Amazon',
+    accent: 'cuentas Amazon',
     metaTitle: 'Gestión de cuentas Amazon Seller Central | Amznboost',
     description: 'Gestión de cuentas de Amazon desde 400 € + IVA al mes, sin permanencia: estrategia, Amazon Ads, fichas, stock e incidencias con un único responsable.',
     promise: 'Delega la cuenta. Conserva el control.',
@@ -166,6 +168,7 @@ export const servicePages: ServicePage[] = [
   {
     path: '/agencia-amazon/',
     title: 'Agencia Amazon para marcas privadas',
+    accent: 'marcas privadas',
     metaTitle: 'Agencia Amazon para marcas privadas en España | Amznboost',
     description: 'Amznboost, agencia Amazon boutique para marcas privadas de todos los tamaños. Gestión integral desde 400 € + IVA al mes, sin permanencia, con estrategia dirigida por su fundador.',
     promise: 'Tu marca. Un plan. Una dirección clara.',

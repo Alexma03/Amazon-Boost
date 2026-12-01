@@ -3,7 +3,7 @@ import Layout from './Layout.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import ServiceContact from '../components/ServiceContact.astro';
-import { situationParents, situationByPath, type SituationPage } from '../data/situation-pages';
+import { situationParents, situationByPath, situationAccents, type SituationPage } from '../data/situation-pages';
 import { serviceDirectory } from '../data/service-pages';
 import { caseStudiesBySlug, casePath } from '../data/case-studies/catalogue';
 import { agencyFacts } from '../data/agency-facts';
@@ -19,37 +19,34 @@ const titleFor = (path: string) => situationByPath.get(path)?.navLabel ?? servic
 const related = page.related.map((path) => ({ path, title: titleFor(path) })).filter((item) => item.title);
 const offer = page.offer ? { name: 'Gestión mensual de cuenta de Amazon', description: `${agencyFacts.managementPriceSummary} ${agencyFacts.commitmentSummary}`, minPrice: agencyFacts.managementFromPrice, currency: 'EUR', billingDuration: 'P1M' } : undefined;
 const schemaData = { title: page.question, description: page.description, faqSchema: page.faqs, ...(offer ? { offer } : {}) };
+const accent = situationAccents[page.path] ?? '';
+const cut = accent ? page.question.indexOf(accent) : -1;
+const [before, after] = cut < 0 ? [page.question, ''] : [page.question.slice(0, cut), page.question.slice(cut + accent.length)];
 const breadcrumbs = isUnlocking
   ? [{ name: 'Inicio', path: '/' }, { name: 'Servicios', path: '/servicios/' }, { name: parent.name, path: parent.path }, { name: page.navLabel, path: page.path }]
   : [{ name: 'Inicio', path: '/' }, { name: parent.name, path: parent.path }, { name: page.navLabel, path: page.path }];
 ---
 <Layout title={page.metaTitle} description={page.description} canonicalPath={page.path} pageType="service" aiOptimized={false} structuredData={{ type: 'service', data: schemaData }}>
-  <article class="growth-page situation-page">
-    <header class="growth-hero situation-hero">
+  <article class="growth-page situation-page sx">
+    <header class="growth-hero situation-hero sx-hero">
       <div class="growth-shell">
         <SubpageBreadcrumbs items={breadcrumbs} />
-        <p class="growth-eyebrow">Amznboost / {page.eyebrow}</p>
-        <h1>{page.question}</h1>
+        <p class="sx-overline"><span></span>Amznboost / {page.eyebrow}</p>
+        <h1>{before}{cut >= 0 && <em>{accent}</em>}{after}</h1>
         <p class="situation-answer">{page.answer}</p>
         <div class="growth-actions">
           {isUnlocking
             ? <a class="growth-button" href={unlockingService.whatsapp} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>
             : <a class="growth-button" href="#contacto">Solicitar auditoría gratuita <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>}
-          <a class="growth-text-link" href="#datos">Los datos, de un vistazo</a>
+          <a class="growth-text-link" href="#preguntas">Preguntas frecuentes</a>
         </div>
-      </div>
-    </header>
-
-    <section class="growth-band situation-facts-band" id="datos">
-      <div class="growth-shell">
-        <div class="growth-section-head"><p class="growth-eyebrow">En resumen</p><h2>Los datos<br /><span>que importan.</span></h2></div>
-        <dl class="situation-facts">
+        <dl class="sx-stats sx-stats-facts" id="datos" aria-label="Los datos, de un vistazo">
           {page.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
         </dl>
       </div>
-    </section>
+    </header>
 
-    {page.steps && <section class="growth-band" id="proceso">
+    {page.steps && <section class="growth-band sx-steps-band" id="proceso">
       <div class="growth-shell">
         <div class="growth-section-head"><p class="growth-eyebrow">{isUnlocking ? 'Cómo trabajamos el caso' : 'Qué revisamos, en orden'}</p><h2>Paso a paso.</h2></div>
         <ol class="situation-steps">
@@ -58,10 +55,10 @@ const breadcrumbs = isUnlocking
       </div>
     </section>}
 
-    <section class="growth-band growth-scope-band" id="detalle">
+    <section class="growth-band sx-rows-band" id="detalle">
       <div class="growth-shell">
-        <div class="growth-scope">
-          {page.sections.map((part) => <section><h2 class="situation-section-title">{part.title}</h2><div><p>{part.text}</p>{part.items && <ul>{part.items.map((item) => <li>{item}</li>)}</ul>}</div></section>)}
+        <div class="sx-rows">
+          {page.sections.map((part) => <section><h2>{part.title}</h2><div><p>{part.text}</p>{part.items && <ul>{part.items.map((item) => <li>{item}</li>)}</ul>}</div></section>)}
         </div>
       </div>
     </section>
@@ -84,7 +81,7 @@ const breadcrumbs = isUnlocking
     </div></section>
 
     <section class="growth-band situation-sources-band"><div class="growth-shell">
-      <details class="guide-sources situation-sources" open>
+      <details class="guide-sources situation-sources">
         <summary>De dónde salen los datos de esta página</summary>
         <div><ul>{page.sources.map((source) => <li>{source.url ? <a href={source.url} {...(source.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{source.text}</a> : source.text}</li>)}</ul>
         <p>{agencyFacts.independenceNotice} Nada de esta página es asesoramiento jurídico ni garantía de resultados.</p></div>

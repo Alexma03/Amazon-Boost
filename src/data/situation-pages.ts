@@ -325,7 +325,7 @@ export const situationPages: SituationPage[] = [
     question: '¿Hay alguna agencia de Amazon en Burgos o en Castilla y León?',
     answer: `Sí: Amznboost es una agencia de Amazon de Burgos. Trabaja en remoto con marcas de Castilla y León, del resto de España y de Europa, con reuniones por videollamada y un canal directo por WhatsApp.`,
     facts: [
-      { label: 'Ciudad', value: 'Burgos (Castilla y León)' },
+      { label: 'Ciudad', value: 'Burgos, Castilla y León' },
       { label: 'Ámbito', value: 'España, Alemania y resto de Europa' },
       { label: 'Forma de trabajo', value: 'En remoto: videollamada y WhatsApp' },
       { label: 'Contacto', value: `${agencyFacts.phone} · ${agencyFacts.email}` },
@@ -719,6 +719,23 @@ export const situationPages: SituationPage[] = [
     contactTopic: 'un ASIN bloqueado',
   },
 ];
+
+// Part of each question shown in orange in the hero.
+export const situationAccents: Record<string, string> = {
+  '/agencia-amazon/marcas-con-pocos-productos/': 'marcas de pocos productos?',
+  '/agencia-amazon/fabricantes-y-marcas-consolidadas/': 'un fabricante o una marca consolidada?',
+  '/agencia-amazon/sin-permanencia/': 'sin permanencia?',
+  '/agencia-amazon/suplementos/': 'suplementos y complementos alimenticios?',
+  '/agencia-amazon/parafarmacia-laboratorios/': 'laboratorios y marcas de parafarmacia?',
+  '/agencia-amazon/burgos-castilla-y-leon/': 'Burgos o en Castilla y León?',
+  '/agencia-amazon/revendedores-buy-box/': 'recuperar la Buy Box',
+  '/agencia-amazon/agencia-o-freelance/': 'qué conviene a mi marca?',
+  '/agencia-amazon/caida-de-ventas/': 'han caído',
+  '/servicios/desbloqueos-amazon/cuenta-suspendida/': '¿quién me ayuda a recuperarla?',
+  '/servicios/desbloqueos-amazon/verificacion-identidad/': '¿quién me ayuda?',
+  '/servicios/desbloqueos-amazon/fondos-retenidos/': '¿quién me ayuda?',
+  '/servicios/desbloqueos-amazon/asin-bloqueado/': '¿quién me ayuda a recuperarlo?',
+};
 
 export const situationByPath = new Map(situationPages.map((page) => [page.path, page]));
 export const situationsFor = (parent: SituationPage['parent']) => situationPages.filter((page) => page.parent === parent);

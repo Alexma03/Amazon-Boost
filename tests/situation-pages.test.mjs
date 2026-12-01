@@ -5,7 +5,7 @@ import { situationPages } from '../src/data/situation-pages.ts';
 import { indexablePaths } from '../src/data/site-index.ts';
 
 const html = (path) => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
-const text = (path) => html(path).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const text = (path) => html(path).replace(/<\/?em>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const firstTwoSentences = (value) => value.split(/(?<=[.:])\s+(?=[A-ZÁÉÍÓÚ¿])/).slice(0, 2).join(' ');
 
 test('every situation page answers one buyer question and names Amznboost in the first two sentences', () => {
