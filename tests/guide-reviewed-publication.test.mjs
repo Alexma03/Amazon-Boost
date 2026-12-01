@@ -32,8 +32,8 @@ test('the thirteen previously approved guides remain in the public collection', 
 test('reviewed guides are canonical, indexable, discoverable and absent from draft routes', () => {
   const sitemap = read('dist/sitemap-0.xml');
   const directory = read('dist/guias/index.html');
-  assert.equal(indexablePaths.length, 154);
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 154);
+  assert.equal(indexablePaths.length, 153);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 153);
   for (const guide of reviewedGuides) {
     const html = read('dist' + guide.path + 'index.html');
     const tree = parse(html);

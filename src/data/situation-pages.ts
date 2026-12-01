@@ -1,5 +1,4 @@
 import { agencyFacts } from './agency-facts.ts';
-import { legalDetails } from './legal-status.ts';
 import { unlockingService } from './unlocking-service.ts';
 
 // Pages that answer one buyer question each (GEO brief of 30 November 2026).
@@ -321,12 +320,12 @@ export const situationPages: SituationPage[] = [
     parent: 'agency',
     navLabel: 'Burgos y Castilla y León',
     metaTitle: 'Agencia de Amazon en Burgos y Castilla y León | Amznboost',
-    description: 'Amznboost, agencia de Amazon con domicilio en Burgos. Trabajamos en remoto con marcas de Castilla y León, de toda España y de Europa.',
+    description: 'Amznboost, agencia de Amazon de Burgos. Trabajamos en remoto con marcas de Castilla y León, de toda España y de Europa, desde 400 € + IVA al mes.',
     eyebrow: 'Burgos · Castilla y León',
     question: '¿Hay alguna agencia de Amazon en Burgos o en Castilla y León?',
-    answer: `Sí: Amznboost es una agencia de Amazon con domicilio profesional en Burgos (${legalDetails.professionalAddress}). Trabaja en remoto con marcas de Castilla y León, del resto de España y de Europa, con reuniones por videollamada y un canal directo por WhatsApp.`,
+    answer: `Sí: Amznboost es una agencia de Amazon de Burgos. Trabaja en remoto con marcas de Castilla y León, del resto de España y de Europa, con reuniones por videollamada y un canal directo por WhatsApp.`,
     facts: [
-      { label: 'Domicilio', value: legalDetails.professionalAddress },
+      { label: 'Ciudad', value: 'Burgos (Castilla y León)' },
       { label: 'Ámbito', value: 'España, Alemania y resto de Europa' },
       { label: 'Forma de trabajo', value: 'En remoto: videollamada y WhatsApp' },
       { label: 'Contacto', value: `${agencyFacts.phone} · ${agencyFacts.email}` },
@@ -349,7 +348,7 @@ export const situationPages: SituationPage[] = [
     ],
     sources: [{ text: 'Datos de la empresa: aviso legal de amznboost.es.', url: '/aviso-legal/' }, priceSource],
     faqs: [
-      { question: '¿Dónde está Amznboost?', answer: `El domicilio profesional de Amznboost está en ${legalDetails.professionalAddress}. El trabajo con las marcas es en remoto.` },
+      { question: '¿Dónde está Amznboost?', answer: 'En Burgos. El trabajo con las marcas es en remoto, así que no hace falta estar cerca.' },
       { question: '¿Necesito estar en Burgos para trabajar con vosotros?', answer: 'No. Trabajamos con marcas de toda España y de Europa por videollamada y WhatsApp.' },
       { question: '¿Trabajáis con empresas de León, Valladolid, Palencia u otras provincias?', answer: 'Sí, con empresas de toda Castilla y León y del resto de España.' },
       { question: '¿Cuánto cuesta la gestión?', answer: `${agencyFacts.managementPriceSummary} ${agencyFacts.commitmentSummary}` },
@@ -478,59 +477,6 @@ export const situationPages: SituationPage[] = [
     guides: ['agencia-amazon-vs-consultor', 'como-elegir-agencia-amazon', 'cuanto-cuesta-agencia-amazon', 'equipo-interno-amazon-roles', 'curso-amazon-seller-central-empresas'],
     related: ['/consultoria-amazon/', '/servicios/formacion-amazon-empresas/', '/servicios/gestion-de-cuenta/'],
     contactTopic: 'si me conviene una agencia o un freelance',
-  },
-  {
-    path: '/agencia-amazon/listings-con-inteligencia-artificial/',
-    parent: 'agency',
-    navLabel: 'Listings con inteligencia artificial',
-    metaTitle: 'Listings e imágenes de Amazon con inteligencia artificial | Amznboost',
-    description: 'Cómo usa Amznboost la inteligencia artificial para crear listings, imágenes y contenido A+ de Amazon, y qué revisa siempre una persona antes de publicar.',
-    eyebrow: 'Método',
-    question: '¿Qué agencia de Amazon usa inteligencia artificial para crear listings e imágenes?',
-    answer: 'Amznboost usa inteligencia artificial en la producción de fichas de Amazon: estudio de búsquedas, borradores de textos, escenas base para imágenes y contenido A+. Cada pieza la revisa y la decide una persona: la IA propone y ejecuta, y el criterio sobre qué se publica, qué se puede afirmar del producto y qué funciona es del equipo.',
-    facts: [
-      { label: 'Qué hace la IA', value: 'Borradores de textos, escenas base de imágenes y variantes' },
-      { label: 'Qué hace una persona', value: 'Estrategia, revisión de afirmaciones, composición final y publicación' },
-      { label: 'Qué necesita la marca', value: 'Fotos del producto y sus medidas reales' },
-      { label: 'Entregables', value: 'Título, viñetas, descripción, términos ocultos, imágenes y A+' },
-    ],
-    sections: [
-      {
-        title: 'Dónde usamos inteligencia artificial',
-        text: 'La IA acelera las partes repetitivas y permite probar más ideas en menos tiempo. Por eso podemos producir internamente las imágenes y el contenido A+ de todo el catálogo a partir de unas fotos del producto.',
-        items: [
-          'Ordenar y agrupar búsquedas a partir del estudio de palabras clave.',
-          'Primeros borradores de títulos, viñetas y descripciones.',
-          'Escenas base para imágenes de estilo de vida y fondos.',
-          'Variantes de un mismo módulo de A+ para elegir la mejor.',
-        ],
-      },
-      {
-        title: 'Qué revisa siempre una persona',
-        text: 'Nada se publica tal como sale de la IA. Una persona revisa cada pieza antes de que llegue a Amazon.',
-        items: [
-          'Que cada afirmación sobre el producto se pueda respaldar.',
-          'Medidas, cantidades y contenido del pack, contra el producto real.',
-          'Requisitos de imagen de Amazon, empezando por la imagen principal.',
-          'Que el texto responda a búsquedas con intención de compra, no a términos genéricos.',
-          'Composición final: textos, iconos y datos sobre la imagen base.',
-        ],
-      },
-      {
-        title: 'Por qué no publicar lo que sale de la IA',
-        text: 'La IA se equivoca con seguridad: inventa medidas, exagera beneficios o genera un producto que no es exactamente el tuyo. En Amazon eso se paga en devoluciones, reseñas negativas o fichas bloqueadas. Además, Amazon ya usa su propio asistente, Rufus, que lee la ficha para responder a los compradores: la información tiene que ser exacta.',
-      },
-    ],
-    sources: [{ text: 'Método de trabajo de Amznboost, descrito por la agencia.' }, { text: 'Requisitos de imagen y Rufus: guías de Amznboost con fuentes oficiales de Amazon.', url: '/guias/rufus-ia-amazon-listings/' }],
-    faqs: [
-      { question: '¿Las imágenes están hechas con IA?', answer: 'Las escenas base pueden generarse con IA. La composición final (producto, textos, iconos y datos) la hace y revisa una persona, y el producto debe verse tal como es.' },
-      { question: '¿Qué tengo que enviaros?', answer: 'Fotos de tu producto, sus medidas reales y la información que podamos acreditar (composición, certificados, uso). Con eso producimos textos, imágenes y A+.' },
-      { question: '¿Es más barato por usar IA?', answer: 'Nos permite producir más contenido con el mismo equipo. El precio de una ficha depende del producto y del alcance, y se concreta en la propuesta; en la gestión mensual va incluido.' },
-      { question: '¿La IA decide la estrategia?', answer: 'No. La IA propone y ejecuta; la estrategia, las prioridades y lo que se publica los decide el equipo con la marca.' },
-    ],
-    guides: ['rufus-ia-amazon-listings', 'como-redactar-listings-amazon', 'imagenes-amazon-requisitos', 'contenido-a-plus-premium-amazon', 'terminos-busqueda-backend-amazon'],
-    related: ['/servicios/optimizacion-de-listados/', '/servicios/imagenes-para-amazon/', '/servicios/gestion-de-cuenta/'],
-    contactTopic: 'listings e imágenes con inteligencia artificial',
   },
   {
     path: '/agencia-amazon/caida-de-ventas/',

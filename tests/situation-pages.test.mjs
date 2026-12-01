@@ -9,7 +9,7 @@ const text = (path) => html(path).replace(/<script[\s\S]*?<\/script>/g, '').repl
 const firstTwoSentences = (value) => value.split(/(?<=[.:])\s+(?=[A-ZÁÉÍÓÚ¿])/).slice(0, 2).join(' ');
 
 test('every situation page answers one buyer question and names Amznboost in the first two sentences', () => {
-  assert.equal(situationPages.length, 14);
+  assert.equal(situationPages.length, 13);
   for (const page of situationPages) {
     assert.match(page.question, /\?$/, page.path);
     assert.match(firstTwoSentences(page.answer), /Amznboost/, page.path);
