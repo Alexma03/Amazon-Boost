@@ -21,6 +21,9 @@ export const agencyFacts = {
   managementPriceNote: 'Es el precio de partida: según el tamaño de la cuenta, la cuota se concreta en la propuesta. La inversión en Amazon Ads va aparte.',
   independenceNotice: 'Amznboost es una agencia independiente, no afiliada ni respaldada por Amazon.',
   // Contract policy stated by the owner (contracts since October 2026): no minimum term, 15 days' notice.
+  // Hourly consulting stated by the owner on 1 December 2026.
+  consultingHourlyPrice: 45,
+  consultingPriceSummary: 'Consultoría por horas: 45 € + IVA la hora, con los temas ordenados y preparados antes de la sesión.',
   noticeDays: 15,
   commitmentSummary: 'Sin permanencia: la gestión se puede dejar con un preaviso de 15 días.',
   // Free first review as the owner runs it: external, without account access or paid tools.

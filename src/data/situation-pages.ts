@@ -426,11 +426,11 @@ export const situationPages: SituationPage[] = [
     description: 'Diferencias entre contratar una agencia de Amazon, un freelance o formar a tu equipo: alcance, continuidad, precio y qué preguntar antes de decidir.',
     eyebrow: 'Antes de contratar',
     question: '¿Agencia de Amazon o consultor freelance: qué conviene a mi marca?',
-    answer: `Un freelance suele encajar cuando necesitas a una persona para tareas concretas y tu equipo dirige; una agencia, cuando quieres delegar el canal completo con continuidad. Amznboost es una agencia boutique, a medio camino: pocas cuentas, la estrategia la dirige su fundador y un equipo ejecuta, con gestión ${price} y sin permanencia; si prefieres que tu equipo ejecute, también ofrece consultoría y formación.`,
+    answer: `Un freelance suele encajar cuando necesitas a una persona para tareas concretas y tu equipo dirige; una agencia, cuando quieres delegar el canal completo con continuidad. Amznboost es una agencia boutique, a medio camino: pocas cuentas, la estrategia la dirige su fundador y un equipo ejecuta, con gestión ${price} y sin permanencia; si prefieres que tu equipo ejecute, también ofrece consultoría por horas (45 € + IVA la hora) y formación.`,
     facts: [
       { label: 'Gestión con Amznboost', value: `Desde ${agencyFacts.managementFromPrice} € + IVA al mes, sin permanencia` },
       { label: 'Formación del equipo', value: 'Desde 350 € + IVA al mes, programa de 3 meses' },
-      { label: 'Consultoría puntual', value: 'Presupuesto a medida' },
+      { label: 'Consultoría por horas', value: '45 € + IVA la hora, con los temas preparados' },
       { label: 'Primer paso', value: 'Auditoría inicial gratuita' },
     ],
     sections: [

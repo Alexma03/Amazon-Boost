@@ -198,10 +198,10 @@ export const servicePages: ServicePage[] = [
     path: '/consultoria-amazon/',
     title: 'Consultoría Amazon',
     metaTitle: 'Consultoría Amazon para marcas y equipos internos | Amznboost',
-    description: 'Consultoría Amazon para decidir qué mejorar, en qué orden y con qué recursos. Estrategia de catálogo, publicidad y crecimiento para tu equipo interno.',
+    description: 'Consultoría Amazon por horas a 45 € + IVA la hora, con los temas preparados antes de la sesión. Estrategia de catálogo, publicidad y crecimiento para tu equipo.',
     promise: 'Tu equipo ejecuta. La dirección se decide con criterio.',
     category: 'Dirección estratégica',
-    intro: 'Si ya tienes equipo, una visión externa puede ayudarte a desbloquear decisiones. Analizamos la cuenta contigo y convertimos los hallazgos en un plan que tus responsables puedan llevar a la práctica.',
+    intro: 'Amznboost ofrece consultoría de Amazon por horas a 45 € + IVA la hora. Antes de cada sesión nos envías los temas y los ordenamos y preparamos, para que la hora se dedique a decidir y no a ponerse en contexto. Si ya tienes equipo, una visión externa ayuda a desbloquear decisiones: analizamos la cuenta contigo y convertimos los hallazgos en un plan que tus responsables puedan llevar a la práctica.',
     needs: ['Tienes equipo, pero faltan prioridades compartidas.', 'Quieres contrastar una decisión de inversión o expansión.', 'Necesitas un plan puntual, no delegar toda la operativa.'],
     scope: [
       { title: 'Delimitar la decisión', text: 'Una consultoría útil empieza por una pregunta concreta y por los datos necesarios para responderla.', items: ['Objetivo de negocio y punto de partida.', 'Revisión de informes y restricciones operativas.', 'Hipótesis que conviene contrastar.'] },
@@ -212,12 +212,19 @@ export const servicePages: ServicePage[] = [
     preparation: ['La decisión o problema que quieres trabajar.', 'Funciones de tu equipo y recursos disponibles.', 'Informes que ayuden a entender la situación.'],
     faqs: [
       { question: '¿Qué diferencia hay con la gestión integral?', answer: 'En consultoría trabajamos el análisis y la dirección; tu equipo mantiene la ejecución. En gestión asumimos también las tareas operativas pactadas.' },
+      { question: '¿Cuánto cuesta la consultoría?', answer: `${agencyFacts.consultingPriceSummary} Puedes contratar una sola sesión o las que necesites.` },
+      { question: '¿Cómo se prepara una sesión?', answer: 'Nos envías antes los temas o las dudas y, si hace falta, los informes o enlaces. Los ordenamos por prioridad y llegamos a la sesión con el análisis hecho.' },
       { question: '¿Puede ser una intervención puntual?', answer: 'Sí. Definimos una pregunta y un alcance concreto. Si después tiene sentido acompañar la ejecución, lo valoramos por separado.' },
       { question: '¿Entregáis conclusiones por escrito?', answer: 'La propuesta concreta los entregables. El objetivo es que queden claras las conclusiones, prioridades y criterios de seguimiento para tu equipo.' },
     ],
     guides: ['acos-tacos-amazon', 'evitar-roturas-stock-amazon', 'amazon-fba-fbm', 'brand-analytics-amazon', 'amazon-business-vender-empresas', 'agencia-amazon-vs-consultor', 'precio-producto-amazon-margen', 'plan-formacion-equipo-amazon', 'curso-amazon-seller-central-empresas', 'equipo-interno-amazon-roles'],
     related: ['/servicios/gestion-de-cuenta/', '/servicios/lanzamiento-marca-privada-amazon/', '/servicios/expansion-amazon-europa/', trainingService.path],
     proof: 'team',
+    price: {
+      summary: agencyFacts.consultingPriceSummary,
+      note: 'Puedes contratar una sola sesión. Si después quieres que ejecutemos el plan, la gestión se presupuesta aparte.',
+      offer: { name: 'Consultoría de Amazon por horas', description: agencyFacts.consultingPriceSummary, minPrice: agencyFacts.consultingHourlyPrice, currency: 'EUR', billingDuration: 'PT1H' },
+    },
   },
   {
     path: '/servicios/lanzamiento-marca-privada-amazon/',

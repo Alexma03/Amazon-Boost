@@ -217,6 +217,9 @@ test('pricing and FAQ enrichment are scoped to this service, leaving the trainin
     if (path === '/servicios/gestion-de-cuenta/') {
       assert.match(json, /"minPrice":400/);
       assert.match(json, /"billingDuration":"P1M"/);
+    } else if (path === '/consultoria-amazon/') {
+      assert.match(json, /"minPrice":45/);
+      assert.match(json, /"unitCode":"HUR"/);
     } else {
       assert.doesNotMatch(json, /UnitPriceSpecification/, path);
     }
