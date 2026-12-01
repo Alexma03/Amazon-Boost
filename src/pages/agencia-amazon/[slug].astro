@@ -1,0 +1,11 @@
+---
+import SituationLayout from '../../layouts/SituationLayout.astro';
+import { situationsFor } from '../../data/situation-pages';
+
+export const prerender = true;
+export function getStaticPaths() {
+  return situationsFor('agency').map((page) => ({ params: { slug: page.path.split('/')[2] }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<SituationLayout page={page} />

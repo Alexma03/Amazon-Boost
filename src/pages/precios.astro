@@ -12,16 +12,19 @@ export const prerender = true;
 
 const wa = (text: string) => `https://wa.me/34650606400?text=${encodeURIComponent(text)}`;
 const rows = [
-  { service: 'Gestión mensual de la cuenta', tag: 'El servicio principal', href: '/servicios/gestion-de-cuenta/', value: '400 €', unit: '+ IVA / mes', prefix: 'Desde', note: 'Catálogo, publicidad, stock e incidencias coordinados. El precio final depende del tamaño de la cuenta.', cta: 'Solicitar información', link: wa('Hola, quiero información sobre la gestión mensual de mi cuenta de Amazon con Amznboost.'), featured: true },
+  { service: 'Gestión mensual de la cuenta', tag: 'El servicio principal', href: '/servicios/gestion-de-cuenta/', value: '400 €', unit: '+ IVA / mes', prefix: 'Desde', note: 'Sin permanencia, con preaviso de 15 días. Catálogo, publicidad, stock e incidencias coordinados. El precio final depende del tamaño de la cuenta.', cta: 'Solicitar información', link: wa('Hola, quiero información sobre la gestión mensual de mi cuenta de Amazon con Amznboost.'), featured: true },
   { service: 'Formación para equipos', tag: 'Programa de 3 meses', href: '/servicios/formacion-amazon-empresas/', value: '350 €', unit: '+ IVA / mes', prefix: 'Desde', note: 'Sesiones por videollamada sobre vuestra propia cuenta de Seller Central.', cta: 'Solicitar información', link: wa('Hola, quiero información sobre la formación de Amazon para mi equipo.'), featured: true },
+  { service: 'Consultoría por horas', href: '/consultoria-amazon/', value: '45 €', unit: '+ IVA / hora', prefix: '', note: 'Sesiones sobre los temas que elijas, ordenados y preparados antes de la sesión.', link: wa('Hola, quiero reservar una sesión de consultoría de Amazon.') },
   { service: 'Auditoría inicial', href: '/servicios/auditoria-de-cuenta/', value: 'Gratuita', unit: '', prefix: '', note: 'Primer diagnóstico de la cuenta y prioridades. Sin compromiso.', cta: 'Solicitar auditoría', link: '/#auditoria', internal: true },
   { service: 'Gestión de Amazon Ads', href: '/servicios/gestion-de-ppc/', note: 'Depende del número de campañas, productos y marketplaces.', link: wa('Hola, quiero un presupuesto para la gestión de Amazon Ads.') },
+  { service: 'Auditoría de campañas de Amazon Ads', href: '/servicios/gestion-de-ppc/', note: 'Revisión puntual de estructura, términos, pujas y presupuesto, con informe de prioridades. Depende del número de campañas y mercados.', link: wa('Hola, quiero un presupuesto para auditar mis campañas de Amazon Ads.') },
   { service: 'Desbloqueos e incidencias', href: '/servicios/desbloqueos-amazon/', note: 'Depende del tipo de incidencia y de la documentación disponible.', link: wa('Hola, necesito un presupuesto para resolver una incidencia o desbloqueo en Amazon.') },
   { service: 'Lanzamiento de marca privada', href: '/servicios/lanzamiento-marca-privada-amazon/', note: 'Depende del número de productos y del alcance del lanzamiento.', link: wa('Hola, quiero un presupuesto para lanzar mi marca en Amazon.') },
   { service: 'Expansión a Europa', href: '/servicios/expansion-amazon-europa/', note: 'Depende de los países, la traducción y la logística.', link: wa('Hola, quiero un presupuesto para expandir mi marca en Amazon Europa.') },
 ];
 const faqs = [
   { question: '¿Cuánto cuesta la gestión mensual de una cuenta de Amazon con Amznboost?', answer: `${agencyFacts.managementPriceSummary} ${agencyFacts.managementPriceNote}` },
+  { question: '¿Hay permanencia?', answer: `No. ${agencyFacts.commitmentSummary} Lo recomendable es valorar el trabajo con varios meses de datos, pero no es una condición del contrato.` },
   { question: '¿La inversión en Amazon Ads está incluida en la cuota?', answer: 'No. La inversión publicitaria la paga la marca directamente a Amazon y es independiente de los honorarios de gestión.' },
   { question: '¿Cuánto cuesta la formación para equipos?', answer: `${trainingProgramme.priceSummary} ${trainingProgramme.priceNote}` },
   { question: '¿Cómo se cierra el precio final?', answer: 'Tras la auditoría inicial gratuita enviamos una propuesta por escrito con el alcance, lo que incluye y lo que no, y el precio mensual.' },
@@ -40,9 +43,9 @@ const faqs = [
         <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Precios', path: '/precios/' }]} />
         <p class="ip-overline"><span></span> Amznboost / Precios</p>
         <h1>Precios <em>claros.</em></h1>
-        <p class="ip-lead">La gestión mensual de la cuenta es desde 400 € + IVA al mes y la formación para equipos, desde 350 € + IVA al mes en un programa de 3 meses. El resto de servicios se presupuesta según el alcance. La inversión en Amazon Ads va siempre aparte.</p>
+        <p class="ip-lead">Amznboost ofrece la gestión de cuenta de Amazon desde 400 € + IVA al mes, sin permanencia: se puede dejar con un preaviso de 15 días. La formación para equipos parte de 350 € + IVA al mes, en un programa de 3 meses. El resto de servicios se presupuesta según el alcance. La inversión en Amazon Ads va siempre aparte.</p>
         <div class="ip-hero-stats">
-          <div><strong>Desde 400 €</strong><span>Gestión mensual de la cuenta, + IVA al mes</span></div>
+          <div><strong>Desde 400 €</strong><span>Gestión mensual de la cuenta, + IVA al mes, sin permanencia</span></div>
           <div><strong>Desde 350 €</strong><span>Formación para equipos, + IVA al mes, 3 meses</span></div>
           <div><strong>0 €</strong><span>Auditoría inicial, gratuita y sin compromiso</span></div>
         </div>

@@ -29,7 +29,7 @@ export const trainingService = {
   previewPath: '/borradores/formacion-amazon/',
   title: 'Formación y acompañamiento en Amazon',
   metaTitle: 'Formación Amazon para empresas y equipos | Amznboost',
-  description: 'Formamos a tu equipo sobre vuestra propia cuenta de Amazon. Sesiones prácticas, resolución de dudas y un plan adaptado a vuestro nivel y disponibilidad.',
+  description: 'Formación in-company de Amazon para tu equipo, sobre vuestra propia cuenta de Seller Central. Desde 350 € + IVA al mes, programa de 3 meses por videollamada.',
   category: 'Formación para empresas',
   whatsapp: 'https://wa.me/34650606400?text=' + encodeURIComponent('Hola, me interesa la formación y acompañamiento en Amazon para nuestro equipo. Quisiera valorar un programa personalizado sobre nuestra cuenta.'),
   blocks: [
@@ -39,6 +39,8 @@ export const trainingService = {
   ],
   faqs: [
     { question: '¿Para quién es esta formación?', answer: 'Para empresas que quieren gestionar Amazon de forma interna y necesitan preparar a la persona o al equipo que lo llevará. Puede encajar si vais a asumir el canal, os atascáis en tareas concretas o queréis ampliar conocimientos en un área.' },
+    { question: '¿Es una formación in-company?', answer: 'Sí. Es una formación privada para vuestro equipo, no un curso abierto con otras empresas, y se trabaja sobre vuestra propia cuenta. Las sesiones son en directo por videollamada.' },
+    { question: '¿Se puede bonificar por FUNDAE?', answer: 'No. La formación de Amznboost no se gestiona como formación bonificada a través de FUNDAE.' },
     { question: '¿Trabajamos con nuestra propia cuenta?', answer: 'Sí. Preparamos las sesiones con vuestros productos, fichas, campañas y datos disponibles. Explicamos qué estamos revisando y por qué. Vuestra información no se utiliza para formar a otras marcas.' },
     { question: '¿Cuánto dura el programa y cuántas horas dedicamos?', answer: 'Partimos de un programa de 3 meses, renovable, o de 6 meses, con 1 o 2 sesiones semanales de 1 hora en directo por videollamada sobre vuestra propia cuenta de Seller Central. El contenido, el ritmo y las prioridades se acuerdan antes de empezar y se adaptan al equipo. La frecuencia y cualquier adaptación del plazo se concretan en la propuesta.' },
     { question: '¿Podemos resolver problemas durante las clases?', answer: 'Sí. Podemos revisar una ficha, interpretar una campaña o trabajar una incidencia concreta. Si procede y lo aprobáis, aplicamos los cambios juntos y explicamos el proceso. Algunas incidencias dependen de documentación, de Amazon o de una intervención específica; no garantizamos resolverlas en una sesión.' },

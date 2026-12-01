@@ -1,3 +1,4 @@
+import { situationPages } from '../src/data/situation-pages.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -90,7 +91,7 @@ test('indexable content connects to the same provider and only real blog dates a
       assert.equal(breadcrumb.itemListElement.at(-1).item, siteUrl + path);
     }
     const guideWithFaq = guides.some((entry) => entry.path === path && entry.faqs.length);
-    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/', '/precios/'].includes(path) || guideWithFaq ? 1 : 0, path);
+    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/', '/precios/'].includes(path) || guideWithFaq || situationPages.some((entry) => entry.path === path) ? 1 : 0, path);
   }
 });
 

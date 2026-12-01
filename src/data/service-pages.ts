@@ -17,6 +17,7 @@ export type ServicePage = {
   guides: string[];
   related: string[];
   proof: 'organic' | 'team' | 'visual';
+  accent?: string;
   price?: { summary: string; note: string; offer: { name: string; description: string; minPrice: number; currency: string; billingDuration: string } };
 };
 
@@ -24,13 +25,15 @@ export const servicePages: ServicePage[] = [
   {
     path: '/servicios/gestion-de-cuenta/',
     title: 'Gestión de cuentas Amazon',
+    accent: 'cuentas Amazon',
     metaTitle: 'Gestión de cuentas Amazon Seller Central | Amznboost',
-    description: 'Delega la gestión de tu cuenta Amazon: catálogo, publicidad, contenido y stock conectados con una misma estrategia. Solicita un diagnóstico inicial.',
+    description: 'Gestión de cuentas de Amazon desde 400 € + IVA al mes, sin permanencia: estrategia, Amazon Ads, fichas, stock e incidencias con un único responsable.',
     promise: 'Delega la cuenta. Conserva el control.',
     category: 'Gestión integral',
-    intro: 'Un equipo para conectar las decisiones de Seller Central con lo que necesita tu negocio. Trabajamos con marcas privadas en España y Europa, con prioridades claras e informes que explican qué cambia y por qué.',
+    intro: 'Amznboost gestiona cuentas de Amazon de marcas privadas desde 400 € + IVA al mes, sin permanencia: estrategia, Amazon Ads, fichas, stock e incidencias de Seller Central, con un único responsable. La cuota de partida corresponde a una cuenta de un producto; con más referencias o mercados, el precio se concreta en la propuesta. Trabajamos en España y Europa, con prioridades claras e informes que explican qué cambia y por qué.',
     needs: ['La operativa absorbe a tu equipo.', 'Publicidad, catálogo y stock avanzan por separado.', 'Necesitas entender el margen antes de crecer.'],
     scope: [
+      { title: 'Qué incluye cada mes', text: 'La gestión cubre el trabajo recurrente de la cuenta. Lo que no entre en el alcance queda por escrito en la propuesta.', items: ['Estrategia y prioridades del mes, acordadas con la marca.', 'Gestión de Amazon Ads: estructura, pujas, términos de búsqueda y negativas. La inversión publicitaria va aparte.', 'Optimización continua de fichas: textos, imágenes y contenido A+, producidos por el equipo.', 'Preparación de nuevos productos cuando el catálogo crece: estudio de mercado, textos, imágenes y A+ Premium.', 'Seguimiento de stock, envíos a FBA e incidencias de Seller Central.', 'Informe de resultados y reuniones de seguimiento.'] },
       { title: 'Dirección de cuenta', text: 'Partimos de tu catálogo, tus recursos y tus objetivos. Acordamos qué delegas y qué decisiones necesitan tu aprobación.', items: ['Diagnóstico inicial y prioridades por ASIN.', 'Plan de trabajo compartido con responsables.', 'Informes de evolución y siguientes decisiones.'] },
       { title: 'Publicidad y conversión', text: 'El presupuesto no se decide al margen del producto. Coordinamos campañas, fichas y propuesta visual para trabajar sobre el mismo objetivo.', items: ['Estructura y seguimiento de campañas PPC.', 'SEO de listings e imágenes según el alcance.', 'Lectura conjunta de tráfico, pedidos y margen.'] },
       { title: 'Catálogo y disponibilidad', text: 'Cuidamos la operativa que sostiene las ventas y anticipamos los cambios que exige cada mercado.', items: ['Incidencias de catálogo y variantes.', 'Seguimiento de inventario FBA y FBM.', 'Coordinación de precios y expansión europea.'] },
@@ -40,7 +43,9 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: '¿Podéis gestionar toda la cuenta o solo una parte?', answer: 'Podemos abordar la gestión integral o un alcance concreto. Antes de empezar dejamos por escrito responsabilidades, entregables y coordinación con tu equipo.' },
       { question: '¿Cuánto cuesta la gestión mensual?', answer: `${agencyFacts.managementPriceSummary} ${agencyFacts.managementPriceNote}` },
-      { question: '¿La inversión en Amazon Ads está incluida?', answer: 'El presupuesto publicitario y los honorarios son conceptos distintos. Los concretamos en la propuesta según el catálogo, los mercados y el trabajo necesario.' },
+      { question: '¿La inversión en Amazon Ads está incluida?', answer: 'No. La inversión publicitaria la paga la marca directamente a Amazon y va aparte de la cuota de gestión. La recomendamos según el margen y el objetivo de cada producto.' },
+      { question: '¿Hay permanencia?', answer: `No. ${agencyFacts.commitmentSummary} Recomendamos valorar el trabajo con varios meses de datos, pero no es una condición del contrato.` },
+      { question: '¿Trabajáis con cuentas grandes?', answer: 'Sí. Gestionamos desde marcas con un producto hasta fabricantes con catálogos amplios; en estos casos el precio se presupuesta según referencias y mercados.' },
       { question: '¿Sigo siendo titular de la cuenta?', answer: 'Sí. La cuenta y sus activos siguen siendo tuyos. Cuando se necesite acceso, trabajamos con permisos delegados, sin pedirte que compartas tu contraseña.' },
       { question: '¿Cómo sabré qué se está haciendo?', answer: 'Acordamos la frecuencia de seguimiento y los informes. Revisamos acciones, evolución de indicadores y decisiones pendientes; no solo la cifra de ventas.' },
     ],
@@ -65,6 +70,7 @@ export const servicePages: ServicePage[] = [
     scope: [
       { title: 'Entender dónde puede competir el producto', text: 'Revisamos margen, precio, disponibilidad y ficha antes de decidir cuánto sentido tiene atraer más tráfico.', items: ['Objetivos por ASIN y fase del producto.', 'Lectura de ACOS y TACOS con el contexto de la cuenta.', 'Revisión del histórico y de los periodos de atribución.'] },
       { title: 'Dar una función a cada campaña', text: 'Ordenamos descubrimiento, captación y defensa de marca para que la estructura se pueda interpretar y mantener.', items: ['Segmentación por búsquedas y productos.', 'Campañas y formatos según elegibilidad y objetivo.', 'Negativas y presupuestos con criterio documentado.'] },
+      { title: 'Auditoría de campañas como servicio puntual', text: 'Si tu equipo o tu agencia llevan la publicidad y quieres una segunda opinión, revisamos las campañas sin necesidad de contratar la gestión. El precio se fija según el número de campañas y mercados.', items: ['Estructura, función de cada campaña y solapamientos.', 'Términos de búsqueda con gasto sin ventas y negativas que faltan.', 'Pujas, ubicaciones y presupuesto frente al margen de cada producto.', 'Informe con las prioridades, para que las ejecute tu equipo o nosotros.'] },
       { title: 'Optimizar y explicar las decisiones', text: 'Contrastar hipótesis exige datos comparables. Registramos cambios y revisamos su efecto sin confundir una oscilación puntual con una tendencia.', items: ['Revisión de términos, pujas y asignación de inversión.', 'Coordinación con cambios de listing y stock.', 'Informe de rendimiento y siguientes acciones.'] },
     ],
     deliverable: 'Una estructura publicitaria que se entiende, objetivos ligados al producto y seguimiento del gasto. Sin comprometer un ACOS universal ni prometer ventas que nadie puede asegurar.',
@@ -72,6 +78,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: '¿Qué ACOS podéis conseguir?', answer: 'No fijamos una cifra sin conocer el margen, la categoría y el objetivo. Un lanzamiento, una campaña de marca y una de captación no se evalúan de la misma manera.' },
       { question: '¿Trabajáis con campañas que ya están activas?', answer: 'Sí. Primero revisamos su histórico y su función. Conservamos lo que aporta información útil y proponemos cambios con una razón, no una reconstrucción automática.' },
+      { question: '¿Podéis auditar solo mis campañas sin llevar la gestión?', answer: 'Sí. La auditoría de campañas es un servicio puntual: revisamos estructura, términos, pujas y presupuesto, y te entregamos un informe con prioridades. Se presupuesta según el número de campañas y mercados.' },
       { question: '¿Hace falta un presupuesto mínimo?', answer: 'La viabilidad depende del coste del tráfico, la conversión esperada y la cantidad de productos. Revisamos si la inversión permite aprender antes de recomendar un alcance.' },
       { question: '¿PPC incluye cambiar mis imágenes y listings?', answer: 'Detectamos esas necesidades al revisar la cuenta. La producción de imágenes o una optimización completa se concreta de forma separada en la propuesta.' },
     ],
@@ -86,7 +93,7 @@ export const servicePages: ServicePage[] = [
     description: 'Identifica qué frena tu cuenta Amazon: campañas, conversión, catálogo y stock. Solicita una auditoría inicial y conoce las prioridades de tu cuenta.',
     promise: 'Antes de invertir más, entiende qué está pasando.',
     category: 'Diagnóstico',
-    intro: 'Las ventas son el resultado de muchas decisiones conectadas. Revisamos las señales que explican el rendimiento y separamos lo urgente de lo que realmente puede desbloquear el crecimiento.',
+    intro: 'La auditoría inicial de Amznboost es gratuita y sin compromiso: una revisión externa de tus fichas, tu oferta, tu precio y tu competencia, sin acceso a la cuenta. Te devolvemos una primera lectura de qué frena las ventas y qué haríamos primero; si hace falta un análisis completo con datos de publicidad y de Seller Central, se presupuesta antes de hacerlo.',
     needs: ['Las ventas se han estancado y no sabes por dónde empezar.', 'La publicidad parece funcionar, pero el margen no acompaña.', 'Necesitas una segunda lectura antes de delegar.'],
     scope: [
       { title: 'Publicidad y demanda', text: 'Relacionamos búsquedas, inversión y rendimiento del producto para localizar dónde merece la pena profundizar.', items: ['Estructura publicitaria y términos de búsqueda.', 'Visibilidad del catálogo y competencia relevante.', 'Consistencia de periodos y métricas.'] },
@@ -96,7 +103,7 @@ export const servicePages: ServicePage[] = [
     deliverable: 'Una primera lectura de la situación y una conversación sobre prioridades. Si hace falta un análisis profundo, delimitamos su alcance y presupuesto antes de realizarlo.',
     preparation: ['Enlace a la tienda o ASIN principales.', 'El problema que quieres resolver.', 'Países y una descripción breve de la operativa.'],
     faqs: [
-      { question: '¿La auditoría inicial es gratuita?', answer: 'Sí, la revisión inicial sirve para conocer la cuenta y detectar áreas de trabajo. No equivale a una auditoría exhaustiva de cada ASIN, campaña y obligación del negocio.' },
+      { question: '¿La auditoría inicial es gratuita?', answer: 'Sí. Es una revisión externa de fichas, oferta, precio y competencia, sin acceso a la cuenta ni coste. No equivale a una auditoría exhaustiva de cada ASIN, campaña y obligación del negocio.' },
       { question: '¿Necesitáis acceso a Seller Central?', answer: 'Para una primera conversación podemos empezar con enlaces y datos que compartas. Si necesitamos revisar más, acordamos permisos delegados o informes específicos.' },
       { question: '¿Me obliga a contratar una gestión mensual?', answer: 'No. Después del diagnóstico puedes valorar una intervención puntual, consultoría o gestión, según lo que necesite tu cuenta.' },
       { question: '¿También revisáis cuentas suspendidas?', answer: 'Sí, pero las tratamos como una incidencia específica. El primer paso es revisar la notificación y la documentación, no una auditoría comercial genérica.' },
@@ -119,7 +126,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Convertir características en argumentos', text: 'Ordenamos beneficios y objeciones sin atribuir al producto cualidades que no se puedan respaldar.', items: ['Títulos y bullet points fáciles de leer.', 'Descripción y propuesta de contenido A+ según acceso.', 'Coherencia de medidas, compatibilidad y contenido del pack.'] },
       { title: 'Conectar texto, imágenes y A+', text: 'Construimos una secuencia que responda a las preguntas importantes, especialmente en móvil.', items: ['Dirección de imagen principal y secundarias.', 'Contenido A+ y A+ Premium según elegibilidad.', 'Revisión de variantes y seguimiento de conversión.'] },
     ],
-    deliverable: 'Un listing con una intención clara: aparecer en búsquedas relevantes y explicar por qué elegir tu producto. El alcance puede incluir diagnóstico, redacción, diseño y publicación.',
+    deliverable: 'Por cada ficha: estudio de búsquedas, título, viñetas, descripción, términos de búsqueda ocultos, imagen principal, imágenes secundarias y contenido A+ (A+ Premium si la marca es elegible). Las imágenes y el A+ los producimos nosotros a partir de fotos del producto y sus medidas; la marca revisa antes de publicar.',
     preparation: ['ASIN o enlaces de los productos.', 'Ficha técnica y argumentos que puedas acreditar.', 'Mercados, idiomas y materiales visuales disponibles.'],
     faqs: [
       { question: '¿Garantizáis la primera posición?', answer: 'No. La visibilidad depende de múltiples factores y de la competencia. Trabajamos relevancia y conversión, medimos la evolución y ajustamos las decisiones.' },
@@ -161,11 +168,12 @@ export const servicePages: ServicePage[] = [
   {
     path: '/agencia-amazon/',
     title: 'Agencia Amazon para marcas privadas',
+    accent: 'marcas privadas',
     metaTitle: 'Agencia Amazon para marcas privadas en España | Amznboost',
-    description: 'Amznboost, agencia Amazon boutique para marcas privadas. Gestión integral, PPC y catálogo con una estrategia adaptada a tu marca y orientada a la rentabilidad.',
+    description: 'Amznboost, agencia Amazon boutique para marcas privadas de todos los tamaños. Gestión integral desde 400 € + IVA al mes, sin permanencia.',
     promise: 'Tu marca. Un plan. Una dirección clara.',
     category: 'España y Europa',
-    intro: 'Amznboost es una agencia boutique para marcas privadas que venden o quieren empezar a vender en Amazon. Sergio Porras de Román dirige la estrategia de la agencia: revisamos la cuenta, acordamos prioridades y ejecutamos el trabajo que tu marca necesita, desde el lanzamiento hasta el escalado.',
+    intro: 'Amznboost es una agencia boutique de Amazon para marcas privadas de todos los tamaños, desde marcas con un solo producto hasta fabricantes con catálogos amplios. Boutique describe cómo trabajamos, no el tamaño de nuestros clientes: un número limitado de cuentas y la estrategia dirigida por Sergio Porras de Román. Revisamos la cuenta, acordamos prioridades y ejecutamos el trabajo que tu marca necesita, desde el lanzamiento hasta el escalado. La gestión de cuenta parte de 400 € + IVA al mes, sin permanencia.',
     needs: ['Quieres un equipo al que delegar la cuenta.', 'Necesitas conectar marketing y operativa.', 'Buscas una dirección clara para la siguiente etapa.'],
     scope: [
       { title: 'Una visión completa', text: 'No aislamos la publicidad de lo que ocurre en la ficha o en el almacén. El plan parte del conjunto.', items: ['Auditoría de cuenta y prioridades.', 'Dirección estratégica con tu equipo.', 'Alcance adaptado a la fase de la marca.'] },
@@ -177,10 +185,11 @@ export const servicePages: ServicePage[] = [
     faqs: [
       { question: '¿Qué hace una agencia Amazon para una marca privada?', answer: 'Ayuda a decidir y ejecutar lo que necesita el canal: cuenta, publicidad, fichas, catálogo y disponibilidad. En Amznboost empezamos por revisar la situación de la marca y acordar prioridades; no aplicamos el mismo plan a todos los productos.' },
       { question: '¿Cómo sé si Amznboost encaja con mi marca?', answer: 'Trabajamos con marcas privadas que ya venden en Amazon o preparan su entrada. En la primera conversación revisamos catálogo, mercado, recursos y objetivo. Si el problema requiere otro tipo de ayuda, lo decimos antes de proponer un servicio.' },
-      { question: '¿Qué significa que seáis una agencia boutique?', answer: 'Trabajamos con un número limitado de cuentas para conocer cada marca. Acordamos el alcance, explicamos las decisiones y mantenemos una comunicación cercana, con la dirección estratégica de Sergio Porras de Román.' },
+      { question: '¿Qué significa que seáis una agencia boutique?', answer: 'Trabajamos con un número limitado de cuentas para conocer cada marca. Acordamos el alcance, explicamos las decisiones y mantenemos una comunicación cercana, con la dirección estratégica de Sergio Porras de Román. Boutique describe cómo trabajamos, no el tamaño del cliente: gestionamos marcas con un producto y fabricantes con catálogos amplios.' },
+      { question: '¿Trabajáis solo con marcas pequeñas?', answer: 'No. Trabajamos con marcas que empiezan con uno o pocos productos y con fabricantes y marcas consolidadas, como una marca española con más de 100 años de historia. El alcance y el precio se ajustan al catálogo y a los mercados.' },
       { question: '¿Cuándo necesito una agencia y cuándo una consultoría?', answer: 'Si buscas una dirección externa pero tu equipo ejecutará el plan, una consultoría puede ser suficiente. Si necesitas que también asumamos tareas de publicidad, contenido o gestión de cuenta, delimitamos ese trabajo en una propuesta de agencia.' },
       { question: '¿Puedo contratar solo un servicio?', answer: 'Sí. Puedes empezar con una auditoría, PPC, listings, imágenes o una incidencia concreta, sin delegar toda la cuenta. El alcance se acuerda antes de comenzar.' },
-      { question: '¿Cómo empezamos y cuánto cuesta?', answer: 'La auditoría inicial es gratuita y sin compromiso. Nos cuentas qué vendes y qué quieres resolver; después delimitamos el trabajo y su precio en una propuesta. No damos una tarifa universal sin conocer la cuenta.' },
+      { question: '¿Cómo empezamos y cuánto cuesta?', answer: 'La auditoría inicial es gratuita y sin compromiso. La gestión de cuenta parte de 400 € + IVA al mes para la cuenta más pequeña, con un producto; las cuentas con más referencias o mercados se presupuestan a medida. No hay permanencia: se puede dejar con un preaviso de 15 días. La inversión en Amazon Ads va aparte.' },
       { question: '¿La cuenta y los datos siguen siendo míos?', answer: 'Sí. Tu empresa conserva la titularidad de Seller Central y de sus activos. Cuando necesitamos acceso, acordamos permisos delegados y compartimos el seguimiento de acciones, indicadores y decisiones.' },
       { question: '¿Sois Amazon o una agencia independiente?', answer: 'Amznboost es una agencia independiente. Trabajamos sobre el canal Amazon, pero las decisiones de la plataforma y sus políticas no dependen de nosotros.' },
     ],
@@ -192,10 +201,10 @@ export const servicePages: ServicePage[] = [
     path: '/consultoria-amazon/',
     title: 'Consultoría Amazon',
     metaTitle: 'Consultoría Amazon para marcas y equipos internos | Amznboost',
-    description: 'Consultoría Amazon para decidir qué mejorar, en qué orden y con qué recursos. Estrategia de catálogo, publicidad y crecimiento para tu equipo interno.',
+    description: 'Consultoría Amazon por horas a 45 € + IVA la hora, con los temas preparados antes de la sesión. Estrategia de catálogo, publicidad y crecimiento para tu equipo.',
     promise: 'Tu equipo ejecuta. La dirección se decide con criterio.',
     category: 'Dirección estratégica',
-    intro: 'Si ya tienes equipo, una visión externa puede ayudarte a desbloquear decisiones. Analizamos la cuenta contigo y convertimos los hallazgos en un plan que tus responsables puedan llevar a la práctica.',
+    intro: 'Amznboost ofrece consultoría de Amazon por horas a 45 € + IVA la hora. Antes de cada sesión nos envías los temas y los ordenamos y preparamos, para que la hora se dedique a decidir y no a ponerse en contexto. Si ya tienes equipo, una visión externa ayuda a desbloquear decisiones: analizamos la cuenta contigo y convertimos los hallazgos en un plan que tus responsables puedan llevar a la práctica.',
     needs: ['Tienes equipo, pero faltan prioridades compartidas.', 'Quieres contrastar una decisión de inversión o expansión.', 'Necesitas un plan puntual, no delegar toda la operativa.'],
     scope: [
       { title: 'Delimitar la decisión', text: 'Una consultoría útil empieza por una pregunta concreta y por los datos necesarios para responderla.', items: ['Objetivo de negocio y punto de partida.', 'Revisión de informes y restricciones operativas.', 'Hipótesis que conviene contrastar.'] },
@@ -206,12 +215,19 @@ export const servicePages: ServicePage[] = [
     preparation: ['La decisión o problema que quieres trabajar.', 'Funciones de tu equipo y recursos disponibles.', 'Informes que ayuden a entender la situación.'],
     faqs: [
       { question: '¿Qué diferencia hay con la gestión integral?', answer: 'En consultoría trabajamos el análisis y la dirección; tu equipo mantiene la ejecución. En gestión asumimos también las tareas operativas pactadas.' },
+      { question: '¿Cuánto cuesta la consultoría?', answer: `${agencyFacts.consultingPriceSummary} Puedes contratar una sola sesión o las que necesites.` },
+      { question: '¿Cómo se prepara una sesión?', answer: 'Nos envías antes los temas o las dudas y, si hace falta, los informes o enlaces. Los ordenamos por prioridad y llegamos a la sesión con el análisis hecho.' },
       { question: '¿Puede ser una intervención puntual?', answer: 'Sí. Definimos una pregunta y un alcance concreto. Si después tiene sentido acompañar la ejecución, lo valoramos por separado.' },
       { question: '¿Entregáis conclusiones por escrito?', answer: 'La propuesta concreta los entregables. El objetivo es que queden claras las conclusiones, prioridades y criterios de seguimiento para tu equipo.' },
     ],
     guides: ['acos-tacos-amazon', 'evitar-roturas-stock-amazon', 'amazon-fba-fbm', 'brand-analytics-amazon', 'amazon-business-vender-empresas', 'agencia-amazon-vs-consultor', 'precio-producto-amazon-margen', 'plan-formacion-equipo-amazon', 'curso-amazon-seller-central-empresas', 'equipo-interno-amazon-roles'],
     related: ['/servicios/gestion-de-cuenta/', '/servicios/lanzamiento-marca-privada-amazon/', '/servicios/expansion-amazon-europa/', trainingService.path],
     proof: 'team',
+    price: {
+      summary: agencyFacts.consultingPriceSummary,
+      note: 'Puedes contratar una sola sesión. Si después quieres que ejecutemos el plan, la gestión se presupuesta aparte.',
+      offer: { name: 'Consultoría de Amazon por horas', description: agencyFacts.consultingPriceSummary, minPrice: agencyFacts.consultingHourlyPrice, currency: 'EUR', billingDuration: 'PT1H' },
+    },
   },
   {
     path: '/servicios/lanzamiento-marca-privada-amazon/',
@@ -248,10 +264,10 @@ export const servicePages: ServicePage[] = [
     path: '/servicios/expansion-amazon-europa/',
     title: 'Expansión en Amazon Europa',
     metaTitle: 'Expansión en Amazon Europa para marcas | Amznboost',
-    description: 'Prepara tu expansión desde España a otros mercados de Amazon: catálogo, contenido local, publicidad y coordinación logística. Un plan por país y producto.',
+    description: 'Expansión desde España a Amazon Alemania, Reino Unido y resto de Europa: catálogo, contenido local, publicidad y logística. Un plan por país y producto.',
     promise: 'Otra tienda. Otra demanda. La misma marca.',
     category: 'Crecimiento internacional',
-    intro: 'Ayudamos a marcas a preparar su siguiente mercado europeo con una lectura propia de cada país. Priorizamos productos, adaptamos la propuesta y coordinamos el lanzamiento con la capacidad real del negocio.',
+    intro: 'Amznboost lleva a marcas españolas a otros mercados de Amazon en Europa: elige los productos con más opciones, adapta las fichas a cómo busca el comprador de cada país y coordina publicidad, precios y stock. Alemania y Reino Unido suelen ser los dos mercados más interesantes: Alemania por volumen, aunque entrar cuesta más; Reino Unido porque el papeleo de entrada reduce la competencia y permite entrar con menos inversión. No hay una regla general: el país se decide según cada marca, y las obligaciones fiscales y de envases se revisan con tus asesores antes de vender.',
     needs: ['Vendes en España y quieres decidir el siguiente mercado.', 'Tu catálogo está traducido, pero no preparado para competir.', 'Necesitas ordenar publicidad, precios y stock por país.'],
     scope: [
       { title: 'Decidir dónde tiene sentido entrar', text: 'Contrastamos demanda, oferta competidora y recursos. La expansión se organiza por combinación de producto y mercado, no solo por tamaño del país.', items: ['Selección del catálogo piloto y mercados prioritarios.', 'Lectura de precios, búsquedas y competencia local.', 'Revisión de costes y restricciones con los responsables del negocio.'] },
@@ -261,6 +277,7 @@ export const servicePages: ServicePage[] = [
     deliverable: 'Una hoja de ruta por mercado con catálogo, materiales, responsables y condiciones de salida. Los trámites fiscales, aduaneros y regulatorios se contrastan con tus asesores antes de activar la operativa correspondiente.',
     preparation: ['Mercados actuales y países que estás valorando.', 'Catálogo prioritario, costes y capacidad de reposición.', 'Situación logística y asesores fiscales o regulatorios disponibles.'],
     faqs: [
+      { question: '¿Por qué país conviene empezar?', answer: 'No hay una regla general: se decide según cada marca y sus productos. Como referencia, Alemania y Reino Unido suelen ser los más interesantes. Alemania tiene más volumen, pero entrar es más caro. En Reino Unido las barreras de entrada son altas por el papeleo, lo que reduce la competencia y permite entrar con menos inversión.' },
       { question: '¿Debo abrir todos los países a la vez?', answer: 'No necesariamente. Podemos plantear una entrada por etapas para concentrar recursos y aprender con un catálogo piloto. La elección depende de la demanda, los costes y tu capacidad operativa.' },
       { question: '¿Traducir los listings es suficiente?', answer: 'No. También hay que comprobar búsquedas, atributos, oferta, precio, entrega y requisitos del producto. La adaptación debe validar qué verá realmente el comprador en cada mercado.' },
       { question: '¿Incluís declaraciones de IVA o trámites regulatorios?', answer: 'No se incluyen por defecto. Coordinamos las necesidades operativas con tus especialistas, pero no sustituimos al asesor fiscal, jurídico o de cumplimiento del producto.' },

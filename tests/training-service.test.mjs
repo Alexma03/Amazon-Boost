@@ -41,7 +41,7 @@ test('only the three approved training pages are public, with correct metadata a
   assert.ok(allBlogPosts.some((post) => post.slug === trainingBlog.slug));
   assert.ok(source('dist/servicios/index.html').includes('href="' + trainingService.path + '"'));
   assert.doesNotMatch(source('dist/servicios/index.html'), /href="\/borradores\//);
-  assert.equal(indexablePaths.length, 140);
+  assert.equal(indexablePaths.length, 153);
 });
 
 test('service reflects approved programme terms, personalized training and limited support without client identities', () => {
@@ -217,6 +217,9 @@ test('pricing and FAQ enrichment are scoped to this service, leaving the trainin
     if (path === '/servicios/gestion-de-cuenta/') {
       assert.match(json, /"minPrice":400/);
       assert.match(json, /"billingDuration":"P1M"/);
+    } else if (path === '/consultoria-amazon/') {
+      assert.match(json, /"minPrice":45/);
+      assert.match(json, /"unitCode":"HUR"/);
     } else {
       assert.doesNotMatch(json, /UnitPriceSpecification/, path);
     }
