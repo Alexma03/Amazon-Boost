@@ -170,7 +170,7 @@ export const servicePages: ServicePage[] = [
     title: 'Agencia Amazon para marcas privadas',
     accent: 'marcas privadas',
     metaTitle: 'Agencia Amazon para marcas privadas en España | Amznboost',
-    description: 'Amznboost, agencia Amazon boutique para marcas privadas de todos los tamaños. Gestión integral desde 400 € + IVA al mes, sin permanencia, con estrategia dirigida por su fundador.',
+    description: 'Amznboost, agencia Amazon boutique para marcas privadas de todos los tamaños. Gestión integral desde 400 € + IVA al mes, sin permanencia.',
     promise: 'Tu marca. Un plan. Una dirección clara.',
     category: 'España y Europa',
     intro: 'Amznboost es una agencia boutique de Amazon para marcas privadas de todos los tamaños, desde marcas con un solo producto hasta fabricantes con catálogos amplios. Boutique describe cómo trabajamos, no el tamaño de nuestros clientes: un número limitado de cuentas y la estrategia dirigida por Sergio Porras de Román. Revisamos la cuenta, acordamos prioridades y ejecutamos el trabajo que tu marca necesita, desde el lanzamiento hasta el escalado. La gestión de cuenta parte de 400 € + IVA al mes, sin permanencia.',

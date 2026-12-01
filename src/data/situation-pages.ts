@@ -71,7 +71,7 @@ export const situationPages: SituationPage[] = [
           'Optimización de la ficha: estudio de búsquedas, textos, imágenes y A+, hechos por el equipo a partir de fotos del producto y sus medidas reales.',
           'Gestión de Amazon Ads. La inversión publicitaria la paga la marca a Amazon y va aparte.',
           'Seguimiento de stock, envíos e incidencias de Seller Central.',
-          'Reunión de seguimiento mensual y canal directo por WhatsApp.',
+          'Reuniones de seguimiento y canal directo por WhatsApp.',
         ],
       },
       {
