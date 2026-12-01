@@ -1,0 +1,98 @@
+---
+import Layout from './Layout.astro';
+import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
+import GuideLinks from '../components/GuideLinks.astro';
+import ServiceContact from '../components/ServiceContact.astro';
+import { situationParents, situationByPath, type SituationPage } from '../data/situation-pages';
+import { serviceDirectory } from '../data/service-pages';
+import { caseStudiesBySlug, casePath } from '../data/case-studies/catalogue';
+import { agencyFacts } from '../data/agency-facts';
+import { unlockingService } from '../data/unlocking-service';
+import '../styles/growth-pages.css';
+import '../styles/situation-pages.css';
+interface Props { page: SituationPage }
+const { page } = Astro.props;
+const parent = situationParents[page.parent];
+const isUnlocking = page.parent === 'unlocking';
+const study = page.caseStudy ? caseStudiesBySlug[page.caseStudy] : undefined;
+const titleFor = (path: string) => situationByPath.get(path)?.navLabel ?? serviceDirectory.find((item) => item.path === path)?.title ?? (path === '/agencia-amazon/' ? 'Agencia Amazon' : path === '/consultoria-amazon/' ? 'Consultoría Amazon' : undefined);
+const related = page.related.map((path) => ({ path, title: titleFor(path) })).filter((item) => item.title);
+const offer = page.offer ? { name: 'Gestión mensual de cuenta de Amazon', description: `${agencyFacts.managementPriceSummary} ${agencyFacts.commitmentSummary}`, minPrice: agencyFacts.managementFromPrice, currency: 'EUR', billingDuration: 'P1M' } : undefined;
+const schemaData = { title: page.question, description: page.description, faqSchema: page.faqs, ...(offer ? { offer } : {}) };
+const breadcrumbs = isUnlocking
+  ? [{ name: 'Inicio', path: '/' }, { name: 'Servicios', path: '/servicios/' }, { name: parent.name, path: parent.path }, { name: page.navLabel, path: page.path }]
+  : [{ name: 'Inicio', path: '/' }, { name: parent.name, path: parent.path }, { name: page.navLabel, path: page.path }];
+---
+<Layout title={page.metaTitle} description={page.description} canonicalPath={page.path} pageType="service" aiOptimized={false} structuredData={{ type: 'service', data: schemaData }}>
+  <article class="growth-page situation-page">
+    <header class="growth-hero situation-hero">
+      <div class="growth-shell">
+        <SubpageBreadcrumbs items={breadcrumbs} />
+        <p class="growth-eyebrow">Amznboost / {page.eyebrow}</p>
+        <h1>{page.question}</h1>
+        <p class="situation-answer">{page.answer}</p>
+        <div class="growth-actions">
+          {isUnlocking
+            ? <a class="growth-button" href={unlockingService.whatsapp} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>
+            : <a class="growth-button" href="#contacto">Solicitar auditoría gratuita <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>}
+          <a class="growth-text-link" href="#datos">Los datos, de un vistazo</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="growth-band situation-facts-band" id="datos">
+      <div class="growth-shell">
+        <div class="growth-section-head"><p class="growth-eyebrow">En resumen</p><h2>Los datos<br /><span>que importan.</span></h2></div>
+        <dl class="situation-facts">
+          {page.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    {page.steps && <section class="growth-band" id="proceso">
+      <div class="growth-shell">
+        <div class="growth-section-head"><p class="growth-eyebrow">{isUnlocking ? 'Cómo trabajamos el caso' : 'Qué revisamos, en orden'}</p><h2>Paso a paso.</h2></div>
+        <ol class="situation-steps">
+          {page.steps.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}
+        </ol>
+      </div>
+    </section>}
+
+    <section class="growth-band growth-scope-band" id="detalle">
+      <div class="growth-shell">
+        <div class="growth-scope">
+          {page.sections.map((part) => <section><h2 class="situation-section-title">{part.title}</h2><div><p>{part.text}</p>{part.items && <ul>{part.items.map((item) => <li>{item}</li>)}</ul>}</div></section>)}
+        </div>
+      </div>
+    </section>
+
+    {study && <section class="growth-proof growth-band" id="caso">
+      <div class="growth-shell situation-case">
+        <div>
+          <p class="growth-eyebrow">Caso documentado · {study.sector}</p>
+          <h2>{study.title}</h2>
+          <p>{study.summary}</p>
+          <a class="growth-text-link" href={casePath(study)}>Ver el caso y de dónde salen los datos</a>
+        </div>
+        <dl>{study.metrics.map((metric) => <div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>
+      </div>
+    </section>}
+
+    <section class="growth-band" id="preguntas"><div class="growth-shell growth-faq-grid">
+      <div class="growth-section-head"><p class="growth-eyebrow">Antes de decidir</p><h2>Preguntas<br />frecuentes.</h2></div>
+      <div class="growth-faqs">{page.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+    </div></section>
+
+    <section class="growth-band situation-sources-band"><div class="growth-shell">
+      <details class="guide-sources situation-sources" open>
+        <summary>De dónde salen los datos de esta página</summary>
+        <div><ul>{page.sources.map((source) => <li>{source.url ? <a href={source.url} {...(source.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{source.text}</a> : source.text}</li>)}</ul>
+        <p>{agencyFacts.independenceNotice} Nada de esta página es asesoramiento jurídico ni garantía de resultados.</p></div>
+      </details>
+    </div></section>
+
+    <GuideLinks slugs={page.guides} />
+    {related.length > 0 && <section class="growth-band growth-related"><div class="growth-shell"><p class="growth-eyebrow">También te puede interesar</p><div class="growth-related-links">{related.map((item) => <a href={item.path}>{item.title} <img src="/icons/lucide/arrow-right.svg" width="22" height="22" alt="" /></a>)}</div></div></section>}
+    <ServiceContact topic={page.contactTopic} service={isUnlocking ? unlockingService.path : '/servicios/gestion-de-cuenta/'} freeAudit={!isUnlocking} responseTime={isUnlocking ? unlockingService.responseTime : undefined} responseNote={isUnlocking ? unlockingService.responseNote : undefined} />
+  </article>
+</Layout>

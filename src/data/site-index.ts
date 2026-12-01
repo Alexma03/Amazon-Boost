@@ -3,6 +3,7 @@ import { guides } from './guides.ts';
 import { allBlogPosts } from './blog/index.ts';
 import { featuredCaseStudies, excludedCasePaths, casePath } from './case-studies/catalogue.ts';
 import { releasePendingPages } from './release-status.ts';
+import { situationPages } from './situation-pages.ts';
 
 export const siteUrl = 'https://amznboost.es';
 export const pendingReleasePaths = releasePendingPages.map((page) => page.path);
@@ -10,6 +11,7 @@ export const indexablePaths = [...new Set([
   '/', '/servicios/', '/guias/', '/blog/', '/casos-de-exito/', '/contacto/', '/precios/', '/opiniones/', '/glosario/',
   ...(pendingReleasePaths.includes('/sobre-nosotros/') ? [] : ['/sobre-nosotros/']),
   ...serviceDirectory.map((page) => page.path),
+  ...situationPages.map((page) => page.path),
   ...guides.map((guide) => guide.path),
   ...allBlogPosts.map((post) => `/blog/${post.slug}/`),
   ...featuredCaseStudies.map(casePath),
@@ -40,5 +42,6 @@ export function pageRedirect(url: URL, method: string): string | undefined {
 const modified = new Map([
   ...allBlogPosts.map((post) => [`/blog/${post.slug}/`, post.updatedAt] as const),
   ...guides.filter((guide) => guide.updatedAt).map((guide) => [guide.path, guide.updatedAt!] as const),
+  ...situationPages.map((page) => [page.path, '2026-12-01'] as const),
 ]);
 export const sitemapLastModified = (path: string) => modified.get(normalizePagePath(path));

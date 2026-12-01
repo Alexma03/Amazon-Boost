@@ -41,7 +41,7 @@ test('only the three approved training pages are public, with correct metadata a
   assert.ok(allBlogPosts.some((post) => post.slug === trainingBlog.slug));
   assert.ok(source('dist/servicios/index.html').includes('href="' + trainingService.path + '"'));
   assert.doesNotMatch(source('dist/servicios/index.html'), /href="\/borradores\//);
-  assert.equal(indexablePaths.length, 140);
+  assert.equal(indexablePaths.length, 154);
 });
 
 test('service reflects approved programme terms, personalized training and limited support without client identities', () => {

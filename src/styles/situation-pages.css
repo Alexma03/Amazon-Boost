@@ -1,0 +1,28 @@
+.situation-hero h1{font-size:3.6rem;line-height:1.1;max-width:1000px}
+.situation-answer{max-width:860px;margin:0 0 34px;font-size:1.28rem;line-height:1.62;color:#e4e4e1}
+.situation-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin:0;border-top:1px solid #d7d7da}
+.situation-facts>div{padding:24px 26px 24px 0;border-bottom:1px solid #d7d7da}
+.situation-facts dt{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8a5200}
+.situation-facts dd{margin:9px 0 0;font-size:1.06rem;line-height:1.5;font-weight:600}
+.situation-steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.situation-steps li{counter-increment:step;padding:26px;background:#f5f5f7;border-radius:7px}
+.situation-steps li::before{content:counter(step,decimal-leading-zero);display:block;font-size:.8rem;font-weight:700;color:#a35f00;margin-bottom:14px}
+.situation-steps h3{font-size:1.2rem;line-height:1.3}
+.situation-steps p{margin-top:10px;color:#55575a;font-size:.93rem;line-height:1.6}
+.situation-section-title{font-size:1.75rem;line-height:1.25;max-width:380px}
+.situation-case{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.situation-case dl{margin:0;display:grid;gap:0;border-top:1px solid #333}
+.situation-case dl>div{padding:20px 0;border-bottom:1px solid #333}
+.situation-case dt{font-size:.8rem;color:#b9b9bd}
+.situation-case dd{margin:6px 0 0;font-size:1.8rem;font-weight:700;color:#fff}
+.situation-sources-band{padding-block:20px 60px}
+.situation-sources a{color:#825000;text-decoration:underline;text-underline-offset:3px}
+.situation-sources ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.situation-sources p{margin-top:14px;color:#67696d}
+.situation-links{margin-top:46px}
+.situation-links h3{font-size:1.1rem;margin-bottom:6px}
+.situation-links>p{color:#55575a;font-size:.94rem;max-width:680px}
+.situation-links ul{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.situation-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border:1px solid #d7d7da;border-radius:7px;font-weight:600;font-size:.95rem}
+.situation-links a:hover,.situation-links a:focus-visible{border-color:#c57400}
+@media(max-width:740px){.situation-hero h1{font-size:2.25rem;line-height:1.16}.situation-answer{font-size:1.06rem}.situation-case{grid-template-columns:1fr;gap:32px}.situation-case dd{font-size:1.45rem}.situation-section-title{font-size:1.45rem}}
