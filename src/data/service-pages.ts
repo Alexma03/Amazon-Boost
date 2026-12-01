@@ -264,10 +264,10 @@ export const servicePages: ServicePage[] = [
     path: '/servicios/expansion-amazon-europa/',
     title: 'Expansión en Amazon Europa',
     metaTitle: 'Expansión en Amazon Europa para marcas | Amznboost',
-    description: 'Prepara tu expansión desde España a otros mercados de Amazon: catálogo, contenido local, publicidad y coordinación logística. Un plan por país y producto.',
+    description: 'Expansión desde España a Amazon Alemania, Reino Unido y resto de Europa: catálogo, contenido local, publicidad y logística. Un plan por país y producto.',
     promise: 'Otra tienda. Otra demanda. La misma marca.',
     category: 'Crecimiento internacional',
-    intro: 'Amznboost lleva a marcas españolas a Amazon Alemania y al resto de Europa: elige los productos con más opciones, adapta las fichas a cómo busca el comprador de cada país y coordina publicidad, precios y stock. Normalmente empezamos por Alemania, el mayor mercado de Amazon en Europa, con un catálogo piloto; las obligaciones fiscales y de envases se revisan con tus asesores antes de vender.',
+    intro: 'Amznboost lleva a marcas españolas a otros mercados de Amazon en Europa: elige los productos con más opciones, adapta las fichas a cómo busca el comprador de cada país y coordina publicidad, precios y stock. Alemania y Reino Unido suelen ser los dos mercados más interesantes: Alemania por volumen, aunque entrar cuesta más; Reino Unido porque el papeleo de entrada reduce la competencia y permite entrar con menos inversión. El país se decide según cada producto, y las obligaciones fiscales y de envases se revisan con tus asesores antes de vender.',
     needs: ['Vendes en España y quieres decidir el siguiente mercado.', 'Tu catálogo está traducido, pero no preparado para competir.', 'Necesitas ordenar publicidad, precios y stock por país.'],
     scope: [
       { title: 'Decidir dónde tiene sentido entrar', text: 'Contrastamos demanda, oferta competidora y recursos. La expansión se organiza por combinación de producto y mercado, no solo por tamaño del país.', items: ['Selección del catálogo piloto y mercados prioritarios.', 'Lectura de precios, búsquedas y competencia local.', 'Revisión de costes y restricciones con los responsables del negocio.'] },
@@ -277,7 +277,7 @@ export const servicePages: ServicePage[] = [
     deliverable: 'Una hoja de ruta por mercado con catálogo, materiales, responsables y condiciones de salida. Los trámites fiscales, aduaneros y regulatorios se contrastan con tus asesores antes de activar la operativa correspondiente.',
     preparation: ['Mercados actuales y países que estás valorando.', 'Catálogo prioritario, costes y capacidad de reposición.', 'Situación logística y asesores fiscales o regulatorios disponibles.'],
     faqs: [
-      { question: '¿Por qué empezar por Alemania?', answer: 'Porque es el mayor mercado de Amazon en Europa y suele ser el siguiente paso natural desde España. Antes de vender allí hay que revisar el IVA alemán con tu asesor, registrarse en LUCID para los envases y adaptar las fichas al alemán del comprador, no traducirlas sin más.' },
+      { question: '¿Por qué país conviene empezar?', answer: 'Depende del producto. Alemania y Reino Unido suelen ser los más interesantes. Alemania tiene más volumen, pero entrar es más caro. En Reino Unido las barreras de entrada son altas por el papeleo, lo que reduce la competencia y permite entrar con menos inversión.' },
       { question: '¿Debo abrir todos los países a la vez?', answer: 'No necesariamente. Podemos plantear una entrada por etapas para concentrar recursos y aprender con un catálogo piloto. La elección depende de la demanda, los costes y tu capacidad operativa.' },
       { question: '¿Traducir los listings es suficiente?', answer: 'No. También hay que comprobar búsquedas, atributos, oferta, precio, entrega y requisitos del producto. La adaptación debe validar qué verá realmente el comprador en cada mercado.' },
       { question: '¿Incluís declaraciones de IVA o trámites regulatorios?', answer: 'No se incluyen por defecto. Coordinamos las necesidades operativas con tus especialistas, pero no sustituimos al asesor fiscal, jurídico o de cumplimiento del producto.' },

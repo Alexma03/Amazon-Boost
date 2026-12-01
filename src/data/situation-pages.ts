@@ -71,7 +71,7 @@ export const situationPages: SituationPage[] = [
           'Optimización de la ficha: estudio de búsquedas, textos, imágenes y A+, hechos por el equipo a partir de fotos del producto y sus medidas reales.',
           'Gestión de Amazon Ads. La inversión publicitaria la paga la marca a Amazon y va aparte.',
           'Seguimiento de stock, envíos e incidencias de Seller Central.',
-          'Reuniones de seguimiento y canal directo por WhatsApp.',
+          'Reunión de seguimiento mensual y canal directo por WhatsApp.',
         ],
       },
       {
@@ -110,7 +110,7 @@ export const situationPages: SituationPage[] = [
       { label: 'Para quién', value: 'Fabricantes, laboratorios y marcas con tienda física o red de distribución' },
       { label: 'Precio', value: 'A medida según catálogo y mercados' },
       { label: 'Permanencia', value: `Ninguna. ${notice[0].toUpperCase()}${notice.slice(1)}` },
-      { label: 'Mercados', value: 'España, Alemania y resto de Europa' },
+      { label: 'Mercados', value: 'España, Alemania, Reino Unido y resto de Europa' },
       { label: 'Caso', value: '+994,63 % en ventas frente al mismo periodo anterior' },
     ],
     sections: [
@@ -532,13 +532,13 @@ export const situationPages: SituationPage[] = [
     parent: 'unlocking',
     navLabel: 'Cuenta suspendida',
     metaTitle: 'Cuenta de vendedor de Amazon suspendida: apelación | Amznboost',
-    description: 'Ayuda con cuentas de vendedor de Amazon suspendidas o desactivadas: auditoría de la documentación, plan de acción y 30 días de seguimiento de la apelación.',
+    description: 'Ayuda con cuentas de vendedor de Amazon suspendidas o desactivadas: auditoría de la documentación, plan de acción y trabajo hasta desbloquear la cuenta.',
     eyebrow: 'Desbloqueos · Suspensiones',
     question: 'Amazon ha suspendido mi cuenta de vendedor: ¿quién me ayuda a recuperarla?',
-    answer: `Amznboost ayuda a vendedores con la cuenta de Amazon suspendida o desactivada: audita la documentación, redacta el plan de acción (POA) y sigue la apelación durante 30 días. La decisión de reactivar la cuenta es siempre de Amazon, por eso no garantizamos el resultado. ${response}`,
+    answer: `Amznboost ayuda a vendedores con la cuenta de Amazon suspendida o desactivada: audita la documentación, redacta el plan de acción (POA) y trabaja el caso hasta desbloquear la cuenta. La decisión de reactivar la cuenta es siempre de Amazon, por eso no garantizamos el resultado. ${response}`,
     facts: [
       { label: 'Primera respuesta', value: 'Menos de 24 horas laborables' },
-      { label: 'Proceso', value: 'Auditoría (10-15 días), plan de acción y 30 días de seguimiento' },
+      { label: 'Proceso', value: 'Auditoría (10-15 días), plan de acción y trabajo hasta desbloquear la cuenta' },
       { label: 'Garantía', value: 'Ninguna: la decisión es de Amazon' },
       { label: 'Precio', value: 'Se presupuesta tras el diagnóstico, según la incidencia' },
       { label: 'Tipo de cuenta', value: 'Cuentas de vendedor (Seller Central), no de comprador' },
@@ -570,7 +570,7 @@ export const situationPages: SituationPage[] = [
     sources: [{ text: 'Proceso y plazos de trabajo: método de desbloqueo de Amznboost. La primera respuesta es de Amznboost; los plazos de Amazon dependen de Amazon.', url: unlockingService.path }],
     faqs: [
       { question: '¿Podéis garantizar que recupere la cuenta?', answer: 'No. Preparamos el caso para que Amazon tenga lo que necesita para decidir, pero la decisión es suya. Desconfía de quien garantice una reactivación sin haber revisado la causa.' },
-      { question: '¿Cuánto tarda en resolverse?', answer: 'Nuestra auditoría de la documentación suele llevar entre 10 y 15 días, y seguimos la apelación durante 30 días. Lo que tarde Amazon en revisar no depende de nosotros.' },
+      { question: '¿Cuánto tarda en resolverse?', answer: 'Nuestra auditoría de la documentación suele llevar entre 10 y 15 días. Después trabajamos el caso hasta desbloquear la cuenta. Lo que tarde Amazon en revisar no depende de nosotros.' },
       { question: '¿Cuánto cuesta?', answer: 'Depende del tipo de incidencia: no es lo mismo un bloqueo por un método de pago que una suspensión por documentación. Lo presupuestamos tras una reunión de diagnóstico.' },
       { question: '¿Qué es un plan de acción (POA)?', answer: 'El documento con el que se responde a Amazon: la causa del problema, lo que se ha corregido y las medidas para que no se repita. Tiene que estar respaldado por documentación auténtica.' },
       { question: '¿Y si ya me han rechazado una apelación?', answer: 'Revisamos qué se envió y qué faltaba. Un segundo envío con los mismos fallos suele complicar el caso.' },

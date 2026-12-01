@@ -28,12 +28,12 @@ export const agencyFacts = {
   commitmentSummary: 'Sin permanencia: la gestión se puede dejar con un preaviso de 15 días.',
   // Free first review as the owner runs it: external, without account access or paid tools.
   freeAuditSummary: 'La auditoría inicial es gratuita y sin compromiso: una revisión externa de las fichas, la oferta y la competencia, sin acceso a la cuenta.',
-  // Unlocking method stated by the owner on 22 October 2026. No public price.
+  // Unlocking method stated by the owner on 22 October 2026; on 1 December 2026 he replaced the 30-day follow-up with work until the account is unlocked. No public price.
   unlockingProcess: [
     { title: 'Recepción del caso', text: 'Nos envías la notificación de Amazon, la cronología y las respuestas ya enviadas, y acordamos el acceso que haga falta.' },
     { title: 'Auditoría de la documentación', text: 'Revisamos los avisos, los documentos y la coherencia con los datos de la cuenta. Suele llevar entre 10 y 15 días.' },
     { title: 'Informe y plan de acción', text: 'Te explicamos qué ha fallado y redactamos el plan de acción (POA) o la respuesta que corresponde al motivo.' },
-    { title: '30 días de seguimiento', text: 'Desde la primera apelación seguimos el caso a diario durante 30 días y preparamos las aclaraciones que pida Amazon.' },
+    { title: 'Seguimiento hasta el desbloqueo', text: 'Desde la primera apelación seguimos el caso a diario, preparamos las aclaraciones que pida Amazon y seguimos trabajando hasta desbloquear la cuenta.' },
     { title: 'Informe final', text: 'Cerramos con el estado del caso y las medidas para que no se repita.' },
   ],
 } as const;
