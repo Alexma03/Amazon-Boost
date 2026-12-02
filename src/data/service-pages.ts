@@ -18,6 +18,8 @@ export type ServicePage = {
   related: string[];
   proof: 'organic' | 'team' | 'visual';
   accent?: string;
+  // Documented case shown in place of the generic proof block.
+  caseStudy?: string;
   price?: { summary: string; note: string; offer: { name: string; description: string; minPrice: number; currency: string; billingDuration: string } };
 };
 
@@ -254,11 +256,13 @@ export const servicePages: ServicePage[] = [
       { question: '¿Utilizáis Brand Registry o Amazon Vine?', answer: 'Revisamos si la marca y los ASIN reúnen las condiciones de acceso. Brand Registry puede habilitar herramientas de marca; Vine se plantea solo cuando sea elegible y su coste y unidades encajen en el lanzamiento. No se pueden prometer valoraciones positivas.' },
       { question: '¿Cuánto presupuesto necesito para lanzar?', answer: 'Depende del catálogo, la logística, el contenido y la publicidad. Separamos cada partida para recomendar una inversión ajustada al producto, no una cifra universal.' },
       { question: '¿Incluye fabricación y trámites legales?', answer: 'No por defecto. Trabajamos con un producto ya definido y coordinamos la información necesaria para Amazon; fabricación, propiedad industrial y validaciones regulatorias corresponden a sus especialistas.' },
+      { question: '¿Tenéis algún caso de lanzamiento?', answer: 'Sí. Una marca española de laboratorio, con más de un siglo de historia en farmacia, llegaba a Amazon con ventas mínimas. Ordenamos la presentación del producto, la publicidad y el stock, y sus ventas pasaron de 2.537,70 € a 27.778,49 € en el periodo comparado (de 190 a 2.169 unidades). Los datos proceden de Seller Central y la identidad de la marca es confidencial.' },
       { question: '¿Garantizáis pedidos durante el primer mes?', answer: 'No. Un lanzamiento bien preparado reduce improvisación y permite aprender con datos, pero la demanda, la competencia y la disponibilidad también influyen.' },
     ],
     guides: ['lanzar-producto-amazon-checklist', 'cuando-no-lanzar-en-amazon', 'cuanto-cuesta-lanzar-en-amazon', 'brand-registry-amazon-requisitos', 'tarifas-fba-calcular-rentabilidad', 'acos-tacos-amazon', 'amazon-vine-requisitos', 'amazon-transparency-marca', 'exencion-gtin-amazon', 'cantidad-primer-lote-amazon', 'lanzar-segunda-referencia-amazon', 'marca-nueva-sin-busquedas-amazon', 'adaptar-catalogo-tienda-online-amazon', 'aprobacion-categorias-restringidas-amazon', 'productos-peligrosos-hazmat-amazon'],
     related: ['/servicios/imagenes-para-amazon/', '/servicios/gestion-de-ppc/', '/servicios/gestion-de-cuenta/'],
     proof: 'team',
+    caseStudy: 'crecimiento-marca-farmaceutica-amazon',
   },
   {
     path: '/servicios/expansion-amazon-europa/',

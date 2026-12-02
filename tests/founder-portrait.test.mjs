@@ -35,7 +35,7 @@ test('new portrait assets retain square proportions with responsive home markup'
 });
 
 test('prerendered service portraits and social metadata use the same new photograph', () => {
-  for (const page of servicePages.filter(page => page.proof === 'team' && page.path.startsWith('/servicios/'))) {
+  for (const page of servicePages.filter(page => page.proof === 'team' && !page.caseStudy && page.path.startsWith('/servicios/'))) {
     const html = read(`dist${page.path}index.html`);
     const document = parse(html);
     const image = all(document, node => node.tagName === 'img' && hasClass(node, 'growth-team-image'))[0];
