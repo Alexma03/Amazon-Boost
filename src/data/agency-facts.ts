@@ -12,6 +12,8 @@ export const agencyFacts = {
   phone: '+34 650 606 400',
   foundingYear: '2022',
   brandsWorkedWith: '+20',
+  // Annual Amazon Ads spend managed across client accounts, stated by the owner on 3 December 2026.
+  adSpendManaged: '+200.000 €',
   yearsOnAmazon: '+4',
   markets: ['España', 'Alemania', 'resto de Europa'],
   areaServed: ['ES', 'DE', 'EU'],
