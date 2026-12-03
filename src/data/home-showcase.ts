@@ -6,7 +6,7 @@ export const homeShowcase = {
   proof: [
     { value: agencyFacts.brandsWorkedWith, label: "marcas han trabajado con Amznboost" },
     { value: `${agencyFacts.yearsOnAmazon} años`, label: "gestionando marcas en Amazon" },
-    { value: "+50k €/año", label: "en publicidad Amazon gestionada" },
+    { value: `${agencyFacts.adSpendManaged}/año`, label: "en publicidad Amazon gestionada" },
     { value: "FBA + FBM", label: "operativa y crecimiento conectados" },
   ],
   heroDemo: {
