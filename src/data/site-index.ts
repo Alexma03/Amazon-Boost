@@ -42,6 +42,6 @@ export function pageRedirect(url: URL, method: string): string | undefined {
 const modified = new Map([
   ...allBlogPosts.map((post) => [`/blog/${post.slug}/`, post.updatedAt] as const),
   ...guides.filter((guide) => guide.updatedAt).map((guide) => [guide.path, guide.updatedAt!] as const),
-  ...situationPages.map((page) => [page.path, '2026-12-01'] as const),
+  ...situationPages.map((page) => [page.path, page.updatedAt ?? '2026-12-01'] as const),
 ]);
 export const sitemapLastModified = (path: string) => modified.get(normalizePagePath(path));

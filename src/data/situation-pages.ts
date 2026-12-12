@@ -1,11 +1,14 @@
 import { agencyFacts } from './agency-facts.ts';
 import { unlockingService } from './unlocking-service.ts';
+import { serviceSituationPages, serviceSituationAccents } from './situation-pages-services.ts';
 
 // Pages that answer one buyer question each (GEO brief of 30 November 2026).
 // Every figure must come from the owner, a published case or an official source listed in `sources`.
 export type SituationPage = {
   path: string;
-  parent: 'agency' | 'unlocking';
+  parent: 'agency' | 'unlocking' | 'ppc' | 'listings' | 'launch' | 'europe';
+  // Date of the last content change, for the sitemap. Defaults to the first batch (1 December 2026).
+  updatedAt?: string;
   navLabel: string;
   metaTitle: string;
   description: string;
@@ -15,6 +18,8 @@ export type SituationPage = {
   facts: { label: string; value: string }[];
   sections: { title: string; text: string; items?: string[] }[];
   steps?: { title: string; text: string }[];
+  // «Para quién es y para quién no», shown as one row.
+  fit?: { yes: string[]; no: string[] };
   caseStudy?: 'bebes-estrategia-precios-logistica' | 'crecimiento-marca-farmaceutica-amazon';
   sources: { text: string; url?: string }[];
   faqs: { question: string; answer: string }[];
@@ -27,7 +32,21 @@ export type SituationPage = {
 export const situationParents = {
   agency: { name: 'Agencia Amazon', path: '/agencia-amazon/' },
   unlocking: { name: 'Desbloqueos', path: unlockingService.path },
+  ppc: { name: 'Agencia PPC Amazon', path: '/servicios/gestion-de-ppc/' },
+  listings: { name: 'Optimización de listings', path: '/servicios/optimizacion-de-listados/' },
+  launch: { name: 'Lanzamiento de marca', path: '/servicios/lanzamiento-marca-privada-amazon/' },
+  europe: { name: 'Expansión en Europa', path: '/servicios/expansion-amazon-europa/' },
 } as const;
+
+// Heading of the list of children shown on each parent page.
+export const situationParentHeadings: Record<SituationPage['parent'], { eyebrow: string; title: string; muted: string }> = {
+  agency: { eyebrow: 'Según tu marca o tu situación', title: 'Tu caso,', muted: 'con respuesta concreta.' },
+  unlocking: { eyebrow: 'Según el problema', title: 'Cada incidencia,', muted: 'su respuesta.' },
+  ppc: { eyebrow: 'Según tu publicidad', title: 'Cada problema de Ads,', muted: 'su página.' },
+  listings: { eyebrow: 'Según tus fichas', title: 'Lo que necesita', muted: 'tu listing.' },
+  launch: { eyebrow: 'Según tu punto de partida', title: 'Antes de lanzar,', muted: 'lo que toca resolver.' },
+  europe: { eyebrow: 'Según el país', title: 'Un mercado,', muted: 'sus requisitos.' },
+};
 
 const price = `desde ${agencyFacts.managementFromPrice} € + IVA al mes`;
 const notice = `preaviso de ${agencyFacts.noticeDays} días`;
@@ -36,7 +55,7 @@ const trustpilot = 'https://es.trustpilot.com/review/amznboost.es';
 const response = unlockingService.responseTime;
 const unlockingSteps = agencyFacts.unlockingProcess;
 
-export const situationPages: SituationPage[] = [
+const baseSituationPages: SituationPage[] = [
   {
     path: '/agencia-amazon/marcas-con-pocos-productos/',
     parent: 'agency',
@@ -720,8 +739,11 @@ export const situationPages: SituationPage[] = [
   },
 ];
 
+export const situationPages: SituationPage[] = [...baseSituationPages, ...serviceSituationPages];
+
 // Part of each question shown in orange in the hero.
 export const situationAccents: Record<string, string> = {
+  ...serviceSituationAccents,
   '/agencia-amazon/marcas-con-pocos-productos/': 'marcas de pocos productos?',
   '/agencia-amazon/fabricantes-y-marcas-consolidadas/': 'un fabricante o una marca consolidada?',
   '/agencia-amazon/sin-permanencia/': 'sin permanencia?',
@@ -739,3 +761,4 @@ export const situationAccents: Record<string, string> = {
 
 export const situationByPath = new Map(situationPages.map((page) => [page.path, page]));
 export const situationsFor = (parent: SituationPage['parent']) => situationPages.filter((page) => page.parent === parent);
+export const situationParentFor = (path: string) => (Object.keys(situationParents) as SituationPage['parent'][]).find((key) => situationParents[key].path === path);

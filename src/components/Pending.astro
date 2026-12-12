@@ -1,0 +1,7 @@
+---
+// Renders copy, highlighting any «PENDIENTE: …» marker the owner still has to fill in.
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(/(PENDIENTE: [^.]*)/);
+---
+{parts.map((part) => part.startsWith('PENDIENTE: ') ? <mark class="sx-pending">{part}</mark> : part)}

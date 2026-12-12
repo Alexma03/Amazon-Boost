@@ -1,0 +1,15 @@
+---
+// Dark band listing the question pages that hang from a parent page.
+import { situationsFor, situationParentHeadings, type SituationPage } from '../data/situation-pages';
+import '../styles/situation-pages.css';
+interface Props { parent: SituationPage['parent'] }
+const { parent } = Astro.props;
+const items = situationsFor(parent);
+const heading = situationParentHeadings[parent];
+---
+{items.length > 0 && <section class="growth-band situation-links" id="segun-tu-situacion">
+  <div class="growth-shell">
+    <div class="growth-section-head"><p class="growth-eyebrow">{heading.eyebrow}</p><h2>{heading.title}<br /><span>{heading.muted}</span></h2></div>
+    <ul>{items.map((item, index) => <li><a href={item.path}><small>{String(index + 1).padStart(2, '0')}</small><strong>{item.navLabel}</strong><span>{item.question}</span><img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a></li>)}</ul>
+  </div>
+</section>}

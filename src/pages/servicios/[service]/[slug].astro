@@ -1,0 +1,18 @@
+---
+import SituationLayout from '../../../layouts/SituationLayout.astro';
+import { situationPages } from '../../../data/situation-pages';
+import { pendingMarkers } from '../../../data/situation-pages-services';
+
+export const prerender = true;
+export function getStaticPaths() {
+  // Copy with «PENDIENTE» markers can be previewed on a branch, never deployed from main.
+  if (process.env.CF_PAGES_BRANCH === 'main' && pendingMarkers.length > 0) {
+    throw new Error(`Hay ${pendingMarkers.length} datos PENDIENTE en las subpáginas de servicios: ${pendingMarkers.map((item) => `${item.path} → ${item.text}`).join('; ')}`);
+  }
+  return situationPages
+    .filter((page) => ['ppc', 'listings', 'launch', 'europe'].includes(page.parent))
+    .map((page) => ({ params: { service: page.path.split('/')[2], slug: page.path.split('/')[3] }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<SituationLayout page={page} />
