@@ -125,3 +125,10 @@
   .situation-links a{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.situation-links a,.situation-links img,.situation-steps li{transition:none}}
+
+/* GEO service subpages (12 December 2026) */
+.sx-pending{background:#ffe7c2;color:#5a3300;padding:1px 5px;border-radius:3px;box-shadow:inset 0 0 0 1px #e59a2f;font-weight:700}
+.sx .growth-faqs summary .sx-faq-q{margin:0;font:inherit;line-height:inherit;letter-spacing:normal}
+.sx-fit-label{margin:0 0 -12px;color:#111;font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sx-fit-label.sx-fit-no{margin-top:30px}
+.sx-rows .sx-fit-list-no li::before{width:12px;height:12px;top:19px;border:0;background:linear-gradient(45deg,transparent 45%,#8d8f8a 45%,#8d8f8a 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#8d8f8a 45%,#8d8f8a 55%,transparent 55%);transform:none}
