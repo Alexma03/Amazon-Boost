@@ -70,6 +70,7 @@ const linkedinCount = publicReviews.filter((review) => review.platform === "Link
 const reviewSourceNote = `Reseñas de clientes de Amznboost: ${trustpilotCount} en Trustpilot, ${plural(linkedinCount, "recomendación", "recomendaciones")} en LinkedIn y ${plural(websiteReviews.length, "experiencia", "experiencias")} que los clientes nos han enviado directamente desde nuestra web. Las de Trustpilot y LinkedIn enlazan a su original y se muestran sin cambios.`;
 
 const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 26, 36, 100, 31, 22, 36, 36, 63, 30, 53, 41, 68, 73];
+import InboundLinks from './InboundLinks.astro';
 ---
 
 <script>
@@ -428,6 +429,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
   </div>
 </section>
 
+<InboundLinks path="/" />
 <section class="ab-audit-section" id="auditoria">
   <div class="ab-audit-shell">
     <div class="ab-audit-copy" data-reveal><p class="ab-overline"><span></span> Auditoría gratuita</p><h2>Tu marca ya tiene la respuesta. Vamos a encontrarla.</h2><p>La auditoría inicial de Amznboost es gratuita y sin compromiso. Solicítala con el formulario o hablemos por WhatsApp sobre tu marca.</p><a class="ab-button ab-button-primary ab-button-whatsapp ab-audit-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">Habla con Amznboost <Icon name="arrow-up-right" size={18} /></a><div class="ab-audit-contact"><a href="mailto:info@amznboost.es">info@amznboost.es</a><a href="tel:+34650606400">+34 650 606 400</a></div></div>

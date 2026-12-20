@@ -15,7 +15,7 @@ export const agencyFacts = {
   // Annual Amazon Ads spend managed across client accounts, stated by the owner on 3 December 2026.
   adSpendManaged: '+200.000 €',
   yearsOnAmazon: '+4',
-  markets: ['España', 'Alemania', 'resto de Europa'],
+  markets: ['España', 'Alemania', 'Reino Unido', 'resto de Europa'],
   areaServed: ['ES', 'DE', 'EU'],
   // Commercial reference supplied by the owner on 29 November 2026.
   managementFromPrice: 400,

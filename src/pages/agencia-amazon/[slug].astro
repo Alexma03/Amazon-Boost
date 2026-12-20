@@ -1,11 +1,21 @@
 ---
 import SituationLayout from '../../layouts/SituationLayout.astro';
+import GeoPageLayout from '../../layouts/GeoPageLayout.astro';
 import { situationsFor } from '../../data/situation-pages';
+import type { GeoFrontmatter } from '../../data/geo-pages';
 
 export const prerender = true;
 export function getStaticPaths() {
-  return situationsFor('agency').map((page) => ({ params: { slug: page.path.split('/')[2] }, props: { page } }));
+  const geo = Object.values(import.meta.glob('../../content/geo/*.md', { eager: true })) as { frontmatter: GeoFrontmatter; Content: any }[];
+  return [
+    ...situationsFor('agency').map((page) => ({ params: { slug: page.path.split('/')[2] }, props: { page } })),
+    ...geo.filter((item) => item.frontmatter.path.startsWith('/agencia-amazon/'))
+      .map((item) => ({ params: { slug: item.frontmatter.path.split('/')[2] }, props: { geo: item } })),
+  ];
 }
-const { page } = Astro.props;
+const { page, geo } = Astro.props as any;
+const Content = geo?.Content;
 ---
-<SituationLayout page={page} />
+{geo
+  ? <GeoPageLayout page={geo.frontmatter} topic={geo.frontmatter.breadcrumb.toLowerCase()}><Content /></GeoPageLayout>
+  : <SituationLayout page={page} />}

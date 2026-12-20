@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { indexablePaths, siteUrl } from '../src/data/site-index.ts';
+import { indexablePaths, siteUrl , geoSchemaPaths } from '../src/data/site-index.ts';
 import { guides } from '../src/data/guides.ts';
 
 const require = createRequire(import.meta.resolve('astro'));
@@ -21,39 +21,34 @@ const schemas = (path) => {
     });
 };
 
-test('home identifies the agency, its own logo, founder and website consistently', () => {
+test('every page carries the single Organization of the GEO brief, and the home links founder and website to it', () => {
   const entities = schemas('/');
   const one = (type) => entities.find((entry) => entry['@type'] === type);
-  const organization = one('ProfessionalService');
+  const organization = one('Organization');
   const founder = one('Person');
   const website = one('WebSite');
   const webpage = one('WebPage');
-  assert.equal(organization['@id'], `${siteUrl}/#organization`);
-  assert.equal(organization.name, website.name);
-  assert.equal(organization.founder['@id'], founder['@id']);
+  assert.equal(entities.filter((entry) => ['Organization', 'ProfessionalService'].includes(entry['@type'])).length, 1);
+  assert.deepEqual(organization, {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://amznboost.es/#organization',
+    name: 'Amznboost',
+    url: 'https://amznboost.es/',
+    description: 'Agencia de Amazon independiente con sede en Burgos, fundada en 2022 por Sergio Porras de Román, que gestiona cuentas de Seller Central de marcas privadas en España y Europa desde 400 € + IVA al mes, sin permanencia.',
+    foundingDate: '2022',
+    founder: { '@type': 'Person', name: 'Sergio Porras de Román', jobTitle: 'Fundador' },
+    email: 'info@amznboost.es',
+    telephone: '+34650606400',
+    areaServed: ['España', 'Alemania', 'Reino Unido', 'Europa'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Burgos', addressCountry: 'ES' },
+    sameAs: ['https://es.trustpilot.com/review/amznboost.es'],
+  });
   assert.equal(founder.worksFor['@id'], organization['@id']);
-  assert.equal(founder.url, `${siteUrl}/#fundador`);
   assert.equal(founder.name, 'Sergio Porras de Román');
-  assert.equal(organization.name, 'Amznboost');
-  assert.deepEqual(organization.alternateName, ['Amazon Boost', 'AmazonBoost']);
-  assert.deepEqual(organization.areaServed, ['ES', 'DE', 'EU']);
-  assert.equal(organization.email, 'info@amznboost.es');
-  assert.equal(organization.founder.name, 'Sergio Porras de Román');
-  assert.deepEqual(organization.sameAs, ['https://www.linkedin.com/company/amznboost/', 'https://es.trustpilot.com/review/amznboost.es']);
-  assert.deepEqual(founder.sameAs, ['https://www.linkedin.com/in/sergio-deroman-amazon/']);
-  assert.equal(website.url, `${siteUrl}/`);
+  assert.equal(website.publisher['@id'], organization['@id']);
   assert.equal(webpage.mainEntity['@id'], organization['@id']);
-  assert.equal(organization.logo.url, `${siteUrl}/images/amazon-boost-logo.png`);
-  assert.ok(existsSync(file('public/images/amazon-boost-logo.png')));
-  assert.ok(organization.review.length >= 3);
   assert.equal('aggregateRating' in organization, false);
-  for (const review of organization.review) {
-    assert.equal(review['@type'], 'Review');
-    assert.match(review.url, /^https:\/\/(es\.trustpilot\.com\/reviews\/|www\.linkedin\.com\/)/);
-    assert.match(review.datePublished, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(review.author['@type'], 'Person');
-    assert.ok(review.reviewBody.length > 20);
-  }
 });
 
 test('indexable content connects to the same provider and only real blog dates are emitted', () => {
@@ -62,11 +57,11 @@ test('indexable content connects to the same provider and only real blog dates a
     const page = entities.find((entry) => entry['@type'] === 'WebPage');
     assert.ok(page, path);
     assert.equal(page.publisher['@id'], `${siteUrl}/#organization`);
-    assert.equal(entities.filter((entry) => ['Organization', 'ProfessionalService'].includes(entry['@type'])).length, path === '/' ? 1 : 0);
+    assert.equal(entities.filter((entry) => ['Organization', 'ProfessionalService'].includes(entry['@type'])).length, 1, path);
     const service = entities.find((entry) => entry['@type'] === 'Service');
     if (service) {
       assert.equal(service.provider['@id'], `${siteUrl}/#organization`);
-      assert.equal(page.mainEntity['@id'], service['@id']);
+      if (!geoSchemaPaths.includes(path)) assert.equal(page.mainEntity['@id'], service['@id']);
     }
     const article = entities.find((entry) => ['Article', 'BlogPosting'].includes(entry['@type']));
     if (article) {
@@ -91,12 +86,12 @@ test('indexable content connects to the same provider and only real blog dates a
       assert.equal(breadcrumb.itemListElement.at(-1).item, siteUrl + path);
     }
     const guideWithFaq = guides.some((entry) => entry.path === path && entry.faqs.length);
-    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/', '/precios/'].includes(path) || guideWithFaq || situationPages.some((entry) => entry.path === path) ? 1 : 0, path);
+    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/'].includes(path) || guideWithFaq || situationPages.some((entry) => entry.path === path) ? 1 : 0, path);
   }
 });
 
 test('about page has its own WebPage and no duplicate agency entity', () => {
   const entities = schemas('/sobre-nosotros/');
   assert.equal(entities.filter((entry) => entry['@type'] === 'WebPage').length, 1);
-  assert.equal(entities.filter((entry) => ['Organization', 'ProfessionalService'].includes(entry['@type'])).length, 0);
+  assert.equal(entities.filter((entry) => ['Organization', 'ProfessionalService'].includes(entry['@type'])).length, 1);
 });

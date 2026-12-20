@@ -10,7 +10,7 @@ export type ServicePage = {
   category: string;
   intro: string;
   needs: string[];
-  scope: { title: string; text: string; items: string[] }[];
+  scope: { title: string; text: string; items: string[]; link?: { href: string; text: string } }[];
   deliverable: string;
   preparation: string[];
   faqs: { question: string; answer: string }[];
@@ -47,7 +47,7 @@ export const servicePages: ServicePage[] = [
       { question: '¿Hay permanencia?', answer: `No. ${agencyFacts.commitmentSummary} Recomendamos valorar el trabajo con varios meses de datos, pero no es una condición del contrato.` },
       { question: '¿Trabajáis con cuentas grandes?', answer: 'Sí. Gestionamos desde marcas con un producto hasta fabricantes con catálogos amplios; en estos casos el precio se presupuesta según referencias y mercados.' },
       { question: '¿Sigo siendo titular de la cuenta?', answer: 'Sí. La cuenta y sus activos siguen siendo tuyos. Cuando se necesite acceso, trabajamos con permisos delegados, sin pedirte que compartas tu contraseña.' },
-      { question: '¿Cómo sabré qué se está haciendo?', answer: 'Acordamos la frecuencia de seguimiento y los informes. Revisamos acciones, evolución de indicadores y decisiones pendientes; no solo la cifra de ventas.' },
+      { question: '¿Cómo sabré qué se está haciendo?', answer: 'Reuniones quincenales e informe mensual. Revisamos acciones, evolución de indicadores y decisiones pendientes; no solo la cifra de ventas.' },
     ],
     guides: ['evitar-roturas-stock-amazon', 'variantes-amazon-parent-child', 'buy-box-amazon-oferta-destacada', 'inventario-varado-amazon', 'cambiar-agencia-amazon', 'suscribete-y-ahorra-amazon-vendedores', 'reducir-devoluciones-amazon', 'amazon-store-marca', 'vender-cosmetica-amazon', 'vender-complementos-alimenticios-amazon', 'vender-productos-mascotas-amazon', 'tarifas-fba-calcular-rentabilidad', 'indice-rendimiento-inventario-ipi-amazon', 'reembolsos-inventario-fba-perdido', 'tarifas-fba-bajo-precio-amazon', 'asin-duplicados-amazon', 'ventas-beneficio-amazon', 'inventario-fba-baja-rotacion', 'caida-ventas-amazon', 'plan-reposicion-fba-amazon', 'rentabilidad-amazon-coste-agencia', 'externalizar-amazon-ads-gestion-integral', 'distribuidores-venden-mi-marca-amazon', 'reponer-amazon-beneficio-sin-caja', 'variante-mas-vendida-margen-amazon', 'reactivar-producto-amazon-tras-agotado', 'como-elegir-agencia-amazon', 'que-hace-agencia-amazon-cada-mes', 'informe-mensual-agencia-amazon', 'resenas-negativas-amazon', 'precio-justo-listing-desactivado-amazon'],
     related: ['/servicios/gestion-de-ppc/', '/servicios/auditoria-de-cuenta/', '/consultoria-amazon/'],
@@ -70,7 +70,7 @@ export const servicePages: ServicePage[] = [
     scope: [
       { title: 'Entender dónde puede competir el producto', text: 'Revisamos margen, precio, disponibilidad y ficha antes de decidir cuánto sentido tiene atraer más tráfico.', items: ['Objetivos por ASIN y fase del producto.', 'Lectura de ACOS y TACOS con el contexto de la cuenta.', 'Revisión del histórico y de los periodos de atribución.'] },
       { title: 'Dar una función a cada campaña', text: 'Ordenamos descubrimiento, captación y defensa de marca para que la estructura se pueda interpretar y mantener.', items: ['Segmentación por búsquedas y productos.', 'Campañas y formatos según elegibilidad y objetivo.', 'Negativas y presupuestos con criterio documentado.'] },
-      { title: 'Auditoría de campañas como servicio puntual', text: 'Si tu equipo o tu agencia llevan la publicidad y quieres una segunda opinión, revisamos las campañas sin necesidad de contratar la gestión. El precio se fija según el número de campañas y mercados.', items: ['Estructura, función de cada campaña y solapamientos.', 'Términos de búsqueda con gasto sin ventas y negativas que faltan.', 'Pujas, ubicaciones y presupuesto frente al margen de cada producto.', 'Informe con las prioridades, para que las ejecute tu equipo o nosotros.'] },
+      { title: 'Auditoría de campañas como servicio puntual', text: 'Si tu equipo o tu agencia ya llevan la publicidad, revisamos tus campañas sin que contrates la gestión y te entregamos un informe con prioridades.', items: [], link: { href: '/agencia-amazon/auditoria-amazon-ads/', text: 'Auditoría de Amazon Ads: ¿quién revisa mis campañas y qué me entrega?' } },
       { title: 'Optimizar y explicar las decisiones', text: 'Contrastar hipótesis exige datos comparables. Registramos cambios y revisamos su efecto sin confundir una oscilación puntual con una tendencia.', items: ['Revisión de términos, pujas y asignación de inversión.', 'Coordinación con cambios de listing y stock.', 'Informe de rendimiento y siguientes acciones.'] },
     ],
     deliverable: 'Una estructura publicitaria que se entiende, objetivos ligados al producto y seguimiento del gasto. Sin comprometer un ACOS universal ni prometer ventas que nadie puede asegurar.',

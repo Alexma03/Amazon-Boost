@@ -4,6 +4,7 @@ import { imagenesParaAmazonData } from '../../data/services/imagenes-para-amazon
 import SubpageBreadcrumbs from '../../components/SubpageBreadcrumbs.astro';
 import GuideLinks from '../../components/GuideLinks.astro';
 import ServiceContact from '../../components/ServiceContact.astro';
+import FichaDatos from '../../components/FichaDatos.astro';
 import Icon from '../../components/Icon.astro';
 import '../../styles/subpage-redesign.css';
 import '../../styles/growth-pages.css';
@@ -166,6 +167,7 @@ const collections = [
         <details><summary>¿Las imágenes garantizan una subida de ventas?</summary><p>No pueden garantizar ventas por sí solas, pero son una pieza fundamental del mecanismo de conversión: influyen en el clic, la comprensión del producto y la decisión de compra. Las trabajamos junto a oferta, tráfico y disponibilidad para ayudar a escalar la marca.</p></details>
       </div></div></section>
       <GuideLinks slugs={['imagenes-cosmetica-amazon', 'imagenes-amazon-requisitos', 'listing-amazon-visitas-sin-ventas', 'contenido-a-plus-amazon']} />
+      <FichaDatos />
       <ServiceContact topic="imágenes para Amazon" service="/servicios/imagenes-para-amazon/" preparation={['Fotos actuales y enlace al producto.', 'Ficha técnica y contenido del pack.', 'Países e idiomas que necesita la marca.']} />
     </div>
   </article>

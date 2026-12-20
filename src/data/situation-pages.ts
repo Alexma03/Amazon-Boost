@@ -6,6 +6,11 @@ import { unlockingService } from './unlocking-service.ts';
 export type SituationPage = {
   path: string;
   parent: 'agency' | 'unlocking';
+  // GEO brief of 20 December 2026: date shown under the H1 (AAAA-MM-DD), visible sources with
+  // links, and the Service name for the structured data.
+  dateLine?: string;
+  sourceLines?: string[];
+  serviceName?: string;
   navLabel: string;
   metaTitle: string;
   description: string;
@@ -535,7 +540,10 @@ export const situationPages: SituationPage[] = [
     description: 'Ayuda con cuentas de vendedor de Amazon suspendidas o desactivadas: auditoría de la documentación, plan de acción y trabajo hasta desbloquear la cuenta.',
     eyebrow: 'Desbloqueos · Suspensiones',
     question: 'Amazon ha suspendido mi cuenta de vendedor: ¿quién me ayuda a recuperarla?',
-    answer: `Amznboost ayuda a vendedores con la cuenta de Amazon suspendida o desactivada: audita la documentación, redacta el plan de acción (POA) y trabaja el caso hasta desbloquear la cuenta. La decisión de reactivar la cuenta es siempre de Amazon, por eso no garantizamos el resultado. ${response}`,
+    answer: "Amznboost ayuda a vendedores de Seller Central a recuperar cuentas suspendidas o desactivadas. Respondemos en menos de 24 horas laborables; la auditoría de la documentación suele llevar entre 10 y 15 días, y después preparamos el plan de acción y su seguimiento. El precio se presupuesta tras el diagnóstico. No garantizamos la reactivación: la decisión es siempre de Amazon.",
+    dateLine: '2026-12-20',
+    serviceName: "Recuperación de cuentas suspendidas de Amazon",
+    sourceLines: ["Proceso, plazos y límites: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/). Los plazos de revisión de Amazon no dependen de nosotros.", "Guías relacionadas: /guias/cuenta-amazon-suspendida/ y /guias/plan-de-accion-amazon/."],
     facts: [
       { label: 'Primera respuesta', value: 'Menos de 24 horas laborables' },
       { label: 'Proceso', value: 'Auditoría (10-15 días), plan de acción y trabajo hasta desbloquear la cuenta' },
@@ -588,7 +596,10 @@ export const situationPages: SituationPage[] = [
     description: 'Ayuda con verificaciones de identidad y de empresa bloqueadas o rechazadas en Amazon Seller Central: qué pide Amazon, por qué se rechaza y cómo presentarlo.',
     eyebrow: 'Desbloqueos · Verificación',
     question: 'Amazon me pide verificar mi identidad y ha bloqueado la cuenta: ¿quién me ayuda?',
-    answer: `Amznboost revisa verificaciones de identidad bloqueadas o rechazadas en Amazon Seller Central: qué documento pide exactamente Amazon, por qué se rechazó el anterior y cómo presentarlo sin contradicciones con los datos de la cuenta. La documentación tiene que ser auténtica y la decisión es de Amazon; nosotros ordenamos el caso para no enviar otra respuesta a ciegas. ${response}`,
+    answer: "Amznboost revisa verificaciones de identidad bloqueadas o rechazadas en Seller Central: documentos que no coinciden, recortados o desactualizados, y preparación de la videollamada, que siempre hace el titular. Respondemos en menos de 24 horas laborables y la auditoría de la documentación suele llevar entre 10 y 15 días. Nunca editamos documentos y la decisión es de Amazon.",
+    dateLine: '2026-12-20',
+    serviceName: "Verificación de identidad en Amazon Seller Central",
+    sourceLines: ["Proceso y plazos: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/).", "Amazon España, verificación y cumplimiento: https://sell.amazon.es/verificacion-cumplimiento", "Seller Forums (Europa), preparación de la videollamada de verificación: https://sellercentral-europe.amazon.com/seller-forums/discussions/t/03a80cda-d340-4823-aeab-792a27300eb5", "Guía relacionada: /guias/verificacion-identidad-vendedor-amazon/."],
     facts: [
       { label: 'Qué suele pedir Amazon', value: 'Documento de identidad, extracto bancario o de tarjeta, datos de la empresa y, a veces, una videollamada' },
       { label: 'Fallos habituales', value: 'Nombres o direcciones que no coinciden, documentos recortados o desactualizados' },
@@ -638,7 +649,10 @@ export const situationPages: SituationPage[] = [
     description: 'Ayuda con fondos retenidos en cuentas de vendedor de Amazon: por qué Amazon retiene el saldo, qué hay que resolver antes y qué documentación preparar.',
     eyebrow: 'Desbloqueos · Fondos retenidos',
     question: 'Amazon me ha retenido los fondos de la cuenta de vendedor: ¿quién me ayuda?',
-    answer: `Amznboost revisa casos de fondos retenidos en Amazon Seller Central: por qué Amazon mantiene el saldo, si la cuenta tiene un problema pendiente que hay que resolver antes y qué documentación conviene preparar. No podemos liberar fondos ni damos asesoramiento legal: la decisión y los plazos los marca Amazon según sus condiciones, y si el caso requiere una reclamación jurídica te recomendamos acudir a un abogado. ${response}`,
+    answer: "Amznboost revisa por qué Amazon retiene el saldo de una cuenta de vendedor y qué hay que resolver antes: desactivación, verificación pendiente, reservas por reclamaciones o devoluciones, o deudas. Respondemos en menos de 24 horas laborables. No liberamos fondos ni damos asesoramiento legal: los plazos y la decisión son de Amazon.",
+    dateLine: '2026-12-20',
+    serviceName: "Fondos retenidos en Amazon",
+    sourceLines: ["Proceso y plazos: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/).", "Respuesta del equipo de Amazon en Seller Forums sobre fondos retenidos tras una desactivación (caso concreto, no una garantía de pago): https://sellercentral.amazon.es/seller-forums/discussions/t/fe8e82d2-6442-44e8-8c0c-a61c806f8658", "Guía relacionada: /guias/fondos-retenidos-amazon/."],
     facts: [
       { label: 'Causas habituales', value: 'Cuenta desactivada, verificación pendiente, reserva por reclamaciones o devoluciones, deuda o método de pago' },
       { label: 'Qué hacemos', value: 'Lectura de avisos y del estado de pagos, plan de acción si procede y seguimiento' },
@@ -681,7 +695,10 @@ export const situationPages: SituationPage[] = [
     description: 'Ayuda con ASIN bloqueados, retirados o suprimidos en Amazon: autenticidad, seguridad, propiedad intelectual, categorías restringidas o datos de la ficha.',
     eyebrow: 'Desbloqueos · Productos',
     question: 'Me han bloqueado un ASIN en Amazon: ¿quién me ayuda a recuperarlo?',
-    answer: `Amznboost revisa ASIN bloqueados, retirados o suprimidos en Amazon: identifica el motivo exacto (autenticidad, seguridad del producto, propiedad intelectual, categoría restringida o datos de la ficha) y prepara la corrección o el plan de acción que corresponde. No todos se resuelven igual: un listing suprimido por un atributo se corrige en la ficha; una retirada por autenticidad exige facturas y un plan de acción. ${response}`,
+    answer: "Amznboost revisa ASIN bloqueados, retirados o suprimidos y prepara la corrección o el plan de acción. Una ficha suprimida suele resolverse corrigiendo el dato; una retirada por autenticidad, seguridad o propiedad intelectual necesita expediente o, en propiedad intelectual, la retractación de quien denunció. Respondemos en menos de 24 horas laborables. Corregir una ficha es un trabajo pequeño; un caso con plan de acción se presupuesta tras el diagnóstico. Sin garantía: la decisión es de Amazon.",
+    dateLine: '2026-12-20',
+    serviceName: "Desbloqueo de ASIN en Amazon",
+    sourceLines: ["Proceso: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/).", "Respuesta de Amazon en Seller Forums (Europa) sobre las facturas que se aceptan en quejas de autenticidad (caso concreto, no una política general): https://sellercentral-europe.amazon.com/seller-forums/discussions/t/35941b9b4c51ec65720994e274f6388d", "Guías relacionadas: /guias/asin-retirado-autenticidad-amazon/ y /guias/asin-duplicados-amazon/."],
     facts: [
       { label: 'Ficha suprimida', value: 'Se corrige el dato o la imagen que falta' },
       { label: 'Autenticidad', value: 'Facturas de proveedor y plan de acción' },

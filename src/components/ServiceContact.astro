@@ -1,7 +1,7 @@
 ---
 import { getAuditContact } from '../data/audit-contact';
-interface Props { topic: string; service?: string; profileService?: string; preparation?: string[]; freeAudit?: boolean; responseTime?: string; responseNote?: string }
-const { topic, service, profileService, preparation, freeAudit = false, responseTime, responseNote } = Astro.props;
+interface Props { topic: string; service?: string; profileService?: string; preparation?: string[]; freeAudit?: boolean; responseTime?: string; responseNote?: string; primaryLabel?: string }
+const { topic, service, profileService, preparation, freeAudit = false, responseTime, responseNote, primaryLabel } = Astro.props;
 const contact = getAuditContact(profileService ?? service);
 const items = preparation?.length ? preparation : contact.preparation;
 const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent(`Hola, quiero solicitar una auditoría inicial. Me interesa revisar: ${topic}.`)}`;
@@ -14,7 +14,7 @@ const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent(`Hola, qui
       <p>{contact.description}</p>
       {responseTime && <div class="unlock-response unlock-response-contact"><p>{responseTime}</p>{responseNote && <small>{responseNote}</small>}</div>}
       <div class="growth-actions">
-        <a class="growth-button" href="/#auditoria" data-audit-primary>{freeAudit ? 'Solicitar auditoría gratuita' : 'Solicitar auditoría inicial'} <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>
+        <a class="growth-button" href="/#auditoria" data-audit-primary>{primaryLabel ?? (freeAudit ? 'Solicitar auditoría gratuita' : 'Solicitar auditoría inicial')} <img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a>
         <a class="growth-text-link" href={whatsapp} target="_blank" rel="noopener noreferrer">Prefiero hablar por WhatsApp</a>
       </div>
       <p class="growth-contact-note">{freeAudit ? 'Gratuita y sin compromiso. Respuesta personal, no automática.' : 'Sin compromiso. Respuesta personal, no automática.'}</p>

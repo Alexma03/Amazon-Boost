@@ -4,14 +4,18 @@ import { allBlogPosts } from './blog/index.ts';
 import { featuredCaseStudies, excludedCasePaths, casePath } from './case-studies/catalogue.ts';
 import { releasePendingPages } from './release-status.ts';
 import { situationPages } from './situation-pages.ts';
+import { geoAgencyPaths, geoInboundLinks } from './geo-pages.ts';
 
 export const siteUrl = 'https://amznboost.es';
+// Publication date of the GEO brief of 20 December 2026. Change it to the real deployment day.
+export const geoUpdated = '2026-12-20';
 export const pendingReleasePaths = releasePendingPages.map((page) => page.path);
 export const indexablePaths = [...new Set([
   '/', '/servicios/', '/guias/', '/blog/', '/casos-de-exito/', '/contacto/', '/precios/', '/opiniones/', '/glosario/',
   ...(pendingReleasePaths.includes('/sobre-nosotros/') ? [] : ['/sobre-nosotros/']),
   ...serviceDirectory.map((page) => page.path),
   ...situationPages.map((page) => page.path),
+  ...geoAgencyPaths,
   ...guides.map((guide) => guide.path),
   ...allBlogPosts.map((post) => `/blog/${post.slug}/`),
   ...featuredCaseStudies.map(casePath),
@@ -39,9 +43,15 @@ export function pageRedirect(url: URL, method: string): string | undefined {
   if (indexable.has(path) && path !== url.pathname) return path + url.search;
 }
 
+// GEO brief of 20 December 2026: new pages, pages that now carry «Amznboost en datos» and pages with new links or copy.
+export const geoModifiedPaths = new Set([...indexablePaths.filter((path) => /^\/(servicios|agencia-amazon)\//.test(path)), ...geoAgencyPaths, '/', '/precios/', '/sobre-nosotros/', '/contacto/', '/consultoria-amazon/', '/guias/cuanto-cuesta-agencia-amazon/', ...Object.keys(geoInboundLinks)]);
+// Pages whose Service JSON-LD is copied verbatim from the brief.
+export const geoSchemaPaths = ['/precios/', ...geoAgencyPaths];
+
 const modified = new Map([
   ...allBlogPosts.map((post) => [`/blog/${post.slug}/`, post.updatedAt] as const),
   ...guides.filter((guide) => guide.updatedAt).map((guide) => [guide.path, guide.updatedAt!] as const),
   ...situationPages.map((page) => [page.path, '2026-12-01'] as const),
+  ...[...geoModifiedPaths].map((path) => [path, geoUpdated] as const),
 ]);
 export const sitemapLastModified = (path: string) => modified.get(normalizePagePath(path));

@@ -3,6 +3,8 @@ import Layout from './Layout.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import ServiceContact from '../components/ServiceContact.astro';
+import FichaDatos from '../components/FichaDatos.astro';
+import InboundLinks from '../components/InboundLinks.astro';
 import AccountUnlockFirstSteps from '../components/AccountUnlockFirstSteps.astro';
 import { unlockingService } from '../data/unlocking-service';
 import { serviceDirectory, type ServicePage } from '../data/service-pages';
@@ -64,7 +66,7 @@ const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === '
       <div class="growth-shell">
         <div class="growth-section-head"><p class="growth-eyebrow">Qué trabajamos</p><h2>El alcance.<br /><span>Sin letra pequeña.</span></h2></div>
         <div class="growth-scope">
-          {page.scope.map((part) => <section><h3>{part.title}</h3><div><p>{part.text}</p><ul>{part.items.map((item) => <li>{item}</li>)}</ul></div></section>)}
+          {page.scope.map((part) => <section><h3>{part.title}</h3><div><p>{part.text}</p>{part.link && <p><a class="growth-text-link" href={part.link.href}>{part.link.text}</a></p>}{part.items.length > 0 && <ul>{part.items.map((item) => <li>{item}</li>)}</ul>}</div></section>)}
         </div>
         <div class="growth-deliverable"><p class="growth-eyebrow">Qué te llevas</p><p>{page.deliverable}</p></div>
       </div>
@@ -90,6 +92,8 @@ const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === '
     </div></section>
     <GuideLinks slugs={page.guides} />
     <section class="growth-band growth-related"><div class="growth-shell"><p class="growth-eyebrow">Servicios conectados</p><div class="growth-related-links">{related.map((item) => item && <a href={item.path}>{item.title}<img src="/icons/lucide/arrow-right.svg" width="22" height="22" alt="" /></a>)}</div><a class="growth-text-link" href="/servicios/">Todos los servicios</a></div></section>
+    <InboundLinks path={page.path} />
+    <FichaDatos />
     <ServiceContact topic={page.title} service={page.path} preparation={page.preparation} responseTime={isUnlocking ? unlockingService.responseTime : undefined} responseNote={isUnlocking ? unlockingService.responseNote : undefined} />
   </article>
 </Layout>
