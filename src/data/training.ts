@@ -1,18 +1,18 @@
 import type { Guide } from './guides';
 import type { BlogPost } from './blog/index';
 
-// Commercial reference supplied by the owner on 1 November 2026; not a fixed price for every plan.
+// Commercial reference supplied by the owner (1 November 2026; 6-month price of 330 € set on 22 December 2026).
 export const trainingProgramme = {
   months: [3, 6],
-  priceSummary: 'Desde 350 € + IVA al mes (programa de 3 meses, 1 sesión semanal).',
+  priceSummary: 'Desde 330 € + IVA al mes (programa de 6 meses, 1 sesión semanal); 350 € + IVA al mes en el programa de 3 meses.',
   priceNote: 'Al terminar, el programa se puede renovar. Si preferís un programa más largo desde el principio o más sesiones semanales, el precio se ajusta en la propuesta. Te enviamos una propuesta cerrada tras una primera conversación gratuita.',
   terms: 'Programa de 3 meses renovable, o de 6 meses, con 1 o 2 sesiones semanales de 1 hora por videollamada sobre vuestra propia cuenta de Seller Central. Contenido, ritmo y prioridades acordados antes de empezar.',
   offer: {
-    name: 'Referencia para el programa de 3 meses con 1 sesión semanal',
-    description: 'Desde 350 € + IVA al mes (programa de 3 meses, 1 sesión semanal). Se puede renovar; para programas más largos o con más sesiones, el precio se ajusta en la propuesta.',
-    minPrice: 350,
+    name: 'Referencia para el programa de 6 meses con 1 sesión semanal',
+    description: 'Desde 330 € + IVA al mes en el programa de 6 meses y 350 € + IVA al mes en el de 3 meses, con 1 sesión semanal. Se puede renovar; para programas más largos o con más sesiones, el precio se ajusta en la propuesta.',
+    minPrice: 330,
     currency: 'EUR',
-    billingDuration: 'P3M',
+    billingDuration: 'P6M',
   },
 };
 
@@ -29,7 +29,7 @@ export const trainingService = {
   previewPath: '/borradores/formacion-amazon/',
   title: 'Formación y acompañamiento en Amazon',
   metaTitle: 'Formación Amazon para empresas y equipos | Amznboost',
-  description: 'Formación in-company de Amazon para tu equipo, sobre vuestra propia cuenta de Seller Central. Desde 350 € + IVA al mes, programa de 3 meses por videollamada.',
+  description: 'Formación in-company de Amazon para tu equipo, sobre vuestra propia cuenta de Seller Central. Desde 330 € + IVA al mes (programa de 6 meses) o 350 € + IVA al mes (programa de 3 meses), por videollamada.',
   category: 'Formación para empresas',
   whatsapp: 'https://wa.me/34650606400?text=' + encodeURIComponent('Hola, me interesa la formación y acompañamiento en Amazon para nuestro equipo. Quisiera valorar un programa personalizado sobre nuestra cuenta.'),
   blocks: [

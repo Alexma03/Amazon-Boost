@@ -3,7 +3,7 @@ path: "/agencia-amazon/escalar-marca/"
 title: "Agencia para escalar tu marca en Amazon: vendes pero no creces · Amznboost"
 description: "Si tu marca vende en Amazon pero no crece, revisamos fichas, publicidad, stock y mercados. Caso real: de 2.537,70 € a 27.778,49 € de facturación, frente al mismo intervalo un año antes."
 h1: "Vendo en Amazon pero no crezco: ¿qué agencia me ayuda a escalar la marca?"
-updated: "2026-12-20"
+updated: "2026-12-22"
 breadcrumb: "Escalar marca"
 lead: "Amznboost gestiona marcas que ya venden en Amazon y llevan tiempo sin crecer. Revisamos qué frena la cuenta (fichas, publicidad, stock o mercados) y la llevamos cada mes desde 400 € + IVA, sin permanencia. Con una marca del sector farmacéutico, la facturación pasó de 2.537,70 € a 27.778,49 € entre finales de octubre de 2025 y finales de julio de 2026, frente al mismo intervalo un año antes. La publicidad va aparte."
 ctaLabel: null

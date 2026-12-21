@@ -15,7 +15,7 @@ export const homeFaqs = [
   },
   {
     question: "¿Cuánto cuesta contratar a Amznboost?",
-    answer: "La gestión mensual es desde 400 € + IVA al mes. Formación: desde 350 € + IVA al mes (programa de 6 meses, 1 sesión semanal). Programas de 3 o 6 meses, con 1 o 2 sesiones semanales de 1 hora por videollamada sobre tu propia cuenta; el precio final depende de la duración, las sesiones y el número de personas. El precio final según cada cuenta se concreta en la propuesta. La inversión en Amazon Ads va aparte. El primer paso es una auditoría inicial gratuita y sin compromiso.",
+    answer: "La gestión mensual es desde 400 € + IVA al mes. Formación: desde 330 € + IVA al mes (programa de 6 meses, 1 sesión semanal); 350 € + IVA al mes en el programa de 3 meses. Programas de 3 o 6 meses, con 1 o 2 sesiones semanales de 1 hora por videollamada sobre tu propia cuenta; el precio final depende de la duración, las sesiones y el número de personas. El precio final según cada cuenta se concreta en la propuesta. La inversión en Amazon Ads va aparte. El primer paso es una auditoría inicial gratuita y sin compromiso.",
   },
   {
     question: "¿Sigo siendo titular de mi cuenta de Amazon?",

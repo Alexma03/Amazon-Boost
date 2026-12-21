@@ -3,7 +3,7 @@ path: "/agencia-amazon/cambiar-de-agencia/"
 title: "Cambiar de agencia de Amazon: cómo es el relevo y qué cuesta · Amznboost"
 description: "Si tu agencia de Amazon no funciona, así es el relevo con Amznboost: auditoría gratuita, accesos delegados sin contraseñas, qué pedir a la agencia saliente y gestión sin permanencia."
 h1: "Quiero cambiar de agencia de Amazon: ¿cómo es el relevo y qué cuesta?"
-updated: "2026-12-20"
+updated: "2026-12-22"
 breadcrumb: "Cambiar de agencia"
 lead: "Cambiar de agencia de Amazon no exige parar la cuenta. En Amznboost el relevo empieza con una auditoría gratuita, sigue con accesos delegados (sin contraseñas) y una lista de lo que hay que pedir a la agencia saliente, y termina con la gestión mensual desde 400 € + IVA al mes, sin permanencia y con 15 días de preaviso. La publicidad va aparte."
 ctaLabel: null

@@ -42,7 +42,8 @@ test('every page carries the single Organization of the GEO brief, and the home 
     telephone: '+34650606400',
     areaServed: ['España', 'Alemania', 'Reino Unido', 'Europa'],
     address: { '@type': 'PostalAddress', addressLocality: 'Burgos', addressCountry: 'ES' },
-    sameAs: ['https://es.trustpilot.com/review/amznboost.es'],
+    logo: { '@type': 'ImageObject', url: 'https://amznboost.es/images/amazon-boost-logo.png' },
+    sameAs: ['https://es.trustpilot.com/review/amznboost.es', 'https://www.linkedin.com/company/amznboost/'],
   });
   assert.equal(founder.worksFor['@id'], organization['@id']);
   assert.equal(founder.name, 'Sergio Porras de Román');

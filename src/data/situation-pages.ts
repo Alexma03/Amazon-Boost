@@ -433,7 +433,7 @@ export const situationPages: SituationPage[] = [
     answer: `Un freelance suele encajar cuando necesitas a una persona para tareas concretas y tu equipo dirige; una agencia, cuando quieres delegar el canal completo con continuidad. Amznboost es una agencia boutique, a medio camino: pocas cuentas, la estrategia la dirige su fundador y un equipo ejecuta, con gestión ${price} y sin permanencia; si prefieres que tu equipo ejecute, también ofrece consultoría por horas (45 € + IVA la hora) y formación.`,
     facts: [
       { label: 'Gestión con Amznboost', value: `Desde ${agencyFacts.managementFromPrice} € + IVA al mes, sin permanencia` },
-      { label: 'Formación del equipo', value: 'Desde 350 € + IVA al mes, programa de 3 meses' },
+      { label: 'Formación del equipo', value: 'Desde 330 € + IVA al mes (6 meses) o 350 € (3 meses)' },
       { label: 'Consultoría por horas', value: '45 € + IVA la hora, con los temas preparados' },
       { label: 'Primer paso', value: 'Auditoría inicial gratuita' },
     ],
@@ -477,7 +477,7 @@ export const situationPages: SituationPage[] = [
       { question: '¿Es más barato un freelance que una agencia?', answer: 'Suele serlo por hora, pero depende de lo que incluya. Compara el alcance completo: publicidad, contenido, imágenes, operativa, informes y continuidad.' },
       { question: '¿Qué hace diferente a una agencia boutique?', answer: 'Trabaja con pocas cuentas a la vez y la estrategia la lleva directamente quien dirige la agencia. En Amznboost, Sergio Porras de Román dirige la estrategia de cada cuenta y un equipo ejecuta.' },
       { question: '¿Puedo contratar solo una parte del trabajo?', answer: 'Sí. Puedes empezar con una auditoría, una ficha, la publicidad o una incidencia concreta, sin delegar toda la cuenta.' },
-      { question: '¿Y si prefiero que mi equipo lleve Amazon?', answer: 'Entonces encaja la formación: sesiones prácticas sobre vuestra propia cuenta, desde 350 € + IVA al mes en un programa de 3 meses.' },
+      { question: '¿Y si prefiero que mi equipo lleve Amazon?', answer: 'Entonces encaja la formación: sesiones prácticas sobre vuestra propia cuenta, desde 330 € + IVA al mes en el programa de 6 meses o 350 € + IVA al mes en el de 3 meses.' },
     ],
     guides: ['agencia-amazon-vs-consultor', 'como-elegir-agencia-amazon', 'cuanto-cuesta-agencia-amazon', 'equipo-interno-amazon-roles', 'curso-amazon-seller-central-empresas'],
     related: ['/consultoria-amazon/', '/servicios/formacion-amazon-empresas/', '/servicios/gestion-de-cuenta/'],
@@ -541,7 +541,7 @@ export const situationPages: SituationPage[] = [
     eyebrow: 'Desbloqueos · Suspensiones',
     question: 'Amazon ha suspendido mi cuenta de vendedor: ¿quién me ayuda a recuperarla?',
     answer: "Amznboost ayuda a vendedores de Seller Central a recuperar cuentas suspendidas o desactivadas. Respondemos en menos de 24 horas laborables; la auditoría de la documentación suele llevar entre 10 y 15 días, y después preparamos el plan de acción y su seguimiento. El precio se presupuesta tras el diagnóstico. No garantizamos la reactivación: la decisión es siempre de Amazon.",
-    dateLine: '2026-12-20',
+    dateLine: '2026-12-22',
     serviceName: "Recuperación de cuentas suspendidas de Amazon",
     sourceLines: ["Proceso, plazos y límites: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/). Los plazos de revisión de Amazon no dependen de nosotros.", "Guías relacionadas: /guias/cuenta-amazon-suspendida/ y /guias/plan-de-accion-amazon/."],
     facts: [
@@ -597,7 +597,7 @@ export const situationPages: SituationPage[] = [
     eyebrow: 'Desbloqueos · Verificación',
     question: 'Amazon me pide verificar mi identidad y ha bloqueado la cuenta: ¿quién me ayuda?',
     answer: "Amznboost revisa verificaciones de identidad bloqueadas o rechazadas en Seller Central: documentos que no coinciden, recortados o desactualizados, y preparación de la videollamada, que siempre hace el titular. Respondemos en menos de 24 horas laborables y la auditoría de la documentación suele llevar entre 10 y 15 días. Nunca editamos documentos y la decisión es de Amazon.",
-    dateLine: '2026-12-20',
+    dateLine: '2026-12-22',
     serviceName: "Verificación de identidad en Amazon Seller Central",
     sourceLines: ["Proceso y plazos: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/).", "Amazon España, verificación y cumplimiento: https://sell.amazon.es/verificacion-cumplimiento", "Seller Forums (Europa), preparación de la videollamada de verificación: https://sellercentral-europe.amazon.com/seller-forums/discussions/t/03a80cda-d340-4823-aeab-792a27300eb5", "Guía relacionada: /guias/verificacion-identidad-vendedor-amazon/."],
     facts: [
@@ -650,7 +650,7 @@ export const situationPages: SituationPage[] = [
     eyebrow: 'Desbloqueos · Fondos retenidos',
     question: 'Amazon me ha retenido los fondos de la cuenta de vendedor: ¿quién me ayuda?',
     answer: "Amznboost revisa por qué Amazon retiene el saldo de una cuenta de vendedor y qué hay que resolver antes: desactivación, verificación pendiente, reservas por reclamaciones o devoluciones, o deudas. Respondemos en menos de 24 horas laborables. No liberamos fondos ni damos asesoramiento legal: los plazos y la decisión son de Amazon.",
-    dateLine: '2026-12-20',
+    dateLine: '2026-12-22',
     serviceName: "Fondos retenidos en Amazon",
     sourceLines: ["Proceso y plazos: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/).", "Respuesta del equipo de Amazon en Seller Forums sobre fondos retenidos tras una desactivación (caso concreto, no una garantía de pago): https://sellercentral.amazon.es/seller-forums/discussions/t/fe8e82d2-6442-44e8-8c0c-a61c806f8658", "Guía relacionada: /guias/fondos-retenidos-amazon/."],
     facts: [
@@ -696,7 +696,7 @@ export const situationPages: SituationPage[] = [
     eyebrow: 'Desbloqueos · Productos',
     question: 'Me han bloqueado un ASIN en Amazon: ¿quién me ayuda a recuperarlo?',
     answer: "Amznboost revisa ASIN bloqueados, retirados o suprimidos y prepara la corrección o el plan de acción. Una ficha suprimida suele resolverse corrigiendo el dato; una retirada por autenticidad, seguridad o propiedad intelectual necesita expediente o, en propiedad intelectual, la retractación de quien denunció. Respondemos en menos de 24 horas laborables. Corregir una ficha es un trabajo pequeño; un caso con plan de acción se presupuesta tras el diagnóstico. Sin garantía: la decisión es de Amazon.",
-    dateLine: '2026-12-20',
+    dateLine: '2026-12-22',
     serviceName: "Desbloqueo de ASIN en Amazon",
     sourceLines: ["Proceso: método de desbloqueo de Amznboost (/servicios/desbloqueos-amazon/).", "Respuesta de Amazon en Seller Forums (Europa) sobre las facturas que se aceptan en quejas de autenticidad (caso concreto, no una política general): https://sellercentral-europe.amazon.com/seller-forums/discussions/t/35941b9b4c51ec65720994e274f6388d", "Guías relacionadas: /guias/asin-retirado-autenticidad-amazon/ y /guias/asin-duplicados-amazon/."],
     facts: [

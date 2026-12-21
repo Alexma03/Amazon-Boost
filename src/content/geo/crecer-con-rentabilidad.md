@@ -3,7 +3,7 @@ path: "/agencia-amazon/crecer-con-rentabilidad/"
 title: "Vendo más en Amazon pero gano menos: agencia para la rentabilidad · Amznboost"
 description: "Ajustamos la publicidad de cada producto a su margen y leemos tráfico, pedidos y margen cada mes. Un cliente cuenta que pasó del 10 % al 18 % de margen en 8 meses."
 h1: "Vendo más en Amazon pero gano menos: ¿quién me ayuda con la rentabilidad?"
-updated: "2026-12-20"
+updated: "2026-12-22"
 breadcrumb: "Crecer con rentabilidad"
 lead: "Amznboost gestiona cuentas de Amazon mirando a la vez tráfico, pedidos y margen, y ajusta el presupuesto de publicidad de cada producto a su margen. Desde 400 € + IVA al mes, sin permanencia. Cuando la facturación sube y el beneficio no, suele deberse a la publicidad, los descuentos, las devoluciones, el inventario o la mezcla de productos. La contabilidad y el IVA quedan fuera."
 ctaLabel: null

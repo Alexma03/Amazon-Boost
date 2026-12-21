@@ -8,7 +8,7 @@ import { geoAgencyPaths, geoInboundLinks } from './geo-pages.ts';
 
 export const siteUrl = 'https://amznboost.es';
 // Publication date of the GEO brief of 20 December 2026. Change it to the real deployment day.
-export const geoUpdated = '2026-12-20';
+export const geoUpdated = '2026-12-22';
 export const pendingReleasePaths = releasePendingPages.map((page) => page.path);
 export const indexablePaths = [...new Set([
   '/', '/servicios/', '/guias/', '/blog/', '/casos-de-exito/', '/contacto/', '/precios/', '/opiniones/', '/glosario/',

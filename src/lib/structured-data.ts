@@ -23,7 +23,8 @@ export const organizationSchema = {
   telephone: '+34650606400',
   areaServed: ['España', 'Alemania', 'Reino Unido', 'Europa'],
   address: { '@type': 'PostalAddress', addressLocality: 'Burgos', addressCountry: 'ES' },
-  sameAs: ['https://es.trustpilot.com/review/amznboost.es'],
+  logo: { '@type': 'ImageObject', url: 'https://amznboost.es/images/amazon-boost-logo.png' },
+  sameAs: ['https://es.trustpilot.com/review/amznboost.es', 'https://www.linkedin.com/company/amznboost/'],
 };
 
 export const schemaId = (url: string, entity: 'webpage' | 'service' | 'article' | 'breadcrumb') => `${url}#${entity}`;

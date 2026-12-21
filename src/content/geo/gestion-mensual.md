@@ -3,7 +3,7 @@ path: "/agencia-amazon/gestion-mensual/"
 title: "Gestión mensual de Amazon: qué incluye y cuánto cuesta · Amznboost"
 description: "Qué hace una agencia cada mes en tu cuenta de Amazon: Ads, fichas, stock, reuniones quincenales e informe mensual. Desde 400 € + IVA al mes, sin permanencia y con la cuenta siempre a tu nombre."
 h1: "¿Qué incluye la gestión mensual de una cuenta de Amazon y cuánto cuesta?"
-updated: "2026-12-20"
+updated: "2026-12-22"
 breadcrumb: "Gestión mensual"
 lead: "La gestión mensual de Amznboost puede cubrir la cuenta de Seller Central completa o una parte concreta: Amazon Ads, fichas de producto, stock y envíos a FBA, incidencias, reuniones quincenales e informe mensual. Cuesta desde 400 € + IVA al mes para un producto, sin permanencia, con 15 días de preaviso. La inversión en anuncios se paga aparte a Amazon."
 ctaLabel: null
@@ -67,7 +67,7 @@ Tarifas de Amazon según sell.amazon.es/precios, consultada el 18-12-2026. Tabla
 | Opción | Para quién | Precio | Quién hace el trabajo |
 |---|---|---|---|
 | Gestión mensual | Marcas que quieren delegar la cuenta | Desde 400 € + IVA/mes | Amznboost |
-| Formación | Equipos que quieren llevar la cuenta ellos mismos | Desde 350 € + IVA/mes, programas de 3 o 6 meses | Tu equipo, con 1 o 2 sesiones semanales sobre tu cuenta |
+| Formación | Equipos que quieren llevar la cuenta ellos mismos | Desde 330 € + IVA/mes, programas de 3 o 6 meses | Tu equipo, con 1 o 2 sesiones semanales sobre tu cuenta |
 | Consultoría | Dudas o problemas puntuales | 45 € + IVA/hora | Tu equipo, con sesiones por horas |
 
 ## Un caso: de 600 € a un pico de 5.904,74 € al mes sin publicidad
