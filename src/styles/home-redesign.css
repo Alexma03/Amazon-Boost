@@ -448,3 +448,15 @@
 .ab-faq-heading .ab-faq-source{margin-top:18px;padding-left:14px;border-left:3px solid var(--ab-orange);color:#5a5c56;font-size:.84rem;line-height:1.6}
 .ab-faq-source a{color:#111;text-decoration:underline;text-underline-offset:3px}
 .ab-faq-heading>p:last-child{margin-top:18px}
+
+/* Hero without noise (21 Dec 2026): one button, one text link, three proof figures, a slow band of five large words. */
+.ab-hero-actions{align-items:center;gap:28px}
+.ab-hero-textlink{color:#e7e7e1;font-weight:650;text-decoration:underline;text-decoration-color:var(--ab-orange);text-decoration-thickness:2px;text-underline-offset:6px}
+.ab-hero-textlink:hover{color:#fff}
+.ab-hero-description{max-width:560px}
+.ab-proof-rail{grid-template-columns:repeat(3,1fr)}
+.ab-ticker{height:96px}
+.ab-ticker span{font-size:clamp(1.5rem,2.6vw,2.4rem);font-weight:800;letter-spacing:-.02em;text-transform:none}
+.ab-ticker i{width:10px;height:10px;opacity:.55}
+.ab-ticker-group{gap:56px;padding-right:56px;justify-content:space-around}
+@media(max-width:760px){.ab-proof-rail{grid-template-columns:1fr}.ab-proof-rail>div{min-height:auto;padding:14px 12px}.ab-ticker{height:72px}.ab-ticker span{font-size:1.35rem}.ab-hero-actions{gap:18px}}

@@ -22,7 +22,7 @@ test('charts load only when the case section approaches the viewport', () => {
 test('home prioritizes WhatsApp without removing the audit form or its anchor', () => {
   const hero = home.slice(home.indexOf('<div class="ab-hero-actions">'), home.indexOf('<div class="ab-account-stage"'));
   assert.match(hero, /ab-button-primary ab-button-whatsapp[^>]*href=\{whatsappUrl\}/);
-  assert.ok(hero.indexOf('Hablemos por WhatsApp') < hero.indexOf('Solicitar auditoría'));
+  assert.ok(hero.indexOf('Hablemos por WhatsApp') < hero.indexOf('Solicitar auditoría gratuita'));
   assert.match(hero, /href="#auditoria"/);
   assert.match(home, /ab-audit-whatsapp[^>]*href=\{whatsappUrl\}/);
   const float = readFileSync(new URL('../src/components/WhatsAppFloat.astro', import.meta.url), 'utf8');
