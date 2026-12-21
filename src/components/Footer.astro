@@ -38,7 +38,7 @@ const strategicLinks = [
   <div class="ab-footer-grid">
     <div><span class="ab-footer-label">Servicios</span>{serviceLinks.map(([label, href]) => <a href={href}>{label}</a>)}</div>
     <div><span class="ab-footer-label">Explorar</span>{strategicLinks.map(([label, href]) => <a href={href}>{label}</a>)}</div>
-    <div><span class="ab-footer-label">Contacto</span><a href="mailto:info@amznboost.es"><!--email_off-->info@amznboost.es<!--/email_off--></a><a href="tel:+34650606400">+34 650 606 400</a><span>Mercados: {marketsList}</span><a href="/contacto/">Formulario de contacto</a><a href="/sobre-nosotros/">Sobre nosotros</a><span>España, Alemania y resto de Europa</span></div>
+    <div><span class="ab-footer-label">Contacto</span><a href="mailto:info@amznboost.es"><!--email_off-->info@amznboost.es<!--/email_off--></a><a href="tel:+34650606400">+34 650 606 400</a><a href="/contacto/">Formulario de contacto</a><a href="/sobre-nosotros/">Sobre nosotros</a><span>{marketsList}</span></div>
   </div>
 
   <p class="ab-footer-independence">{identityStatement}</p>

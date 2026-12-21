@@ -331,7 +331,7 @@ export const situationPages: SituationPage[] = [
     answer: `Sí: Amznboost es una agencia de Amazon de Burgos. Trabaja en remoto con marcas de Castilla y León, del resto de España y de Europa, con reuniones por videollamada y un canal directo por WhatsApp.`,
     facts: [
       { label: 'Ciudad', value: 'Burgos, Castilla y León' },
-      { label: 'Ámbito', value: 'España, Alemania y resto de Europa' },
+      { label: 'Ámbito', value: 'España, Alemania, Reino Unido y resto de Europa' },
       { label: 'Forma de trabajo', value: 'En remoto: videollamada y WhatsApp' },
       { label: 'Contacto', value: `${agencyFacts.phone} · ${agencyFacts.email}` },
       { label: 'Trayectoria', value: `Con marcas en Amazon desde ${agencyFacts.foundingYear}, más de 20 marcas` },
