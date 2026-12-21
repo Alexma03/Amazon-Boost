@@ -10,13 +10,8 @@ import Icon from "./Icon.astro";
 
 const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20hablar%20sobre%20mi%20cuenta%20de%20Amazon.";
 
-const tickerItems = [
-  "Seller Central", "Amazon Ads", "SEO Amazon", "FBA", "FBM", "Buy Box",
-  "Conversión", "Catálogo", "Stock", "Escalado", "Paneuropeo", "Amazon Europa",
-  "Amazon.es", "Amazon.fr", "Amazon.it", "Amazon.de", "Logística europea",
-  "Contenido A+", "Brand Store", "PPC", "TACOS", "Ranking orgánico",
-  "Inventario", "Margen", "Gestión integral", "Expansión internacional",
-];
+// Few words, large and slow: the band reads as a statement, not as a list of keywords.
+const tickerItems = ["Amazon Ads", "Catálogo y A+", "Stock FBA", "Rentabilidad", "Europa"];
 
 const services = [
   { step: "Detectar", name: "Auditoría de cuenta", copy: "Leemos Seller Central para detectar qué frena ventas, margen y posicionamiento.", tags: ["Cuenta", "Catálogo", "Oportunidades"], href: "/servicios/auditoria-de-cuenta/" },
@@ -259,14 +254,12 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 <section class="ab-hero" id="inicio">
   <div class="ab-hero-shell">
     <div class="ab-hero-copy" data-reveal>
-      <p class="ab-overline"><span data-hero-axis></span> España · Europa · FBA · FBM</p>
       <h1><small>Agencia Amazon para marcas privadas</small><span>Amzn</span><em>boost</em></h1>
       <p class="ab-hero-statement">Convertimos Amazon en un canal rentable.</p>
       <p class="ab-hero-description">Amznboost es una agencia de Amazon boutique para marcas privadas. Gestionamos publicidad, catálogo y stock en Seller Central, en España y Europa, para vender más sin perder rentabilidad.</p>
       <div class="ab-hero-actions">
         <a class="ab-button ab-button-primary ab-button-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
-        <a class="ab-button ab-button-ghost" href="#auditoria">Solicitar auditoría <Icon name="arrow-down" size={18} /></a>
-        <a class="ab-button ab-button-ghost" href="#caso-real">Ver un caso real <Icon name="arrow-down" size={18} /></a>
+        <a class="ab-hero-textlink" href="#auditoria">Solicitar auditoría gratuita</a>
       </div>
     </div>
 
@@ -330,10 +323,10 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 </section>
 
 <div class="ab-ticker" id="especialidades" aria-label={tickerItems.join(", ")}>
-  <div class="ab-ticker-track" style={`--ticker-duration:${tickerItems.length * 4.3}s`}>
+  <div class="ab-ticker-track" style={`--ticker-duration:${tickerItems.length * 9}s`}>
     {[0, 1].map((groupIndex) => (
       <div class="ab-ticker-group" aria-hidden={groupIndex === 1 ? "true" : undefined}>
-        {tickerItems.map((item) => <><span>{item}</span><i></i></>)}
+        {tickerItems.map((item) => <span>{item}</span>)}
       </div>
     ))}
   </div>

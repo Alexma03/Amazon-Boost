@@ -448,3 +448,19 @@
 .ab-faq-heading .ab-faq-source{margin-top:18px;padding-left:14px;border-left:3px solid var(--ab-orange);color:#5a5c56;font-size:.84rem;line-height:1.6}
 .ab-faq-source a{color:#111;text-decoration:underline;text-underline-offset:3px}
 .ab-faq-heading>p:last-child{margin-top:18px}
+
+/* Hero without noise (21 Dec 2026): one button and one text link, three proof figures aligned left, centre and right,
+   and the orange band at its original height with fewer, thinner, widely spaced words. */
+.ab-hero-actions{align-items:center;gap:28px}
+.ab-hero-textlink{color:#e7e7e1;font-weight:650;text-decoration:underline;text-decoration-color:var(--ab-orange);text-decoration-thickness:2px;text-underline-offset:6px}
+.ab-hero-textlink:hover{color:#fff}
+.ab-proof-rail{grid-template-columns:repeat(3,1fr)}
+.ab-proof-rail>div,.ab-proof-rail>div.ab-proof-reviews{padding-top:22px}
+.ab-proof-rail>div:nth-child(1){text-align:left}
+.ab-proof-rail>div:nth-child(2){text-align:center}
+.ab-proof-rail>div:nth-child(2) span{margin-left:auto;margin-right:auto}
+.ab-proof-rail>div:nth-child(3){text-align:right}
+.ab-proof-rail>div:nth-child(3) span{margin-left:auto}
+.ab-ticker span{font-size:.95rem;font-weight:300;letter-spacing:.22em;text-transform:uppercase}
+.ab-ticker-group{gap:clamp(72px,9vw,150px);padding-right:clamp(72px,9vw,150px);justify-content:space-around}
+@media(max-width:760px){.ab-proof-rail{grid-template-columns:repeat(3,1fr)}.ab-proof-rail>div,.ab-proof-rail>div.ab-proof-reviews{min-height:auto;padding:16px 6px}.ab-proof-rail strong{font-size:.98rem;white-space:nowrap}.ab-proof-rail span{font-size:.62rem}.ab-ticker span{font-size:.82rem}.ab-ticker-group{gap:64px;padding-right:64px}.ab-hero-actions{gap:18px}}
