@@ -34,7 +34,7 @@ const options = [
 ];
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="400" from="Desde" tucked unit="+ IVA al mes" code={amountCode(400)} short={amountShort(400)} chart>
+  <ScanScene page={page} figure="400" from="Desde" spoken="400 €" tucked unit="+ IVA al mes" code={amountCode(400)} short={amountShort(400)} chart>
     <Fragment slot="answer">La gestión mensual de Amznboost cubre la cuenta de Seller Central completa o una parte concreta: Amazon Ads, fichas, stock, incidencias, reuniones quincenales e informe mensual. Cuesta desde 400 € + IVA al mes para un producto, sin permanencia.</Fragment>
     <ScanReading id="cada-mes" title="Qué se hace cada mes en tu cuenta" heads={['Área', 'Qué hacemos']} rows={areas} />
   </ScanScene>

@@ -1,12 +1,12 @@
 ---
 // Sliders beside the hero figure. The readable result is a sentence; the giant figure mirrors it.
 interface Slider { name: string; before: string; after: string; value: number; min: number; max: number; unit: string; label: string }
-interface Props { kind: 'acos' | 'beneficio'; result: string; resultUnit: string; meaning: string; prompt: string; sliders: Slider[]; note: string }
-const { kind, result, resultUnit, meaning, prompt, sliders, note } = Astro.props;
+interface Props { kind: 'acos' | 'beneficio'; result: string; resultUnit: string; meaning: string; prompt: string; gain?: string; loss?: string; sliders: Slider[]; note: string }
+const { kind, result, resultUnit, meaning, prompt, gain, loss, sliders, note } = Astro.props;
 ---
-<div class="sc-calc" data-calc={kind}>
+<div class="sc-calc" data-calc={kind} data-gain={gain} data-loss={loss}>
   <p class="sc-calc-prompt" aria-hidden="true">{prompt}</p>
-  <p class="sc-calc-meaning" aria-live="polite"><span class="sc-hidden"><b data-live data-unit={resultUnit}>{result} {resultUnit}</b> </span>{meaning}</p>
+  <p class="sc-calc-meaning" aria-live="polite"><span class="sc-hidden"><b data-live data-unit={resultUnit}>{gain && `${gain} `}{result} {resultUnit}</b> </span>{meaning}</p>
   {sliders.map((slider) => (
     <label class="sc-slider"><span>{slider.before} <output data-out={slider.name}>{slider.value} {slider.unit}</output>{slider.after && ` ${slider.after}`}</span>
       <input type="range" name={slider.name} min={slider.min} max={slider.max} value={slider.value} step="1" data-unit={slider.unit} aria-label={slider.label} style={`--at:${(slider.value - slider.min) / (slider.max - slider.min)}`} /></label>

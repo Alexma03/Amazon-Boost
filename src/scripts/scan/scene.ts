@@ -21,6 +21,7 @@ export class Scene {
   private span = 1;
   private origin = 0;
   private active = -2;
+  private progress = -1;
   private unit = '';
   private frame = 0;
 
@@ -44,7 +45,7 @@ export class Scene {
     document.fonts?.ready.then(measure);
     window.addEventListener('scroll', () => { this.frame ||= requestAnimationFrame(() => { this.frame = 0; this.update(); }); }, { passive: true });
     root.addEventListener('scan:refresh', () => { const index = this.active; this.active = -2; this.show(index); });
-    if (window.matchMedia('(hover: hover)').matches) this.follow();
+    followPointer(root, root.querySelector<HTMLElement>('[data-strip]')!, strip);
     measure();
     if (window.scrollY < 40) this.greet();
   }
@@ -94,8 +95,11 @@ export class Scene {
     const p = this.solo || !WIDE.matches ? raw : raw < 0.5 ? 4 * raw ** 3 : 1 - (-2 * raw + 2) ** 3 / 2;
     const { x, y: down, scale } = this.pose;
     this.figure.style.transform = `translate3d(${x * p}px,${down * p}px,0) scale(${1 + (scale - 1) * p})`;
-    this.root.style.setProperty('--p', p.toFixed(4));
-    this.root.style.setProperty('--q', raw.toFixed(4));
+    if (raw !== this.progress) {
+      this.progress = raw;
+      this.root.style.setProperty('--p', p.toFixed(4));
+      this.root.style.setProperty('--q', raw.toFixed(4));
+    }
     if (!this.rows.length) return;
     const line = y + 64 + (window.innerHeight - 64) * (WIDE.matches ? 0.5 : 0.56);
     if (raw < (this.solo ? 0.45 : 0.6)) return this.show(-1);
@@ -121,16 +125,15 @@ export class Scene {
     if (this.root.classList.contains('sc-scene-chart')) this.strip.shape(row.shape ? patterns[row.shape] : null, WIDE.matches ? 0.515 : 0, 1);
     if (this.root.dataset.written !== undefined) this.strip.write(Number(row.written ?? this.root.dataset.written));
   }
+}
 
-  /** The scan line follows the pointer while it is near the band. */
-  private follow() {
-    const band = this.root.querySelector<HTMLElement>('[data-strip]')!;
-    this.root.addEventListener('pointermove', (event) => {
-      const box = band.getBoundingClientRect();
-      const distance = Math.max(0, box.top - event.clientY);
-      const strength = Math.max(0, 1 - distance / 240) * 0.8;
-      if (strength || event.target instanceof Node) this.strip.point(event.clientX - box.left, strength);
-    }, { passive: true });
-    this.root.addEventListener('pointerleave', () => this.strip.point(0, 0));
-  }
+/** The scan line follows the pointer while it is near the band. */
+export function followPointer(root: HTMLElement, band: HTMLElement, strip: Strip) {
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  root.addEventListener('pointermove', (event) => {
+    const box = band.getBoundingClientRect();
+    const distance = Math.max(0, box.top - event.clientY);
+    strip.point(event.clientX - box.left, Math.max(0, 1 - distance / 240) * 0.8);
+  }, { passive: true });
+  root.addEventListener('pointerleave', () => strip.point(0, 0));
 }

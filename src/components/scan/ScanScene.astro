@@ -10,6 +10,8 @@ interface Props {
   figure: string; columns?: number; sign?: string;
   /** Words around the figure in the hero, and the one that follows it when it docks. */
   from?: string; unit?: string; label?: string;
+  /** The figure in words, for whoever reads the page without seeing it. */
+  spoken?: string;
   /** Words around the figure that only the phone needs, where the sliders do not sit beside it. */
   phoneFrom?: string; phoneUnit?: string;
   /** Three short lines as tall as the figure, set right after it. Line breaks included. */
@@ -23,8 +25,8 @@ interface Props {
   written?: number;
   /** Colour split of the band at rest: orange up to the first number, red up to the second, grey after. */
   share?: string;
-  /** Room for a minus sign, for figures that can go below zero. */
-  minus?: boolean;
+  /** Missing digits take no room, for figures that change length while they stay put. */
+  fluid?: boolean;
   /** The hero has sliders beside the figure. */
   calc?: boolean;
   /** The first word fits inside the empty corner of a 4. */
@@ -37,20 +39,20 @@ interface Props {
   rise?: number;
   class?: string;
 }
-const { page, figure, columns, sign = '€', from, unit, phoneFrom, phoneUnit, lockup, label = unit, code, short, chart = false, solo = false, written, share, minus = false, calc = false, tucked = false, nudge, width, size, rise, class: className } = Astro.props;
+const { page, figure, columns, sign = '€', from, spoken, unit, phoneFrom, phoneUnit, lockup, label = unit, code, short, chart = false, solo = false, written, share, fluid = false, calc = false, tucked = false, nudge, width, size, rise, class: className } = Astro.props;
 ---
 <div class:list={['sc-scene', { 'sc-scene-chart': chart, 'sc-scene-solo': solo, 'sc-scene-calc': calc }, className]} data-scene data-value={figure} data-written={written} data-share={share} data-float-away={chart || undefined} style={[width && `--width:${width}`, size && `--fig:${size}`, rise && `--rise:${rise}`].filter(Boolean).join(';') || undefined}>
   <div class="sc-fixed" aria-hidden="true">
     <i class="sc-ruler"></i>
     <div class="sc-dock" data-dock></div>
-    <div class:list={['sc-figure', { 'is-fluid': minus }]} data-figure style={nudge && `--nudge:${nudge}`}>{minus && <span class="sc-minus">−</span>}<Odometer value={figure} columns={columns} />{sign && <span class="sc-sign">{sign}</span>}</div>
+    <div class:list={['sc-figure', { 'is-fluid': fluid }]} data-figure style={nudge && `--nudge:${nudge}`}><Odometer value={figure} columns={columns} />{sign && <span class="sc-sign">{sign}</span>}</div>
     <p class="sc-dock-label" data-dock-label>{label}</p>
     <Strip code={code} short={short} />
   </div>
   <div class="sc-flow">
     <ScanHero page={page}>
       <Fragment slot="answer"><slot name="answer" /></Fragment>
-      {from && <p class:list={['sc-from', { 'is-tucked': tucked }]}>{from}</p>}
+      {from && <p class:list={['sc-from', { 'is-tucked': tucked }]}>{from}{spoken && <span class="sc-hidden"> {spoken}</span>}</p>}
       {unit && <p class="sc-unit">{unit}</p>}
       {lockup && <p class="sc-unit is-lockup"><span class="sc-hidden">{figure} </span>{lockup}</p>}
       {phoneFrom && <p class="sc-from is-phone" aria-hidden="true">{phoneFrom}</p>}

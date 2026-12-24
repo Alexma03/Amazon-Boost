@@ -6,13 +6,14 @@ interface Props { id: string; title: string; before: Side; after: Side; format?:
 const { id, title, before, after, format = 'euros', code, short } = Astro.props;
 // With close amounts the first block is tall: both go to the right half and leave the left to the text.
 const narrow = before.amount / after.amount > 0.3;
+const ratio = (before.amount / after.amount).toFixed(5);
 ---
-<section class:list={['sc-case', { 'sc-case-narrow': narrow }]} aria-labelledby={id} data-case data-float-away data-ratio={(before.amount / after.amount).toFixed(5)}>
+<section class:list={['sc-case', { 'sc-case-narrow': narrow }]} aria-labelledby={id} data-case data-float-away data-ratio={ratio} style={`--ratio:${ratio}`}>
   <div class="sc-case-copy">
     <h2 id={id}>{title}</h2>
     <slot />
   </div>
-  <div class="sc-case-chart" style={`--ratio:${(before.amount / after.amount).toFixed(5)}`}>
+  <div class="sc-case-chart">
     <p class="sc-case-before"><strong>{before.text}</strong><span>{before.note}</span></p>
     <p class="sc-case-after"><strong data-count={after.amount} data-from={before.amount} data-format={format}>{after.text}</strong><span>{after.note}</span></p>
     <Strip code={code} short={short} />

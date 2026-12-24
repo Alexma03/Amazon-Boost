@@ -26,9 +26,9 @@ const options = [
 ];
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="20" nudge="-.045em" minus from="Te quedan" label="de cada 100 €" phoneUnit="de cada 100 €" code="AMZNBOOST MARGEN 20" short="MARGEN 20" share="0.2 0.3" chart calc>
+  <ScanScene page={page} figure="20" nudge="-.045em" fluid from="Te quedan" label="de cada 100 €" phoneUnit="de cada 100 €" code="AMZNBOOST MARGEN 20" short="MARGEN 20" share="0.2 0.3" chart calc>
     <Fragment slot="answer">Amznboost gestiona cuentas de Amazon mirando a la vez tráfico, pedidos y margen, y ajusta el presupuesto de publicidad de cada producto a su margen. Desde 400 € + IVA al mes, sin permanencia.</Fragment>
-    <ScanCalculator slot="hero" kind="beneficio" result="20" resultUnit="€" prompt="¿Cuánto te queda de lo que vendes?" meaning="de cada 100 € que vendes, después de publicidad."
+    <ScanCalculator slot="hero" kind="beneficio" gain="Te quedan" loss="Pierdes" result="20" resultUnit="€" prompt="¿Cuánto te queda de lo que vendes?" meaning="de cada 100 € que vendes, después de publicidad."
       sliders={[
         { name: 'margin', label: 'Margen antes de publicidad, en porcentaje', before: 'Margen antes de publicidad:', after: '', value: 30, min: 5, max: 60, unit: '%' },
         { name: 'ads', label: 'TACOS, publicidad sobre ventas totales, en porcentaje', before: 'TACOS, la publicidad sobre tus ventas:', after: '', value: 10, min: 0, max: 50, unit: '%' },

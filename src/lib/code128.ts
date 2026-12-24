@@ -32,3 +32,9 @@ export function lightBars(text: string): LightBar[] {
   bars.push({ x: cursor / total, w: QUIET / total });
   return bars;
 }
+
+/** A small label as a CSS mask, so many of them cost one image and no markup. */
+export function labelMask(text: string): string {
+  const path = lightBars(text).map((item) => `M${+(item.x * 100).toFixed(2)} 0h${+(item.w * 100).toFixed(2)}v1h-${+(item.w * 100).toFixed(2)}z`).join('');
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 1' preserveAspectRatio='none' shape-rendering='crispEdges'><path d='${path}'/></svg>`)}")`;
+}

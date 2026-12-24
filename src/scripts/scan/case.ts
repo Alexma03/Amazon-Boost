@@ -1,8 +1,6 @@
 import { compare } from './patterns';
 import type { Strip } from './strip';
 
-const euros = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions);
-
 /** Draws the two amounts of a case to scale the first time it is on screen. */
 export function mountCase(root: HTMLElement, strip: Strip) {
   const figure = root.querySelector<HTMLElement>('[data-count]')!;
@@ -15,6 +13,7 @@ export function mountCase(root: HTMLElement, strip: Strip) {
     const half = root.classList.contains('sc-case-narrow') && window.matchMedia('(min-width: 901px)').matches;
     strip.scale(compare(Number(root.dataset.ratio)), margin, half ? 0.505 : margin);
     if (still) return;
+    const euros = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' } as Intl.NumberFormatOptions);
     const print = (value: number) => figure.dataset.format === 'percent' ? `${Math.round(value)} %` : `${euros.format(value)} €`;
     const from = Number(figure.dataset.from), to = Number(figure.dataset.count);
     const start = performance.now() + 420;

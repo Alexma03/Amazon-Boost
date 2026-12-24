@@ -1,17 +1,31 @@
 import { Strip } from './strip';
-import { Scene } from './scene';
+import { followPointer, Scene } from './scene';
 import { mountComposer } from './composer';
 import { mountCase } from './case';
 import { mountCalculator } from './calculator';
 import { mountChecklist } from './checklist';
 
-document.querySelectorAll<HTMLElement>('[data-strip]').forEach((element) => {
+// The band of the hero starts at once; the others wait until the visitor is about to reach them.
+const near = new IntersectionObserver((entries) => entries.forEach((entry) => {
+  if (!entry.isIntersecting) return;
+  near.unobserve(entry.target);
+  const element = entry.target as HTMLElement;
   const strip = new Strip(element);
-  const scene = element.closest<HTMLElement>('[data-scene]');
   const example = element.closest<HTMLElement>('[data-case]');
   if (example) return mountCase(example, strip);
-  if (scene) new Scene(scene, strip);
-  if (scene?.querySelector('[data-calc]')) mountCalculator(scene, strip);
+  new IntersectionObserver(([view], observer) => {
+    if (!view.isIntersecting) return;
+    observer.disconnect();
+    strip.encode(element.dataset.code!, element.dataset.short!, true);
+  }, { threshold: 0.6 }).observe(element);
+  followPointer(element.closest<HTMLElement>('section')!, element, strip);
+}), { rootMargin: '400px 0px' });
+document.querySelectorAll<HTMLElement>('[data-strip]').forEach((element) => {
+  const scene = element.closest<HTMLElement>('[data-scene]');
+  if (!scene) return near.observe(element);
+  const strip = new Strip(element);
+  new Scene(scene, strip);
+  if (scene.querySelector('[data-calc]')) mountCalculator(scene, strip);
   strip.encode(element.dataset.code!, element.dataset.short!, true);
 });
 

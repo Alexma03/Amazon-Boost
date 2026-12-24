@@ -1,5 +1,4 @@
 const MAX = 12;
-const list = new Intl.ListFormat('es', { type: 'conjunction' });
 
 export function mountComposer(root: HTMLElement) {
   const count = root.querySelector<HTMLElement>('[data-count]')!;
@@ -25,7 +24,7 @@ export function mountComposer(root: HTMLElement) {
     });
     const single = products === 1 && chosen.length === 1 && chosen[0].dataset.market !== 'EU';
     result.textContent = single ? 'Desde 400 € + IVA al mes' : 'Precio cerrado, por escrito';
-    const names = list.format(chosen.map((market) => market.dataset.market === 'EU' ? 'el resto de Europa' : market.dataset.name!));
+    const names = new Intl.ListFormat('es', { type: 'conjunction' }).format(chosen.map((market) => market.dataset.market === 'EU' ? 'el resto de Europa' : market.dataset.name!));
     ask.href = `https://wa.me/34650606400?text=${encodeURIComponent(`Hola Sergio, vendo ${many} ${noun.textContent} en ${names} y quiero saber el precio de la gestión mensual.`)}`;
   };
 

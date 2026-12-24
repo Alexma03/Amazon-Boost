@@ -121,6 +121,7 @@ export class Strip {
 
   /** Pointer position in the band's own coordinates; strength falls with the distance to it. */
   point(x: number, strength: number) {
+    if (!strength && !this.reach) return;
     this.pointer = x; this.reach = strength;
     if (!STILL.matches) this.wake();
   }
