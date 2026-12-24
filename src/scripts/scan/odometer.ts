@@ -1,11 +1,14 @@
 const ROWS = 11;
 
-/** Rolls a server-rendered odometer (Odometer.astro) to a new whole number; missing digits go blank. */
+export const columnsOf = (odometer: HTMLElement) => [...odometer.querySelectorAll<HTMLElement>('.sc-odo-col')];
+
+/** Rolls a server-rendered odometer (Odometer.astro) to a new number; missing digits go blank. */
 export function roll(odometer: HTMLElement, value: string) {
-  const columns = [...odometer.children] as HTMLElement[];
-  const cells = [...value.padStart(columns.length)];
+  const columns = columnsOf(odometer);
+  const cells = [...value.replace(/[^\d ]/g, '').padStart(columns.length)];
   columns.forEach((column, index) => {
     settle(column);
+    column.classList.toggle('is-blank', cells[index] === ' ');
     column.style.setProperty('--d', cells[index] === ' ' ? '0' : String(Number(cells[index]) + 1));
   });
 }

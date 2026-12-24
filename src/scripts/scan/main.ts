@@ -1,11 +1,17 @@
 import { Strip } from './strip';
 import { Scene } from './scene';
 import { mountComposer } from './composer';
+import { mountCase } from './case';
+import { mountCalculator } from './calculator';
+import { mountChecklist } from './checklist';
 
 document.querySelectorAll<HTMLElement>('[data-strip]').forEach((element) => {
   const strip = new Strip(element);
   const scene = element.closest<HTMLElement>('[data-scene]');
+  const example = element.closest<HTMLElement>('[data-case]');
+  if (example) return mountCase(example, strip);
   if (scene) new Scene(scene, strip);
+  if (scene?.querySelector('[data-calc]')) mountCalculator(scene, strip);
   strip.encode(element.dataset.code!, element.dataset.short!, true);
 });
 
@@ -21,6 +27,7 @@ document.querySelectorAll<HTMLElement>('[data-options]').forEach((group) => {
 });
 
 document.querySelectorAll<HTMLElement>('[data-compose]').forEach(mountComposer);
+document.querySelectorAll<HTMLElement>('[data-check]').forEach(mountChecklist);
 
 // Floating WhatsApp button: away while the page shows its own, lifted while the band sits under it.
 const hero = document.querySelector<HTMLElement>('.sc-hero');

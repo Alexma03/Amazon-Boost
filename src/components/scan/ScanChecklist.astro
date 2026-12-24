@@ -1,0 +1,29 @@
+---
+// What to ask for before leaving: each item received lights up its label. The list can be copied as text.
+import { lightBars } from '../../lib/code128';
+import Odometer from './Odometer.astro';
+interface Item { text: string; why: string }
+interface Props { id: string; title: string; intro: string; heads: [string, string]; items: Item[]; copyTitle: string }
+const { id, title, intro, heads, items, copyTitle } = Astro.props;
+const path = lightBars('P1').map((bar) => `M${+(bar.x * 100).toFixed(2)} 0h${+(bar.w * 100).toFixed(2)}v1h-${+(bar.w * 100).toFixed(2)}z`).join('');
+---
+<section class="sc-section sc-check" aria-labelledby={id} data-check data-copy-title={copyTitle}>
+  <div class="sc-check-head">
+    <h2 id={id}>{title}</h2>
+    <p>{intro}</p>
+    <p class="sc-check-count" aria-hidden="true"><Odometer value="0" /><span>de {items.length}</span></p>
+    <button type="button" class="sc-textlink" data-copy>Copiar la lista</button>
+    <span class="sc-hidden" role="status" data-status></span>
+  </div>
+  <table role="table" class="sc-reading">
+    <thead role="rowgroup" class="sc-hidden"><tr role="row">{heads.map((head) => <th role="columnheader" scope="col">{head}</th>)}</tr></thead>
+    <tbody role="rowgroup">{items.map((item) => (
+      <tr role="row" class="sc-check-row">
+        <th role="rowheader" scope="row"><button type="button" aria-pressed="false" data-item>
+          <svg viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={path} /></svg><span>{item.text}</span>
+        </button></th>
+        <td role="cell">{item.why}</td>
+      </tr>
+    ))}</tbody>
+  </table>
+</section>

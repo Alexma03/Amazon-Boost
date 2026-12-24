@@ -1,0 +1,28 @@
+---
+// The list the figure reads, row by row. A real table: each row carries what the stage must show.
+interface Option { label: string; value: number | string; code: string; short: string; unit?: string }
+interface Row { name: string; prefix?: string; links?: { href: string; text: string }[]; href?: string; lead: string; cells?: string[]; value?: number | string; unit?: string; code?: string; short?: string; shape?: string; written?: number; share?: number; options?: Option[]; optionsLabel?: string }
+interface Props { id: string; title: string; intro?: string; heads: string[]; rows: Row[] }
+const { id, title, intro, heads, rows } = Astro.props;
+---
+<section aria-labelledby={id}>
+  <h2 id={id} class="sc-kicker sc-stage-title">{title}</h2>
+  {intro && <p class="sc-stage-intro">{intro}</p>}
+  <table role="table" class="sc-reading">
+    <thead role="rowgroup" class="sc-hidden"><tr role="row">{heads.map((head) => <th role="columnheader" scope="col">{head}</th>)}</tr></thead>
+    <tbody role="rowgroup" class="sc-list">
+      {rows.map((row) => (
+        <tr role="row" class="sc-item" data-row data-value={row.value} data-unit={row.unit} data-code={row.code} data-short={row.short} data-shape={row.shape} data-written={row.written} data-share={row.share}>
+          <th role="rowheader" scope="row">{row.prefix && <span class="sc-hidden">{row.prefix} </span>}{row.href ? <a href={row.href}>{row.name}</a> : row.name}</th>
+          <td role="cell" class="sc-price">{row.lead}
+            {row.options && <div class="sc-options" role="group" aria-label={row.optionsLabel} data-options>{row.options.map((option, index) => (
+              <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-value={option.value} data-unit={option.unit ?? row.unit} data-code={option.code} data-short={option.short}>{option.label}</button>
+            ))}</div>}
+          </td>
+          {row.cells?.map((cell, index) => <td role="cell">{cell}{index === row.cells!.length - 1 && row.links?.map((link) => <> <a class="sc-link" href={link.href}>{link.text}</a>.</>)}</td>)}
+        </tr>
+      ))}
+    </tbody>
+    <slot />
+  </table>
+</section>

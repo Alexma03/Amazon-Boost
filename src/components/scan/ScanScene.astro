@@ -1,0 +1,62 @@
+---
+// Hero and first list share one stage: the figure and its band stay on screen while the list is read.
+import Odometer from './Odometer.astro';
+import ScanHero from './ScanHero.astro';
+import Strip from './Strip.astro';
+import type { ScanPage } from '../../data/scan-pages';
+interface Props {
+  page: ScanPage;
+  /** Whole number shown by the odometer, and how many columns it keeps. */
+  figure: string; columns?: number; sign?: string;
+  /** Words around the figure in the hero, and the one that follows it when it docks. */
+  from?: string; unit?: string; label?: string;
+  /** Words around the figure that only the phone needs, where the sliders do not sit beside it. */
+  phoneFrom?: string; phoneUnit?: string;
+  /** Three short lines as tall as the figure, set right after it. Line breaks included. */
+  lockup?: string;
+  code: string; short: string;
+  /** The band grows into a drawing for each row, under a smaller figure. */
+  chart?: boolean;
+  /** The figure leaves with the hero and the drawing takes the whole height. */
+  solo?: boolean;
+  /** Share of the code written before the first row; the rows write the rest. */
+  written?: number;
+  /** Colour split of the band at rest: orange up to the first number, red up to the second, grey after. */
+  share?: string;
+  /** Room for a minus sign, for figures that can go below zero. */
+  minus?: boolean;
+  /** The hero has sliders beside the figure. */
+  calc?: boolean;
+  /** The first word fits inside the empty corner of a 4. */
+  tucked?: boolean;
+  /** Optical correction so the first digit lines up with the text. */
+  nudge?: string;
+  /** Width of the figure in ems, to place what follows it. Long figures get their own size. */
+  width?: number; size?: string;
+  /** Extra air under the figure, in ems, for commas that hang below the line. */
+  rise?: number;
+  class?: string;
+}
+const { page, figure, columns, sign = '€', from, unit, phoneFrom, phoneUnit, lockup, label = unit, code, short, chart = false, solo = false, written, share, minus = false, calc = false, tucked = false, nudge, width, size, rise, class: className } = Astro.props;
+---
+<div class:list={['sc-scene', { 'sc-scene-chart': chart, 'sc-scene-solo': solo, 'sc-scene-calc': calc }, className]} data-scene data-value={figure} data-written={written} data-share={share} data-float-away={chart || undefined} style={[width && `--width:${width}`, size && `--fig:${size}`, rise && `--rise:${rise}`].filter(Boolean).join(';') || undefined}>
+  <div class="sc-fixed" aria-hidden="true">
+    <i class="sc-ruler"></i>
+    <div class="sc-dock" data-dock></div>
+    <div class:list={['sc-figure', { 'is-fluid': minus }]} data-figure style={nudge && `--nudge:${nudge}`}>{minus && <span class="sc-minus">−</span>}<Odometer value={figure} columns={columns} />{sign && <span class="sc-sign">{sign}</span>}</div>
+    <p class="sc-dock-label" data-dock-label>{label}</p>
+    <Strip code={code} short={short} />
+  </div>
+  <div class="sc-flow">
+    <ScanHero page={page}>
+      <Fragment slot="answer"><slot name="answer" /></Fragment>
+      {from && <p class:list={['sc-from', { 'is-tucked': tucked }]}>{from}</p>}
+      {unit && <p class="sc-unit">{unit}</p>}
+      {lockup && <p class="sc-unit is-lockup"><span class="sc-hidden">{figure} </span>{lockup}</p>}
+      {phoneFrom && <p class="sc-from is-phone" aria-hidden="true">{phoneFrom}</p>}
+      {phoneUnit && <p class="sc-unit is-phone" aria-hidden="true">{phoneUnit}</p>}
+      <slot name="hero" />
+    </ScanHero>
+    <slot />
+  </div>
+</div>

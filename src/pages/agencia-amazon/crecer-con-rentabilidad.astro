@@ -1,0 +1,63 @@
+---
+import ScanLayout from '../../layouts/ScanLayout.astro';
+import ScanScene from '../../components/scan/ScanScene.astro';
+import ScanReading from '../../components/scan/ScanReading.astro';
+import ScanCalculator from '../../components/scan/ScanCalculator.astro';
+import ScanLines from '../../components/scan/ScanLines.astro';
+import ScanCase from '../../components/scan/ScanCase.astro';
+import ScanChoices from '../../components/scan/ScanChoices.astro';
+import ScanFaq from '../../components/scan/ScanFaq.astro';
+import ScanClose from '../../components/scan/ScanClose.astro';
+import { crecerConRentabilidad as page } from '../../data/scan-pages';
+export const prerender = true;
+
+const leaks = [
+  { name: 'Publicidad', shape: 'publicidad', lead: 'El TACOS sube mes a mes; campañas con ACOS por encima del margen del producto.', cells: ['Qué mirar: gasto publicitario frente a las ventas de cada producto.'] },
+  { name: 'Descuentos y promociones', shape: 'descuentos', lead: 'Picos de ventas que no dejan beneficio.', cells: ['Qué mirar: qué promociones pagan y cuáles no.'] },
+  { name: 'Devoluciones', shape: 'devoluciones', lead: 'Facturación bruta alta y neta baja.', cells: ['Qué mirar: ingreso neto por producto, separado de las devoluciones.'] },
+  { name: 'Tarifas de Amazon', shape: 'tarifas', lead: 'Comisión, logística y almacenamiento que no se miraron al fijar el precio.', cells: ['Qué mirar: cargos reales de Amazon junto a los costes externos.'] },
+  { name: 'Inventario', shape: 'inventario', lead: 'Stock parado que paga almacenamiento.', cells: ['Qué mirar: costes de inventario por producto.'] },
+  { name: 'Mezcla de productos', shape: 'mezcla', lead: 'Crecen los productos con menos margen.', cells: ['Qué mirar: contribución de cada producto antes y después de publicidad.'] },
+];
+const options = [
+  { name: 'Consultoría', href: '/consultoria-amazon/', amount: '45 €', unit: '+ IVA la hora', cells: ['Sesiones por horas para revisar contigo el margen y la publicidad.'] },
+  { name: 'Auditoría de Amazon Ads', href: '/agencia-amazon/auditoria-amazon-ads/', amount: 'A medida', unit: 'según el número de campañas y mercados', cells: ['Revisión de campañas, con el presupuesto de cada producto frente a su margen.'] },
+  { name: 'Gestión mensual', href: '/agencia-amazon/gestion-mensual/', from: true, amount: '400 €', unit: '+ IVA al mes, 1 producto', cells: ['La cuenta entera, con lectura conjunta de tráfico, pedidos y margen, reuniones quincenales e informe mensual.'] },
+];
+---
+<ScanLayout page={page}>
+  <ScanScene page={page} figure="20" nudge="-.045em" minus from="Te quedan" label="de cada 100 €" phoneUnit="de cada 100 €" code="AMZNBOOST MARGEN 20" short="MARGEN 20" share="0.2 0.3" chart calc>
+    <Fragment slot="answer">Amznboost gestiona cuentas de Amazon mirando a la vez tráfico, pedidos y margen, y ajusta el presupuesto de publicidad de cada producto a su margen. Desde 400 € + IVA al mes, sin permanencia.</Fragment>
+    <ScanCalculator slot="hero" kind="beneficio" result="20" resultUnit="€" prompt="¿Cuánto te queda de lo que vendes?" meaning="de cada 100 € que vendes, después de publicidad."
+      sliders={[
+        { name: 'margin', label: 'Margen antes de publicidad, en porcentaje', before: 'Margen antes de publicidad:', after: '', value: 30, min: 5, max: 60, unit: '%' },
+        { name: 'ads', label: 'TACOS, publicidad sobre ventas totales, en porcentaje', before: 'TACOS, la publicidad sobre tus ventas:', after: '', value: 10, min: 0, max: 50, unit: '%' },
+      ]}
+      note="Ejemplo con cifras ficticias. Pon las de tu cuenta." />
+    <ScanReading id="fugas" title="Dónde se suele perder el margen" intro="Cuando la facturación sube y el beneficio no, suele deberse a la publicidad, los descuentos, las devoluciones, el inventario o la mezcla de productos. Conviene revisarlo producto a producto." heads={['Fuga', 'Cómo se ve', 'Qué mirar']} rows={leaks} />
+  </ScanScene>
+
+  <ScanLines id="tres-cifras" title="Las tres cifras que conviene mirar en cada producto" ordered items={[
+    { text: 'Margen antes de publicidad', detail: 'Precio de venta menos coste del producto, comisión de Amazon y logística. Es el techo de lo que se puede gastar en anuncios.' },
+    { text: 'ACOS frente al margen', detail: 'El ACOS es la inversión en anuncios dividida entre las ventas de esos anuncios. Según Amazon, «el ACOS de Amazon debe ser inferior al margen de beneficio».' },
+    { text: 'TACOS', detail: 'La inversión en publicidad dividida entre las ventas totales del producto. Si baja mientras las ventas suben, el producto crece sin depender de pagar cada venta.' },
+  ]}>
+    <p class="sc-note">Más detalle en la <a class="sc-link" href="/guias/acos-tacos-amazon/">guía de ACOS y TACOS</a> y en la <a class="sc-link" href="/guias/tarifas-fba-calcular-rentabilidad/">guía de tarifas FBA y rentabilidad</a>. Regla del ACOS según la <a class="sc-link" href="https://advertising.amazon.com/es-es/library/guides/acos-advertising-cost-of-sales" target="_blank" rel="noopener">guía oficial de Amazon Ads</a>, consultada el 18 de diciembre de 2026.</p>
+  </ScanLines>
+
+  <ScanCase id="cliente" title="Lo que dice un cliente" format="percent" code="AMZNBOOST MARGEN 18" short="MARGEN 18"
+    before={{ amount: 10, text: '10 %', note: 'de margen al empezar' }}
+    after={{ amount: 18, text: '18 %', note: 'de margen 8 meses después, según el cliente' }}>
+    <p>David, de una marca de suplementos para animales, cuenta en su reseña en Trustpilot del 29 de noviembre de 2026 que llevan 8 meses con Amznboost, que se reúnen dos veces al mes, que la facturación se ha multiplicado por 2,5 y que el margen ha pasado del 10 % al 18 %.</p>
+    <blockquote>«Si tienes una marca en Amazon y no llegas a todo, te los recomiendo 100 %».</blockquote>
+    <p><a class="sc-link" href="https://es.trustpilot.com/reviews/6b0c497a0d4cb2277cdb0947" target="_blank" rel="noopener">Reseña completa en Trustpilot</a></p>
+    <p class="sc-note">Reseña solicitada por Amznboost. Son datos aportados por el cliente, no un caso auditado. Si vendes suplementos, mira cómo trabaja nuestra <a class="sc-link" href="/agencia-amazon/suplementos/">agencia de Amazon para suplementos</a>.</p>
+  </ScanCase>
+
+  <ScanChoices id="opciones" tone="paper" title="Consultoría, auditoría o gestión" heads={['Opción', 'Precio', 'Qué incluye']} rows={options}>
+    <p class="sc-note">Los demás servicios están en los <a class="sc-link" href="/precios/">precios de Amznboost</a>.</p>
+  </ScanChoices>
+
+  <ScanFaq faqs={page.faqs} />
+  <ScanClose page={page} />
+</ScanLayout>

@@ -1,0 +1,14 @@
+---
+// A short list said out loud: one large line per item. Ordered only when the order means something.
+interface Item { text: string; detail?: string }
+interface Props { id: string; title: string; items: Item[]; ordered?: boolean; tone?: 'paper' | 'ink' }
+const { id, title, items, ordered = false, tone = 'paper' } = Astro.props;
+const List = ordered ? 'ol' : 'ul';
+---
+<section class:list={['sc-section sc-lines', { 'sc-paper': tone === 'paper' }]} aria-labelledby={id}>
+  <div class="sc-lines-head"><h2 id={id}>{title}</h2><slot name="intro" /></div>
+  <div>
+    <List class:list={{ 'is-ordered': ordered }}>{items.map((item) => <li><strong>{item.text}</strong>{item.detail && <span>{item.detail}</span>}</li>)}</List>
+    <slot />
+  </div>
+</section>

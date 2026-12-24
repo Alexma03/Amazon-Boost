@@ -1,0 +1,57 @@
+---
+import ScanLayout from '../../layouts/ScanLayout.astro';
+import ScanScene from '../../components/scan/ScanScene.astro';
+import ScanReading from '../../components/scan/ScanReading.astro';
+import ScanLines from '../../components/scan/ScanLines.astro';
+import ScanChecklist from '../../components/scan/ScanChecklist.astro';
+import ScanPrice from '../../components/scan/ScanPrice.astro';
+import ScanFaq from '../../components/scan/ScanFaq.astro';
+import ScanClose from '../../components/scan/ScanClose.astro';
+import { cambiarDeAgencia as page } from '../../data/scan-pages';
+export const prerender = true;
+
+const steps = [
+  { prefix: 'Paso 1:', name: 'Auditoría gratuita', lead: 'Primer diagnóstico de la cuenta y sus prioridades.' },
+  { prefix: 'Paso 2:', name: 'Accesos', lead: 'Comprobar quién controla los accesos de Seller Central, Amazon Ads, Brand Registry y aplicaciones, y dar acceso delegado a la nueva agencia.' },
+  { prefix: 'Paso 3:', name: 'Fecha de traspaso', lead: 'Acordar una fecha, un responsable de coordinación y quién puede cambiar qué mientras tanto.' },
+  { prefix: 'Paso 4:', name: 'Sin cambios bruscos', lead: 'Mantener lo que funciona mientras se documenta el estado inicial: nada de pausar o recrear campañas sin un motivo escrito.' },
+  { prefix: 'Paso 5:', name: 'Cierre', lead: 'En la fecha acordada se retiran los accesos que ya no proceden y se revisan aparte las aplicaciones e integraciones, porque quitar un usuario no las cancela.' },
+].map((step, index) => ({ ...step, value: index + 1, unit: 'de 5 pasos', share: (index + 1) / 5 }));
+---
+<ScanLayout page={page}>
+  <ScanScene page={page} figure="5" sign="" nudge="-.04em" width={0.66} lockup={"pasos,\nsin parar\nla cuenta"} label="pasos" code="AMZNBOOST RELEVO" short="RELEVO" share="1">
+    <Fragment slot="answer">Cambiar de agencia de Amazon no exige parar la cuenta. En Amznboost el relevo empieza con una auditoría gratuita, sigue con accesos delegados, sin contraseñas, y termina con la gestión mensual desde 400 € + IVA al mes, sin permanencia.</Fragment>
+    <ScanReading id="relevo" title="Cómo recomendamos hacer el relevo" heads={['Paso', 'Qué se hace']} rows={steps} />
+  </ScanScene>
+
+  <ScanLines id="senales" title="Señales de que toca cambiar de agencia" items={[
+    { text: 'No recibes un informe que explique qué se ha hecho y qué efecto ha tenido.' },
+    { text: 'Solo te hablan de ventas, nunca de margen.' },
+    { text: 'No sabes quién tiene acceso a tu cuenta ni con qué permisos.' },
+    { text: 'Las campañas crecen en gasto y no en ventas.' },
+    { text: 'Te piden la contraseña o el código de verificación.' },
+  ]} />
+
+  <ScanChecklist id="que-pedir" title="Qué pedir a tu agencia actual antes de irte" intro="Marca lo que ya tengas o copia la lista y mándasela. Comprueba también que la cuenta está a tu nombre y de quién son los contenidos y las licencias." heads={['Qué', 'Por qué']} copyTitle="Antes del traspaso de la cuenta de Amazon necesito:" items={[
+    { text: 'Lista de usuarios, permisos, aplicaciones y responsables de los accesos', why: 'Para saber qué accesos hay que retirar y cuáles mantener.' },
+    { text: 'Campañas, presupuestos, informes y cambios recientes', why: 'Para no romper lo que funciona en las primeras semanas.' },
+    { text: 'Objetivos por campaña, productos prioritarios, pruebas en curso y límites de inversión', why: 'Para continuar con criterio y no empezar de cero.' },
+    { text: 'Calendario de promociones, casos abiertos con Amazon y respuestas pendientes', why: 'Para que ningún caso se quede sin respuesta en el cambio.' },
+    { text: 'Textos, imágenes, archivos editables y licencias', why: 'Para poder seguir editando las fichas.' },
+  ]} />
+
+  <ScanPrice id="cuanto-cuesta" title="Cuánto cuesta cambiar">
+    <p>La gestión mensual cuesta desde 400 € + IVA para un producto; con más productos o mercados, el precio se cierra por escrito en la propuesta. Mira <a class="sc-link" href="/agencia-amazon/gestion-mensual/">qué incluye la gestión mensual</a> y los <a class="sc-link" href="/precios/">precios de Amznboost</a>.</p>
+    <p>Antes de firmar con cualquier agencia, incluida la nuestra, compara cuatro cosas:</p>
+    <ul>
+      <li>Qué productos y mercados cubre la cuota.</li>
+      <li>Si la gestión de la publicidad está incluida.</li>
+      <li>Cuánto preaviso hay que dar para salir.</li>
+      <li>Quién es el titular de la cuenta y de los contenidos.</li>
+    </ul>
+    <p class="sc-note">El proceso completo, paso a paso, está en la <a class="sc-link" href="/guias/cambiar-agencia-amazon/">guía para cambiar de agencia de Amazon</a>. Y lo que cuentan quienes ya trabajan con nosotros, en las <a class="sc-link" href="/opiniones/">opiniones de clientes</a>.</p>
+  </ScanPrice>
+
+  <ScanFaq faqs={page.faqs} />
+  <ScanClose page={page} />
+</ScanLayout>

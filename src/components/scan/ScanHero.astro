@@ -1,7 +1,7 @@
 ---
 // First screen: question, short answer, one pair of actions and the figure over its barcode.
 import SubpageBreadcrumbs from '../SubpageBreadcrumbs.astro';
-import Icon from '../Icon.astro';
+import ScanActions from './ScanActions.astro';
 import { geoAuthorLine, longSpanishDate } from '../../data/geo-pages';
 import type { ScanPage } from '../../data/scan-pages';
 interface Props { page: ScanPage }
@@ -11,7 +11,6 @@ const breadcrumbs = [
   ...(page.path.startsWith('/agencia-amazon/') ? [{ name: 'Agencia Amazon', path: '/agencia-amazon/' }] : []),
   { name: page.breadcrumb, path: page.path },
 ];
-const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent(`Hola Sergio, vengo de la web y quiero hablar sobre ${page.topic}.`)}`;
 ---
 <header class="sc-hero">
   <div class="sc-hero-top">
@@ -22,10 +21,7 @@ const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent(`Hola Serg
     <h1>{page.h1}</h1>
     <div>
       <p class="sc-answer"><slot name="answer" /></p>
-      <div class="sc-actions">
-        <a class="sc-whatsapp" href={whatsapp} target="_blank" rel="noopener">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
-        <a class="sc-textlink" href="#contacto">Solicitar auditoría gratuita</a>
-      </div>
+      <ScanActions page={page} href="#contacto" />
     </div>
   </div>
   <slot />

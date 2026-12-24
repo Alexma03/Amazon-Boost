@@ -1,0 +1,58 @@
+---
+import ScanLayout from '../../layouts/ScanLayout.astro';
+import ScanScene from '../../components/scan/ScanScene.astro';
+import ScanReading from '../../components/scan/ScanReading.astro';
+import ScanCalculator from '../../components/scan/ScanCalculator.astro';
+import ScanStatement from '../../components/scan/ScanStatement.astro';
+import ScanLines from '../../components/scan/ScanLines.astro';
+import ScanChoices from '../../components/scan/ScanChoices.astro';
+import ScanFaq from '../../components/scan/ScanFaq.astro';
+import ScanClose from '../../components/scan/ScanClose.astro';
+import { auditoriaAds as page } from '../../data/scan-pages';
+export const prerender = true;
+
+const areas = [
+  { name: 'Estructura de campañas', shape: 'estructura', lead: 'Qué función tiene cada campaña y dónde se solapan entre sí.' },
+  { name: 'Términos de búsqueda', shape: 'terminos', lead: 'Búsquedas que gastan sin generar ventas.' },
+  { name: 'Palabras negativas', shape: 'negativas', lead: 'Negativas que faltan.' },
+  { name: 'Pujas y ubicaciones', shape: 'pujas', lead: 'Pujas y ubicaciones que no se corresponden con lo que rinde cada producto.' },
+  { name: 'Presupuesto frente a margen', shape: 'presupuesto', lead: 'Si el gasto de cada producto cabe en su margen.' },
+];
+const options = [
+  { name: 'Auditoría de Amazon Ads', href: '#contacto', amount: 'A medida', unit: 'según el número de campañas y mercados', cells: ['Ya tienes campañas y quieres saber qué falla.'] },
+  { name: 'Gestión mensual', href: '/agencia-amazon/gestion-mensual/', from: true, amount: '400 €', unit: '+ IVA al mes, 1 producto', cells: ['Quieres delegar toda la cuenta, publicidad incluida.'] },
+  { name: 'Consultoría', href: '/consultoria-amazon/', amount: '45 €', unit: '+ IVA la hora', cells: ['Tienes una duda concreta sobre tus campañas.'] },
+];
+---
+<ScanLayout page={page}>
+  <ScanScene page={page} figure="30" nudge="-.045em" sign="%" label="de ACOS como máximo" phoneFrom="Tu ACOS máximo" code="AMZNBOOST ADS ACOS" short="ADS ACOS" share="0.3" chart calc>
+    <Fragment slot="answer">La auditoría de Amazon Ads de Amznboost revisa tus campañas sin que tengas que contratar la gestión y te entrega un informe con prioridades que puede ejecutar tu equipo.</Fragment>
+    <ScanCalculator slot="hero" kind="acos" result="30" resultUnit="%" prompt="¿Qué ACOS aguanta tu producto?" meaning="es el ACOS máximo de este producto. Por encima, cada venta por anuncio pierde dinero."
+      sliders={[
+        { name: 'price', label: 'Precio de venta sin IVA, en euros', before: 'Vendes a', after: 'sin IVA', value: 30, min: 5, max: 150, unit: '€' },
+        { name: 'margin', label: 'Lo que te queda antes de publicidad, en euros', before: 'Antes de publicidad te quedan', after: '', value: 9, min: 1, max: 29, unit: '€' },
+      ]}
+      note="Ejemplo con cifras ficticias. Pon las de tu producto." />
+    <ScanReading id="que-revisamos" title="Qué revisamos" heads={['Área', 'Qué buscamos']} rows={areas} />
+  </ScanScene>
+
+  <ScanStatement id="margen" title="El margen: la cifra con la que se juzga cada campaña">
+    <p>Amazon define el ACOS como la inversión publicitaria dividida entre los ingresos de esa publicidad, en porcentaje. Para no perder dinero, «el ACOS de Amazon debe ser inferior al margen de beneficio».</p>
+    <p class="is-text">Si un producto se vende a 30 € sin IVA y, sumando coste del producto, comisión de Amazon y logística, deja 9 € antes de publicidad, su margen antes de publicidad es del 30 %. Con un ACOS por encima del 30 %, cada venta por anuncio pierde dinero. Las cifras son ficticias, para ilustrar el cálculo.</p>
+    <p class="is-text">Por eso no damos un ACOS objetivo sin conocer el margen, la categoría y el objetivo de cada producto. Lo explicamos con más detalle en la <a class="sc-link" href="/guias/acos-tacos-amazon/">guía de ACOS y TACOS</a>. Si vendes más y ganas menos, mira <a class="sc-link" href="/agencia-amazon/crecer-con-rentabilidad/">dónde se suele perder el margen</a>.</p>
+    <p class="sc-note">Fuente de la definición: <a class="sc-link" href="https://advertising.amazon.com/es-es/library/guides/acos-advertising-cost-of-sales" target="_blank" rel="noopener">guía oficial de Amazon Ads sobre el ACOS</a>, consultada el 18 de diciembre de 2026.</p>
+  </ScanStatement>
+
+  <ScanLines id="que-recibes" title="Qué recibes" items={[
+    { text: 'Un informe con los problemas encontrados y sus prioridades.' },
+    { text: 'Las acciones recomendadas, para que las ejecute tu equipo o nosotros.' },
+    { text: 'Las necesidades detectadas en fichas e imágenes, que se presupuestan aparte.' },
+  ]} />
+
+  <ScanChoices id="opciones" title="Auditoría, gestión o consultoría" heads={['Servicio', 'Precio', 'Cuándo conviene']} rows={options}>
+    <p class="sc-note">La inversión en anuncios nunca forma parte del precio: la pagas tú a Amazon.</p>
+  </ScanChoices>
+
+  <ScanFaq faqs={page.faqs} />
+  <ScanClose page={page}>La auditoría inicial de tu cuenta es gratuita y sin compromiso. La de Amazon Ads es un servicio aparte: su precio depende del número de campañas y mercados.</ScanClose>
+</ScanLayout>

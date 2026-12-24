@@ -1,0 +1,52 @@
+---
+import ScanLayout from '../../layouts/ScanLayout.astro';
+import ScanScene from '../../components/scan/ScanScene.astro';
+import ScanReading from '../../components/scan/ScanReading.astro';
+import ScanLines from '../../components/scan/ScanLines.astro';
+import ScanLedger from '../../components/scan/ScanLedger.astro';
+import ScanFaq from '../../components/scan/ScanFaq.astro';
+import ScanClose from '../../components/scan/ScanClose.astro';
+import { lanzarDesdeCero as page } from '../../data/scan-pages';
+export const prerender = true;
+
+const phases = [
+  { prefix: 'Fase 1:', name: 'Viabilidad', lead: 'Demanda, búsquedas, competencia y precio; margen por unidad; elección de referencias y del primer mercado; comparación con las ofertas de la competencia.', cells: ['De aquí salen los escenarios de precio, margen y presupuesto inicial.'] },
+  { prefix: 'Fase 2:', name: 'Cuenta, marca y disponibilidad', lead: 'Estado de la cuenta, documentación y requisitos del producto; catálogo y variantes; comparación entre FBA y FBM; Brand Registry cuando corresponda.', cells: ['De aquí salen el stock inicial, la modalidad logística y el plan de reposición.'] },
+  { prefix: 'Fase 3:', name: 'Oferta', lead: 'Mapa de búsquedas por producto; ficha, imágenes y A+ según el alcance; precio, entrega y vista en móvil.', cells: ['De aquí salen el mapa de búsquedas por producto e intención, y las fichas según el alcance.'] },
+  { prefix: 'Fase 4:', name: 'Lanzamiento y medición', lead: 'Campañas y presupuesto de prueba con fecha de revisión; seguimiento de ventas, publicidad, incidencias y stock; Vine si el producto es elegible.', cells: ['De aquí sale una decisión por escrito: corregir, mantener o ampliar.'] },
+].map((phase, index) => ({ ...phase, value: index + 1, unit: 'de 4 fases', written: (index + 1) / 4 }));
+const costs = [
+  { name: 'Servicio de lanzamiento', amount: 'A medida', detail: 'Según catálogo, logística, contenido y publicidad.', payee: 'Amznboost' },
+  { name: 'Gestión mensual después del lanzamiento (opcional)', amount: 'Desde 400 €', detail: '+ IVA al mes, 1 producto.', payee: 'Amznboost' },
+  { name: 'Plan de vendedor Profesional', amount: '39 € al mes', detail: 'Sin IVA.', payee: 'Amazon' },
+  { name: 'Comisión por venta', amount: 'Del 8 % al 15 %', detail: 'Del precio de venta, en la mayoría de categorías.', payee: 'Amazon' },
+  { name: 'Logística FBA', amount: 'Por unidad', detail: 'Según tamaño y peso, más almacenamiento.', payee: 'Amazon' },
+  { name: 'Presupuesto de publicidad de prueba', amount: 'El que se fije', detail: 'En la fase 1.', payee: 'Amazon' },
+  { name: 'Fabricación, propiedad industrial y trámites', amount: 'Según el caso', payee: 'tus proveedores y asesores' },
+];
+---
+<ScanLayout page={page}>
+  <ScanScene page={page} figure="0" sign="" nudge="-.022em" width={0.66} lockup={"ventas\nen Amazon,\nde momento"} label="ventas en Amazon" code="AMZNBOOST LISTO" short="LISTO" written={0}>
+    <Fragment slot="answer">Amznboost lanza en Amazon marcas con producto propio que aún no venden allí, en 4 fases: viabilidad, cuenta y marca, fichas, y lanzamiento con publicidad. Amazon cobra aparte 39 € al mes sin IVA y una comisión por venta.</Fragment>
+    <ScanReading id="fases" title="Las 4 fases del lanzamiento" heads={['Fase', 'Qué se hace', 'Qué sale de ella']} rows={phases} />
+  </ScanScene>
+
+  <ScanLines id="que-tener-listo" title="Qué tiene que estar listo antes de empezar" items={[
+    { text: 'Producto definido' }, { text: 'Costes por unidad' }, { text: 'Stock' }, { text: 'Documentación del producto y de la empresa' }, { text: 'Materiales de marca' },
+  ]}>
+    <p class="sc-note">Es lo que pide el <a class="sc-link" href="/servicios/lanzamiento-marca-privada-amazon/">servicio de lanzamiento de marca</a> para empezar.</p>
+  </ScanLines>
+
+  <ScanLedger id="cuanto-cuesta" tone="ink" title="Cuánto cuesta empezar a vender en Amazon" heads={['Coste', 'Cuánto', 'A quién se paga']} rows={costs}>
+    <p class="sc-note">Tarifas de Amazon según <a class="sc-link" href="https://sell.amazon.es/precios" target="_blank" rel="noopener">sell.amazon.es/precios</a>, consultada el 18 de diciembre de 2026. Amazon también tiene un plan Individual que cobra por artículo vendido en lugar de una cuota mensual. Para calcular el margen de un producto concreto, usa la <a class="sc-link" href="/guias/tarifas-fba-calcular-rentabilidad/">guía de tarifas FBA y rentabilidad</a>. Mira también <a class="sc-link" href="/agencia-amazon/gestion-mensual/">qué incluye la gestión mensual</a> y los <a class="sc-link" href="/precios/">precios de Amznboost</a>.</p>
+  </ScanLedger>
+
+  <ScanLines id="que-no-incluye" title="Qué no incluye por defecto" items={[
+    { text: 'Fabricación del producto.' }, { text: 'Propiedad industrial.' }, { text: 'Validaciones regulatorias del producto.' }, { text: 'Garantía de ventas, de beneficio o de valoraciones positivas.' },
+  ]}>
+    <p class="sc-note">Estos puntos corresponden a especialistas. La cuenta de Amazon es siempre del titular del negocio.</p>
+  </ScanLines>
+
+  <ScanFaq faqs={page.faqs} />
+  <ScanClose page={page}>Cuéntanos tu producto y vemos contigo si está listo para empezar, gratis y sin compromiso. Te responde una persona, no un sistema automático.</ScanClose>
+</ScanLayout>
