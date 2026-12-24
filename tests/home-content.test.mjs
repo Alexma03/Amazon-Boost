@@ -17,11 +17,11 @@ test('social proof is integrated into the first metric without a floating hero c
   const credential = all(home, node => hasClass(node, 'ab-hero-credential'));
   assert.equal(credential.length, 0);
 
-  const proof = all(home, node => hasClass(node, 'ab-proof-rail'))[0];
-  const reviewMetric = all(proof, node => hasClass(node, 'ab-proof-reviews'))[0];
+  const proof = all(home, node => hasClass(node, 'cab-prueba'))[0];
+  const reviewMetric = all(proof, node => node.tagName === 'div' && node !== proof)[0];
   assert.match(text(reviewMetric), /marcas han trabajado con Amznboost/);
   assert.doesNotMatch(text(home), /5\/5 en reseñas/);
-  const rating = all(reviewMetric, node => hasClass(node, 'ab-proof-rating'))[0];
+  const rating = all(reviewMetric, node => node.tagName === 'a')[0];
   assert.equal(attr(rating, 'href'), 'https://es.trustpilot.com/review/amznboost.es');
   assert.match(text(rating), /Ver reseñas en Trustpilot/);
   assert.equal(all(reviewMetric, node => hasClass(node, 'ab-proof-stars')).length, 0);
@@ -31,8 +31,8 @@ test('social proof is integrated into the first metric without a floating hero c
 });
 
 test('homepage labels the Seller Central screen as a simulation and keeps case metrics defensible', () => {
-  const demo = all(home, node => hasClass(node, 'ab-seller-demo'))[0];
-  assert.equal(text(demo).trim(), 'Simulación visual');
+  const demo = all(home, node => attr(node, 'data-t') === 'Simulación visual');
+  assert.equal(demo.length, 1);
   assert.doesNotMatch(JSON.stringify(homeShowcase.featuredCase.metrics), /\+1000%|posición orgánica/i);
   assert.equal(homeShowcase.featuredCase.metrics[0].value, 'Casi 10x');
 });

@@ -1,0 +1,101 @@
+---
+// La pantalla viva: una cuenta de ejemplo que trabaja sola. Todo son cifras simuladas y van en atributos,
+// para que no formen parte del texto de la página. Se dimensiona en em.
+interface Props { espera?: boolean }
+const sales = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 26, 36, 100, 31, 22, 36, 36, 63, 30, 53, 41, 68, 73];
+const views = ['Ventas', 'Publicidad', 'Inventario'];
+const terms = [['crema facial natural', 14, 3], ['botella térmica', 22, 5], ['juguete para perros', 9, 2]];
+const stock = [['Producto A', .82, 38], ['Producto B', .64, 29], ['Producto C', .93, 44], ['Producto D', .51, 23]];
+---
+    <div class="vv" data-viva data-espera={Astro.props.espera ? "" : undefined} data-nosnippet role="img" aria-label="Simulación visual de una cuenta de Amazon gestionada">
+      <div class="vv-top" aria-hidden="true"><b data-t="Amznboost"></b><span data-t="Panel de cuenta"></span><i data-t="Simulación visual"></i></div>
+      <div class="vv-side" aria-hidden="true">{views.map((name, index) => <span data-lado={index} data-t={name}></span>)}<span data-t="Catálogo"></span><span data-t="Europa"></span></div>
+      <div class="vv-main" aria-hidden="true">
+        <div class="vv-v" data-vista="0">
+          <p class="vv-h" style="--k:0"><b data-t="Ventas de productos"></b><span data-t="Últimos 30 días"></span></p>
+          <div class="vv-kpis" style="--k:1"><div><strong data-cuenta="487930" data-sufijo=" €" data-t="487.930 €"></strong><span data-t="Ventas"></span></div><div class="sube"><strong data-cuenta="742" data-sufijo=" %" data-t="742 %"></strong><span data-t="Frente al año pasado"></span></div><div><strong data-t="Saludable"></strong><span data-t="Estado de la cuenta"></span></div></div>
+          <div class="vv-barras" style="--k:2">{sales.map((value, index) => <i style={`--h:${value}%;--b:${index}`}></i>)}</div>
+        </div>
+        <div class="vv-v" data-vista="1">
+          <p class="vv-h" style="--k:0"><b data-t="Publicidad"></b><span data-t="Amazon Ads, últimos 90 días"></span></p>
+          <div class="vv-kpis" style="--k:1"><div class="baja"><strong data-cuenta="9" data-desde="21" data-sufijo=" %" data-t="9 %"></strong><span data-t="TACoS"></span></div><div class="sube"><strong data-cuenta="38" data-sufijo=" %" data-t="38 %"></strong><span data-t="Ventas orgánicas"></span></div></div>
+          <svg class="vv-linea" style="--k:2" viewBox="0 0 100 30" preserveAspectRatio="none"><path class="gasto" pathLength="1" d="M0 22 C15 21 30 22 45 21 S75 20 100 20" /><path class="venta" pathLength="1" d="M0 26 C12 25 20 22 32 20 S50 17 60 12 S82 7 100 2" /></svg>
+          <ul class="vv-terminos" style="--k:3">{terms.map(([term, from, to]) => <li><span data-t={term}></span><b data-cuenta={to} data-desde={from} data-prefijo="N.º " data-t={`N.º ${to}`}></b></li>)}</ul>
+        </div>
+        <div class="vv-v" data-vista="2">
+          <p class="vv-h" style="--k:0"><b data-t="Inventario FBA"></b><span data-t="Cobertura por producto"></span></p>
+          <ul class="vv-stock" style="--k:1">{stock.map(([name, level, days], index) => <li style={`--w:${level};--b:${index}`}><span data-t={name}></span><i></i><b data-cuenta={days} data-sufijo=" días" data-t={`${days} días`}></b></li>)}</ul>
+          <div class="vv-envio" style="--k:2"><span data-t="Envío a FBA en camino"></span><i><u></u></i></div>
+        </div>
+      </div>
+      <div class="vv-cursor" data-cursor aria-hidden="true"></div>
+    </div>
+<script>
+  // La pantalla: tres vistas que se van turnando; un cursor hace clic en el menú. También responde al clic del visitante.
+  document.querySelectorAll<HTMLElement>('[data-viva]').forEach((screen) => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = (value: number) => Math.round(value).toLocaleString('de-DE');
+    let visible = true; new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(screen);
+    const count = (item: HTMLElement, time = 1400) => {
+      const to = +item.dataset.cuenta!, from = +(item.dataset.desde ?? 0), pre = item.dataset.prefijo ?? '', suf = item.dataset.sufijo ?? ''; const start = performance.now();
+      const step = (now: number) => { const p = Math.min(1, (now - start) / time), e = 1 - Math.pow(1 - p, 4); item.dataset.t = pre + fmt(from + (to - from) * e) + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const cursor = screen.querySelector<HTMLElement>('[data-cursor]')!, panels = [...screen.querySelectorAll<HTMLElement>('[data-vista]')], sides = [...screen.querySelectorAll<HTMLElement>('[data-lado]')];
+    let view = -1, rest = 0;
+    const show = (next: number) => {
+      view = next; panels.forEach((panel, index) => panel.classList.toggle('is-on', index === next)); sides.forEach((side, index) => side.classList.toggle('is-on', index === next));
+      screen.dispatchEvent(new CustomEvent('vista', { detail: next, bubbles: true }));
+      if (!calm) panels[next].querySelectorAll<HTMLElement>('[data-cuenta]').forEach((item) => count(item));
+    };
+    const place = (x: number, y: number) => { cursor.style.left = x + 'px'; cursor.style.top = y + 'px'; };
+    const turn = () => {
+      if (!visible || document.hidden || view < 0) return; if (rest > 0) { rest--; return; }
+      const next = (view + 1) % panels.length, side = sides[next];
+      place(side.offsetLeft + side.offsetWidth * .55, side.offsetTop + side.offsetHeight * .6);
+      setTimeout(() => { cursor.classList.add('is-clic'); show(next); setTimeout(() => cursor.classList.remove('is-clic'), 450); }, 950);
+      setTimeout(() => place(screen.offsetWidth * (.5 + Math.random() * .3), screen.offsetHeight * (.45 + Math.random() * .3)), 1700);
+    };
+    sides.forEach((side, index) => side.addEventListener('click', () => { rest = 2; show(index); }));
+    const start = () => { if (view >= 0) return; screen.classList.add('is-vivo'); show(0); place(screen.offsetWidth * .7, screen.offsetHeight * .6); };
+    screen.addEventListener('enciende', start);
+    if (calm) show(0); else { if (!screen.hasAttribute('data-espera')) setTimeout(start, 1500); setInterval(turn, 6200); }
+  });
+</script>
+<style is:global>
+  .vv [data-t]::before { content: attr(data-t); }
+  .vv { position: absolute; inset: 0; display: grid; grid-template: 6em minmax(0, 1fr) / 16em minmax(0, 1fr); background: #0e0e0d; color: #f4f4ef; font-family: 'Inter', sans-serif; text-align: left; overflow: hidden; }
+  .vv-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.6em; padding: 0 2.6em; background: #171716; border-bottom: 1px solid rgba(244, 244, 239, .08); }
+  .vv-top b { font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 600; font-size: 2em; letter-spacing: -.02em; }
+  .vv-top span { color: #8d8d86; font-size: 1.4em; } .vv-top i { margin-left: auto; padding: .35em .8em; border: 1px solid rgba(244, 244, 239, .2); border-radius: 3em; color: #c9c9c1; font-style: normal; font-size: 1.25em; }
+  .vv-side { display: flex; flex-direction: column; gap: .5em; padding: 2em 1em; background: #131312; color: #8d8d86; }
+  .vv-side span { padding: .75em 1em; border-radius: .6em; font-size: 1.45em; line-height: 1; transition: background .3s, color .3s; }
+  .vv .vv-side [data-lado] { pointer-events: auto; cursor: pointer; } .vv-side [data-lado]:hover { color: #f4f4ef; }
+  .vv-side .is-on { background: rgba(255, 153, 0, .16); color: #ffb13d; }
+  .vv-main { position: relative; }
+  .vv-v { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 1.8em; padding: 2.8em 3.2em 2.6em; pointer-events: none; }
+  .vv-v > * { margin: 0; opacity: 0; transform: translateY(1.6em); transition: opacity .3s, transform .3s; }
+  .vv-v.is-on > * { opacity: 1; transform: none; transition: opacity .6s calc(.15s + var(--k) * 90ms), transform .7s var(--out) calc(.15s + var(--k) * 90ms); }
+  .vv-h { display: flex; align-items: baseline; gap: 1.4em; } .vv-h b { font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 600; font-size: 2.5em; letter-spacing: -.025em; } .vv-h span { color: #8d8d86; font-size: 1.35em; }
+  .vv-kpis { display: flex; gap: 4.5em; } .vv-kpis div { display: grid; gap: .5em; }
+  .vv-kpis strong { font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 600; font-size: 4.3em; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .vv-kpis span { color: #8d8d86; font-size: 1.3em; } .vv-kpis .sube strong, .vv-kpis .baja strong { color: #ff9900; } .vv-kpis .sube strong::after { content: ' ↑'; font-size: .6em; } .vv-kpis .baja strong::after { content: ' ↓'; font-size: .6em; }
+  .vv-barras { display: flex; align-items: flex-end; gap: .9em; min-height: 0; border-bottom: 1px solid rgba(244, 244, 239, .16); }
+  .vv-barras i { flex: 1; height: var(--h); background: linear-gradient(#ffb13d, #ff9900); border-radius: .3em .3em 0 0; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .3s; }
+  .is-on .vv-barras i { transform: none; transition: transform .9s cubic-bezier(.3, 1.4, .4, 1) calc(.3s + var(--b) * 24ms); }
+  .vv-linea { width: 100%; height: 100%; min-height: 0; overflow: visible; } .vv-linea path { fill: none; stroke-width: .8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .vv-linea .venta { stroke: #ff9900; } .vv-linea .gasto { stroke: #6d6d67; }
+  .is-on .vv-linea path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.4, 0, .2, 1) .4s; }
+  .vv-terminos, .vv-stock { list-style: none; padding: 0; display: grid; gap: .9em; }
+  .vv-terminos li { display: flex; justify-content: space-between; align-items: center; padding: .9em 1.3em; border-radius: .7em; background: #191918; font-size: 1.4em; }
+  .vv-terminos b { color: #ff9900; font-variant-numeric: tabular-nums; }
+  .vv-stock { align-content: center; gap: 2em; } .vv-stock li { display: grid; grid-template-columns: 9em minmax(0, 1fr) 6em; align-items: center; gap: 1.4em; font-size: 1.45em; }
+  .vv-stock i { height: 1.3em; border-radius: 1em; background: #222220; overflow: hidden; } .vv-stock i::before { content: ''; display: block; height: 100%; width: calc(var(--w) * 100%); border-radius: inherit; background: linear-gradient(90deg, #ff9900, #ffb13d); transform-origin: 0 50%; transform: scaleX(0); }
+  .is-on .vv-stock i::before { transform: none; transition: transform 1.1s var(--out) calc(.4s + var(--b) * 120ms); } .vv-stock b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vv-envio { display: grid; gap: 1em; font-size: 1.4em; color: #c9c9c1; } .vv-envio i { position: relative; height: .3em; background: repeating-linear-gradient(90deg, #44443f 0 .8em, transparent .8em 1.6em); }
+  .vv-envio u { position: absolute; top: -.55em; left: 0; width: 1.4em; height: 1.4em; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 .5em rgba(37, 211, 102, .2); animation: vv-camion 5s cubic-bezier(.5, 0, .3, 1) infinite; }
+  @keyframes vv-camion { from { left: 0; } to { left: calc(100% - 1.4em); } }
+  .vv-cursor { position: absolute; z-index: 5; left: 70%; top: 60%; width: 2.6em; height: 2.6em; background: #f4f4ef; clip-path: polygon(0 0, 0 82%, 24% 62%, 42% 100%, 56% 93%, 39% 57%, 70% 55%); filter: drop-shadow(0 .2em .3em #000); transition: left .9s cubic-bezier(.5, 0, .2, 1), top .9s cubic-bezier(.5, 0, .2, 1), scale .2s; opacity: 0; }
+  .vv.is-vivo .vv-cursor { opacity: 1; } .vv-cursor.is-clic { scale: .78; }
+  @media (prefers-reduced-motion: reduce) { .vv * { animation: none !important; } .vv-cursor { display: none; } }
+</style>

@@ -1,0 +1,160 @@
+---
+// X2. La cabecera actual llevada a imagen real: un plano de almacén que avanza hacia un portátil y, dentro de su
+// pantalla, la cuenta funcionando. La pantalla es HTML y sigue a la cámara fotograma a fotograma.
+import Acciones from './Acciones.astro';
+import Prueba from './Prueba.astro';
+import Banda from './Banda.astro';
+import Viva from './Viva.astro';
+import pista from './almacen.json';
+import { kicker, statement, description } from './comun';
+---
+<section class="x2" id="inicio" data-x2 data-pista={JSON.stringify(pista)}>
+  <div class="x2-cine" aria-hidden="true">
+    <video class="x2-video" muted playsinline preload="auto" poster="/videos/almacen-poster.jpg" data-ancho="/videos/almacen-1920.mp4" data-estrecho="/videos/almacen-960.mp4"></video>
+    <div class="x2-pantalla" data-pantalla><Viva espera /><i class="x2-brillo"></i></div>
+    <div class="x2-avisos" data-avisos></div>
+  </div>
+  <div class="x2-velo" aria-hidden="true"></div>
+  <div class="x2-texto">
+    <h1><small>{kicker}</small><span class="x2-fila">{[...'Amzn'].map((letter, index) => <span class="x2-l" style={`--i:${index}`}>{letter}</span>)}</span><em class="x2-fila">{[...'boost'].map((letter, index) => <span class="x2-l" style={`--i:${index + 4}`}>{letter}</span>)}</em></h1>
+    <p class="x2-frase">{statement}</p>
+    <p class="x2-desc">{description}</p>
+    <Acciones />
+  </div>
+  <Prueba />
+</section>
+<Banda />
+<script>
+  import { seguirRaton } from './raton';
+  const root = document.querySelector<HTMLElement>('[data-x2]');
+  if (root) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const track = JSON.parse(root.dataset.pista!) as { fps: number; frames: number; quads: number[][][] };
+    const cine = root.querySelector<HTMLElement>('.x2-cine')!, video = root.querySelector<HTMLVideoElement>('video')!, glass = root.querySelector<HTMLElement>('[data-pantalla]')!, stack = root.querySelector<HTMLElement>('[data-avisos]')!;
+    const VW = 1920, VH = 1080, BW = 1000, BH = 574;
+    let scale = 1, ox = 0, oy = 0, frame = calm ? track.frames - 1 : 0;
+
+    // Homografía: lleva el rectángulo de la pantalla HTML a las cuatro esquinas de la pantalla grabada.
+    const solve = (pts: number[][]) => {
+      const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = pts;
+      const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+      const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den;
+      const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+      return `matrix3d(${a / BW},${d / BW},0,${g / BW},${b / BH},${e / BH},0,${h / BH},0,0,1,0,${x0},${y0},0,1)`;
+    };
+    const paint = () => {
+      const quad = track.quads[Math.max(0, Math.min(track.frames - 1, frame))].map(([x, y]) => [ox + x * VW * scale, oy + y * VH * scale]);
+      glass.style.transform = solve(quad);
+      stack.style.transform = `translate(${quad[1][0].toFixed(1)}px, ${quad[1][1].toFixed(1)}px) scale(${Math.max(.8, (quad[1][0] - quad[0][0]) / 700).toFixed(4)})`;
+    };
+    const fit = () => {
+      const w = cine.offsetWidth, h = cine.offsetHeight, wide = w > 1000; scale = Math.max(w / VW, h / VH) * (wide ? 1.07 : 1.06);
+      // Al recortar, se mantiene a la vista el portátil del último fotograma.
+      ox = Math.min(0, Math.max(w - VW * scale, (wide ? .685 : .5) * w - .63 * VW * scale)); oy = Math.min(0, Math.max(h - VH * scale, (wide ? .43 : .47) * h - .54 * VH * scale));
+      video.style.width = VW * scale + 'px'; video.style.height = VH * scale + 'px'; video.style.transform = `translate(${ox}px, ${oy}px)`;
+      paint();
+    };
+    new ResizeObserver(fit).observe(cine); fit();
+
+    const screen = glass.querySelector<HTMLElement>('[data-viva]')!;
+    const wake = () => { root.classList.add('is-llegado'); screen.dispatchEvent(new Event('enciende')); };
+    if (calm) wake();
+    else {
+      video.src = matchMedia('(max-width: 760px)').matches ? video.dataset.estrecho! : video.dataset.ancho!;
+      const onFrame = (_: number, meta: { mediaTime: number }) => { frame = Math.round(meta.mediaTime * track.fps); paint(); if (frame > track.frames * .42) wake(); if (!video.ended) (video as any).requestVideoFrameCallback(onFrame); };
+      if ('requestVideoFrameCallback' in video) (video as any).requestVideoFrameCallback(onFrame);
+      else { const loop = () => { frame = Math.round(video.currentTime * track.fps); paint(); if (frame > track.frames * .42) wake(); if (!video.ended) requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+      video.addEventListener('ended', () => { frame = track.frames - 1; paint(); wake(); });
+      video.play().catch(() => { frame = track.frames - 1; paint(); wake(); });
+      setTimeout(() => { if (video.readyState < 2) { frame = track.frames - 1; paint(); wake(); } }, 4000);
+    }
+
+    // Avisos que salen del borde de la pantalla.
+    const notes = ['Pedido nuevo', 'Buy Box recuperada', 'Reseña de 5 estrellas', 'Stock repuesto en FBA', 'Puja ajustada', 'Pedido nuevo', 'Nueva palabra clave en primera página'];
+    let note = 0, visible = true; new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(root);
+    const push = () => {
+      if (!visible || document.hidden || !root.classList.contains('is-llegado')) return;
+      const card = document.createElement('p'), dot = document.createElement('i'), text = document.createElement('span'), when = document.createElement('small'); text.dataset.t = notes[note++ % notes.length]; when.dataset.t = 'ahora';
+      card.append(dot, text, when); stack.prepend(card); requestAnimationFrame(() => requestAnimationFrame(() => [...stack.children].forEach((item, index) => ((item as HTMLElement).dataset.pos = String(index)))));
+      [...stack.children].slice(3).forEach((item) => item.remove());
+    };
+    if (!calm) setInterval(push, 3100);
+
+    // Ratón y scroll: la cámara cede un poco y el plano se acerca al bajar.
+    seguirRaton(root);
+    addEventListener('scroll', () => root.style.setProperty('--s', Math.min(1, scrollY / (root.offsetHeight * .8)).toFixed(4)), { passive: true });
+
+    // Las letras del nombre saltan al acercar el ratón y el botón tira hacia él.
+    const letters = [...root.querySelectorAll<HTMLElement>('.x2-l')], lift = letters.map(() => ({ y: 0, v: 0, to: 0 })); let centers: number[][] = [], hopping = 0;
+    const measure = () => { centers = letters.map((letter) => { const box = letter.getBoundingClientRect(); return [box.left + box.width / 2 + scrollX, box.top + box.height / 2 + scrollY, box.height]; }); };
+    const hop = () => {
+      let moving = false;
+      lift.forEach((state, index) => { state.v = (state.v + (state.to - state.y) * .16) * .78; state.y += state.v; if (Math.abs(state.v) + Math.abs(state.to - state.y) > .02) moving = true; letters[index].style.translate = `0 ${state.y.toFixed(2)}px`; });
+      hopping = moving ? requestAnimationFrame(hop) : 0;
+    };
+    if (!calm && matchMedia('(hover: hover)').matches) {
+      setTimeout(measure, 2200); addEventListener('resize', () => { letters.forEach((letter) => (letter.style.translate = '')); measure(); });
+      root.addEventListener('pointermove', (event) => {
+        if (!centers.length) return;
+        lift.forEach((state, index) => { const [x, y, h] = centers[index], near = Math.max(0, 1 - Math.hypot(event.pageX - x, (event.pageY - y) * .8) / (h * 1.5)); state.to = -near * near * h * .2; });
+        if (!hopping) hopping = requestAnimationFrame(hop);
+        const button = root.querySelector<HTMLElement>('.ab-button-whatsapp')!, box = button.getBoundingClientRect(), dx = event.clientX - (box.left + box.width / 2), dy = event.clientY - (box.top + box.height / 2);
+        button.style.translate = Math.abs(dx) < box.width / 2 + 60 && Math.abs(dy) < box.height / 2 + 50 ? `${(dx * .16).toFixed(1)}px ${(dy * .28).toFixed(1)}px` : '';
+      });
+      root.addEventListener('pointerleave', () => { lift.forEach((state) => (state.to = 0)); if (!hopping) hopping = requestAnimationFrame(hop); });
+    }
+
+    // Las tres cifras de abajo cuentan al entrar.
+    if (!calm) root.querySelectorAll<HTMLElement>('.cab-prueba strong').forEach((item, index) => {
+      const match = item.textContent!.match(/^(\D*)([\d.]+)(.*)$/); if (!match) return; const to = +match[2].replace(/\./g, ''), start = performance.now() + 1500 + index * 180;
+      const step = (now: number) => { const p = Math.max(0, Math.min(1, (now - start) / 1500)), e = 1 - Math.pow(1 - p, 4); item.textContent = match[1] + Math.round(to * e).toLocaleString('de-DE') + match[3]; if (p < 1) requestAnimationFrame(step); };
+      item.textContent = match[1] + '0' + match[3]; requestAnimationFrame(step);
+    });
+  }
+</script>
+<style is:global>
+  .x2 { --s: 0; position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: max(calc(100svh - 118px), 640px); overflow: hidden; background: #080808; color: #f4f4ef; }
+  .x2-cine { position: absolute; inset: 0; overflow: hidden; transform-origin: 63% 55%; transform: scale(calc(1.015 + var(--s) * .1)) translate(calc(var(--mx, 0) * -.6%), calc(var(--my, 0) * -.5%)); }
+  .x2-video { position: absolute; left: 0; top: 0; max-width: none; display: block; }
+  .x2-pantalla { position: absolute; left: 0; top: 0; width: 1000px; height: 574px; transform-origin: 0 0; font-size: 10.35px; overflow: hidden; background: #0e0e0d; will-change: transform; box-shadow: 0 0 140px 20px rgba(255, 153, 0, 0); transition: box-shadow 1.5s; }
+  .is-llegado .x2-pantalla { box-shadow: 0 0 140px 20px rgba(255, 153, 0, .16); }
+  .x2-pantalla .vv { opacity: 0; transition: opacity .7s; } .x2-pantalla .vv.is-vivo { opacity: 1; }
+  .x2-brillo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, .07) 0 22%, transparent 22.3% 100%), radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(0, 0, 0, .25)); }
+  .x2-velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8, 8, 8, .94) 0, rgba(8, 8, 8, .8) 24%, rgba(8, 8, 8, .2) 40%, transparent 52%), linear-gradient(transparent 70%, rgba(8, 8, 8, .85) 90%, #080808); }
+  .x2-texto { position: relative; z-index: 4; align-self: center; padding: 26px var(--gutter) 22px; pointer-events: none; }
+  .x2-texto > * { pointer-events: auto; }
+  .x2 h1 { margin: 0; width: fit-content; font-family: var(--display); font-weight: 600; font-size: clamp(5rem, min(calc(12.8 * var(--u)), 21.5svh), 15rem); line-height: .78; letter-spacing: -.06em; }
+  .x2 h1 small { display: block; margin: 0 0 1.25em .1em; color: #e3e3dc; font-family: 'Inter', sans-serif; font-weight: 500; font-size: clamp(1rem, calc(1.2 * var(--u)), 1.15rem); line-height: 1.2; letter-spacing: -.01em; animation: x2-entra .8s var(--out) both; }
+  .x2-fila { display: block; font-style: normal; white-space: nowrap; }
+  .x2-l { display: inline-block; animation: x2-letra .9s cubic-bezier(.2, 1.35, .35, 1) calc(.1s + var(--i) * 55ms) both; will-change: translate; }
+  .x2 h1 em .x2-l { color: #ff9900; }
+  @keyframes x2-letra { from { opacity: 0; transform: translateY(.45em) rotate(6deg); } }
+  @keyframes x2-entra { from { opacity: 0; transform: translateY(14px); } }
+  .x2-frase { margin: clamp(18px, 3.2svh, 32px) 0 0; max-width: 13em; font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, calc(2.55 * var(--u)), 2.6rem); line-height: 1.04; letter-spacing: -.032em; text-wrap: balance; animation: x2-entra .8s var(--out) .55s both; }
+  .x2-desc { margin: 14px 0 24px; max-width: min(34em, calc(33 * var(--u))); color: #e3e3dc; font-size: clamp(1rem, calc(1.12 * var(--u)), 1.1rem); line-height: 1.58; text-wrap: pretty; animation: x2-entra .8s var(--out) .68s both; }
+  .x2 .cab-acciones { animation: x2-entra .8s var(--out) .8s both; }
+  .x2 .ab-button-whatsapp { transition: translate .35s var(--out), background .2s; }
+  .x2 .cab-prueba { z-index: 4; } .x2 .cab-prueba strong { font-variant-numeric: tabular-nums; } .x2 .cab-prueba span { color: #c9c9c1; }
+
+  .x2-avisos { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; font-family: 'Inter', sans-serif; pointer-events: none; }
+  .x2-avisos p { position: absolute; left: -190px; top: 70px; width: 290px; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 13px 15px; border: 1px solid rgba(244, 244, 239, .18); border-radius: 12px; background: rgba(20, 20, 19, .72); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 18px 40px rgba(0, 0, 0, .55); opacity: 0; transform: translateY(40px) scale(.9); transition: transform .7s cubic-bezier(.2, 1.2, .3, 1), opacity .5s; }
+  .x2-avisos p[data-pos='0'] { opacity: 1; transform: none; }
+  .x2-avisos p[data-pos='1'] { opacity: .55; transform: translateY(-62px) scale(.94); }
+  .x2-avisos p[data-pos='2'] { opacity: 0; transform: translateY(-118px) scale(.88); }
+  .x2-avisos i { width: 10px; height: 10px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 4px rgba(37, 211, 102, .18); }
+  .x2-avisos span { font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .x2-avisos small { color: #a3a39c; font-size: 12px; }
+  .x2-avisos [data-t]::before { content: attr(data-t); }
+
+  @media (max-width: 1000px) {
+    .x2 { grid-template-rows: auto auto auto; }
+    .x2-texto { grid-row: 1; padding-bottom: 8px; background: radial-gradient(120% 70% at 85% 105%, rgba(255, 153, 0, .2), transparent 62%), #080808; }
+    .x2-cine { position: relative; inset: auto; grid-row: 2; height: min(92vw, 560px); transform: none; }
+    .x2-velo { display: none; }
+    .x2-cine::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(8, 8, 8, .55), transparent 18%, transparent 84%, #080808); }
+    .x2 h1 { font-size: clamp(5rem, calc(27 * var(--u)), 13rem); }
+    .x2-desc { max-width: 34em; }
+    .x2-avisos { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .x2 * { animation: none !important; } .x2-cine { transform: none; } }
+</style>
