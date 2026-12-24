@@ -1,0 +1,8 @@
+---
+// Rolling figure. The digits live in CSS, so the HTML never carries "0123456789" noise;
+// the readable text goes next to it, in the caller.
+interface Props { value: string; columns?: number; class?: string }
+const { value, columns = value.length, class: className } = Astro.props;
+const cells = [...value.padStart(columns)];
+---
+<span class:list={['sc-odo', className]} data-odo aria-hidden="true">{cells.map((char, index) => <span class="sc-odo-col" style={`--d:${char === ' ' ? 0 : Number(char) + 1};--i:${index}`}></span>)}</span>

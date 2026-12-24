@@ -10,8 +10,8 @@ const pages = readdirSync(new URL('../src/content/geo/', import.meta.url)).map((
   return { path: field('path'), h1: field('h1'), title: field('title'), description: field('description'), lead: field('lead'), schema: JSON.parse(field('schema')) };
 });
 
-test('the seven GEO pages exist with their title, description, one H1, date line and lead in the server HTML', () => {
-  assert.equal(pages.length, 7);
+test('the GEO pages in Markdown exist with their title, description, one H1, date line and lead in the server HTML', () => {
+  assert.equal(pages.length, 6);
   for (const page of pages) {
     const body = html(page.path);
     assert.equal((body.match(/<h1/g) ?? []).length, 1, page.path);

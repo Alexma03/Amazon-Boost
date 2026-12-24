@@ -1,0 +1,14 @@
+---
+// Shared shell of the scan pages: metadata, JSON-LD and the two fonts the first screen needs.
+import Layout from './Layout.astro';
+import displayFont from '../assets/fonts/inter-display-600.woff2?url';
+import figuresFont from '../assets/fonts/inter-cifras.woff2?url';
+import '../styles/scan.css';
+import type { ScanPage } from '../data/scan-pages';
+interface Props { page: ScanPage }
+const { page } = Astro.props;
+---
+<Layout title={page.title} description={page.description} canonicalPath={page.path} pageType="service" extraSchema={page.schema} preloadFonts={[displayFont, figuresFont]}>
+  <article class="sc" data-scan-page><slot /></article>
+</Layout>
+<script>import '../scripts/scan/main.ts';</script>

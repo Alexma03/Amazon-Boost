@@ -1,0 +1,38 @@
+---
+// «Qué cambia el precio»: the visitor states products and markets, each product and market becomes a label.
+// It never invents an amount: beyond one product in one market the price is quoted in writing.
+import { lightBars } from '../../lib/code128';
+const markets = [{ id: 'ES', name: 'España' }, { id: 'DE', name: 'Alemania' }, { id: 'UK', name: 'Reino Unido' }, { id: 'EU', name: 'resto de Europa' }];
+const path = lightBars('P1').map((bar) => `M${+(bar.x * 100).toFixed(2)} 0h${+(bar.w * 100).toFixed(2)}v1h-${+(bar.w * 100).toFixed(2)}z`).join('');
+---
+<section class="sc-section sc-compose" aria-labelledby="que-cambia" data-compose>
+  <h2 id="que-cambia" class="sc-kicker">Qué cambia el precio de la gestión</h2>
+  <div class="sc-compose-line">
+    <div class="sc-compose-count" role="group" aria-label="Número de productos">
+      <span>Vendo</span>
+      <button type="button" data-less aria-label="Un producto menos" disabled><i></i></button>
+      <output data-count>1</output>
+      <button type="button" data-more aria-label="Un producto más"><i></i><i></i></button>
+      <span><b data-noun>producto</b> en</span>
+    </div>
+    <div class="sc-compose-markets" role="group" aria-label="Mercados">
+      {markets.map((market, index) => <button type="button" data-market={market.id} data-name={market.name} aria-pressed={index === 0 ? 'true' : 'false'}>{market.name}</button>)}
+    </div>
+  </div>
+  <div class="sc-labels" aria-hidden="true">
+    {markets.map((market, index) => (
+      <div class:list={['sc-labels-row', { 'is-on': index === 0 }]} data-labels={market.id}><div>{Array.from({ length: 12 }, (_, product) => (
+        <span class:list={['sc-label', { 'is-on': product === 0 }]}><svg viewBox="0 0 100 1" preserveAspectRatio="none" focusable="false"><path d={path} /></svg></span>
+      ))}</div></div>
+    ))}
+  </div>
+  <div class="sc-compose-out">
+    <div aria-live="polite">
+      <p class="sc-compose-price" data-result>Desde 400 € + IVA al mes</p>
+    </div>
+    <div>
+      <p>La cuota de 400 € corresponde a una cuenta con un producto. El precio final depende del número de productos y del número de mercados (España, Alemania, Reino Unido, resto de Europa), y se cierra por escrito en la propuesta que recibes después de la auditoría gratuita.</p>
+      <a class="sc-link" data-ask target="_blank" rel="noopener" href={`https://wa.me/34650606400?text=${encodeURIComponent('Hola Sergio, vendo 1 producto en España y quiero saber el precio de la gestión mensual.')}`}>Pedir mi propuesta por WhatsApp</a>
+    </div>
+  </div>
+</section>

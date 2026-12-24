@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { scanPages } from '../src/data/scan-pages.ts';
 import { indexablePaths, siteUrl , geoSchemaPaths } from '../src/data/site-index.ts';
 import { guides } from '../src/data/guides.ts';
 
@@ -87,7 +88,7 @@ test('indexable content connects to the same provider and only real blog dates a
       assert.equal(breadcrumb.itemListElement.at(-1).item, siteUrl + path);
     }
     const guideWithFaq = guides.some((entry) => entry.path === path && entry.faqs.length);
-    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/'].includes(path) || guideWithFaq || situationPages.some((entry) => entry.path === path) ? 1 : 0, path);
+    assert.equal(entities.filter((entry) => entry['@type'] === 'FAQPage').length, ['/', '/servicios/formacion-amazon-empresas/', '/servicios/desbloqueos-amazon/'].includes(path) || guideWithFaq || situationPages.some((entry) => entry.path === path) || scanPages.some((entry) => entry.path === path) ? 1 : 0, path);
   }
 });
 

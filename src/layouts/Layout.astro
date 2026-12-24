@@ -32,6 +32,8 @@ interface Props {
   author?: string;
   // Extra JSON-LD blocks given verbatim by the page (GEO brief of 20 December 2026).
   extraSchema?: unknown[];
+  // Fonts the first screen of the page needs besides the shared bold.
+  preloadFonts?: string[];
 }
 
 const { 
@@ -48,7 +50,8 @@ const {
   datePublished,
   dateModified,
   author,
-  extraSchema = []
+  extraSchema = [],
+  preloadFonts = []
 } = Astro.props;
 
 // Obtener URL canónica
@@ -115,6 +118,7 @@ const boostAssistantEnabled = import.meta.env.PUBLIC_BOOST_ASSISTANT_ENABLED ===
     <link rel="sitemap" href="/sitemap-index.xml" />
     
     <link rel="preload" href={interBold} as="font" type="font/woff2" crossorigin />
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     
     <!-- Structured Data (Schema.org) -->
     {!excludeFromIndex && <StructuredData

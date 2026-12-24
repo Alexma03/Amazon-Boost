@@ -1,0 +1,11 @@
+---
+import type { ScanFaq } from '../../data/scan-pages';
+interface Props { faqs: ScanFaq[] }
+const { faqs } = Astro.props;
+---
+<section class="sc-section sc-paper sc-faq" aria-labelledby="preguntas">
+  <h2 id="preguntas">Preguntas frecuentes</h2>
+  <div>{faqs.map((faq) => (
+    <details name="preguntas"><summary>{faq.question}</summary><p>{faq.answer}{faq.link && <> <a class="sc-link" href={faq.link.href}>{faq.link.text}</a>.</>}</p></details>
+  ))}</div>
+</section>

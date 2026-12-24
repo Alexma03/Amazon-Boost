@@ -1,0 +1,22 @@
+---
+// Closing of every scan page: the first step is free. Keeps the audit hooks used by analytics.
+import Icon from '../Icon.astro';
+import Strip from './Strip.astro';
+interface Props { topic: string }
+const { topic } = Astro.props;
+const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent(`Hola Sergio, quiero la auditoría gratuita de mi cuenta de Amazon. Vengo de la página sobre ${topic}.`)}`;
+---
+<section class="sc-close" id="contacto" aria-labelledby="contacto-titulo" data-audit-contact data-float-away>
+  <h2 id="contacto-titulo">El primer paso cuesta 0 €.</h2>
+  <div class="sc-close-foot">
+    <p>Una auditoría inicial de tu cuenta de Amazon con sus prioridades, gratuita y sin compromiso. Te responde una persona, no un sistema automático.</p>
+    <div>
+      <div class="sc-actions">
+        <a class="sc-whatsapp" href={whatsapp} target="_blank" rel="noopener">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
+        <a class="sc-textlink" href="/#auditoria" data-audit-primary>Solicitar auditoría gratuita</a>
+      </div>
+      <p class="sc-close-direct">También puedes llamar al <a class="sc-link" href="tel:+34650606400">650 606 400</a> o escribir a <a class="sc-link" href="mailto:info@amznboost.es">info@amznboost.es</a>.</p>
+    </div>
+  </div>
+  <Strip code="AMZNBOOST 000 EUR" short="000 EUR" />
+</section>

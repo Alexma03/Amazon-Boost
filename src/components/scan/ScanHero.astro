@@ -1,0 +1,32 @@
+---
+// First screen: question, short answer, one pair of actions and the figure over its barcode.
+import SubpageBreadcrumbs from '../SubpageBreadcrumbs.astro';
+import Icon from '../Icon.astro';
+import { geoAuthorLine, longSpanishDate } from '../../data/geo-pages';
+import type { ScanPage } from '../../data/scan-pages';
+interface Props { page: ScanPage }
+const { page } = Astro.props;
+const breadcrumbs = [
+  { name: 'Inicio', path: '/' },
+  ...(page.path.startsWith('/agencia-amazon/') ? [{ name: 'Agencia Amazon', path: '/agencia-amazon/' }] : []),
+  { name: page.breadcrumb, path: page.path },
+];
+const whatsapp = `https://wa.me/34650606400?text=${encodeURIComponent(`Hola Sergio, vengo de la web y quiero hablar sobre ${page.topic}.`)}`;
+---
+<header class="sc-hero">
+  <div class="sc-hero-top">
+    <SubpageBreadcrumbs items={breadcrumbs} />
+    <p class="sc-date">Actualizado el <time datetime={page.updated}>{longSpanishDate(page.updated)}</time> por {geoAuthorLine}</p>
+  </div>
+  <div class="sc-hero-text">
+    <h1>{page.h1}</h1>
+    <div>
+      <p class="sc-answer"><slot name="answer" /></p>
+      <div class="sc-actions">
+        <a class="sc-whatsapp" href={whatsapp} target="_blank" rel="noopener">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
+        <a class="sc-textlink" href="#contacto">Solicitar auditoría gratuita</a>
+      </div>
+    </div>
+  </div>
+  <slot />
+</header>

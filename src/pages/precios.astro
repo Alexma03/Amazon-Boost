@@ -1,6 +1,123 @@
 ---
-import GeoPageLayout from '../layouts/GeoPageLayout.astro';
-import { frontmatter, Content } from '../content/geo/precios.md';
+import ScanLayout from '../layouts/ScanLayout.astro';
+import ScanHero from '../components/scan/ScanHero.astro';
+import Odometer from '../components/scan/Odometer.astro';
+import Strip from '../components/scan/Strip.astro';
+import PriceComposer from '../components/scan/PriceComposer.astro';
+import ScanFaq from '../components/scan/ScanFaq.astro';
+import ScanClose from '../components/scan/ScanClose.astro';
+import { precios as page } from '../data/scan-pages';
 export const prerender = true;
+
+const code = (amount: number) => `AMZNBOOST ${String(amount).padStart(3, '0')} EUR`;
+const short = (amount: number) => `${String(amount).padStart(3, '0')} EUR`;
+const priced = [
+  {
+    name: 'Gestión mensual', href: '/agencia-amazon/gestion-mensual/', value: 400, unit: '+ IVA al mes',
+    price: 'Desde 400 € + IVA/mes (1 producto). Con más productos o mercados, según propuesta.',
+    includes: 'Estrategia del mes, Amazon Ads, optimización de fichas, stock y envíos a FBA, incidencias de Seller Central, reuniones quincenales e informe mensual.',
+    terms: 'Sin permanencia, 15 días de preaviso.',
+  },
+  {
+    name: 'Formación', href: '/servicios/formacion-amazon-empresas/', value: 330, unit: '+ IVA al mes',
+    price: 'Desde 330 € + IVA/mes en el programa de 6 meses, con 1 sesión semanal; 350 € + IVA/mes en el de 3 meses.',
+    includes: 'Programas de 3 o 6 meses, con 1 o 2 sesiones semanales de 1 hora por videollamada sobre tu propia cuenta. El precio depende de la duración, las sesiones y el número de personas.',
+    terms: 'Contenido y ritmo acordados antes de empezar.',
+    options: [{ label: '6 meses', value: 330 }, { label: '3 meses', value: 350 }],
+  },
+  {
+    name: 'Consultoría', href: '/consultoria-amazon/', value: 45, unit: '+ IVA la hora',
+    price: '45 € + IVA/hora.',
+    includes: 'Sesiones sobre los temas que eliges tú, preparadas antes.',
+    terms: 'Por horas.',
+  },
+  {
+    name: 'Auditoría inicial', href: '#contacto', value: 0, unit: 'sin compromiso',
+    price: 'Gratis.',
+    includes: 'Primer diagnóstico de la cuenta y sus prioridades.',
+    terms: 'Sin compromiso.',
+  },
+];
+const quoted = [
+  { name: 'Amazon Ads, solo publicidad', href: '/servicios/gestion-de-ppc/', price: 'Se presupuesta tras la auditoría gratuita', includes: 'Estructura de campañas, pujas, términos de búsqueda y negativas.', terms: 'Según propuesta.' },
+  { name: 'Auditoría de Amazon Ads', href: '/agencia-amazon/auditoria-amazon-ads/', price: 'Según el número de campañas y mercados', includes: 'Revisión de campañas e informe con prioridades.', terms: 'Servicio puntual.' },
+  { name: 'Desbloqueo de cuenta, ASIN o fondos', href: '/servicios/desbloqueos-amazon/', price: 'Se presupuesta tras una reunión de diagnóstico, según el motivo', includes: 'Auditoría de la documentación, plan de acción y seguimiento del caso.', terms: 'Respuesta en menos de 24 h laborables; sin garantía de resultado.' },
+  { name: 'Lanzamiento de marca', href: '/servicios/lanzamiento-marca-privada-amazon/', price: 'Según catálogo, logística, contenido y publicidad', includes: '4 fases, de la viabilidad a una decisión documentada. No incluye por defecto fabricación, propiedad industrial ni validaciones regulatorias.', terms: 'Alcance por escrito.' },
+  { name: 'Expansión a Europa', href: '/servicios/expansion-amazon-europa/', price: 'Presupuesto a medida, con entrada por etapas', includes: 'Fichas y operativa en otros mercados. No incluye IVA ni trámites fiscales.', terms: 'Alcance por escrito.' },
+];
+const costs = [
+  { name: 'Inversión en Amazon Ads', amount: 'La que decidas', payee: 'Amazon' },
+  { name: 'Plan de vendedor Profesional', amount: '39 € al mes', detail: 'Sin IVA.', payee: 'Amazon' },
+  { name: 'Comisión por venta', amount: 'Del 8 % al 15 %', detail: 'Es la tarifa por referencia, un porcentaje que cambia con la categoría. En la mayoría está en ese intervalo.', payee: 'Amazon' },
+  { name: 'Logística FBA', amount: 'Por unidad', detail: 'Según tamaño y peso, más almacenamiento.', payee: 'Amazon' },
+  { name: 'Fabricación, registros sanitarios y trámites fiscales', amount: 'Según el caso', payee: 'tus proveedores y asesores' },
+];
 ---
-<GeoPageLayout page={frontmatter as any} topic="los precios de Amznboost"><Content /></GeoPageLayout>
+<ScanLayout page={page}>
+  <div class="sc-scene" data-scene>
+    <div class="sc-fixed" aria-hidden="true">
+      <div class="sc-dock" data-dock></div>
+      <div class="sc-figure" data-figure><Odometer value="400" /><span class="sc-sign">€</span></div>
+      <p class="sc-dock-label" data-dock-label>+ IVA al mes</p>
+      <Strip code={code(400)} short={short(400)} />
+    </div>
+    <div class="sc-flow">
+      <ScanHero page={page}>
+        <Fragment slot="answer">En Amznboost, la gestión mensual de una cuenta de Amazon cuesta desde 400 € + IVA al mes para un producto, sin permanencia. La publicidad se paga aparte a Amazon y la auditoría inicial es gratuita.</Fragment>
+        <p class="sc-from">Desde</p>
+        <p class="sc-unit">+ IVA al mes</p>
+      </ScanHero>
+      <section aria-labelledby="servicios">
+        <h2 id="servicios" class="sc-kicker sc-stage-title">Precios de todos los servicios</h2>
+        <table role="table" class="sc-prices">
+          <thead role="rowgroup" class="sc-hidden"><tr role="row">{['Servicio', 'Precio', 'Qué incluye', 'Condiciones'].map((head) => <th role="columnheader" scope="col">{head}</th>)}</tr></thead>
+          <tbody role="rowgroup" class="sc-list">
+            {priced.map((row) => (
+              <tr role="row" class="sc-item" data-row data-value={row.value} data-unit={row.unit} data-code={code(row.value)} data-short={short(row.value)}>
+                <th role="rowheader" scope="row"><a href={row.href}>{row.name}</a></th>
+                <td role="cell" class="sc-price">{row.price}
+                  {row.options && <div class="sc-options" role="group" aria-label="Duración del programa" data-options>{row.options.map((option, index) => (
+                    <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-value={option.value} data-unit={row.unit} data-code={code(option.value)} data-short={short(option.value)}>{option.label}</button>
+                  ))}</div>}
+                </td>
+                <td role="cell">{row.includes}</td>
+                <td role="cell">{row.terms}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tbody role="rowgroup" class="sc-rows sc-paper">
+            {quoted.map((row) => (
+              <tr role="row" class="sc-row">
+                <th role="rowheader" scope="row"><a href={row.href}>{row.name}</a></th>
+                <td role="cell" class="sc-price">{row.price}</td>
+                <td role="cell">{row.includes}</td>
+                <td role="cell" class="sc-terms">{row.terms}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <PriceComposer />
+
+  <section class="sc-section sc-paper sc-ledger" aria-labelledby="que-no-entra">
+    <div class="sc-ledger-head">
+      <h2 id="que-no-entra">Qué no entra en la cuota</h2>
+      <p>La cuota es el trabajo de la agencia. Estos costes los pagas tú directamente a Amazon o a terceros.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th scope="col">Coste</th><th scope="col">Cuánto es</th><th scope="col">A quién se paga</th></tr></thead>
+        <tbody>{costs.map((cost) => (
+          <tr><th scope="row">{cost.name}</th><td class="sc-amount">{cost.amount}{cost.detail && <small>{cost.detail}</small>}</td><td class="sc-payee">{cost.payee}</td></tr>
+        ))}</tbody>
+      </table>
+      <p class="sc-note">Tarifas de Amazon según <a class="sc-link" href="https://sell.amazon.es/precios" target="_blank" rel="noopener">sell.amazon.es/precios</a>, consultada el 18 de diciembre de 2026. Amazon las revisa periódicamente: compruébalas en Seller Central antes de calcular márgenes.</p>
+    </div>
+  </section>
+
+  <ScanFaq faqs={page.faqs} />
+  <ScanClose topic={page.topic} />
+</ScanLayout>
