@@ -20,6 +20,7 @@
     "@fontsource/inter": "^5.0.16",
     "@lucide/astro": "1.37.0",
     "astro": "^5.2.5",
+    "boring-avatars": "^2.0.4",
     "chart.js": "^4.4.1",
     "firebase": "^11.6.0",
     "firebase-admin": "^13.3.0",
