@@ -23,6 +23,7 @@ export class Strip {
   private band = 0;
   private ratio = 1;
   private sweepStart = -1;
+  private sweepFrom = 0;
   private pointer = -1;
   private reach = 0;
   private frame = 0;
@@ -82,7 +83,7 @@ export class Strip {
       const [level, grey] = pattern((item.toX + item.toW / 2 - from) / (to - from), index, inside.length);
       item.levelTo = Math.max(0, level); item.greyTo = Math.max(0, grey);
     });
-    this.sweep();
+    this.sweep(this.foldTo ? 0 : from);
   }
 
   /** Folds the band away and draws the pattern alone: from the floor, to scale and inside the page margins. */
@@ -108,7 +109,9 @@ export class Strip {
   /** How much of the code is already written, 0 to 1; the rest waits as a thin line. */
   write(amount: number) { this.written = amount; this.sweep(); }
 
-  private sweep() {
+  /** Starts the scan line; a chart in half of the band does not wait for the other half to be read. */
+  private sweep(from = 0) {
+    this.sweepFrom = Math.max(0, from - 0.06);
     if (STILL.matches) {
       this.bars.forEach((item) => { item.x = item.toX; item.w = item.toW; item.level = item.levelTo; item.grey = item.greyTo; });
       this.folded = this.foldTo;
@@ -192,7 +195,7 @@ export class Strip {
     part(Math.max(first, second), scale + 1, GREY);
   }
 
-  private head(now: number) { return ((now - this.sweepStart) / SWEEP) * 1.16 - 0.02; }
+  private head(now: number) { return this.sweepFrom + ((now - this.sweepStart) / SWEEP) * 1.16 - 0.02; }
 
   private draw(now: number) {
     const { context, ratio, canvas } = this;
