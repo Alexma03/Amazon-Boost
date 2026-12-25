@@ -68,7 +68,7 @@ export const precios = define({
 export const gestionMensual = define({
   path: '/agencia-amazon/gestion-mensual/',
   title: 'Gestión mensual de Amazon: qué incluye y cuánto cuesta · Amznboost',
-  description: 'Qué hace una agencia cada mes en tu cuenta de Amazon: Ads, fichas, stock, reuniones quincenales e informe mensual. Desde 400 € + IVA al mes, sin permanencia y con la cuenta siempre a tu nombre.',
+  description: 'Qué hace una agencia cada mes en tu cuenta de Amazon: Ads, fichas, stock, reuniones de seguimiento e informe mensual. Desde 400 € + IVA al mes, sin permanencia y con la cuenta siempre a tu nombre.',
   h1: '¿Qué incluye la gestión mensual de una cuenta de Amazon y cuánto cuesta?',
   breadcrumb: 'Gestión mensual',
   message: 'Hola Sergio, me interesa la gestión mensual de mi cuenta de Amazon.',
@@ -76,7 +76,7 @@ export const gestionMensual = define({
     { question: '¿Lleváis toda la cuenta o solo una parte?', answer: 'Las dos cosas. La gestión puede ser integral o de un alcance concreto. Las responsabilidades y los entregables quedan por escrito.' },
     { question: '¿Quién lleva mi cuenta?', answer: 'Tienes un solo interlocutor, Sergio Porras de Román, con especialistas por área.', link: { href: '/sobre-nosotros/', text: 'Quiénes somos' } },
     { question: '¿Tengo que darte mi contraseña?', answer: 'No. Trabajamos con permisos de usuario delegados desde Seller Central. La cuenta y sus activos siguen siendo tuyos.' },
-    { question: '¿Cada cuánto nos reunimos?', answer: 'Cada quince días, y cada mes recibes el informe con las acciones, su efecto en los indicadores y las decisiones pendientes.', link: { href: '/guias/que-hace-agencia-amazon-cada-mes/', text: 'Qué hace una agencia de Amazon cada mes' } },
+    { question: '¿Cada cuánto nos reunimos?', answer: 'Depende del tamaño de la marca: cada quince días o una vez al mes. Además, cada mes recibes el informe con las acciones, su efecto en los indicadores y las decisiones pendientes.', link: { href: '/guias/que-hace-agencia-amazon-cada-mes/', text: 'Qué hace una agencia de Amazon cada mes' } },
     { question: '¿Cuánto tarda en verse el resultado?', answer: 'Depende del producto y la categoría. En el caso de la marca de bebés, el pico de 5.904,74 € llegó en menos de cinco meses. Recomendamos valorar el servicio con varios meses de datos, pero no es una condición: no hay permanencia.', link: { href: '/agencia-amazon/sin-permanencia/', text: 'Cómo funciona la gestión sin permanencia' } },
     { question: '¿Gestionáis cuentas grandes?', answer: 'Sí. El precio se presupuesta según referencias y mercados.', link: { href: '/agencia-amazon/fabricantes-y-marcas-consolidadas/', text: 'Fabricantes y marcas consolidadas' } },
     { question: '¿Cómo empiezo?', answer: 'Con la auditoría gratuita de la cuenta. Después recibes la propuesta por escrito con el precio.' },
@@ -85,7 +85,7 @@ export const gestionMensual = define({
   '@context': 'https://schema.org', '@type': 'Service',
   name: 'Gestión mensual de cuentas de Amazon Seller Central', serviceType: 'Gestión de cuentas de Amazon',
   provider, areaServed: markets, offers: managementOffer,
-  hasOfferCatalog: catalog('Qué se hace cada mes', ['Estrategia y prioridades por producto', 'Amazon Ads', 'Fichas de producto', 'Productos nuevos', 'Stock y logística FBA y FBM', 'Catálogo e incidencias de Seller Central', 'Precios y expansión a Europa', 'Reuniones quincenales e informe mensual']),
+  hasOfferCatalog: catalog('Qué se hace cada mes', ['Estrategia y prioridades por producto', 'Amazon Ads', 'Fichas de producto', 'Productos nuevos', 'Stock y logística FBA y FBM', 'Catálogo e incidencias de Seller Central', 'Precios y expansión a Europa', 'Reuniones de seguimiento e informe mensual']),
 });
 
 export const auditoriaAds = define({

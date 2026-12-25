@@ -19,7 +19,7 @@ const areas = [
   { name: 'Stock y logística', shape: 'stock', lead: 'Seguimiento de inventario FBA y FBM y envíos a los almacenes de Amazon.' },
   { name: 'Catálogo e incidencias', shape: 'incidencias', lead: 'Variantes, errores de catálogo e incidencias de Seller Central.' },
   { name: 'Precios y Europa', shape: 'europa', href: '/servicios/expansion-amazon-europa/', lead: 'Coordinación de precios y de la expansión a otros mercados europeos.' },
-  { name: 'Seguimiento', shape: 'seguimiento', lead: 'Reuniones quincenales e informe mensual.' },
+  { name: 'Seguimiento', shape: 'seguimiento', lead: 'Reuniones quincenales o mensuales, según el tamaño de la marca, e informe mensual.' },
 ];
 const costs = [
   { name: 'Gestión mensual, 1 producto', amount: 'Desde 400 €', detail: '+ IVA al mes.', payee: 'Amznboost' },
@@ -35,7 +35,7 @@ const options = [
 ---
 <ScanLayout page={page}>
   <ScanScene page={page} figure="400" from="Desde" spoken="400 €" tucked unit="+ IVA al mes" code={amountCode(400)} short={amountShort(400)} chart>
-    <Fragment slot="answer">La gestión mensual de Amznboost cubre la cuenta de Seller Central completa o una parte concreta: Amazon Ads, fichas, stock, incidencias, reuniones quincenales e informe mensual. Cuesta desde 400 € + IVA al mes para un producto, sin permanencia.</Fragment>
+    <Fragment slot="answer">La gestión mensual de Amznboost cubre la cuenta de Seller Central completa o una parte concreta: Amazon Ads, fichas, stock, incidencias, reuniones quincenales o mensuales, según el tamaño de la marca, e informe mensual. Cuesta desde 400 € + IVA al mes para un producto, sin permanencia.</Fragment>
     <ScanReading id="cada-mes" title="Qué se hace cada mes en tu cuenta" heads={['Área', 'Qué hacemos']} rows={areas} />
   </ScanScene>
 
