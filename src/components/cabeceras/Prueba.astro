@@ -1,0 +1,32 @@
+---
+// Las tres cifras aprobadas: 20 marcas a la izquierda, 4 años en el centro exacto, 200.000 € a la derecha.
+import Icon from '../Icon.astro';
+import { proof, trustpilot } from './comun';
+interface Props { class?: string }
+---
+<div class:list={['cab-prueba', Astro.props.class]}>
+  {proof.map((item, index) => (
+    <div>
+      <strong>{item.value.replace(/ €/, ' €')}</strong>
+      <span>{item.label}</span>
+      {index === 0 && <a href={trustpilot} target="_blank" rel="noopener noreferrer" aria-label="Ver las reseñas de Amznboost en Trustpilot (se abre en otra pestaña)">Ver reseñas en Trustpilot <Icon name="arrow-up-right" size={14} /></a>}
+    </div>
+  ))}
+</div>
+<style is:global>
+  .cab-prueba { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; padding: 22px var(--gutter); }
+  .cab-prueba > div { display: grid; align-content: start; gap: 2px; justify-items: start; }
+  .cab-prueba > div:nth-child(2) { justify-items: center; text-align: center; }
+  .cab-prueba > div:nth-child(3) { justify-items: end; text-align: right; }
+  .cab-prueba strong { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, calc(2.5 * var(--u)), 2.5rem); line-height: 1.05; letter-spacing: -.034em; white-space: nowrap; }
+  .cab-prueba span { color: #a3a39c; font-size: .95rem; line-height: 1.4; }
+  .cab-prueba a { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; color: inherit; font-size: .88rem; text-decoration: underline; text-decoration-color: #ff9900; text-underline-offset: 4px; }
+  .cab-claro .cab-prueba span { color: #5b5b54; }
+  @media (max-width: 760px) {
+    .cab-prueba { gap: 8px; padding-block: 18px; }
+    .cab-prueba strong { font-size: clamp(.8rem, calc(3.75 * var(--u)), 1.5rem); }
+    .cab-prueba span { font-size: .78rem; max-width: 9.5em; }
+    .cab-prueba a { display: inline; max-width: 9em; font-size: .76rem; line-height: 1.45; }
+    .cab-prueba a .ab-icon { display: inline-block; vertical-align: -.15em; margin-left: 2px; }
+  }
+</style>

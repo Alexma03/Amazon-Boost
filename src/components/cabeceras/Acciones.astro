@@ -1,0 +1,16 @@
+---
+// La pareja de acciones aprobada: WhatsApp en verde y la auditoría subrayada.
+import Icon from '../Icon.astro';
+import { whatsappUrl } from './comun';
+interface Props { class?: string }
+---
+<div class:list={['ab-hero-actions', 'cab-acciones', Astro.props.class]}>
+  <a class="ab-button ab-button-primary ab-button-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
+  <a class="ab-hero-textlink" href="#auditoria">Solicitar auditoría gratuita</a>
+</div>
+<style is:global>
+  .cab-acciones { margin: 0; position: relative; z-index: 5; }
+  .cab-acciones .ab-button { font-weight: 700; }
+  .cab-claro .cab-acciones .ab-hero-textlink { color: #0b0b0b; }
+  .cab-claro .cab-acciones .ab-hero-textlink:hover { color: #0b0b0b; text-decoration-thickness: 4px; }
+</style>

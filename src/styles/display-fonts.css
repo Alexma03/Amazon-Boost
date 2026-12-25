@@ -1,0 +1,3 @@
+/* Titulares y cifras de la web: Inter Display 600 (17 KB) e Inter con solo cifras (6 KB). */
+@font-face{font-family:'Inter Display';src:url('../assets/fonts/inter-display-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter Cifras';src:url('../assets/fonts/inter-cifras.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
