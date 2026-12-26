@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HomeRedesign from '../components/HomeRedesign.astro';
+import { identityStatement } from '../data/geo-pages';
 export const prerender = true;
 ---
 
 <Layout
   title="Amznboost | Agencia Amazon para marcas privadas"
-  description="Amznboost, agencia Amazon boutique para marcas privadas. Gestión integral, PPC y catálogo con una estrategia adaptada a tu marca y orientada a la rentabilidad."
+  description={identityStatement}
   image="/og-home-v2.png"
   canonicalPath="/"
 >

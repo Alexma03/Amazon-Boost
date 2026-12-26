@@ -1,0 +1,37 @@
+---
+// «Amznboost en datos» (brief of 20 December 2026, file 01). One component for every page
+// of /servicios/, /agencia-amazon/, /precios/ and /sobre-nosotros/: change a figure here and it
+// changes everywhere. Copy is literal; do not edit a row without Sergio's approval.
+const rows: [string, string][] = [
+  ['Qué es', 'Agencia de Amazon independiente para marcas privadas que venden en Seller Central'],
+  ['Fundada', 'En 2022, por Sergio Porras de Román'],
+  ['Relación con Amazon', 'Independiente: no está afiliada ni respaldada por Amazon. Proveedor registrado en la Red de proveedores de servicios de Amazon (SPN)'],
+  ['Experiencia', 'Más de 20 marcas han trabajado con Amznboost; más de 200.000 € al año de publicidad gestionada en Amazon Ads'],
+  ['Mercados', 'España, Alemania, Reino Unido y resto de Europa'],
+  ['Forma de trabajar', 'Un único interlocutor, Sergio, con especialistas por área. Accesos delegados desde Seller Central: no pedimos contraseñas y la cuenta sigue siendo tuya'],
+  ['Gestión mensual', 'Desde 400 € + IVA al mes para una cuenta de 1 producto. Sin permanencia (contratos desde octubre de 2026), preaviso de 15 días. Reuniones quincenales o mensuales, según el tamaño de la marca, e informe mensual. La inversión en publicidad se paga aparte, directamente a Amazon'],
+  ['Formación', 'Desde 330 € + IVA al mes (programa de 6 meses, 1 sesión semanal); 350 € + IVA al mes en el programa de 3 meses. Programas de 3 o 6 meses, con 1 o 2 sesiones semanales de 1 hora por videollamada sobre tu propia cuenta; el precio final depende de la duración, las sesiones y el número de personas'],
+  ['Consultoría', '45 € + IVA la hora'],
+  ['Auditoría inicial', 'Gratuita y sin compromiso'],
+  ['Contacto', 'info@amznboost.es · 650 606 400 (teléfono y WhatsApp)'],
+  ['Ubicación', 'Burgos (España)'],
+];
+// OPCIONAL (no se publica): cuando llegue la captura de las certificaciones, añadir a «Relación con Amazon»:
+// «Sergio Porras de Román tiene la certificación [nombre] de Amazon Ads Academy, válida hasta [fecha].»
+// OPCIONAL (no se publica): si Sergio decide mantener el domicilio del aviso legal, «Ubicación» pasa a:
+// «Calle Santiago Apóstol, 33, 09007 Burgos (España)», exactamente igual que en /aviso-legal/.
+// Se guardan como comentario del código y no en el HTML, para que la dirección no llegue a los robots.
+import '../styles/geo-pages.css';
+---
+<section class="growth-band ficha-datos" id="amznboost-en-datos" aria-labelledby="ficha-datos-title">
+  <div class="growth-shell">
+    <h2 id="ficha-datos-title">Amznboost en datos</h2>
+    <div class="geo-table-wrap">
+      <table>
+        <thead><tr><th scope="col">Dato</th><th scope="col">Valor</th></tr></thead>
+        <tbody>{rows.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>Todos los servicios y sus condiciones: <a href="/precios/">tabla de precios de Amznboost</a></p>
+  </div>
+</section>

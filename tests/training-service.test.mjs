@@ -41,7 +41,7 @@ test('only the three approved training pages are public, with correct metadata a
   assert.ok(allBlogPosts.some((post) => post.slug === trainingBlog.slug));
   assert.ok(source('dist/servicios/index.html').includes('href="' + trainingService.path + '"'));
   assert.doesNotMatch(source('dist/servicios/index.html'), /href="\/borradores\//);
-  assert.equal(indexablePaths.length, 153);
+  assert.equal(indexablePaths.length, 159);
 });
 
 test('service reflects approved programme terms, personalized training and limited support without client identities', () => {
@@ -178,8 +178,8 @@ test('training Service and FAQ schema reflect monthly minimum before VAT and the
   const service = services[0];
   assert.match(service.termsOfService, /3 meses renovable, o de 6 meses.*1 o 2 sesiones semanales de 1 hora/);
   assert.equal(service.offers.price, undefined, 'Do not present the reference as a fixed package total');
-  assert.deepEqual(service.offers.priceSpecification, { '@type': 'UnitPriceSpecification', minPrice: 350, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitCode: 'MON', unitText: 'mes', billingDuration: 'P3M' });
-  assert.match(service.offers.description, /3 meses, 1 sesión semanal/);
+  assert.deepEqual(service.offers.priceSpecification, { '@type': 'UnitPriceSpecification', minPrice: 330, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitCode: 'MON', unitText: 'mes', billingDuration: 'P6M' });
+  assert.match(service.offers.description, /330 € \+ IVA al mes en el programa de 6 meses y 350 € \+ IVA al mes en el de 3 meses/);
   const faqs = graph.filter(n => n['@type'] === 'FAQPage');
   assert.equal(faqs.length, 1);
   const faqSection = walk(tree, n => attr(n, 'id') === 'preguntas')[0];
@@ -213,7 +213,7 @@ test('pricing and FAQ enrichment are scoped to this service, leaving the trainin
   for (const path of serviceDirectory.map(s => s.path).filter(path => path !== trainingService.path)) {
     const tree = parse(source('dist' + path + 'index.html'));
     const json = walk(tree, n => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json').map(text).join(' ');
-    assert.doesNotMatch(json, /P3M|350/, path);
+    assert.doesNotMatch(json, /P3M|P6M|"minPrice":3[35]0/, path);
     if (path === '/servicios/gestion-de-cuenta/') {
       assert.match(json, /"minPrice":400/);
       assert.match(json, /"billingDuration":"P1M"/);

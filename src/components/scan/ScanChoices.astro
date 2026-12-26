@@ -1,0 +1,20 @@
+---
+// Two or three ways to work with us, side by side in one table: who it suits, what it costs, who does the work.
+interface Row { name: string; href: string; from?: boolean; amount: string; unit?: string; cells: string[] }
+interface Props { id: string; title: string; heads: string[]; rows: Row[]; tone?: 'paper' | 'ink' }
+const { id, title, heads, rows, tone = 'ink' } = Astro.props;
+---
+<section class:list={['sc-choices', { 'sc-paper': tone === 'paper' }]} aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <table role="table" class="sc-reading">
+    <thead role="rowgroup" class="sc-hidden"><tr role="row">{heads.map((head) => <th role="columnheader" scope="col">{head}</th>)}</tr></thead>
+    <tbody role="rowgroup">{rows.map((row) => (
+      <tr role="row" class="sc-row sc-choice">
+        <th role="rowheader" scope="row"><a href={row.href}>{row.name}</a></th>
+        <td role="cell" class="sc-choice-amount">{row.from && <small>Desde</small>}{row.amount}{row.unit && <small>{row.unit}</small>}</td>
+        {row.cells.map((cell) => <td role="cell">{cell}</td>)}
+      </tr>
+    ))}</tbody>
+  </table>
+  <slot />
+</section>

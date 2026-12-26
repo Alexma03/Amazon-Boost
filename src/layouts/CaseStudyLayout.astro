@@ -4,6 +4,7 @@ import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import CaseSalesChart from '../components/CaseSalesChart.astro';
 import GuideLinks from '../components/GuideLinks.astro';
 import ServiceContact from '../components/ServiceContact.astro';
+import InboundLinks from '../components/InboundLinks.astro';
 import { caseLabel, casePath, caseStudiesBySlug, type CaseStudy } from '../data/case-studies/catalogue';
 import { serviceDirectory } from '../data/service-pages';
 import '../styles/growth-pages.css';
@@ -49,6 +50,7 @@ const indexable = study.kind === 'documented';
       <blockquote><span aria-hidden="true">“</span><p>{study.testimonial.quote}</p></blockquote>
       <div class="case-client-byline"><p><strong>{study.testimonial.author}</strong><span>{study.testimonial.role}</span><span>{study.testimonial.source}</span></p>{study.testimonial.url && <a href={study.testimonial.url} target="_blank" rel="noopener noreferrer">{study.testimonial.source === 'Trustpilot' && <img src="/icons/brands/trustpilot-logo.svg" width="105" height="26" alt="Trustpilot" />}<span>Leer en la plataforma</span></a>}</div>
     </div></section>}
+    <InboundLinks path={casePath(study)} />
     <GuideLinks slugs={study.guides} title="Entiende las decisiones detrás del caso." />
     <section class="case-next"><div class="growth-shell"><p class="growth-eyebrow">Otra forma de crecer en Amazon</p><nav class="case-next-list" aria-label="Otros casos de éxito">{related.map((entry) => <a href={casePath(entry)}>{entry.title}<img src="/icons/lucide/arrow-right.svg" width="24" height="24" alt="" /></a>)}</nav><a class="growth-text-link" href="/casos-de-exito/">Todos los casos de éxito</a></div></section>
     <ServiceContact topic={service.title} service={service.path} preparation={['Tu catálogo y marketplace.', 'El reto que quieres resolver.', 'El periodo que quieres analizar.']} />

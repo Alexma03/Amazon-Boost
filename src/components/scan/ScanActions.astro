@@ -1,0 +1,11 @@
+---
+// The only pair of actions of these pages, the same as in the home hero.
+import Icon from '../Icon.astro';
+import type { ScanPage } from '../../data/scan-pages';
+interface Props { page: ScanPage; href: string; primary?: boolean }
+const { page, href, primary = false } = Astro.props;
+---
+<div class="sc-actions">
+  <a class="sc-whatsapp" href={`https://wa.me/34650606400?text=${encodeURIComponent(page.message)}`} target="_blank" rel="noopener">Hablemos por WhatsApp <Icon name="arrow-up-right" size={18} /></a>
+  <a class="sc-textlink" href={href} data-audit-primary={primary || undefined}>{page.cta ?? 'Solicitar auditoría gratuita'}</a>
+</div>

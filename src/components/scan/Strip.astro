@@ -1,0 +1,12 @@
+---
+// Orange band drawn as a real Code 128 barcode. The SVG is the first paint and the no-JS version;
+// src/scripts/scan/strip.ts takes over with a canvas.
+import { lightBars } from '../../lib/code128';
+interface Props { code: string; short: string; class?: string }
+const { code, short, class: className } = Astro.props;
+const path = (text: string) => lightBars(text).map((bar) => `M${+(bar.x * 1000).toFixed(3)} 0h${+(bar.w * 1000).toFixed(3)}v1h-${+(bar.w * 1000).toFixed(3)}z`).join('');
+---
+<div class:list={['sc-strip', className]} data-strip data-code={code} data-short={short} aria-hidden="true">
+  <svg class="sc-strip-wide" viewBox="0 0 1000 1" preserveAspectRatio="none" shape-rendering="crispEdges" focusable="false"><path d={path(code)} /></svg>
+  <svg class="sc-strip-narrow" viewBox="0 0 1000 1" preserveAspectRatio="none" shape-rendering="crispEdges" focusable="false"><path d={path(short)} /></svg>
+</div>

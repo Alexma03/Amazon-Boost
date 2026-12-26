@@ -1,0 +1,17 @@
+---
+// A real case: the two amounts, each over a thin line drawn to scale.
+interface Side { amount: number; text: string; note: string }
+interface Props { id: string; title: string; before: Side; after: Side; format?: 'euros' | 'percent'; }
+const { id, title, before, after, format = 'euros' } = Astro.props;
+const ratio = (before.amount / after.amount).toFixed(5);
+---
+<section class="sc-case" aria-labelledby={id} data-case style={`--ratio:${ratio}`}>
+  <div class="sc-case-copy">
+    <h2 id={id}>{title}</h2>
+    <slot />
+  </div>
+  <div class="sc-case-chart">
+    <p class="sc-case-before"><strong>{before.text}</strong><span>{before.note}</span><i aria-hidden="true"></i></p>
+    <p class="sc-case-after"><strong data-count={after.amount} data-from={before.amount} data-format={format}>{after.text}</strong><span>{after.note}</span><i aria-hidden="true"></i></p>
+  </div>
+</section>

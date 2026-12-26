@@ -1,0 +1,38 @@
+/* Blocks of the GEO brief of 20 December 2026 on the other pages: date line, sources, fact sheet and links. */
+.geo-dateline{margin:-10px 0 22px;color:#a9aba6;font-size:.86rem;line-height:1.5}
+.geo-dateline time{color:#e7e8e4}
+.geo-sources-band{padding:56px 0}
+.geo-body{max-width:960px;color:#2b2d2f;font-size:1rem;line-height:1.7}
+.sx .geo-body h2,.about-page .geo-body h2,.geo-body h2{margin:52px 0 18px;color:#111;font-size:clamp(1.55rem,2.6vw,2.1rem);line-height:1.15;font-weight:820}
+.geo-body h2:first-child{margin-top:44px}
+.sx .geo-body h3,.geo-body h3{margin:32px 0 12px;font-size:1.2rem}
+.sx .geo-body p,.geo-body p{margin:0 0 16px}
+.geo-body ul,.geo-body ol{margin:0 0 18px;padding-left:22px}
+.geo-body li{margin:6px 0}
+.geo-body a{color:#a35f00;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.geo-table-wrap{width:100%;overflow-x:auto;margin:8px 0 22px;-webkit-overflow-scrolling:touch}
+.geo-table-wrap table{width:100%;min-width:560px;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.geo-table-wrap th,.geo-table-wrap td{padding:11px 14px;border-bottom:1px solid #e2e2e2;text-align:left;vertical-align:top}
+.geo-table-wrap thead th{background:#111;color:#fff;font-weight:700}
+.geo-table-wrap tbody th{font-weight:700;color:#111}
+.geo-body .growth-faqs{margin-bottom:12px}
+.geo-body details{border-bottom:1px solid #dcdcdf;padding:18px 0}
+.geo-body details:first-of-type{border-top:1px solid #dcdcdf}
+.geo-body summary{cursor:pointer;font-weight:650;color:#111}
+.geo-body details p{margin:12px 0 0;color:#4f5154}
+.ficha-datos{padding:56px 0;background:#f4f4f1}
+.ficha-datos h2{margin:0 0 18px;font-size:clamp(1.5rem,2.4vw,2rem);font-weight:820;color:#111}
+.ficha-datos .geo-table-wrap table{background:#fff}
+.ficha-datos p{margin:0;color:#3a3c3e}
+.ficha-datos a{color:#a35f00;text-decoration:underline}
+.geo-inbound{padding:40px 0;border-top:1px solid #e6e6e6}
+.geo-inbound .growth-shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.geo-inbound .growth-eyebrow{margin:0 0 12px;color:#a35f00;font-size:.75rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.geo-inbound ul{margin:0;padding-left:20px}
+.geo-inbound li{margin:8px 0;line-height:1.5}
+.geo-inbound a{color:#111;text-decoration:underline;text-underline-offset:3px}
+.about-amazon-relation .geo-body{padding:8px 0}
+@media (max-width:700px){.geo-sources-band,.ficha-datos{padding:40px 0}}
+.geo-body ul,.geo-inbound ul{list-style:disc}
+.geo-body ol{list-style:decimal}
+.geo-body li::marker,.geo-inbound li::marker{color:#a35f00}

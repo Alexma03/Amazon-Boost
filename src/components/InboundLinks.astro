@@ -1,0 +1,14 @@
+---
+// «Te puede interesar»: links the GEO brief asks for where the page has no natural place for them.
+import { geoInboundLinks, type GeoLink } from '../data/geo-pages';
+interface Props { path?: string; links?: GeoLink[] }
+const { path = Astro.url.pathname, links } = Astro.props;
+const items = links ?? geoInboundLinks[path] ?? [];
+import '../styles/geo-pages.css';
+---
+{items.length > 0 && <section class="growth-band geo-inbound" aria-labelledby="geo-inbound-title">
+  <div class="growth-shell">
+    <p class="growth-eyebrow" id="geo-inbound-title">Te puede interesar</p>
+    <ul>{items.map((item) => <li><a href={item.href}>{item.text}</a></li>)}</ul>
+  </div>
+</section>}

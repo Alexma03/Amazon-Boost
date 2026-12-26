@@ -421,7 +421,7 @@ export const guides: Guide[] = [
     ],
     checklist: ['Todas las propuestas comparan un alcance equivalente.', 'Honorarios y gasto publicitario aparecen separados.', 'Sé qué contenido está incluido y con cuántas revisiones.', 'La parte variable tiene una base de cálculo definida.', 'Los extras requieren aprobación.', 'Responsabilidades y condiciones de salida están claras.'],
     faqs: [
-      { question: '¿Cuánto cobra Amznboost al mes?', answer: 'No publicamos una cuota universal. La propuesta depende del catálogo, los mercados y el trabajo acordado. La primera revisión permite definir qué necesitas y qué presupuesto corresponde a ese alcance.' },
+      { question: '¿Cuánto cobra Amznboost al mes?', answer: 'Nuestra cuota de partida es de 400 € + IVA al mes para un producto; tabla completa en /precios/. La propuesta depende del catálogo, los mercados y el trabajo acordado. La primera revisión permite definir qué necesitas y qué presupuesto corresponde a ese alcance.' },
       { question: '¿Una agencia más cara garantiza más ventas?', answer: 'No. Compara recursos, alcance, ejecución y seguimiento. La tarifa no elimina los límites de demanda, disponibilidad, producto o competencia.' },
       { question: '¿Puedo contratar solo PPC o imágenes?', answer: 'Sí. Es posible definir una intervención concreta sin delegar toda la cuenta. Conviene aclarar quién atenderá las dependencias, como cambios de ficha, precios o reposición.' },
     ],

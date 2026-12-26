@@ -97,7 +97,7 @@ test('article metadata, dates, content and contextual links match the record', (
     assert.equal(meta(tree, 'twitter:image'), new URL(post.image, 'https://amznboost.es').href);
     assert.equal(attr(tag(tree, 'link').find((node) => attr(node, 'rel') === 'canonical'), 'href'), 'https://amznboost.es' + path);
     const schemas = tag(tree, 'script').filter((node) => attr(node, 'type') === 'application/ld+json').map((node) => JSON.parse(content(node)));
-    assert.equal(schemas.length, 2);
+    assert.equal(schemas.length, 3);
     const entities = schemas.flatMap((schema) => schema['@graph'] ?? [schema]);
     const article = entities.find((schema) => schema['@type'] === 'BlogPosting');
     assert.equal(article.headline, post.title);

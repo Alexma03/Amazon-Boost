@@ -1,0 +1,28 @@
+---
+// First screen: question, short answer, one pair of actions and the figure over its barcode.
+import SubpageBreadcrumbs from '../SubpageBreadcrumbs.astro';
+import ScanActions from './ScanActions.astro';
+import { geoAuthorLine, longSpanishDate } from '../../data/geo-pages';
+import type { ScanPage } from '../../data/scan-pages';
+interface Props { page: ScanPage }
+const { page } = Astro.props;
+const breadcrumbs = [
+  { name: 'Inicio', path: '/' },
+  ...(page.path.startsWith('/agencia-amazon/') ? [{ name: 'Agencia Amazon', path: '/agencia-amazon/' }] : []),
+  { name: page.breadcrumb, path: page.path },
+];
+---
+<header class="sc-hero">
+  <div class="sc-hero-top">
+    <SubpageBreadcrumbs items={breadcrumbs} />
+    <p class="sc-date">Actualizado el <time datetime={page.updated}>{longSpanishDate(page.updated)}</time> por {geoAuthorLine}</p>
+  </div>
+  <div class="sc-hero-text">
+    <h1>{page.h1}</h1>
+    <div>
+      <p class="sc-answer"><slot name="answer" /></p>
+      <ScanActions page={page} href="#contacto" />
+    </div>
+  </div>
+  <slot />
+</header>

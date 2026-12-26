@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { siteUrl, indexablePaths, pendingReleasePaths, normalizePagePath, canonicalPageUrl, isIndexablePath, isInternalPath, isPrivateToolPath, shouldNoindex, pageRedirect, sitemapLastModified } from '../src/data/site-index.ts';
+import { siteUrl, indexablePaths, pendingReleasePaths, normalizePagePath, canonicalPageUrl, isIndexablePath, isInternalPath, isPrivateToolPath, shouldNoindex, pageRedirect, sitemapLastModified , geoUpdated, geoSchemaPaths } from '../src/data/site-index.ts';
 import { serviceAliases } from '../src/data/service-pages.ts';
 import { excludedCasePaths } from '../src/data/case-studies/catalogue.ts';
 import { allBlogPosts } from '../src/data/blog/index.ts';
@@ -110,7 +110,7 @@ test('sitemap matches the intended public collection exactly and uses real blog 
     const entry = entries.find((node) => content(tag(node, 'loc')[0]) === siteUrl + path);
     assert.ok(content(tag(entry, 'lastmod')[0]).startsWith(post.updatedAt));
   }
-  assert.equal(sitemapLastModified('/'), undefined);
+  assert.equal(sitemapLastModified('/'), geoUpdated);
   assert.equal(sitemapLastModified('/guias/'), undefined);
 });
 
@@ -162,7 +162,8 @@ test('all generated public pages expose one matching canonical, title, main head
     assert.equal(webpage.isPartOf['@id'], siteUrl + '/#website');
     for (const entity of entities) {
       if (['Article', 'BlogPosting'].includes(entity['@type'])) assert.equal(entity.mainEntityOfPage['@id'], webpage['@id']);
-      if (entity['@type'] === 'Service') assert.equal(entity.url, siteUrl + path);
+      // GEO pages of 20 December 2026 carry the Service JSON-LD of the brief verbatim (no url).
+      if (entity['@type'] === 'Service' && !geoSchemaPaths.includes(path)) assert.equal(entity.url, siteUrl + path);
     }
     for (const metaName of ['og:image', 'twitter:image']) {
       const image = metadata(tree, metaName);
@@ -170,9 +171,9 @@ test('all generated public pages expose one matching canonical, title, main head
     }
   }
   const home = builtPages.get('/');
-  const schemas = tag(home, 'script').filter((node) => attr(node, 'type') === 'application/ld+json').flatMap((node) => JSON.parse(content(node))['@graph']);
-  assert.equal(schemas.filter((schema) => schema['@type'] === 'ProfessionalService').length, 1);
-  assert.equal(schemas.find((schema) => schema['@type'] === 'ProfessionalService').contactPoint.telephone, '+34650606400');
+  const schemas = tag(home, 'script').filter((node) => attr(node, 'type') === 'application/ld+json').flatMap((node) => { const json = JSON.parse(content(node)); return json['@graph'] ?? [json]; });
+  assert.equal(schemas.filter((schema) => ['Organization', 'ProfessionalService'].includes(schema['@type'])).length, 1);
+  assert.equal(schemas.find((schema) => schema['@type'] === 'Organization').telephone, '+34650606400');
 });
 
 test('public content can be discovered from home using HTML links without alias detours or broken fragments', () => {

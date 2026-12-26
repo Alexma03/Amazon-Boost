@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { guides, guideBySlug } from '../src/data/guides.ts';
 import { servicePages } from '../src/data/service-pages.ts';
 import { getAuditContact } from '../src/data/audit-contact.ts';
-import { canonicalPageUrl, sitemapLastModified } from '../src/data/site-index.ts';
+import { canonicalPageUrl, sitemapLastModified, geoModifiedPaths, geoUpdated } from '../src/data/site-index.ts';
 
 const { parse } = createRequire(import.meta.resolve('astro'))('parse5');
 const source = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -68,7 +68,7 @@ test('the eight questions have useful content, incoming links and dated sitemap 
     const guide = guideBySlug.get(slug);
     assert.ok(guide, slug);
     assert.equal(guide.updatedAt, '2026-10-10');
-    assert.equal(sitemapLastModified(guide.path), guide.updatedAt);
+    assert.equal(sitemapLastModified(guide.path), geoModifiedPaths.has(guide.path) ? geoUpdated : guide.updatedAt);
     assert.ok(sitemap.includes('<loc>' + canonicalPageUrl(guide.path) + '</loc>'));
     assert.ok(servicePages.some((service) => service.guides.includes(slug)), slug + ' missing service link');
     assert.ok(guides.some((other) => other.slug !== slug && other.related.includes(slug)), slug + ' missing guide link');

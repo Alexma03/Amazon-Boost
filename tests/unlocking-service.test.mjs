@@ -59,7 +59,9 @@ test('unlocking FAQ and Service schema match visible questions, include no price
   const funds=page.faqs.find(f=>f.question==='¿Cuánto tiempo retiene Amazon los fondos de una cuenta bloqueada?');
   assert.match(funds.answer,/Depende del caso y lo decide Amazon/);assert.match(funds.answer,/No garantizamos una fecha/);
   assert.doesNotMatch(funds.answer,/\d+\s*(?:días|horas|meses)/);
-  assert.doesNotMatch(text(main),/€|\b(?:EUR|USD|tarifas?|precios?)\b/i);
+  // «Amznboost en datos» (GEO brief, file 01) is shared by every service page and carries the agency prices.
+  const withoutSheet=walk(main,n=>n.tagName==='section'&&attr(n,'id')!=='amznboost-en-datos'&&!walk(n,m=>attr(m,'id')==='amznboost-en-datos').length);
+  for(const section of withoutSheet)assert.doesNotMatch(text(section),/€|\b(?:EUR|USD|tarifas?|precios?)\b/i);
   assert.ok(!graph.some(n=>['Review','AggregateRating'].includes(n['@type'])));
   assert.equal(details.caseStudy,null);assert.equal(walk(main,n=>attr(n,'id')==='caso-real-desbloqueo').length,0);
 });

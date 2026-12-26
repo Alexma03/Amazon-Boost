@@ -1,13 +1,30 @@
 import { siteUrl } from '../data/site-index';
-import { publicReviews } from '../data/home-showcase';
 import { homeFaqs } from '../data/home-faq';
-import { serviceDirectory } from '../data/service-pages';
 import { agencyFacts } from '../data/agency-facts.ts';
 
 export const schemaIds = {
   organization: `${siteUrl}/#organization`,
   website: `${siteUrl}/#website`,
   founder: `${siteUrl}/#fundador`,
+};
+
+// Organization of the GEO brief of 20 December 2026 (file 01), verbatim. It replaces the former
+// ProfessionalService node of the home page so there is a single Organization on the site.
+export const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://amznboost.es/#organization',
+  name: 'Amznboost',
+  url: 'https://amznboost.es/',
+  description: 'Agencia de Amazon independiente con sede en Burgos, fundada en 2022 por Sergio Porras de Román, que gestiona cuentas de Seller Central de marcas privadas en España y Europa desde 400 € + IVA al mes, sin permanencia.',
+  foundingDate: '2022',
+  founder: { '@type': 'Person', name: 'Sergio Porras de Román', jobTitle: 'Fundador' },
+  email: 'info@amznboost.es',
+  telephone: '+34650606400',
+  areaServed: ['España', 'Alemania', 'Reino Unido', 'Europa'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Burgos', addressCountry: 'ES' },
+  logo: { '@type': 'ImageObject', url: 'https://amznboost.es/images/amazon-boost-logo.png' },
+  sameAs: ['https://es.trustpilot.com/review/amznboost.es', 'https://www.linkedin.com/company/amznboost/'],
 };
 
 export const schemaId = (url: string, entity: 'webpage' | 'service' | 'article' | 'breadcrumb') => `${url}#${entity}`;
@@ -22,6 +39,10 @@ export interface PageData {
   offer?: { name: string; description: string; minPrice: number; currency: string; billingDuration: string };
   faqSchema?: { question: string; answer: string }[];
   authorIsFounder?: boolean;
+  // Service fields given verbatim by a page (GEO brief of 20 December 2026).
+  serviceName?: string;
+  serviceType?: string;
+  areaServed?: string[];
 }
 
 interface SchemaOptions {
@@ -54,60 +75,7 @@ export function buildPageSchema({ url, title, description, type, pageType, image
   const graph: Record<string, unknown>[] = [page];
 
   if (url === `${siteUrl}/`) {
-    graph.push({
-      '@type': 'ProfessionalService',
-      '@id': schemaIds.organization,
-      name: agencyFacts.name,
-      // Former spellings so search engines and AI assistants join old mentions to the current name.
-      alternateName: [...agencyFacts.formerNames],
-      url: `${siteUrl}/`,
-      email: agencyFacts.email,
-      description: 'Agencia Amazon para marcas privadas en Espa\u00f1a y Europa.',
-      logo: {
-        '@type': 'ImageObject',
-        url: absolute('/images/amazon-boost-logo.png'),
-        width: 800,
-        height: 800,
-      },
-      address: { '@type': 'PostalAddress', addressCountry: 'ES' },
-      areaServed: [...agencyFacts.areaServed],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'customer service',
-        telephone: '+34650606400',
-        email: 'info@amznboost.es',
-        availableLanguage: ['es'],
-      },
-      knowsAbout: ['Amazon Seller Central', 'Amazon Ads', 'Amazon PPC', 'SEO en Amazon', 'Amazon FBA', 'Amazon FBM', 'Contenido A+', 'Marcas privadas en Amazon'],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Servicios de Amznboost',
-        itemListElement: serviceDirectory.map((service) => ({
-          '@type': 'Offer',
-          name: service.title,
-          url: absolute(service.path),
-          itemOffered: ref(schemaId(absolute(service.path), 'service')),
-        })),
-      },
-      founder: { '@type': 'Person', '@id': schemaIds.founder, name: agencyFacts.founder },
-      // Only public reviews that link to their original. No aggregateRating:
-      // the rating summary belongs to Trustpilot, not to our own markup.
-      review: publicReviews.map((review) => ({
-        '@type': 'Review',
-        url: review.url,
-        name: review.title,
-        reviewBody: review.fullQuote,
-        datePublished: review.publishedAt,
-        inLanguage: 'es-ES',
-        author: { '@type': 'Person', name: review.author },
-        ...(review.rating ? { reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 } } : {}),
-        publisher: { '@type': 'Organization', name: review.platform, url: review.platform === 'Trustpilot' ? 'https://www.trustpilot.com/' : 'https://www.linkedin.com/' },
-      })),
-      sameAs: [
-        'https://www.linkedin.com/company/amznboost/',
-        'https://es.trustpilot.com/review/amznboost.es',
-      ],
-    });
+    // The Organization node lives in `organizationSchema`, printed once on every page.
     graph.push({
       '@type': 'Person',
       '@id': schemaIds.founder,
@@ -144,12 +112,12 @@ export function buildPageSchema({ url, title, description, type, pageType, image
     graph.push({
       '@type': 'Service',
       '@id': serviceId,
-      name: data.title || title,
+      name: data.serviceName || data.title || title,
       description: data.description || description,
       url,
-      serviceType: data.title || title,
+      serviceType: data.serviceType || data.title || title,
       provider: ref(schemaIds.organization),
-      areaServed: ['Espa\u00f1a', 'Europa'],
+      areaServed: data.areaServed ?? ['Espa\u00f1a', 'Europa'],
       mainEntityOfPage: ref(pageId),
       ...(data.termsOfService ? { termsOfService: data.termsOfService } : {}),
       ...(data.offer ? { offers: {

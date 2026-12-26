@@ -312,7 +312,7 @@ test('built static pages have matching metadata, one H1 and structured breadcrum
     const entities = schemas.flatMap((schema) => schema['@graph'] ?? [schema]);
     const breadcrumbs = entities.find((schema) => schema['@type'] === 'BreadcrumbList');
     assert.equal(breadcrumbs.itemListElement.at(-1).item, site + record.path);
-    assert.equal(schemas.length, 2, record.path);
+    assert.equal(schemas.length, 3, record.path);
     if ('slug' in record) {
       assert.equal(entities.find((schema) => schema['@type'] === 'BlogPosting').headline, record.title);
       assert.ok(!metadata(tree, 'og:image'), record.path);

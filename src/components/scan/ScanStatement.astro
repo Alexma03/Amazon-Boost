@@ -1,0 +1,8 @@
+---
+interface Props { id: string; title: string; tone?: 'paper' | 'ink' }
+const { id, title, tone = 'paper' } = Astro.props;
+---
+<section class:list={['sc-section sc-statement', { 'sc-paper': tone === 'paper' }]} aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <div><slot /></div>
+</section>

@@ -1,0 +1,51 @@
+---
+import ScanLayout from '../../layouts/ScanLayout.astro';
+import ScanScene from '../../components/scan/ScanScene.astro';
+import ScanReading from '../../components/scan/ScanReading.astro';
+import ScanLines from '../../components/scan/ScanLines.astro';
+import ScanCase from '../../components/scan/ScanCase.astro';
+import ScanPrice from '../../components/scan/ScanPrice.astro';
+import ScanFaq from '../../components/scan/ScanFaq.astro';
+import ScanClose from '../../components/scan/ScanClose.astro';
+import { escalarMarca as page } from '../../data/scan-pages';
+export const prerender = true;
+
+const symptoms = [
+  { name: 'Muchas visitas y pocas ventas', lead: 'Revisamos la conversión por producto: imágenes, textos, A+, precio y reseñas.', cells: ['Se trabaja con la optimización de fichas e imágenes.'] },
+  { name: 'Pocas visitas', lead: 'Revisamos las búsquedas en las que aparece el producto y las que faltan, y las campañas que no llegan.', cells: ['Se trabaja con el SEO de las fichas y la estructura de Amazon Ads.'] },
+  { name: 'Las ventas suben pero el beneficio no', lead: 'Revisamos el TACOS y el margen por producto después de publicidad y tarifas.', cells: ['Se trabaja con publicidad concentrada en los productos prioritarios y precios revisados.', 'El TACOS es la inversión en publicidad dividida entre las ventas totales del producto, no solo las de los anuncios. Si sube mes a mes, la cuenta depende cada vez más de pagar por cada venta.'], links: [{ href: '/guias/acos-tacos-amazon/', text: 'Guía de ACOS y TACOS' }, { href: '/agencia-amazon/crecer-con-rentabilidad/', text: 'Vendo más pero gano menos' }] },
+  { name: 'Ventas que caen de golpe', lead: 'Revisamos roturas de stock y envíos a FBA tardíos.', cells: ['Se trabaja con la planificación de inventario y de envíos a FBA.'] },
+  { name: 'El mercado español se ha quedado pequeño', lead: 'Revisamos qué productos pueden funcionar en Alemania, Reino Unido u otros mercados.', cells: ['Se trabaja con la expansión a Europa por etapas, con un catálogo piloto.'] },
+  { name: 'Un solo producto sostiene la cuenta', lead: 'Revisamos si hay hueco para variantes o productos nuevos.', cells: ['Se trabaja con la preparación de nuevos productos.'] },
+];
+---
+<ScanLayout page={page}>
+  <ScanScene page={page} figure="+994,63" sign="%" size="min(calc(var(--box) * .19),calc(var(--stage) * .42),calc(var(--stage) * .75 - 214px))" rise={0.1} from="Facturación de una marca del sector farmacéutico, frente a un año antes" spoken="+994,63 %" label="de facturación, en un caso real">
+    <Fragment slot="answer">Amznboost gestiona marcas que ya venden en Amazon y llevan tiempo sin crecer. Revisamos qué frena la cuenta (fichas, publicidad, stock o mercados) y la llevamos cada mes desde 400 € + IVA, sin permanencia.</Fragment>
+    <ScanReading id="por-que" title="Por qué se estanca una marca en Amazon y qué miramos" heads={['Síntoma', 'Qué revisamos', 'Con qué se trabaja']} rows={symptoms} />
+  </ScanScene>
+
+  <ScanLines id="como-trabajamos" title="Cómo trabajamos una marca que quiere escalar" ordered items={[
+    { text: 'Auditoría gratuita', detail: 'Revisamos la cuenta y te decimos qué frena el crecimiento, por producto.' },
+    { text: 'Prioridades por producto', detail: 'Un plan de trabajo compartido con las prioridades de cada ASIN.' },
+    { text: 'Gestión mensual', detail: 'Fichas, Amazon Ads, stock y nuevos productos, con reuniones quincenales o mensuales, según el tamaño de la marca, e informe mensual.' },
+    { text: 'Expansión por etapas', detail: 'Otros mercados europeos empezando por un catálogo piloto.' },
+  ]} />
+
+  <ScanCase id="caso" title="Un caso: marca farmacéutica, de 2.537,70 € a 27.778,49 €"
+    before={{ amount: 2537.7, text: '2.537,70 €', note: '190 unidades, un año antes' }}
+    after={{ amount: 27778.49, text: '27.778,49 €', note: '2.169 unidades, de finales de octubre de 2025 a finales de julio de 2026' }}>
+    <p>Una institución española del sector farmacéutico, con más de 100 años de historia, confió su canal de Amazon a Amznboost. Entre finales de octubre de 2025 y finales de julio de 2026 facturó 27.778,49 € (2.169 unidades), frente a 2.537,70 € (190 unidades) en el mismo intervalo del año anterior: un 994,63 % más.</p>
+    <p>El trabajo fue imágenes e infografías para explicar el producto, publicidad concentrada en los productos prioritarios para controlar el TACOS y planificación del inventario FBA para no quedarse sin stock.</p>
+    <p><a class="sc-link" href="/casos-de-exito/crecimiento-marca-farmaceutica-amazon/">Caso completo de la marca farmacéutica</a></p>
+    <p class="sc-note">Es un caso concreto, no una garantía. Datos de facturación de Seller Central del cliente.</p>
+  </ScanCase>
+
+  <ScanPrice id="cuanto-cuesta" title="Cuánto cuesta">
+    <p>La gestión cuesta desde 400 € + IVA al mes para un producto. Con más productos o mercados, el precio se cierra por escrito en la propuesta que recibes después de la auditoría gratuita. La inversión en publicidad va aparte y se paga a Amazon.</p>
+    <p>Mira <a class="sc-link" href="/agencia-amazon/gestion-mensual/">qué incluye la gestión mensual</a> y los <a class="sc-link" href="/precios/">precios de todos los servicios</a>.</p>
+  </ScanPrice>
+
+  <ScanFaq faqs={page.faqs} />
+  <ScanClose page={page} />
+</ScanLayout>
