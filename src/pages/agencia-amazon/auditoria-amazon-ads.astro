@@ -4,6 +4,7 @@ import ScanScene from '../../components/scan/ScanScene.astro';
 import ScanReading from '../../components/scan/ScanReading.astro';
 import ScanCalculator from '../../components/scan/ScanCalculator.astro';
 import ScanStatement from '../../components/scan/ScanStatement.astro';
+import ScanLedger from '../../components/scan/ScanLedger.astro';
 import ScanLines from '../../components/scan/ScanLines.astro';
 import ScanChoices from '../../components/scan/ScanChoices.astro';
 import ScanFaq from '../../components/scan/ScanFaq.astro';
@@ -12,11 +13,18 @@ import { auditoriaAds as page } from '../../data/scan-pages';
 export const prerender = true;
 
 const areas = [
-  { name: 'Estructura de campañas', shape: 'estructura', lead: 'Qué función tiene cada campaña y dónde se solapan entre sí.' },
-  { name: 'Términos de búsqueda', shape: 'terminos', lead: 'Búsquedas que gastan sin generar ventas.' },
-  { name: 'Palabras negativas', shape: 'negativas', lead: 'Negativas que faltan.' },
-  { name: 'Pujas y ubicaciones', shape: 'pujas', lead: 'Pujas y ubicaciones que no se corresponden con lo que rinde cada producto.' },
-  { name: 'Presupuesto frente a margen', shape: 'presupuesto', lead: 'Si el gasto de cada producto cabe en su margen.' },
+  { name: 'Estructura de campañas', lead: 'Qué función tiene cada campaña y dónde se solapan entre sí.', cells: ['Si dos campañas pujan por la misma búsqueda para el mismo producto, el gasto se reparte y ninguna de las dos se puede juzgar bien.'] },
+  { name: 'Términos de búsqueda', lead: 'Búsquedas que gastan sin generar ventas.', cells: ['Separamos las que no encajan con el producto de las que sí encajan y no convierten: las primeras se excluyen, las segundas apuntan a la ficha o al precio.'] },
+  { name: 'Palabras negativas', lead: 'Negativas que faltan y negativas que sobran.', cells: ['Una negativa demasiado amplia corta ventas sin avisar. Revisamos el tipo de coincidencia y a qué nivel está puesta cada una.'] },
+  { name: 'Pujas y ubicaciones', lead: 'Pujas y ubicaciones que no se corresponden con lo que rinde cada producto.', cells: ['Miramos el coste por clic real, no la puja escrita: la estrategia de puja y los ajustes por ubicación pueden multiplicarla.'] },
+  { name: 'Presupuesto frente a margen', lead: 'Si el gasto de cada producto cabe en su margen.', cells: ['Un ACOS medio aceptable puede esconder un producto que pierde dinero en cada venta. Por eso se mira producto a producto.'] },
+];
+// 9 € left before ads per order, times the share of clicks that buy.
+const clicks = [
+  { name: '5 de cada 100 clics compran', amount: '0,45 €', payee: '20 clics por pedido' },
+  { name: '10 de cada 100', amount: '0,90 €', payee: '10 clics por pedido' },
+  { name: '15 de cada 100', amount: '1,35 €', payee: 'Unos 7 clics por pedido' },
+  { name: '20 de cada 100', amount: '1,80 €', payee: '5 clics por pedido' },
 ];
 const options = [
   { name: 'Auditoría de Amazon Ads', href: '#contacto', amount: 'A medida', unit: 'según el número de campañas y mercados', cells: ['Ya tienes campañas y quieres saber qué falla.'] },
@@ -25,15 +33,15 @@ const options = [
 ];
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="30" nudge="-.045em" sign="%" label="de ACOS como máximo" phoneFrom="Tu ACOS máximo" code="AMZNBOOST ADS ACOS" short="ADS ACOS" share="0.3" chart calc>
-    <Fragment slot="answer">La auditoría de Amazon Ads de Amznboost revisa tus campañas sin que tengas que contratar la gestión y te entrega un informe con prioridades que puede ejecutar tu equipo.</Fragment>
+  <ScanScene page={page} figure="30" nudge="-.045em" sign="%" label="de ACOS como máximo" phoneFrom="Tu ACOS máximo" calc>
+    <Fragment slot="answer">Amznboost audita tus campañas de Amazon Ads como servicio puntual, sin que contrates la gestión. Revisamos estructura, términos de búsqueda, negativas, pujas y presupuesto frente al margen, y recibes un informe con prioridades que puede ejecutar tu equipo.</Fragment>
     <ScanCalculator slot="hero" kind="acos" result="30" resultUnit="%" prompt="¿Qué ACOS aguanta tu producto?" meaning="es el ACOS máximo de este producto. Por encima, cada venta por anuncio pierde dinero."
       sliders={[
         { name: 'price', label: 'Precio de venta sin IVA, en euros', before: 'Vendes a', after: 'sin IVA', value: 30, min: 5, max: 150, unit: '€' },
         { name: 'margin', label: 'Lo que te queda antes de publicidad, en euros', before: 'Antes de publicidad te quedan', after: '', value: 9, min: 1, max: 29, unit: '€' },
       ]}
       note="Ejemplo con cifras ficticias. Pon las de tu producto." />
-    <ScanReading id="que-revisamos" title="Qué revisamos" heads={['Área', 'Qué buscamos']} rows={areas} />
+    <ScanReading id="que-revisamos" title="Qué revisamos" heads={['Área', 'Qué buscamos', 'Por qué importa']} rows={areas} />
   </ScanScene>
 
   <ScanStatement id="margen" title="El margen: la cifra con la que se juzga cada campaña">
@@ -42,6 +50,30 @@ const options = [
     <p class="is-text">Por eso no damos un ACOS objetivo sin conocer el margen, la categoría y el objetivo de cada producto. Lo explicamos con más detalle en la <a class="sc-link" href="/guias/acos-tacos-amazon/">guía de ACOS y TACOS</a>. Si vendes más y ganas menos, mira <a class="sc-link" href="/agencia-amazon/crecer-con-rentabilidad/">dónde se suele perder el margen</a>.</p>
     <p class="sc-note">Fuente de la definición: <a class="sc-link" href="https://advertising.amazon.com/es-es/library/guides/acos-advertising-cost-of-sales" target="_blank" rel="noopener">guía oficial de Amazon Ads sobre el ACOS</a>, consultada el 18 de diciembre de 2026.</p>
   </ScanStatement>
+
+  <ScanLedger id="clic-maximo" plain tone="ink" title="Cuánto puedes pagar por clic sin perder dinero" intro="Multiplica lo que te deja un pedido antes de publicidad por el porcentaje de clics que acaban en compra. Con el mismo ejemplo, 9 € por pedido:" heads={['Conversión', 'Clic máximo', 'Equivale a']} rows={clicks}>
+    <p class="sc-note">Cálculo de Amznboost con cifras ficticias. Por encima de ese coste por clic, el anuncio pierde dinero aunque venda. Por eso mejorar la ficha también abarata la publicidad: si convierte el doble, puedes pagar el doble por el mismo clic.</p>
+  </ScanLedger>
+
+  <ScanLines id="acos-alto" title="Por qué sube el ACOS: cinco causas que buscamos" items={[
+    { text: 'Clics de quien no busca tu producto', detail: 'Otra medida, otro uso, otra compatibilidad. Se ve en el informe de términos de búsqueda y se corrige con negativas.' },
+    { text: 'Clics buenos que no compran', detail: 'La búsqueda encaja, pero fallan el precio, las imágenes, las reseñas o la entrega. Bajar la puja no lo arregla.' },
+    { text: 'Un clic más caro que tu puja', detail: 'Con pujas dinámicas para aumentar y reducir, Amazon puede subir la puja hasta un 100 %. Y los ajustes por ubicación permiten añadir hasta un 900 %. Un ajuste antiguo que nadie revisa sale caro.' },
+    { text: 'Productos con distinto margen en la misma campaña', detail: 'El ACOS medio parece correcto y un producto pierde dinero en cada venta.' },
+    { text: 'Datos leídos demasiado pronto', detail: 'En Sponsored Products, el vendedor ve las ventas de los 7 días posteriores al clic. Por eso la última semana suele parecer peor de lo que es.' },
+  ]}>
+    <p class="sc-note">Fuentes, consultadas el 26 de diciembre de 2026: Amazon Ads sobre <a class="sc-link" href="https://advertising.amazon.com/es-es/library/guides/dynamic-bidding-sponsored-products" target="_blank" rel="noopener">pujas dinámicas</a>, <a class="sc-link" href="https://advertising.amazon.com/es-es/resources/whats-new/improve-campaign-performance" target="_blank" rel="noopener">ajustes por ubicación</a> y <a class="sc-link" href="https://advertising.amazon.com/help/GPDYPV4AAYCAJFKP" target="_blank" rel="noopener">ventas a 7 días</a>.</p>
+  </ScanLines>
+
+  <ScanLines id="revision-propia" ordered tone="ink" title="Cómo hacer una primera revisión tú mismo" items={[
+    { text: 'Calcula el ACOS máximo de cada producto', detail: 'Lo que te queda antes de publicidad, dividido entre el precio sin IVA.' },
+    { text: 'Descarga el informe de términos de búsqueda', detail: 'De un periodo cerrado, sin contar los últimos 7 días.' },
+    { text: 'Ordénalo por gasto y mira los términos sin pedidos', detail: 'Empieza por los que ya han gastado más de lo que te deja un pedido. Antes de excluirlos, comprueba si encajan con el producto.' },
+    { text: 'Compara el coste por clic real con tu puja', detail: 'Si se separan mucho, revisa la estrategia de puja y los ajustes por ubicación.' },
+    { text: 'Resta la publicidad al margen, producto a producto', detail: 'Ahí se ve cuáles pueden crecer con anuncios y cuáles no.' },
+  ]}>
+    <p class="sc-note">Más detalle en las guías del <a class="sc-link" href="/guias/informe-terminos-busqueda-amazon-ads/">informe de términos de búsqueda</a>, las <a class="sc-link" href="/guias/palabras-clave-negativas-amazon/">palabras clave negativas</a> y los <a class="sc-link" href="/guias/amazon-ads-clics-sin-ventas/">clics sin ventas</a>. Si prefieres que lo miremos nosotros, eso es la auditoría.</p>
+  </ScanLines>
 
   <ScanLines id="que-recibes" title="Qué recibes" items={[
     { text: 'Un informe con los problemas encontrados y sus prioridades.' },

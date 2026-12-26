@@ -1,8 +1,7 @@
 import { lightBars } from '../../lib/code128';
-import type { Pattern } from './patterns';
 
 // Live version of the orange barcode band. It re-encodes behind a scan line, its bars rise under the
-// pointer and can grow into a chart. Canvas, one frame loop, asleep whenever nothing moves.
+// pointer. Canvas, one frame loop, asleep whenever nothing moves.
 const ORANGE = '#ff9900';
 const GREY = '#3f3f3a';
 const RED = '#ff6f61';
@@ -74,40 +73,6 @@ export class Strip {
     });
     this.sweep();
   }
-
-  /** Grows the bars between `from` and `to` (fractions of the width) into a chart; null folds them back. */
-  shape(pattern: Pattern | null, from = 0, to = 1) {
-    const inside = this.bars.slice(1, -1).filter((item) => item.toX + item.toW / 2 >= from && item.toX + item.toW / 2 <= to && item.toW > 0);
-    this.bars.forEach((item) => { item.levelTo = 0; item.greyTo = 0; });
-    if (pattern) inside.forEach((item, index) => {
-      const [level, grey] = pattern((item.toX + item.toW / 2 - from) / (to - from), index, inside.length);
-      item.levelTo = Math.max(0, level); item.greyTo = Math.max(0, grey);
-    });
-    this.sweep(this.foldTo ? 0 : from);
-  }
-
-  /** Folds the band away and draws the pattern alone: from the floor, to scale and inside the page margins. */
-  scale(pattern: Pattern, margin: number, from = margin) {
-    this.foldTo = 1;
-    const quiet = this.bars[0].w, code = 1 - quiet * 2, room = 1 - margin * 2;
-    this.bars.forEach((item, index) => {
-      item.fromX = item.x; item.fromW = item.w;
-      const edge = index === 0 || index === this.bars.length - 1;
-      item.toX = edge ? (index ? 1 - margin : margin) : margin + ((item.x - quiet) / code) * room;
-      item.toW = edge ? 0 : (item.w / code) * room;
-    });
-    this.shape(pattern, from, 1 - margin);
-  }
-
-  /** Splits the band by colour: orange up to the first limit, red up to the second, grey after it. */
-  split([first, second = first]: number[], now = false) {
-    this.limitsTo = [first, second];
-    if (now || STILL.matches) { this.limits = [first, second]; this.draw(performance.now()); }
-    this.wake();
-  }
-
-  /** How much of the code is already written, 0 to 1; the rest waits as a thin line. */
-  write(amount: number) { this.written = amount; this.sweep(); }
 
   /** Starts the scan line; a chart in half of the band does not wait for the other half to be read. */
   private sweep(from = 0) {

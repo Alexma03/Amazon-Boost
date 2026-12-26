@@ -62,14 +62,14 @@ test('the prices page states every public price and nothing beyond them', () => 
   assert.deepEqual([...amounts].sort(), ['0', '330', '350', '39', '400', '45']);
 });
 
-test('the bands are valid Code 128 and keep their length within a page, so the bars can move', () => {
+test('each page carries a single barcode, at the close, and it is valid Code 128', () => {
   assert.equal(encode('400 EUR').reduce((sum, width) => sum + width, 0), 112);
   for (const page of scanPages) {
-    for (const attribute of ['data-code', 'data-short']) {
-      const scene = main(page.path).match(/<div class="sc-scene[\s\S]*?(?=<section class="sc-(?:section|case|close|choices))/)[0];
-      const codes = [...scene.matchAll(new RegExp(`${attribute}="([^"]+)"`, 'g'))].map((match) => match[1]);
-      assert.equal(new Set(codes.map((code) => lightBars(code).length)).size, 1, page.path);
-    }
+    const body = main(page.path);
+    const bands = [...body.matchAll(/data-strip data-code="([^"]+)" data-short="([^"]+)"/g)];
+    assert.equal(bands.length, 1, page.path);
+    assert.ok(bands[0].index > body.indexOf('class="sc-close"'), page.path);
+    assert.ok(lightBars(bands[0][1]).length > 0, page.path);
   }
 });
 

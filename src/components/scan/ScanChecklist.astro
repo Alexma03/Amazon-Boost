@@ -1,12 +1,11 @@
 ---
-// What to ask for before leaving: each item received lights up its label. The list can be copied as text.
-import { labelMask } from '../../lib/code128';
+// What to ask for before leaving: each item received ticks its box. The list can be copied as text.
 import Odometer from './Odometer.astro';
 interface Item { text: string; why: string }
 interface Props { id: string; title: string; intro: string; heads: [string, string]; items: Item[]; copyTitle: string }
 const { id, title, intro, heads, items, copyTitle } = Astro.props;
 ---
-<section class="sc-section sc-check" aria-labelledby={id} data-check data-copy-title={copyTitle} style={`--label:${labelMask('P1')}`}>
+<section class="sc-section sc-check" aria-labelledby={id} data-check data-copy-title={copyTitle}>
   <div class="sc-check-head">
     <h2 id={id}>{title}</h2>
     <p>{intro}</p>

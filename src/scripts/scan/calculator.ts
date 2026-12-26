@@ -1,21 +1,20 @@
 import { roll } from './odometer';
-import type { Strip } from './strip';
 
 type Inputs = Record<string, number>;
-interface Result { figure: number; shares: number[]; loss?: boolean }
+interface Result { figure: number; loss?: boolean }
 
 // Every calculation is the visitor's own arithmetic; the page only provides a labelled example.
 const formulas: Record<string, (inputs: Inputs) => Result> = {
   // What is left before ads, over the price: above that ACOS each sale through an ad loses money.
-  acos: ({ price, margin }) => { const share = Math.min(0.99, margin / price); return { figure: Math.round(share * 100), shares: [share] }; },
+  acos: ({ price, margin }) => { const share = Math.min(0.99, margin / price); return { figure: Math.round(share * 100) }; },
   // Out of 100 € sold: margin before ads minus what the ads take.
   beneficio: ({ margin, ads }) => {
     const left = margin - ads;
-    return { figure: Math.abs(left), loss: left < 0, shares: left >= 0 ? [left / 100, margin / 100] : [0, ads / 100] };
+    return { figure: Math.abs(left), loss: left < 0 };
   },
 };
 
-export function mountCalculator(scene: HTMLElement, strip: Strip) {
+export function mountCalculator(scene: HTMLElement) {
   const root = scene.querySelector<HTMLElement>('[data-calc]')!;
   const odometer = scene.querySelector<HTMLElement>('[data-figure] [data-odo]')!;
   const figure = scene.querySelector<HTMLElement>('[data-figure]')!;
@@ -35,12 +34,10 @@ export function mountCalculator(scene: HTMLElement, strip: Strip) {
     });
     const result = formulas[root.dataset.calc!](values);
     scene.dataset.value = String(result.figure);
-    scene.dataset.share = result.shares.join(' ');
     figure.classList.toggle('is-quick', quick);
     figure.classList.toggle('is-loss', Boolean(result.loss));
     if (words && root.dataset.gain) words.textContent = result.loss ? root.dataset.loss! : root.dataset.gain;
     roll(odometer, String(result.figure));
-    strip.split(result.shares);
     if (live) live.textContent = `${root.dataset.gain ? `${result.loss ? root.dataset.loss : root.dataset.gain} ` : ''}${result.figure}\u00a0${live.dataset.unit}`;
   };
   sliders.forEach((slider) => {

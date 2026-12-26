@@ -17,11 +17,6 @@ export function mountComposer(root: HTMLElement) {
     noun.textContent = products === 1 ? 'producto' : 'productos';
     less.disabled = products === 1;
     more.disabled = products === MAX;
-    markets.forEach((market) => {
-      const row = root.querySelector<HTMLElement>(`[data-labels="${market.dataset.market}"]`)!;
-      row.classList.toggle('is-on', chosen.includes(market));
-      row.querySelectorAll('.sc-label').forEach((label, index) => label.classList.toggle('is-on', index < products));
-    });
     const single = products === 1 && chosen.length === 1 && chosen[0].dataset.market !== 'EU';
     result.textContent = single ? 'Desde 400 € + IVA al mes' : 'Precio cerrado, por escrito';
     const names = new Intl.ListFormat('es', { type: 'conjunction' }).format(chosen.map((market) => market.dataset.market === 'EU' ? 'el resto de Europa' : market.dataset.name!));

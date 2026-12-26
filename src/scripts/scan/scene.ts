@@ -1,5 +1,4 @@
 import { columnsOf, roll, spin } from './odometer';
-import { patterns } from './patterns';
 import type { Strip } from './strip';
 
 // Scroll scene: the hero figure moves to its place beside the list and reads each row as it passes.
@@ -17,7 +16,6 @@ export class Scene {
   private hero: HTMLElement;
   private rows: Row[] = [];
   private pose = { x: 0, y: 0, scale: 1 };
-  private solo = false;
   private span = 1;
   private origin = 0;
   private active = -2;
@@ -25,7 +23,7 @@ export class Scene {
   private unit = '';
   private frame = 0;
 
-  constructor(private root: HTMLElement, private strip: Strip) {
+  constructor(private root: HTMLElement) {
     this.figure = root.querySelector('[data-figure]')!;
     this.odometer = this.figure.querySelector('[data-odo]')!;
     this.label = root.querySelector('[data-dock-label]')!;
@@ -45,26 +43,15 @@ export class Scene {
     document.fonts?.ready.then(measure);
     window.addEventListener('scroll', () => { this.frame ||= requestAnimationFrame(() => { this.frame = 0; this.update(); }); }, { passive: true });
     root.addEventListener('scan:refresh', () => { const index = this.active; this.active = -2; this.show(index); });
-    followPointer(root, root.querySelector<HTMLElement>('[data-strip]')!, strip);
     measure();
     if (window.scrollY < 40) this.greet();
   }
 
-  /** First reading: the scan line crosses the whole screen and each digit turns as it passes. */
+  /** First reading: each digit turns, one after the other. */
   private greet() {
-    const beam = document.createElement('i');
-    beam.className = 'sc-beam';
-    this.root.querySelector('.sc-fixed')!.append(beam);
-    const columns = columnsOf(this.odometer);
-    const marks = columns.map((column) => { const box = column.getBoundingClientRect(); return (box.left + box.width * 0.4) / window.innerWidth; });
-    const read = new Set<number>();
     this.root.classList.add('is-greeting');
-    window.setTimeout(() => this.root.classList.remove('is-greeting'), 1250);
-    this.strip.onSweep = (head) => {
-      beam.style.transform = `translate3d(${head * window.innerWidth}px,0,0)`;
-      columns.forEach((column, index) => { if (head >= marks[index] && !read.has(index)) { read.add(index); spin(column); } });
-      if (head > 1.05) { beam.remove(); this.strip.onSweep = undefined; }
-    };
+    window.setTimeout(() => this.root.classList.remove('is-greeting'), 700);
+    columnsOf(this.odometer).forEach((column, index) => window.setTimeout(() => spin(column), 120 + index * 110));
   }
 
   private measure() {
@@ -74,15 +61,14 @@ export class Scene {
     const dock = this.dock.getBoundingClientRect();
     this.figure.style.transform = transform;
     const scale = Math.min(dock.width / figure.width, dock.height / figure.height);
-    this.solo = this.root.classList.contains('sc-scene-solo');
-    this.pose = this.solo ? { scale: 1, x: 0, y: -this.hero.offsetHeight } : {
+    this.pose = {
       scale,
       x: WIDE.matches ? dock.right - figure.width * scale - figure.left : dock.left - figure.left,
       y: dock.bottom - figure.bottom,
     };
     this.origin = this.root.getBoundingClientRect().top + window.scrollY;
     // On phones the figure travels with the page until it reaches the top, so it never runs over the hero text.
-    this.span = this.solo ? this.hero.offsetHeight : WIDE.matches ? this.hero.offsetHeight * 0.72 : Math.max(1, -this.pose.y);
+    this.span = WIDE.matches ? this.hero.offsetHeight * 0.72 : Math.max(1, -this.pose.y);
     this.rows = [...this.root.querySelectorAll<HTMLElement>('[data-row]')].map((element) => {
       const box = element.getBoundingClientRect();
       return { element, top: box.top + window.scrollY, bottom: box.bottom + window.scrollY };
@@ -92,7 +78,7 @@ export class Scene {
   private update() {
     const y = window.scrollY;
     const raw = Math.min(1, Math.max(0, (y - this.origin + 64) / this.span));
-    const p = this.solo || !WIDE.matches ? raw : raw < 0.5 ? 4 * raw ** 3 : 1 - (-2 * raw + 2) ** 3 / 2;
+    const p = !WIDE.matches ? raw : raw < 0.5 ? 4 * raw ** 3 : 1 - (-2 * raw + 2) ** 3 / 2;
     const { x, y: down, scale } = this.pose;
     this.figure.style.transform = `translate3d(${x * p}px,${down * p}px,0) scale(${1 + (scale - 1) * p})`;
     if (raw !== this.progress) {
@@ -102,7 +88,7 @@ export class Scene {
     }
     if (!this.rows.length) return;
     const line = y + 64 + (window.innerHeight - 64) * (WIDE.matches ? 0.5 : 0.56);
-    if (raw < (this.solo ? 0.45 : 0.6)) return this.show(-1);
+    if (raw < 0.6) return this.show(-1);
     let index = this.rows.findIndex((row) => line < row.bottom);
     if (index < 0) index = this.rows.length - 1;
     this.show(index);
@@ -114,16 +100,10 @@ export class Scene {
     this.active = index;
     this.rows.forEach((row, position) => row.element.classList.toggle('is-on', position === index));
     if (first) return;
-    const band = this.root.querySelector<HTMLElement>('[data-strip]')!.dataset;
     const row: DOMStringMap = index < 0 ? {} : this.rows[index].element.dataset;
     const value = row.value ?? this.root.dataset.value;
     if (value !== undefined) roll(this.odometer, value);
     this.label.textContent = row.unit ?? this.unit;
-    this.strip.encode(row.code ?? band.code!, row.short ?? band.short!);
-    const share = index < 0 ? this.root.dataset.share : row.share;
-    if (share !== undefined || this.root.dataset.share !== undefined) this.strip.split((share ?? '1').split(' ').map(Number));
-    if (this.root.classList.contains('sc-scene-chart')) this.strip.shape(row.shape ? patterns[row.shape] : null, WIDE.matches ? 0.515 : 0, 1);
-    if (this.root.dataset.written !== undefined) this.strip.write(Number(row.written ?? this.root.dataset.written));
   }
 }
 

@@ -1,8 +1,7 @@
 ---
-// Hero and first list share one stage: the figure and its band stay on screen while the list is read.
+// Hero and first list share one stage: the figure stays on screen while the list is read.
 import Odometer from './Odometer.astro';
 import ScanHero from './ScanHero.astro';
-import Strip from './Strip.astro';
 import type { ScanPage } from '../../data/scan-pages';
 interface Props {
   page: ScanPage;
@@ -16,15 +15,6 @@ interface Props {
   phoneFrom?: string; phoneUnit?: string;
   /** Three short lines as tall as the figure, set right after it. Line breaks included. */
   lockup?: string;
-  code: string; short: string;
-  /** The band grows into a drawing for each row, under a smaller figure. */
-  chart?: boolean;
-  /** The figure leaves with the hero and the drawing takes the whole height. */
-  solo?: boolean;
-  /** Share of the code written before the first row; the rows write the rest. */
-  written?: number;
-  /** Colour split of the band at rest: orange up to the first number, red up to the second, grey after. */
-  share?: string;
   /** Missing digits take no room, for figures that change length while they stay put. */
   fluid?: boolean;
   /** The hero has sliders beside the figure. */
@@ -39,15 +29,14 @@ interface Props {
   rise?: number;
   class?: string;
 }
-const { page, figure, columns, sign = '€', from, spoken, unit, phoneFrom, phoneUnit, lockup, label = unit, code, short, chart = false, solo = false, written, share, fluid = false, calc = false, tucked = false, nudge, width, size, rise, class: className } = Astro.props;
+const { page, figure, columns, sign = '€', from, spoken, unit, phoneFrom, phoneUnit, lockup, label = unit, fluid = false, calc = false, tucked = false, nudge, width, size, rise, class: className } = Astro.props;
 ---
-<div class:list={['sc-scene', { 'sc-scene-chart': chart, 'sc-scene-solo': solo, 'sc-scene-calc': calc }, className]} data-scene data-value={figure} data-written={written} data-share={share} data-float-away={chart || undefined} style={[width && `--width:${width}`, size && `--fig:${size}`, rise && `--rise:${rise}`].filter(Boolean).join(';') || undefined}>
+<div class:list={['sc-scene', { 'sc-scene-calc': calc }, className]} data-scene data-value={figure} style={[width && `--width:${width}`, size && `--fig:${size}`, rise && `--rise:${rise}`].filter(Boolean).join(';') || undefined}>
   <div class="sc-fixed" aria-hidden="true">
     <i class="sc-ruler"></i>
     <div class="sc-dock" data-dock></div>
     <div class:list={['sc-figure', { 'is-fluid': fluid }]} data-figure style={nudge && `--nudge:${nudge}`}><Odometer value={figure} columns={columns} />{sign && <span class="sc-sign">{sign}</span>}</div>
     <p class="sc-dock-label" data-dock-label>{label}</p>
-    <Strip code={code} short={short} />
   </div>
   <div class="sc-flow">
     <ScanHero page={page}>

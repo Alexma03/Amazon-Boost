@@ -1,8 +1,8 @@
 ---
 // Costs, one per line, with the amount in large type.
 interface Row { name: string; amount: string; detail?: string; payee: string }
-interface Props { id: string; title: string; intro?: string; heads: [string, string, string]; rows: Row[]; tone?: 'paper' | 'ink' }
-const { id, title, intro, heads, rows, tone = 'paper' } = Astro.props;
+interface Props { id: string; title: string; intro?: string; heads: [string, string, string]; rows: Row[]; tone?: 'paper' | 'ink'; /** The last column is not who gets paid. */ plain?: boolean }
+const { id, title, intro, heads, rows, tone = 'paper', plain = false } = Astro.props;
 ---
 <section class:list={['sc-section sc-ledger', { 'sc-paper': tone === 'paper' }]} aria-labelledby={id}>
   <div class="sc-ledger-head">
@@ -14,7 +14,7 @@ const { id, title, intro, heads, rows, tone = 'paper' } = Astro.props;
     <table>
       <thead><tr>{heads.map((head) => <th scope="col">{head}</th>)}</tr></thead>
       <tbody>{rows.map((row) => (
-        <tr><th scope="row">{row.name}</th><td class="sc-amount">{row.amount}{row.detail && <small>{row.detail}</small>}</td><td class="sc-payee">{row.payee}</td></tr>
+        <tr><th scope="row">{row.name}</th><td class="sc-amount">{row.amount}{row.detail && <small>{row.detail}</small>}</td><td class={plain ? undefined : 'sc-payee'}>{row.payee}</td></tr>
       ))}</tbody>
     </table>
     <slot />

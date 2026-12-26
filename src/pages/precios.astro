@@ -6,10 +6,10 @@ import ScanLedger from '../components/scan/ScanLedger.astro';
 import PriceComposer from '../components/scan/PriceComposer.astro';
 import ScanFaq from '../components/scan/ScanFaq.astro';
 import ScanClose from '../components/scan/ScanClose.astro';
-import { precios as page, amountCode, amountShort } from '../data/scan-pages';
+import { precios as page } from '../data/scan-pages';
 export const prerender = true;
 
-const amount = (value: number) => ({ value, code: amountCode(value), short: amountShort(value) });
+const amount = (value: number) => ({ value });
 const priced = [
   {
     name: 'Gestión mensual', href: '/agencia-amazon/gestion-mensual/', ...amount(400), unit: '+ IVA al mes',
@@ -49,7 +49,7 @@ const costs = [
 ];
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="400" from="Desde" spoken="400 €" tucked unit="+ IVA al mes" code={amountCode(400)} short={amountShort(400)}>
+  <ScanScene page={page} figure="400" from="Desde" spoken="400 €" tucked unit="+ IVA al mes">
     <Fragment slot="answer">En Amznboost, la gestión mensual de una cuenta de Amazon cuesta desde 400 € + IVA al mes para un producto, sin permanencia. La publicidad se paga aparte a Amazon y la auditoría inicial es gratuita.</Fragment>
     <ScanReading id="servicios" title="Precios de todos los servicios" heads={['Servicio', 'Precio', 'Qué incluye', 'Condiciones']} rows={priced}>
       <tbody role="rowgroup" class="sc-rows sc-paper">

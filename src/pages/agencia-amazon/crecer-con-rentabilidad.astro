@@ -12,12 +12,12 @@ import { crecerConRentabilidad as page } from '../../data/scan-pages';
 export const prerender = true;
 
 const leaks = [
-  { name: 'Publicidad', shape: 'publicidad', lead: 'El TACOS sube mes a mes; campañas con ACOS por encima del margen del producto.', cells: ['Qué mirar: gasto publicitario frente a las ventas de cada producto.'] },
-  { name: 'Descuentos y promociones', shape: 'descuentos', lead: 'Picos de ventas que no dejan beneficio.', cells: ['Qué mirar: qué promociones pagan y cuáles no.'] },
-  { name: 'Devoluciones', shape: 'devoluciones', lead: 'Facturación bruta alta y neta baja.', cells: ['Qué mirar: ingreso neto por producto, separado de las devoluciones.'] },
-  { name: 'Tarifas de Amazon', shape: 'tarifas', lead: 'Comisión, logística y almacenamiento que no se miraron al fijar el precio.', cells: ['Qué mirar: cargos reales de Amazon junto a los costes externos.'] },
-  { name: 'Inventario', shape: 'inventario', lead: 'Stock parado que paga almacenamiento.', cells: ['Qué mirar: costes de inventario por producto.'] },
-  { name: 'Mezcla de productos', shape: 'mezcla', lead: 'Crecen los productos con menos margen.', cells: ['Qué mirar: contribución de cada producto antes y después de publicidad.'] },
+  { name: 'Publicidad', lead: 'El TACOS sube mes a mes; campañas con ACOS por encima del margen del producto.', cells: ['Qué mirar: gasto publicitario frente a las ventas de cada producto.'] },
+  { name: 'Descuentos y promociones', lead: 'Picos de ventas que no dejan beneficio.', cells: ['Qué mirar: qué promociones pagan y cuáles no.'] },
+  { name: 'Devoluciones', lead: 'Facturación bruta alta y neta baja.', cells: ['Qué mirar: ingreso neto por producto, separado de las devoluciones.'] },
+  { name: 'Tarifas de Amazon', lead: 'Comisión, logística y almacenamiento que no se miraron al fijar el precio.', cells: ['Qué mirar: cargos reales de Amazon junto a los costes externos.'] },
+  { name: 'Inventario', lead: 'Stock parado que paga almacenamiento.', cells: ['Qué mirar: costes de inventario por producto.'] },
+  { name: 'Mezcla de productos', lead: 'Crecen los productos con menos margen.', cells: ['Qué mirar: contribución de cada producto antes y después de publicidad.'] },
 ];
 const options = [
   { name: 'Consultoría', href: '/consultoria-amazon/', amount: '45 €', unit: '+ IVA la hora', cells: ['Sesiones por horas para revisar contigo el margen y la publicidad.'] },
@@ -26,7 +26,7 @@ const options = [
 ];
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="20" nudge="-.045em" fluid from="Te quedan" label="de cada 100 €" phoneUnit="de cada 100 €" code="AMZNBOOST MARGEN 20" short="MARGEN 20" share="0.2 0.3" chart calc>
+  <ScanScene page={page} figure="20" nudge="-.045em" fluid from="Te quedan" label="de cada 100 €" phoneUnit="de cada 100 €" calc>
     <Fragment slot="answer">Amznboost gestiona cuentas de Amazon mirando a la vez tráfico, pedidos y margen, y ajusta el presupuesto de publicidad de cada producto a su margen. Desde 400 € + IVA al mes, sin permanencia.</Fragment>
     <ScanCalculator slot="hero" kind="beneficio" gain="Te quedan" loss="Pierdes" result="20" resultUnit="€" prompt="¿Cuánto te queda de lo que vendes?" meaning="de cada 100 € que vendes, después de publicidad."
       sliders={[
@@ -45,7 +45,7 @@ const options = [
     <p class="sc-note">Más detalle en la <a class="sc-link" href="/guias/acos-tacos-amazon/">guía de ACOS y TACOS</a> y en la <a class="sc-link" href="/guias/tarifas-fba-calcular-rentabilidad/">guía de tarifas FBA y rentabilidad</a>. Regla del ACOS según la <a class="sc-link" href="https://advertising.amazon.com/es-es/library/guides/acos-advertising-cost-of-sales" target="_blank" rel="noopener">guía oficial de Amazon Ads</a>, consultada el 18 de diciembre de 2026.</p>
   </ScanLines>
 
-  <ScanCase id="cliente" title="Lo que dice un cliente" format="percent" code="AMZNBOOST MARGEN 18" short="MARGEN 18"
+  <ScanCase id="cliente" title="Lo que dice un cliente" format="percent"
     before={{ amount: 10, text: '10 %', note: 'de margen al empezar' }}
     after={{ amount: 18, text: '18 %', note: 'de margen 8 meses después, según el cliente' }}>
     <p>David, de una marca de suplementos para animales, cuenta en su reseña en Trustpilot del 29 de noviembre de 2026 que llevan 8 meses con Amznboost, que se reúnen dos veces al mes, que la facturación se ha multiplicado por 2,5 y que el margen ha pasado del 10 % al 18 %.</p>

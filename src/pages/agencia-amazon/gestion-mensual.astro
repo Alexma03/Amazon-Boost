@@ -8,18 +8,18 @@ import ScanLedger from '../../components/scan/ScanLedger.astro';
 import ScanChoices from '../../components/scan/ScanChoices.astro';
 import ScanFaq from '../../components/scan/ScanFaq.astro';
 import ScanClose from '../../components/scan/ScanClose.astro';
-import { gestionMensual as page, amountCode, amountShort } from '../../data/scan-pages';
+import { gestionMensual as page } from '../../data/scan-pages';
 export const prerender = true;
 
 const areas = [
-  { name: 'Estrategia', shape: 'prioridades', lead: 'Diagnóstico inicial y prioridades del mes por producto (ASIN), acordadas contigo, en un plan de trabajo compartido.' },
-  { name: 'Amazon Ads', shape: 'anuncios', href: '/servicios/gestion-de-ppc/', lead: 'Estructura de campañas, pujas, términos de búsqueda y palabras negativas.' },
-  { name: 'Fichas de producto', shape: 'fichas', href: '/servicios/optimizacion-de-listados/', lead: 'Textos, imágenes y contenido A+ según el alcance acordado; SEO de las fichas.' },
-  { name: 'Productos nuevos', shape: 'nuevos', lead: 'Estudio de mercado, textos, imágenes y A+ Premium.' },
-  { name: 'Stock y logística', shape: 'stock', lead: 'Seguimiento de inventario FBA y FBM y envíos a los almacenes de Amazon.' },
-  { name: 'Catálogo e incidencias', shape: 'incidencias', lead: 'Variantes, errores de catálogo e incidencias de Seller Central.' },
-  { name: 'Precios y Europa', shape: 'europa', href: '/servicios/expansion-amazon-europa/', lead: 'Coordinación de precios y de la expansión a otros mercados europeos.' },
-  { name: 'Seguimiento', shape: 'seguimiento', lead: 'Reuniones quincenales o mensuales, según el tamaño de la marca, e informe mensual.' },
+  { name: 'Estrategia', lead: 'Diagnóstico inicial y prioridades del mes por producto (ASIN), acordadas contigo, en un plan de trabajo compartido.' },
+  { name: 'Amazon Ads', href: '/servicios/gestion-de-ppc/', lead: 'Estructura de campañas, pujas, términos de búsqueda y palabras negativas.' },
+  { name: 'Fichas de producto', href: '/servicios/optimizacion-de-listados/', lead: 'Textos, imágenes y contenido A+ según el alcance acordado; SEO de las fichas.' },
+  { name: 'Productos nuevos', lead: 'Estudio de mercado, textos, imágenes y A+ Premium.' },
+  { name: 'Stock y logística', lead: 'Seguimiento de inventario FBA y FBM y envíos a los almacenes de Amazon.' },
+  { name: 'Catálogo e incidencias', lead: 'Variantes, errores de catálogo e incidencias de Seller Central.' },
+  { name: 'Precios y Europa', href: '/servicios/expansion-amazon-europa/', lead: 'Coordinación de precios y de la expansión a otros mercados europeos.' },
+  { name: 'Seguimiento', lead: 'Reuniones quincenales o mensuales, según el tamaño de la marca, e informe mensual.' },
 ];
 const costs = [
   { name: 'Gestión mensual, 1 producto', amount: 'Desde 400 €', detail: '+ IVA al mes.', payee: 'Amznboost' },
@@ -34,7 +34,7 @@ const options = [
 ];
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="400" from="Desde" spoken="400 €" tucked unit="+ IVA al mes" code={amountCode(400)} short={amountShort(400)} chart>
+  <ScanScene page={page} figure="400" from="Desde" spoken="400 €" tucked unit="+ IVA al mes">
     <Fragment slot="answer">La gestión mensual de Amznboost cubre la cuenta de Seller Central completa o una parte concreta: Amazon Ads, fichas, stock, incidencias, reuniones quincenales o mensuales, según el tamaño de la marca, e informe mensual. Cuesta desde 400 € + IVA al mes para un producto, sin permanencia.</Fragment>
     <ScanReading id="cada-mes" title="Qué se hace cada mes en tu cuenta" heads={['Área', 'Qué hacemos']} rows={areas} />
   </ScanScene>
@@ -43,7 +43,7 @@ const options = [
     <p>El informe no se queda en la cifra de ventas. Recoge las acciones del mes, la evolución de los indicadores y las decisiones pendientes, con una lectura conjunta de tráfico, pedidos y margen.</p>
   </ScanStatement>
 
-  <ScanCase id="caso" title="Un caso: de 600 € a un pico de 5.904,74 € al mes sin publicidad" code={amountCode(600)} short={amountShort(600)}
+  <ScanCase id="caso" title="Un caso: de 600 € a un pico de 5.904,74 € al mes sin publicidad"
     before={{ amount: 600, text: '600 €', note: 'al mes, aproximadamente, al empezar' }}
     after={{ amount: 5904.74, text: '5.904,74 €', note: 'en el mejor mes, menos de cinco meses después' }}>
     <p>Una marca de productos para bebés facturaba unos 600 € al mes. En menos de cinco meses llegó a un pico de 5.904,74 € al mes con 0 € de inversión en publicidad. El trabajo fue SEO de las fichas, imágenes nuevas y una operativa mixta FBA y FBM.</p>

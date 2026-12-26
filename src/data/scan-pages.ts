@@ -20,9 +20,6 @@ export interface ScanPage {
 }
 
 export const scanUpdated = '2026-12-24';
-/** Text written in the band for an amount, long and phone versions. Same length always, so the bars can move. */
-export const amountCode = (amount: number) => `AMZNBOOST ${String(amount).padStart(3, '0')} EUR`;
-export const amountShort = (amount: number) => `${String(amount).padStart(3, '0')} EUR`;
 const priced = (amount: Record<string, number>, unitText: string) => ({ '@type': 'UnitPriceSpecification', ...amount, priceCurrency: 'EUR', valueAddedTaxIncluded: false, unitText });
 const faqSchema = (path: string, faqs: ScanFaq[]) => ({
   '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `https://amznboost.es${path}#preguntas`,
@@ -96,6 +93,8 @@ export const auditoriaAds = define({
   breadcrumb: 'Auditoría de Amazon Ads',
   message: 'Hola Sergio, quiero una auditoría de mis campañas de Amazon Ads.',
   faqs: [
+    { question: '¿Cuánto cuesta una auditoría de Amazon Ads?', answer: 'Depende del número de campañas y de mercados. Recibes el precio por escrito antes de empezar. La auditoría inicial de la cuenta, más general, es gratuita.', link: { href: '/precios/', text: 'Precios de Amznboost' } },
+    { question: '¿Qué ACOS es bueno en Amazon?', answer: 'El que queda por debajo del margen de tu producto antes de publicidad. Si vendes a 30 € sin IVA y te quedan 9 € antes de anuncios, tu límite es el 30 %. El mismo 25 % de ACOS es bueno en ese producto y ruinoso en otro con un 15 % de margen.', link: { href: '/guias/acos-tacos-amazon/', text: 'Guía de ACOS y TACOS' } },
     { question: '¿Puedo auditar sin contratar la gestión?', answer: 'Sí. La auditoría es un servicio puntual con su propio informe de prioridades, para equipos o agencias que ya llevan la publicidad y quieren una segunda opinión.' },
     { question: '¿Qué ACOS vais a conseguir?', answer: 'No damos una cifra sin conocer el margen, la categoría y el objetivo de cada producto. Un ACOS bajo en un producto sin margen sigue perdiendo dinero.' },
     { question: '¿Trabajáis con campañas que ya están activas?', answer: 'Sí. Primero revisamos su histórico y su función antes de proponer cambios.' },
@@ -106,7 +105,7 @@ export const auditoriaAds = define({
   ],
 }, {
   '@context': 'https://schema.org', '@type': 'Service',
-  name: 'Auditoría de Amazon Ads', serviceType: 'Auditoría de publicidad en Amazon', provider, areaServed: markets,
+  name: 'Auditoría de Amazon Ads', serviceType: 'Auditoría de publicidad en Amazon', description: 'Revisión puntual de campañas de Amazon Ads sin contratar la gestión: estructura, términos de búsqueda, palabras negativas, pujas y ubicaciones, y presupuesto frente al margen de cada producto.', provider, areaServed: markets,
   serviceOutput: { '@type': 'Report', name: 'Informe con los problemas encontrados y sus prioridades' },
   hasOfferCatalog: catalog('Qué se revisa', ['Estructura de campañas', 'Términos de búsqueda', 'Palabras negativas', 'Pujas y ubicaciones', 'Presupuesto frente a margen']),
 });

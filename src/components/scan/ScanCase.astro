@@ -1,21 +1,17 @@
 ---
-// A real case drawn to scale: the band dissolves and its bars become the two amounts.
-import Strip from './Strip.astro';
+// A real case: the two amounts, each over a thin line drawn to scale.
 interface Side { amount: number; text: string; note: string }
-interface Props { id: string; title: string; before: Side; after: Side; format?: 'euros' | 'percent'; code: string; short: string }
-const { id, title, before, after, format = 'euros', code, short } = Astro.props;
-// With close amounts the first block is tall: both go to the right half and leave the left to the text.
-const narrow = before.amount / after.amount > 0.3;
+interface Props { id: string; title: string; before: Side; after: Side; format?: 'euros' | 'percent'; }
+const { id, title, before, after, format = 'euros' } = Astro.props;
 const ratio = (before.amount / after.amount).toFixed(5);
 ---
-<section class:list={['sc-case', { 'sc-case-narrow': narrow }]} aria-labelledby={id} data-case data-float-away data-ratio={ratio} style={`--ratio:${ratio}`}>
+<section class="sc-case" aria-labelledby={id} data-case style={`--ratio:${ratio}`}>
   <div class="sc-case-copy">
     <h2 id={id}>{title}</h2>
     <slot />
   </div>
   <div class="sc-case-chart">
-    <p class="sc-case-before"><strong>{before.text}</strong><span>{before.note}</span></p>
-    <p class="sc-case-after"><strong data-count={after.amount} data-from={before.amount} data-format={format}>{after.text}</strong><span>{after.note}</span></p>
-    <Strip code={code} short={short} />
+    <p class="sc-case-before"><strong>{before.text}</strong><span>{before.note}</span><i aria-hidden="true"></i></p>
+    <p class="sc-case-after"><strong data-count={after.amount} data-from={before.amount} data-format={format}>{after.text}</strong><span>{after.note}</span><i aria-hidden="true"></i></p>
   </div>
 </section>

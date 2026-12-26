@@ -1,7 +1,6 @@
 ---
-// «Qué cambia el precio»: the visitor states products and markets, each product and market becomes a label.
+// «Qué cambia el precio»: the visitor states products and markets.
 // It never invents an amount: beyond one product in one market the price is quoted in writing.
-import { labelMask } from '../../lib/code128';
 const markets = [{ id: 'ES', name: 'España' }, { id: 'DE', name: 'Alemania' }, { id: 'UK', name: 'Reino Unido' }, { id: 'EU', name: 'resto de Europa' }];
 ---
 <section class="sc-section sc-compose" aria-labelledby="que-cambia" data-compose>
@@ -17,13 +16,6 @@ const markets = [{ id: 'ES', name: 'España' }, { id: 'DE', name: 'Alemania' }, 
     <div class="sc-compose-markets" role="group" aria-label="Mercados">
       {markets.map((market, index) => <button type="button" data-market={market.id} data-name={market.name} aria-pressed={index === 0 ? 'true' : 'false'}>{market.name}</button>)}
     </div>
-  </div>
-  <div class="sc-labels" aria-hidden="true" style={`--label:${labelMask('P1')}`}>
-    {markets.map((market, index) => (
-      <div class:list={['sc-labels-row', { 'is-on': index === 0 }]} data-labels={market.id}><div>{Array.from({ length: 12 }, (_, product) => (
-        <i class:list={['sc-label', { 'is-on': product === 0 }]}></i>
-      ))}</div></div>
-    ))}
   </div>
   <div class="sc-compose-out">
     <div aria-live="polite">

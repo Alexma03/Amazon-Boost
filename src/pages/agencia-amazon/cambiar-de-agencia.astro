@@ -16,10 +16,10 @@ const steps = [
   { prefix: 'Paso 3:', name: 'Fecha de traspaso', lead: 'Acordar una fecha, un responsable de coordinación y quién puede cambiar qué mientras tanto.' },
   { prefix: 'Paso 4:', name: 'Sin cambios bruscos', lead: 'Mantener lo que funciona mientras se documenta el estado inicial: nada de pausar o recrear campañas sin un motivo escrito.' },
   { prefix: 'Paso 5:', name: 'Cierre', lead: 'En la fecha acordada se retiran los accesos que ya no proceden y se revisan aparte las aplicaciones e integraciones, porque quitar un usuario no las cancela.' },
-].map((step, index) => ({ ...step, value: index + 1, unit: 'de 5 pasos', share: (index + 1) / 5 }));
+].map((step, index) => ({ ...step, value: index + 1, unit: 'de 5 pasos' }));
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="5" sign="" nudge="-.04em" width={0.66} lockup={"pasos,\nsin parar\nla cuenta"} label="pasos" code="AMZNBOOST RELEVO" short="RELEVO" share="1">
+  <ScanScene page={page} figure="5" sign="" nudge="-.04em" width={0.66} lockup={"pasos,\nsin parar\nla cuenta"} label="pasos">
     <Fragment slot="answer">Cambiar de agencia de Amazon no exige parar la cuenta. En Amznboost el relevo empieza con una auditoría gratuita, sigue con accesos delegados, sin contraseñas, y termina con la gestión mensual desde 400 € + IVA al mes, sin permanencia.</Fragment>
     <ScanReading id="relevo" title="Cómo recomendamos hacer el relevo" heads={['Paso', 'Qué se hace']} rows={steps} />
   </ScanScene>

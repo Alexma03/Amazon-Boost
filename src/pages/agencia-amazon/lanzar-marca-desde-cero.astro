@@ -14,7 +14,7 @@ const phases = [
   { prefix: 'Fase 2:', name: 'Cuenta, marca y disponibilidad', lead: 'Estado de la cuenta, documentación y requisitos del producto; catálogo y variantes; comparación entre FBA y FBM; Brand Registry cuando corresponda.', cells: ['De aquí salen el stock inicial, la modalidad logística y el plan de reposición.'] },
   { prefix: 'Fase 3:', name: 'Oferta', lead: 'Mapa de búsquedas por producto; ficha, imágenes y A+ según el alcance; precio, entrega y vista en móvil.', cells: ['De aquí salen el mapa de búsquedas por producto e intención, y las fichas según el alcance.'] },
   { prefix: 'Fase 4:', name: 'Lanzamiento y medición', lead: 'Campañas y presupuesto de prueba con fecha de revisión; seguimiento de ventas, publicidad, incidencias y stock; Vine si el producto es elegible.', cells: ['De aquí sale una decisión por escrito: corregir, mantener o ampliar.'] },
-].map((phase, index) => ({ ...phase, value: index + 1, unit: 'de 4 fases', written: (index + 1) / 4 }));
+].map((phase, index) => ({ ...phase, value: index + 1, unit: 'de 4 fases' }));
 const costs = [
   { name: 'Servicio de lanzamiento', amount: 'A medida', detail: 'Según catálogo, logística, contenido y publicidad.', payee: 'Amznboost' },
   { name: 'Gestión mensual después del lanzamiento (opcional)', amount: 'Desde 400 €', detail: '+ IVA al mes, 1 producto.', payee: 'Amznboost' },
@@ -26,7 +26,7 @@ const costs = [
 ];
 ---
 <ScanLayout page={page}>
-  <ScanScene page={page} figure="0" sign="" nudge="-.022em" width={0.66} lockup={"ventas\nen Amazon,\nde momento"} label="ventas en Amazon" code="AMZNBOOST LISTO" short="LISTO" written={0}>
+  <ScanScene page={page} figure="0" sign="" nudge="-.022em" width={0.66} lockup={"ventas\nen Amazon,\nde momento"} label="ventas en Amazon">
     <Fragment slot="answer">Amznboost lanza en Amazon marcas con producto propio que aún no venden allí, en 4 fases: viabilidad, cuenta y marca, fichas, y lanzamiento con publicidad. Amazon cobra aparte 39 € al mes sin IVA y una comisión por venta.</Fragment>
     <ScanReading id="fases" title="Las 4 fases del lanzamiento" heads={['Fase', 'Qué se hace', 'Qué sale de ella']} rows={phases} />
   </ScanScene>
