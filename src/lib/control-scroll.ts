@@ -19,7 +19,6 @@ export function advance(from: number, delta: number, edge: number, speed = HEADE
 export function controlScroll(header: HTMLElement, gsap: typeof Gsap) {
   const page = document.documentElement, state = { y: scrollY };
   let tween: gsap.core.Tween | null = null, goal = scrollY, written = scrollY;
-  const locked = () => page.classList.contains('scroll-parado');
   const edge = () => header.getBoundingClientRect().bottom + scrollY;
   const clamp = (y: number) => Math.max(0, Math.min(page.scrollHeight - innerHeight, y));
   const stop = () => { tween?.kill(); tween = null; };
@@ -47,7 +46,6 @@ export function controlScroll(header: HTMLElement, gsap: typeof Gsap) {
   addEventListener('wheel', (event) => {
     if (event.defaultPrevented || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || own(event.target)) return;
     event.preventDefault();
-    if (locked()) return;
     const delta = event.deltaY * (event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? innerHeight : 1);
     glide(advance(tween ? goal : scrollY, delta, edge()), .8);
   }, { passive: false });
@@ -59,7 +57,7 @@ export function controlScroll(header: HTMLElement, gsap: typeof Gsap) {
     const step = event.key === 'ArrowDown' ? 90 : event.key === 'ArrowUp' ? -90 : event.key === 'PageDown' || (space && !event.shiftKey) ? innerHeight * .88 : event.key === 'PageUp' || space ? -innerHeight * .88 : 0;
     if (!step) return;
     event.preventDefault();
-    if (!locked()) glide(advance(tween ? goal : scrollY, step, edge()), .8);
+    glide(advance(tween ? goal : scrollY, step, edge()), .8);
   });
 
   addEventListener('mousedown', stop, { passive: true });
