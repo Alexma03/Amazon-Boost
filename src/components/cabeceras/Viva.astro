@@ -59,7 +59,7 @@ const stock = [['Producto A', .82, 38], ['Producto B', .64, 29], ['Producto C', 
     sides.forEach((side, index) => side.addEventListener('click', () => { rest = 2; show(index); }));
     const start = () => { if (view >= 0) return; screen.classList.add('is-vivo'); show(0); place(screen.offsetWidth * .7, screen.offsetHeight * .6); };
     screen.addEventListener('enciende', start);
-    if (calm) show(0); else { if (!screen.hasAttribute('data-espera')) setTimeout(start, 1500); setInterval(turn, 6200); }
+    if (calm) { screen.classList.add('is-vivo'); show(0); } else { if (!screen.hasAttribute('data-espera')) setTimeout(start, 1500); setInterval(turn, 6200); }
   });
 </script>
 <style is:global>

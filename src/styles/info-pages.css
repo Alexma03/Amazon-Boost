@@ -190,6 +190,5 @@
 .ip-reveal-ready .ip-quote.is-in{opacity:1;transform:none}
 .ip-reveal-ready .ip-quotes:has(.ip-quote:hover) .ip-quote.is-in:not(:hover){opacity:.55}
 /* Phone form on /contacto/ */
-.ip-contact-grid .ab-phone-form,.ip-contact-grid .ab-phone-form.is-visible{opacity:1;transform:none;margin-top:0;justify-self:center}
-.ip-contact-grid .ab-phone-form{min-height:0}
+.ip-contact-grid .ab-phone{transform:none}
 @media (prefers-reduced-motion:reduce){.ip-quote,.ip-quote:before,.ip-quote blockquote:before{transition:none}}

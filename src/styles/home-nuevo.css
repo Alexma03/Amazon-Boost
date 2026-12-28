@@ -19,27 +19,24 @@
 .ab-services-section :is(a,button):focus-visible{outline:2px solid #0b0b0b;outline-offset:6px;border-radius:2px}
 .ab-case-section :is(a,button,[tabindex]):focus-visible{outline:2px solid var(--ab-orange);outline-offset:6px;border-radius:2px}
 
-/* Servicios: filas sin líneas; solo se llenan de naranja al pasar o al enfocar */
+/* Servicios: filas sin líneas; solo se llenan de naranja al pararse encima o al enfocar */
 .ab-services-answer h3{margin:0 0 12px;font-weight:600;font-size:1.12rem;line-height:1.4}
 .ab-services-answer p{margin:0;color:var(--body);font-size:1.06rem;line-height:1.6;text-wrap:pretty}
 .ab-service-list{margin-inline:calc(var(--gutter) * -1)}
 .ab-service-row{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,.62fr) 24px;gap:0 clamp(20px,2.6vw,44px);align-items:baseline;padding:30px var(--gutter);color:var(--text)}
-.ab-service-row::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--ab-orange);transform:scaleX(0);transform-origin:100% 50%;transition:transform .55s var(--out)}
+.ab-service-row::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--ab-orange);transform:scaleX(0);transform-origin:100% 50%;transition:transform .3s var(--out)}
 .ab-service-step{color:var(--soft);font-size:1rem}
 .ab-service-row h3{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,2.75vw,2.75rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
 .ab-service-row p{margin:0;color:var(--body);font-size:1.02rem;line-height:1.55;text-wrap:pretty}
 .ab-service-row .ab-service-tags{color:var(--soft);font-size:.95rem}
 .ab-service-row>.ab-icon{align-self:center;justify-self:end}
 .ab-services-more{display:grid;justify-items:start;gap:18px;margin:44px 0 0}
-.ab-service-row:is(:focus-visible,:active)::before{transform:none;transform-origin:0 50%}
-.ab-service-row:is(:focus-visible,:active) :is(p,span){color:#0b0b0b}
-@media(hover:hover){
-  .ab-service-row:hover::before{transform:none;transform-origin:0 50%}
-  .ab-service-row :is(p,span){transition:color .2s}
-  .ab-service-row:hover :is(p,span){color:#0b0b0b}
-  .ab-service-row>.ab-icon{transition:transform .35s var(--out)}
-  .ab-service-row:hover>.ab-icon{transform:translate(5px,-5px)}
-}
+.ab-service-row:is(:focus-visible,:active,.is-on)::before{transform:none;transform-origin:0 50%;transition-duration:.55s}
+.ab-service-row:is(:focus-visible,:active,.is-on) :is(p,span){color:#0b0b0b}
+/* .is-on lo pone lib/hover-intent.ts cuando el ratón se detiene; con :hover se encendían filas al hacer scroll */
+.ab-service-row :is(p,span){transition:color .2s}
+.ab-service-row>.ab-icon{transition:transform .35s var(--out)}
+.ab-service-row.is-on>.ab-icon{transform:translate(5px,-5px)}
 @media(max-width:1180px){
   .ab-service-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;gap:10px 32px}
   .ab-service-step{grid-column:1/-1}

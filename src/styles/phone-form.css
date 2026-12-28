@@ -1,63 +1,79 @@
-/* Phone-style form shared with the home audit form. Generated from home-redesign.css on 29 Nov 2026; keep in sync. */
-.audit-form{display:grid;gap:14px;padding:28px;background:#11151b;color:#fff;border-radius:8px;box-shadow:0 30px 80px rgba(89,45,0,.2)}
-.ab-field-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.audit-form label{display:grid;gap:7px;color:#d8dadd;font-size:.72rem;font-weight:750}
-.audit-form input,.audit-form select,.audit-form textarea{width:100%;border:1px solid rgba(255,255,255,.17);border-radius:4px;background:#1c222c;color:#fff;padding:13px;outline:0}
-.audit-form input:focus,.audit-form select:focus,.audit-form textarea:focus{border-color:var(--ab-orange);box-shadow:0 0 0 3px rgba(255,153,0,.14)}
-.audit-form textarea{resize:vertical}
-.ab-consent{display:flex!important;grid-template-columns:auto 1fr;align-items:flex-start;gap:9px!important;color:#aeb2b8!important;font-weight:500!important}
-.ab-consent input{width:17px;height:17px;margin-top:1px}
-.audit-form button{min-height:52px;display:flex;align-items:center;justify-content:space-between;border:0;border-radius:4px;padding:0 18px;background:var(--ab-orange);color:#111;font-weight:850;cursor:pointer}
-.audit-form button:disabled{opacity:.65;cursor:wait}
-.ab-form-note,.ab-form-status{min-height:18px;margin:0;color:#8d939c;font-size:.62rem}
+/* Formulario dentro de un móvil, compartido por la portada y /contacto/.
+   --w es el ancho del móvil y --mm un milímetro real a esa escala, así la proporción no cambia con el tamaño. */
+.ab-phone{
+  --w:clamp(344px,calc((100svh - 100px) * .4793),400px);--mm:calc(var(--w) / 71.9);
+  position:relative;display:grid;box-sizing:border-box;width:var(--w);min-height:calc(150 * var(--mm));justify-self:center;
+  padding:calc(2.65 * var(--mm));border-radius:calc(12.6 * var(--mm));color:#f4f4ef;
+  background:linear-gradient(148deg,#8d8f92,#3a3b3d 16%,#232426 38%,#1a1b1c 60%,#4a4b4e 84%,#9a9c9f);
+  box-shadow:0 calc(9 * var(--mm)) calc(22 * var(--mm)) rgba(0,0,0,.34),0 calc(1.6 * var(--mm)) calc(4 * var(--mm)) rgba(0,0,0,.28);
+  opacity:.45;transform:translateY(150px);transition:transform .85s cubic-bezier(.18,.82,.22,1),opacity .55s ease;
+}
+.ab-phone::before{content:"";position:absolute;inset:calc(.75 * var(--mm));border-radius:calc(11.85 * var(--mm));background:#020202;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.ab-phone.is-visible{opacity:1;transform:translateY(72px)}
+.ab-phone.is-audit-target{opacity:1;transform:none;transition:none}
+.ab-phone-key{position:absolute;width:calc(.62 * var(--mm));background:linear-gradient(90deg,#6b6d70,#2c2d2f)}
+.ab-phone-key.is-volume{top:calc(34 * var(--mm));left:calc(-.5 * var(--mm));height:calc(18 * var(--mm));border-radius:calc(.5 * var(--mm)) 0 0 calc(.5 * var(--mm))}
+.ab-phone-key.is-power{top:calc(38 * var(--mm));right:calc(-.5 * var(--mm));height:calc(12 * var(--mm));border-radius:0 calc(.5 * var(--mm)) calc(.5 * var(--mm)) 0;background:linear-gradient(90deg,#2c2d2f,#85878a)}
+
+/* Barra de estado, cámara y barra de gestos: van por encima de la pantalla y no se pulsan */
+.ab-phone-status,.ab-phone-home{position:absolute;z-index:2;pointer-events:none}
+.ab-phone-status{top:calc(2.65 * var(--mm));right:calc(9 * var(--mm));left:calc(9.6 * var(--mm));height:calc(9.4 * var(--mm));display:flex;align-items:center;justify-content:space-between}
+.ab-phone-status b{font-family:'Inter Display','Inter',sans-serif;font-weight:600;font-size:calc(2.85 * var(--mm));letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ab-phone-status b::before{content:attr(data-t)}
+.ab-phone-status i{position:absolute;top:50%;left:calc(26.35 * var(--mm));width:calc(3 * var(--mm));height:calc(3 * var(--mm));margin:calc(-1.5 * var(--mm)) 0 0 calc(-1.5 * var(--mm));border-radius:50%;background:radial-gradient(circle at 50% 50%,#1b2536 0 18%,#0a0e15 34%,#000 58%);box-shadow:0 0 0 1px rgba(255,255,255,.05)}
+.ab-phone-status svg{width:calc(12.6 * var(--mm));height:auto}
+.ab-phone-home{bottom:calc(4.3 * var(--mm));left:50%;width:calc(22 * var(--mm));height:calc(.8 * var(--mm));margin-left:calc(-11 * var(--mm));border-radius:9px;background:#f4f4ef;opacity:.82}
+
+/* Pantalla */
+.audit-form{scroll-margin-top:84px}
+.ab-phone-form{
+  position:relative;z-index:1;display:flex;flex-direction:column;gap:calc(1.55 * var(--mm));min-width:0;overflow:hidden;color-scheme:dark;
+  padding:calc(11.4 * var(--mm)) calc(4.1 * var(--mm)) calc(7.2 * var(--mm));border-radius:calc(9.95 * var(--mm));
+  background:radial-gradient(120% 40% at 86% -4%,rgba(255,153,0,.42),rgba(255,153,0,.12) 46%,transparent 74%),linear-gradient(#15110a,#0b0b0b 40%);
+}
+.ab-phone-title{margin:0 0 auto;padding:0 calc(.6 * var(--mm)) calc(1.6 * var(--mm))}
+.ab-phone-title span,.ab-phone-title small{display:block}
+.ab-phone-title span{color:#d5d5cd;font-size:max(12px,calc(2.35 * var(--mm)));font-weight:500;line-height:1.3}
+.ab-phone-title small{margin-top:calc(.5 * var(--mm));font-family:'Inter Display','Inter',sans-serif;font-weight:600;font-size:calc(5.1 * var(--mm));line-height:1.05;letter-spacing:-.03em}
+.ab-field-pair{display:grid;gap:calc(1.55 * var(--mm))}
+.ab-phone-form label:not(.ab-consent){display:block;padding:calc(1.5 * var(--mm)) calc(2.9 * var(--mm)) calc(1.35 * var(--mm));border-radius:calc(2.7 * var(--mm));background:rgba(255,255,255,.085);color:#b9b9b1;font-size:max(11.5px,calc(2.1 * var(--mm)));font-weight:500;line-height:1.3;cursor:text;transition:background .2s}
+.ab-phone-form label:not(.ab-consent):hover{background:rgba(255,255,255,.12)}
+.ab-phone-form label:focus-within{outline:2px solid var(--ab-orange);outline-offset:-1px}
+.ab-phone-form :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-height:calc(4.6 * var(--mm));margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;color:#f4f4ef;font:500 max(14.5px,calc(2.8 * var(--mm)))/1.45 'Inter',sans-serif;letter-spacing:-.005em}
+.ab-phone-form ::placeholder{color:#92928b;opacity:1}
+.ab-phone-form input:-webkit-autofill{-webkit-text-fill-color:#f4f4ef;caret-color:#f4f4ef;transition:background-color 99999s}
+.ab-phone-form.audit-form select{appearance:none;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f4ef' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 0 center/18px no-repeat;cursor:pointer}
+.ab-phone-form select option{background:#161616;color:#f4f4ef}
+.ab-phone-form textarea{resize:none;height:calc(12.6 * var(--mm));margin-top:calc(.4 * var(--mm))}
+.ab-consent{display:flex;align-items:flex-start;gap:10px;padding:calc(.8 * var(--mm)) calc(.6 * var(--mm));color:#c2c2ba;font-size:max(12px,calc(2.2 * var(--mm)));line-height:1.42;cursor:pointer}
+.ab-consent input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ab-orange)}
+.ab-phone-form .ab-consent:focus-within{outline:0}
+.ab-consent input:focus-visible{outline:2px solid var(--ab-orange);outline-offset:2px}
+.ab-consent a{color:#f4f4ef;text-decoration:underline;text-decoration-color:var(--ab-orange);text-underline-offset:3px}
+.ab-phone-form button,.ab-call-expert{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;min-height:max(46px,calc(9 * var(--mm)));padding:0 calc(3.2 * var(--mm));border-radius:calc(2.7 * var(--mm));font-family:'Inter',sans-serif;letter-spacing:-.01em}
+.ab-phone-form button{border:0;background:var(--ab-orange);color:#0b0b0b;font-weight:650;font-size:max(15px,calc(2.85 * var(--mm)));cursor:pointer;transition:background .2s}
+.ab-phone-form button:hover{background:#ffad2f}
+.ab-phone-form button:disabled{opacity:.65;cursor:wait}
+.ab-call-expert{min-height:max(44px,calc(8.2 * var(--mm)));gap:8px;border:1px solid rgba(244,244,239,.24);color:#f4f4ef;font-size:max(12.4px,calc(2.45 * var(--mm)));letter-spacing:-.02em;font-weight:500;white-space:nowrap;transition:border-color .2s}
+.ab-call-expert:hover{border-color:#f4f4ef}
+.ab-call-expert strong{color:#ffad2f;font-weight:600;white-space:nowrap}
+.ab-phone-form :is(button,.ab-call-expert):focus-visible{outline:2px solid #f4f4ef;outline-offset:2px}
+.ab-form-note,.ab-form-status{margin:0;padding:0 calc(.6 * var(--mm));color:#a3a39c;font-size:max(11.5px,calc(2.1 * var(--mm)));line-height:1.4}
+.ab-form-note a{color:#f4f4ef}
+.ab-form-status:empty{margin-top:calc(-1.55 * var(--mm))}
+.ab-phone-form:has(.ab-form-status:not(:empty)) p.ab-form-note{display:none}
 .ab-form-status[data-state=sending]{color:#ffbf60}
 .ab-form-status[data-state=success]{color:#9ee9b9}
 .ab-form-status[data-state=error]{color:#ff9c91}
-@media (max-width:760px){.ab-field-pair{grid-template-columns:1fr}}
-@media (max-width:760px){.audit-form{padding:20px}}
-.ab-phone-form{position:relative;width:min(470px,100%);justify-self:center;margin-top:-32px;padding:44px 24px 26px;border:9px solid #080808;border-radius:38px;background:#161c25;box-shadow:0 36px 90px rgba(0,0,0,.28);opacity:.45;transform:translateY(150px);transition:transform .85s cubic-bezier(.18,.82,.22,1),opacity .55s ease}
-.ab-phone-form.is-visible{opacity:1;transform:translateY(72px)}
-.ab-phone-speaker{position:absolute;top:13px;left:50%;width:88px;height:20px;border:1px solid #2d3540;border-radius:14px;background:#050607;transform:translateX(-50%)}
-.ab-phone-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.12)}
-.ab-phone-title span{font-size:.78rem;font-weight:850}
-.ab-phone-title small{color:var(--ab-orange);font-size:.6rem;font-weight:800;text-transform:uppercase}
-@media (max-width:760px){.ab-phone-form{width:100%;margin-top:0;padding:42px 16px 24px;border-width:7px;border-radius:32px;transform:translateY(110px)}}
-@media (max-width:760px){.ab-phone-form.is-visible{transform:translateY(48px)}}
-@media (prefers-reduced-motion:reduce){.ab-phone-form,.ab-phone-form.is-visible{opacity:1;transform:translateY(48px)}}
-.ab-phone-form{width:min(440px,100%);min-height:780px;padding:58px 28px 42px;border:10px solid #090a0c;border-radius:54px;background:#141b25;outline:3px solid #6d7073;box-shadow:0 42px 100px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.07)}
-.ab-phone-form .ab-field-pair{grid-template-columns:1fr;gap:10px}
-.ab-phone-form .ab-phone-title{margin-bottom:10px}
-.ab-phone-form input,.ab-phone-form select,.ab-phone-form textarea{padding:12px}
-.ab-phone-speaker{top:14px;width:118px;height:31px;border:0;border-radius:19px;background:#030405;box-shadow:inset 0 0 0 1px #222832}
-.ab-phone-speaker i{position:absolute;top:50%;right:12px;width:7px;height:7px;border-radius:50%;background:#111b2b;box-shadow:inset 0 0 0 2px #07090d;transform:translateY(-50%)}
-.ab-phone-side{position:absolute;left:-17px;width:5px;border-radius:3px 0 0 3px;background:#4f5357;box-shadow:inset 1px 0 rgba(255,255,255,.2)}
-.ab-phone-action{top:125px;height:38px}
-.ab-phone-volume{top:188px;height:64px;box-shadow:inset 1px 0 rgba(255,255,255,.2),0 78px 0 #4f5357}
-.ab-phone-home{position:absolute;bottom:14px;left:50%;width:116px;height:4px;border-radius:4px;background:#d5d8dc;opacity:.72;transform:translateX(-50%)}
-@media (max-width:760px){.ab-phone-form{min-height:790px;padding:56px 16px 40px;border-width:8px;border-radius:46px;outline-width:2px}}
-@media (max-width:760px){.ab-phone-side{left:-13px}}
-@media (max-width:760px){.ab-phone-speaker{top:13px;width:108px;height:29px}}
-.ab-phone-form{min-height:850px}
-.ab-call-expert{min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:#0d1118;color:#fff;transition:border-color .2s ease,background .2s ease}
-.ab-call-expert:hover{border-color:#fff;background:#090c11}
-.ab-call-expert span{font-size:.76rem;font-weight:850}
-.ab-call-expert strong{color:var(--ab-orange);font-size:.68rem;white-space:nowrap}
-@media (max-width:760px){.ab-phone-form{min-height:850px}}
-@media (max-width:760px){.ab-call-expert{padding:0 12px}}
-@media (max-width:760px){.ab-call-expert span{font-size:.7rem}}
-@media (max-width:760px){.ab-call-expert strong{font-size:.62rem}}
-.ab-phone-form{min-height:720px;gap:10px;padding:52px 24px 34px}
-.ab-phone-form input,.ab-phone-form select,.ab-phone-form textarea{padding:10px}
-.ab-phone-form .ab-phone-title{margin-bottom:5px}
-.ab-phone-form .ab-field-pair{gap:8px}
-.ab-phone-form button{min-height:48px}
-.ab-phone-form .ab-call-expert{min-height:46px}
-@media (max-width:760px){.ab-phone-form{min-height:730px;padding:52px 14px 34px}}
-.audit-form{scroll-margin-top:84px}
-.ab-phone-form.is-audit-target{transform:none;transition:none;opacity:1}
-@media (max-width:760px){.ab-phone-form input:not([type=checkbox]),.ab-phone-form select,.ab-phone-form textarea{font-size:16px;min-height:44px}}
-@media (max-width:760px){.ab-phone-form .ab-consent{font-size:14px;line-height:1.5}}
-@media (max-width:760px){.ab-phone-form .ab-consent input{flex:none;width:20px;height:20px;min-height:20px}}
-@media (max-width:760px){.ab-phone-form .ab-call-expert{flex-wrap:wrap;gap:6px;padding:10px 12px}}
-@media (max-width:760px){.ab-phone-form .ab-call-expert strong{font-size:14px}}
-@media (max-width:760px){.ab-phone-form .ab-form-note{font-size:12px}}
+
+@media (max-width:760px){
+  .ab-phone{--w:min(400px,calc(100vw - 32px));transform:translateY(110px)}
+  .ab-phone.is-visible{transform:translateY(48px)}
+}
+@media (max-width:374px){.ab-phone-form textarea{height:calc(10 * var(--mm))}.ab-phone-title{padding-bottom:0}}
+/* 16 px evitan que el teléfono amplíe la página al tocar un campo */
+@media (pointer:coarse){
+  .ab-phone-form :is(input:not([type=checkbox]),select,textarea){font-size:16px}
+  .ab-consent input{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){.ab-phone,.ab-phone.is-visible{opacity:1;transform:translateY(48px);transition:none}}
