@@ -9,16 +9,14 @@ import pista from './almacen.json';
 import { kicker, statement, description } from './comun';
 ---
 <script is:inline>
-  // Al entrar o recargar, la página se queda quieta 5 segundos contados desde el inicio de la carga.
+  // Solo en ordenador: al entrar o recargar, la página se queda quieta 5 segundos contados desde el inicio de la carga.
   // No se aplica al volver atrás, al llegar a una sección concreta ni a quien pide menos movimiento.
   (function () {
     var page = document.documentElement, nav = performance.getEntriesByType('navigation')[0], left = 5000 - performance.now();
-    if (location.hash || left <= 0 || (nav && nav.type === 'back_forward') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (location.hash || left <= 0 || (nav && nav.type === 'back_forward') || !matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
     if (nav && nav.type === 'reload') { history.scrollRestoration = 'manual'; scrollTo({ top: 0, behavior: 'instant' }); addEventListener('pagehide', function () { history.scrollRestoration = 'auto'; }); }
-    function hold(event) { if (event.cancelable && event.target.closest && event.target.closest('.x2')) event.preventDefault(); }
-    function free() { page.classList.remove('scroll-parado'); removeEventListener('touchmove', hold); }
+    function free() { page.classList.remove('scroll-parado'); }
     page.classList.add('scroll-parado');
-    addEventListener('touchmove', hold, { passive: false });
     setTimeout(free, left);
     // Un clic en un enlace a otra parte de la página la libera antes.
     addEventListener('click', function (event) { if (event.target.closest && event.target.closest('a[href*="#"]')) free(); }, true);
@@ -45,7 +43,7 @@ import { kicker, statement, description } from './comun';
   const root = document.querySelector<HTMLElement>('[data-x2]');
   if (root) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm) void Promise.all([import('gsap'), import('../../lib/control-scroll')]).then(([{ gsap }, { controlScroll }]) => controlScroll(root, gsap)).catch(() => {});
+    if (matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) void Promise.all([import('gsap'), import('../../lib/control-scroll')]).then(([{ gsap }, { controlScroll }]) => controlScroll(root, gsap)).catch(() => {});
     const track = JSON.parse(root.dataset.pista!) as { fps: number; frames: number; quads: number[][][] };
     const cine = root.querySelector<HTMLElement>('.x2-cine')!, video = root.querySelector<HTMLVideoElement>('video')!, glass = root.querySelector<HTMLElement>('[data-pantalla]')!, stack = root.querySelector<HTMLElement>('[data-avisos]')!;
     const VW = 1920, VH = 1080, BW = 1000, BH = 574;

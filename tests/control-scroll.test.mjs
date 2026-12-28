@@ -19,10 +19,11 @@ test('the speed changes exactly at the edge, in both directions', () => {
   assert.equal(advance(900, -200, 800), 750);
 });
 
-test('the home holds the scroll for five seconds, but not on a section link or with reduced motion', () => {
+test('the home holds the scroll for five seconds on computers only, never on a section link or with reduced motion', () => {
   const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
   assert.match(home, /5000 - performance\.now\(\)/);
   assert.match(home, /location\.hash \|\| left <= 0/);
   assert.match(home, /back_forward/);
-  assert.match(home, /prefers-reduced-motion: reduce/);
+  assert.match(home, /!matchMedia\('\(min-width: 1001px\) and \(hover: hover\) and \(pointer: fine\) and \(prefers-reduced-motion: no-preference\)'\)/);
+  assert.doesNotMatch(source, /touchmove/);
 });

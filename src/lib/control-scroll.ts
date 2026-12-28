@@ -1,7 +1,7 @@
 import type { gsap as Gsap } from 'gsap';
 
 // GSAP lleva el scroll de la portada: suaviza la rueda en toda la página y, mientras la cabecera se ve,
-// cada gesto avanza la mitad. Con el dedo solo interviene en los gestos que empiezan en la cabecera.
+// cada gesto avanza la mitad. Solo en ordenador: con el dedo, el scroll es el del navegador.
 export const HEADER_SPEED = .5;
 
 // Reparte un gesto entre el tramo lento (0 a edge) y el normal, para que el cambio de velocidad caiga justo en el borde.
@@ -62,31 +62,6 @@ export function controlScroll(header: HTMLElement, gsap: typeof Gsap) {
     if (!locked()) glide(advance(tween ? goal : scrollY, step, edge()), .8);
   });
 
-  let touch: { x: number; y: number; last: number; time: number; speed: number; mine: boolean } | null = null;
-  addEventListener('touchstart', (event) => {
-    stop();
-    const point = event.touches[0];
-    touch = event.touches.length === 1 && scrollY < edge() && !own(event.target) ? { x: point.clientX, y: point.clientY, last: point.clientY, time: event.timeStamp, speed: 0, mine: false } : null;
-  }, { passive: true });
-  addEventListener('touchmove', (event) => {
-    if (!touch) return;
-    if (event.touches.length > 1 || !event.cancelable) { touch = null; return; }
-    const point = event.touches[0], delta = touch.last - point.clientY;
-    if (!touch.mine) {
-      const across = Math.abs(point.clientX - touch.x), down = touch.y - point.clientY;
-      // De lado, o tirando hacia abajo desde arriba del todo para recargar: lo resuelve el navegador.
-      if (across > Math.abs(down) || (down < 0 && scrollY <= 0)) { touch = null; return; }
-      touch.mine = true; state.y = scrollY;
-    }
-    event.preventDefault();
-    const elapsed = Math.max(1, event.timeStamp - touch.time);
-    touch.speed = touch.speed * .6 + (delta / elapsed) * .4; touch.last = point.clientY; touch.time = event.timeStamp;
-    if (!locked()) { state.y = clamp(advance(state.y, delta, edge())); write(state.y); }
-  }, { passive: false });
-  addEventListener('touchend', (event) => {
-    if (touch?.mine && !locked() && event.timeStamp - touch.time < 80 && Math.abs(touch.speed) > .08) glide(advance(state.y, touch.speed * 340, edge()), 1.36);
-    touch = null;
-  }, { passive: true });
-  addEventListener('touchcancel', () => { touch = null; }, { passive: true });
   addEventListener('mousedown', stop, { passive: true });
+  addEventListener('touchstart', stop, { passive: true });
 }
