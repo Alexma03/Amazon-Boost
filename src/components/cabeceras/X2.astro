@@ -1,6 +1,7 @@
 ---
 // X2. La cabecera actual llevada a imagen real: un plano de almacén que avanza hacia un portátil y, dentro de su
 // pantalla, la cuenta funcionando. La pantalla es HTML y sigue a la cámara fotograma a fotograma.
+// El plano está rehecho sobre un recorrido recto, sin el paso del operador: llega rápido y se enciende al frenar.
 import Acciones from './Acciones.astro';
 import Prueba from './Prueba.astro';
 import Banda from './Banda.astro';
@@ -10,7 +11,7 @@ import { kicker, statement, description } from './comun';
 ---
 <section class="x2" id="inicio" data-x2 data-pista={JSON.stringify(pista)}>
   <div class="x2-cine" aria-hidden="true">
-    <video class="x2-video" muted playsinline preload="auto" poster="/videos/almacen-poster.jpg" data-ancho="/videos/almacen-1920.mp4" data-estrecho="/videos/almacen-960.mp4"></video>
+    <video class="x2-video" muted playsinline preload="none" poster="/videos/almacen-v2-inicio.jpg" data-final="/videos/almacen-v2-final.jpg" data-ancho="/videos/almacen-v2-1920.mp4" data-estrecho="/videos/almacen-v2-960.mp4"></video>
     <div class="x2-pantalla" data-pantalla><Viva espera /><i class="x2-brillo"></i></div>
     <div class="x2-avisos" data-avisos></div>
   </div>
@@ -29,10 +30,22 @@ import { kicker, statement, description } from './comun';
   const root = document.querySelector<HTMLElement>('[data-x2]');
   if (root) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const track = JSON.parse(root.dataset.pista!) as { fps: number; frames: number; quads: number[][][] };
+    if (matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) void Promise.all([import('gsap'), import('../../lib/control-scroll')]).then(([{ gsap }, { controlScroll }]) => controlScroll(root, gsap)).catch(() => {});
+    const track = JSON.parse(root.dataset.pista!) as { fps: number; frames: number; paso: number; enciende: number; quads: number[][][] };
     const cine = root.querySelector<HTMLElement>('.x2-cine')!, video = root.querySelector<HTMLVideoElement>('video')!, glass = root.querySelector<HTMLElement>('[data-pantalla]')!, stack = root.querySelector<HTMLElement>('[data-avisos]')!;
     const VW = 1920, VH = 1080, BW = 1000, BH = 574;
+    const last = track.quads[track.quads.length - 1], middle = [0, 1].map((axis) => last.reduce((sum, point) => sum + point[axis], 0) / 4);
     let scale = 1, ox = 0, oy = 0, frame = calm ? track.frames - 1 : 0;
+
+    // La pista guarda las esquinas cada pocos fotogramas; entre medias se interpolan con una curva.
+    const corners = (at: number) => {
+      const place = Math.max(0, Math.min(track.quads.length - 1, at / track.paso)), i = Math.min(track.quads.length - 2, Math.floor(place)), u = place - i;
+      const b = track.quads[i], c = track.quads[i + 1], d = track.quads[Math.min(track.quads.length - 1, i + 2)], a = i ? track.quads[i - 1] : b.map((point, corner) => point.map((value, axis) => 2 * value - c[corner][axis]));
+      return b.map((point, corner) => point.map((value, axis) => {
+        const p0 = a[corner][axis], p2 = c[corner][axis], p3 = d[corner][axis];
+        return value + .5 * u * (p2 - p0 + u * (2 * p0 - 5 * value + 4 * p2 - p3 + u * (3 * (value - p2) + p3 - p0)));
+      }));
+    };
 
     // Homografía: lleva el rectángulo de la pantalla HTML a las cuatro esquinas de la pantalla grabada.
     const solve = (pts: number[][]) => {
@@ -43,30 +56,35 @@ import { kicker, statement, description } from './comun';
       return `matrix3d(${a / BW},${d / BW},0,${g / BW},${b / BH},${e / BH},0,${h / BH},0,0,1,0,${x0},${y0},0,1)`;
     };
     const paint = () => {
-      const quad = track.quads[Math.max(0, Math.min(track.frames - 1, frame))].map(([x, y]) => [ox + x * VW * scale, oy + y * VH * scale]);
+      const quad = corners(frame).map(([x, y]) => [ox + x * VW * scale, oy + y * VH * scale]);
       glass.style.transform = solve(quad);
       stack.style.transform = `translate(${quad[1][0].toFixed(1)}px, ${quad[1][1].toFixed(1)}px) scale(${Math.max(.8, (quad[1][0] - quad[0][0]) / 700).toFixed(4)})`;
     };
     const fit = () => {
       const w = cine.offsetWidth, h = cine.offsetHeight, wide = w > 1000; scale = Math.max(w / VW, h / VH) * (wide ? 1.07 : 1.06);
       // Al recortar, se mantiene a la vista el portátil del último fotograma.
-      ox = Math.min(0, Math.max(w - VW * scale, (wide ? .685 : .5) * w - .63 * VW * scale)); oy = Math.min(0, Math.max(h - VH * scale, (wide ? .43 : .47) * h - .54 * VH * scale));
+      ox = Math.min(0, Math.max(w - VW * scale, (wide ? .685 : .5) * w - middle[0] * VW * scale)); oy = Math.min(0, Math.max(h - VH * scale, (wide ? .43 : .47) * h - middle[1] * VH * scale));
       video.style.width = VW * scale + 'px'; video.style.height = VH * scale + 'px'; video.style.transform = `translate(${ox}px, ${oy}px)`;
       paint();
     };
     new ResizeObserver(fit).observe(cine); fit();
 
     const screen = glass.querySelector<HTMLElement>('[data-viva]')!;
-    const wake = () => { root.classList.add('is-llegado'); screen.dispatchEvent(new Event('enciende')); };
-    if (calm) wake();
+    const wake = () => { if (root.classList.contains('is-llegado')) return; root.classList.add('is-llegado'); screen.dispatchEvent(new Event('enciende')); };
+    const follow = (time: number) => { frame = Math.min(track.frames - 1, time * track.fps); paint(); if (frame >= track.enciende) wake(); };
+    // Sin vídeo (poco movimiento, ahorro de batería o red lenta) se muestra el último fotograma con la pantalla encendida.
+    const still = () => { video.poster = video.dataset.final!; if (video.src) { video.removeAttribute('src'); video.load(); } frame = track.frames - 1; paint(); wake(); };
+    if (calm) still();
     else {
-      video.src = matchMedia('(max-width: 760px)').matches ? video.dataset.estrecho! : video.dataset.ancho!;
-      const onFrame = (_: number, meta: { mediaTime: number }) => { frame = Math.round(meta.mediaTime * track.fps); paint(); if (frame > track.frames * .42) wake(); if (!video.ended) (video as any).requestVideoFrameCallback(onFrame); };
-      if ('requestVideoFrameCallback' in video) (video as any).requestVideoFrameCallback(onFrame);
-      else { const loop = () => { frame = Math.round(video.currentTime * track.fps); paint(); if (frame > track.frames * .42) wake(); if (!video.ended) requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
-      video.addEventListener('ended', () => { frame = track.frames - 1; paint(); wake(); });
-      video.play().catch(() => { frame = track.frames - 1; paint(); wake(); });
-      setTimeout(() => { if (video.readyState < 2) { frame = track.frames - 1; paint(); wake(); } }, 4000);
+      let stopped = false;
+      const give = () => { if (stopped) return; stopped = true; still(); };
+      // El vídeo se pide desde aquí, y no en el HTML, para que no retrase la primera imagen en conexiones lentas.
+      video.preload = 'auto'; video.src = matchMedia('(max-width: 760px)').matches ? video.dataset.estrecho! : video.dataset.ancho!;
+      if ('requestVideoFrameCallback' in video) { const next = (_: number, meta: { mediaTime: number }) => { if (stopped) return; follow(meta.mediaTime); (video as any).requestVideoFrameCallback(next); }; (video as any).requestVideoFrameCallback(next); }
+      else { const loop = () => { if (stopped) return; follow(video.currentTime); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+      video.addEventListener('ended', () => { stopped = true; follow(track.frames / track.fps); }, { once: true });
+      video.play().catch(give);
+      setTimeout(() => { if (video.readyState < 2) give(); }, 4000);
     }
 
     // Avisos que salen del borde de la pantalla.
@@ -116,9 +134,9 @@ import { kicker, statement, description } from './comun';
   .x2 { --s: 0; position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: max(calc(100svh - 118px), 640px); overflow: hidden; background: #080808; color: #f4f4ef; }
   .x2-cine { position: absolute; inset: 0; overflow: hidden; transform-origin: 63% 55%; transform: scale(calc(1.015 + var(--s) * .1)) translate(calc(var(--mx, 0) * -.6%), calc(var(--my, 0) * -.5%)); }
   .x2-video { position: absolute; left: 0; top: 0; max-width: none; display: block; }
-  .x2-pantalla { position: absolute; left: 0; top: 0; width: 1000px; height: 574px; transform-origin: 0 0; font-size: 10.35px; overflow: hidden; background: #0e0e0d; will-change: transform; box-shadow: 0 0 140px 20px rgba(255, 153, 0, 0); transition: box-shadow 1.5s; }
-  .is-llegado .x2-pantalla { box-shadow: 0 0 140px 20px rgba(255, 153, 0, .16); }
-  .x2-pantalla .vv { opacity: 0; transition: opacity .7s; } .x2-pantalla .vv.is-vivo { opacity: 1; }
+  .x2-pantalla { position: absolute; left: 0; top: 0; width: 1000px; height: 574px; transform-origin: 0 0; font-size: 10.35px; overflow: hidden; background: #0e0e0d; will-change: transform; opacity: 0; box-shadow: 0 0 140px 20px rgba(255, 153, 0, 0); transition: opacity .28s, box-shadow 1.5s; }
+  .is-llegado .x2-pantalla { opacity: 1; box-shadow: 0 0 140px 20px rgba(255, 153, 0, .16); }
+  .x2-pantalla .vv { opacity: 0; transition: opacity .45s; } .x2-pantalla .vv.is-vivo { opacity: 1; }
   .x2-brillo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, .07) 0 22%, transparent 22.3% 100%), radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(0, 0, 0, .25)); }
   .x2-velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8, 8, 8, .94) 0, rgba(8, 8, 8, .8) 24%, rgba(8, 8, 8, .2) 40%, transparent 52%), linear-gradient(transparent 70%, rgba(8, 8, 8, .85) 90%, #080808); }
   .x2-texto { position: relative; z-index: 4; align-self: center; padding: 26px var(--gutter) 22px; pointer-events: none; }
