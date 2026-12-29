@@ -6,7 +6,7 @@
 .ab-strategy-shell{margin:0 auto;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center}
 .ab-strategy-copy,.ab-strategy-flow{min-width:0}
 .ab-strategy-copy h2{margin:0}
-.ab-strategy-copy h2>span{display:block}
+.ab-strategy-copy h2>span{display:block;text-wrap:balance}
 .ab-strategy-copy h2>span+span{margin-top:.16em}
 .ab-strategy-copy h2>span:last-child{color:var(--ab-orange)}
 .ab-strategy-description{max-width:460px;color:#bac2cc}
