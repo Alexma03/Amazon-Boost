@@ -107,7 +107,7 @@ export const trainingBlog: BlogPost = {
   category: 'Formación y estrategia',
   excerpt: 'No todas las marcas necesitan la misma ayuda. Cuándo aprender a gestionarlo dentro, cuándo delegar y cuándo combinar las dos opciones.',
   takeaway: 'Si quieres mantener la gestión dentro y tienes una persona con disponibilidad, la formación puede darle método y acompañamiento. Si necesitas que alguien se encargue del trabajo, encaja mejor una gestión delegada. También puedes formar al equipo en unas tareas y apoyarte en la agencia para otras.',
-  image: '/images/blog-editorial/formar-equipo-o-delegar-amazon.webp',
+  image: '/images/blog-portadas/formar-equipo-o-delegar-amazon.webp',
   imageAlt: 'Comparación de responsabilidades: en formación aprende y aplica tu equipo; en gestión la agencia ejecuta las tareas acordadas.',
   imageCaption: 'Esquema de responsabilidades de Amznboost. No representa resultados de un cliente; el alcance se define para cada empresa.',
   service: trainingService.path,

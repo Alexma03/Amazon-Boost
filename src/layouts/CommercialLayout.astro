@@ -49,20 +49,20 @@ const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === '
     </div></nav>
     <section class="growth-band" id="encaje">
       <div class="growth-shell growth-intro-grid">
-        <div class="growth-section-head"><p class="growth-eyebrow">El punto de partida</p><h2>Si esto te suena,<br />hablemos.</h2></div>
+        <div class="growth-section-head"><p class="growth-eyebrow">El punto de partida</p><h2>Si esto te suena, <br />hablemos.</h2></div>
         {isUnlocking ? <div><ul class="growth-needs">{page.needs.map((need) => <li>{need}</li>)}</ul><ul class="unlock-topics" aria-label="Áreas de revisión">{unlockingService.topics.map((topic) => <li>{topic}</li>)}</ul></div> : <ul class="growth-needs">{page.needs.map((need) => <li>{need}</li>)}</ul>}
       </div>
     </section>
     {isUnlocking && <AccountUnlockFirstSteps />}
     {situations.length > 0 && <section class="growth-band situation-links" id="segun-tu-situacion">
       <div class="growth-shell">
-        <div class="growth-section-head"><p class="growth-eyebrow">{situationParent === 'unlocking' ? 'Según el problema' : 'Según tu marca o tu situación'}</p><h2>{situationParent === 'unlocking' ? <>Cada incidencia,<br /><span>su respuesta.</span></> : <>Tu caso,<br /><span>con respuesta concreta.</span></>}</h2></div>
+        <div class="growth-section-head"><p class="growth-eyebrow">{situationParent === 'unlocking' ? 'Según el problema' : 'Según tu marca o tu situación'}</p><h2>{situationParent === 'unlocking' ? <>Cada incidencia, <br /><span>su respuesta.</span></> : <>Tu caso, <br /><span>con respuesta concreta.</span></>}</h2></div>
         <ul>{situations.map((item, index) => <li><a href={item.path}><small>{String(index + 1).padStart(2, '0')}</small><strong>{item.navLabel}</strong><span>{item.question}</span><img src="/icons/lucide/arrow-right.svg" width="20" height="20" alt="" /></a></li>)}</ul>
       </div>
     </section>}
     <section class="growth-band growth-scope-band" id="alcance">
       <div class="growth-shell">
-        <div class="growth-section-head"><p class="growth-eyebrow">Qué trabajamos</p><h2>El alcance.<br /><span>Sin letra pequeña.</span></h2></div>
+        <div class="growth-section-head"><p class="growth-eyebrow">Qué trabajamos</p><h2>El alcance. <br /><span>Sin letra pequeña.</span></h2></div>
         <div class="growth-scope">
           {page.scope.map((part) => <section><h3>{part.title}</h3><div><p>{part.text}</p><ul>{part.items.map((item) => <li>{item}</li>)}</ul></div></section>)}
         </div>
@@ -76,16 +76,16 @@ const image = page.proof === 'organic' ? proof.lifestyleImage : page.proof === '
           <div><p class="growth-eyebrow">Un caso, no una promesa</p><h2>{proof.title}</h2><p>{proof.description}</p><a class="growth-text-link" href="/#caso-real">Ver el caso y sus datos</a></div>
         </> : page.proof === 'visual' ? <>
           <img class="growth-proof-image" src="/images/1.3.png" alt="Muestra de composición visual para un producto de belleza" width="900" height="900" loading="lazy" />
-          <div><p class="growth-eyebrow">Del producto a su presentación</p><h2>La diferencia<br />también se ve.</h2><p>Explora la selección de trabajos visuales de la web. Estas muestras se actualizarán con los nuevos proyectos aprobados.</p><a class="growth-text-link" href="/servicios/imagenes-para-amazon/#trabajos">Ver muestras de imágenes</a></div>
+          <div><p class="growth-eyebrow">Del producto a su presentación</p><h2>La diferencia <br />también se ve.</h2><p>Explora la selección de trabajos visuales de la web. Estas muestras se actualizarán con los nuevos proyectos aprobados.</p><a class="growth-text-link" href="/servicios/imagenes-para-amazon/#trabajos">Ver muestras de imágenes</a></div>
         </> : <>
           <img class="growth-proof-image growth-team-image" src="/images/sergio-porras-amazon-boost-v2-800.webp" srcset="/images/sergio-porras-amazon-boost-v2-800.webp 800w, /images/sergio-porras-amazon-boost-v2-1440.webp 1440w" sizes="(max-width: 740px) min(440px, calc(100vw - 36px)), 42vw" alt="Sergio, fundador de Amznboost" width="800" height="800" loading="lazy" decoding="async" />
-          <div><p class="growth-eyebrow">Quién está al otro lado</p><h2>Estrategia que<br />puedes hablar.</h2><p>Dirección cercana para entender tu situación y un alcance definido antes de empezar. Los informes conectan el análisis con prioridades claras y cada siguiente paso se puede hablar con el equipo.</p><a class="growth-text-link" href="https://www.linkedin.com/in/sergio-deroman-amazon/" target="_blank" rel="noopener noreferrer">Conocer a Sergio en LinkedIn</a></div>
+          <div><p class="growth-eyebrow">Quién está al otro lado</p><h2>Estrategia que <br />puedes hablar.</h2><p>Dirección cercana para entender tu situación y un alcance definido antes de empezar. Los informes conectan el análisis con prioridades claras y cada siguiente paso se puede hablar con el equipo.</p><a class="growth-text-link" href="https://www.linkedin.com/in/sergio-deroman-amazon/" target="_blank" rel="noopener noreferrer">Conocer a Sergio en LinkedIn</a></div>
         </>}
       </div>
     </section>
     {isUnlocking && unlockingService.caseStudy && <section class="growth-band" id="caso-real-desbloqueo"><div class="growth-shell"><div class="growth-section-head"><p class="growth-eyebrow">Caso anonimizado</p><h2>Caso real</h2></div><h3>Situación de partida</h3><p>{unlockingService.caseStudy.startingPoint}</p><h3>Qué hicimos</h3><p>{unlockingService.caseStudy.actions}</p><h3>Resultado</h3><p>{unlockingService.caseStudy.result}</p></div></section>}
     <section class="growth-band" id="preguntas"><div class="growth-shell growth-faq-grid">
-      <div class="growth-section-head"><p class="growth-eyebrow">Antes de empezar</p><h2>Las preguntas<br />importantes.</h2></div>
+      <div class="growth-section-head"><p class="growth-eyebrow">Antes de empezar</p><h2>Las preguntas <br />importantes.</h2></div>
       <div class="growth-faqs">{page.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
     </div></section>
     <GuideLinks slugs={page.guides} />

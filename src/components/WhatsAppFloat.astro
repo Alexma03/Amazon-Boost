@@ -10,6 +10,12 @@ const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20
   <svg class="ab-whatsapp-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" /></svg>
 </a>
 
+<script>
+  const button = document.querySelector(".ab-whatsapp-float");
+  const footerName = document.querySelector(".ab-footer-name");
+  if (button && footerName) new IntersectionObserver((entries) => button.classList.toggle("is-compact", entries[entries.length - 1].isIntersecting), { threshold: .35 }).observe(footerName);
+</script>
+
 <style>
   .ab-whatsapp-float{--wa:#25d366;position:fixed;z-index:45;right:20px;bottom:20px;min-height:64px;display:flex;align-items:center;gap:13px;padding:9px 18px 9px 10px;overflow:hidden;border:1px solid rgba(37,211,102,.45);border-radius:999px;background:#0d0f0e;color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.38),0 0 30px rgba(37,211,102,.22);transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease;animation:ab-wa-enter .6s cubic-bezier(.2,.8,.2,1) .8s both}
   /* Light sweep across the button every few seconds. */
@@ -22,15 +28,24 @@ const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20
   .ab-whatsapp-float:hover .ab-whatsapp-mark,.ab-whatsapp-float:focus-visible .ab-whatsapp-mark{background:#06130b;color:var(--wa)}
   .ab-whatsapp-mark svg{position:relative;width:25px;height:25px;display:block;fill:currentColor}
   .ab-whatsapp-copy{position:relative;display:grid;gap:2px;letter-spacing:0}
-  .ab-whatsapp-copy small{display:flex;align-items:center;gap:6px;font-size:.66rem;font-weight:650;opacity:.78}
+  .ab-whatsapp-copy small{display:flex;align-items:center;gap:6px;font-size:.66rem;font-weight:600;opacity:.78}
   .ab-whatsapp-copy small i{width:7px;height:7px;border-radius:50%;background:var(--wa);box-shadow:0 0 8px var(--wa)}
   .ab-whatsapp-float:hover .ab-whatsapp-copy small i,.ab-whatsapp-float:focus-visible .ab-whatsapp-copy small i{background:#06130b;box-shadow:none}
   .ab-whatsapp-copy strong{font-size:.88rem;letter-spacing:0}
   .ab-whatsapp-arrow{position:relative;width:18px;height:18px;margin-left:2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
   .ab-whatsapp-float:hover .ab-whatsapp-arrow{transform:translate(2px,-2px)}
+  /* Al llegar al nombre gigante del pie se recoge en el círculo; al pasar el ratón vuelve a abrirse. */
+  @media(min-width:641px){
+    .ab-whatsapp-float{transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease,gap .28s ease,padding .28s ease}
+    .ab-whatsapp-copy{max-width:220px;white-space:nowrap;transition:max-width .28s ease,opacity .18s ease}
+    .ab-whatsapp-arrow{transition:transform .2s ease,width .28s ease,margin .28s ease,opacity .18s ease}
+    .ab-whatsapp-float.is-compact:not(:hover,:focus-visible){gap:0;padding-inline:8px}
+    .ab-whatsapp-float.is-compact:not(:hover,:focus-visible) .ab-whatsapp-copy{max-width:0;opacity:0}
+    .ab-whatsapp-float.is-compact:not(:hover,:focus-visible) .ab-whatsapp-arrow{width:0;margin:0;opacity:0}
+  }
   @keyframes ab-wa-enter{from{opacity:0;transform:translateY(24px)}}
   @keyframes ab-wa-pulse{0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.7)}}
   @keyframes ab-wa-shine{0%,70%{transform:translateX(-140%)}100%{transform:translateX(340%)}}
   @media(max-width:640px){.ab-whatsapp-float{right:12px;bottom:12px;width:56px;height:56px;min-height:0;padding:0;overflow:visible;border:0;border-radius:50%;background:transparent;box-shadow:0 12px 30px rgba(0,0,0,.3)}.ab-whatsapp-float::after{content:none}.ab-whatsapp-float:hover{background:transparent}.ab-whatsapp-mark{width:56px;height:56px}.ab-whatsapp-mark svg{width:29px;height:29px}.ab-whatsapp-copy,.ab-whatsapp-arrow{display:none}}
-  @media(prefers-reduced-motion:reduce){.ab-whatsapp-float,.ab-whatsapp-float::after,.ab-whatsapp-mark::before,.ab-whatsapp-mark::after{animation:none;transition:none}}
+  @media(prefers-reduced-motion:reduce){.ab-whatsapp-float,.ab-whatsapp-float::after,.ab-whatsapp-mark::before,.ab-whatsapp-mark::after,.ab-whatsapp-copy,.ab-whatsapp-arrow{animation:none;transition:none}}
 </style>

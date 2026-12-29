@@ -13,7 +13,7 @@ const body = (entry) => entry.sections.flatMap((section) => section.paragraphs);
 const { parse } = createRequire(import.meta.resolve('astro'))('parse5');
 const walk = (node, predicate) => [...(predicate(node) ? [node] : []), ...(node.childNodes ?? []).flatMap(child => walk(child, predicate))];
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
-const text = node => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
+const text = node => node.nodeName === '#text' ? node.value.replaceAll('\u00a0', ' ') : (node.childNodes ?? []).map(text).join('');
 const trainingTree = () => parse(source('dist' + trainingService.path + 'index.html'));
 
 test('only the three approved training pages are public, with correct metadata and sitemap discovery', () => {

@@ -7,8 +7,8 @@ const { current } = Astro.props;
   <a href="/guias/" aria-current={current === 'guides' ? 'page' : undefined}>Guías prácticas</a>
 </nav>
 <style>
-  .resource-nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px}
-  .resource-nav a{padding:12px 0;color:#bfc0c4;border-bottom:2px solid transparent;font-size:.9rem;font-weight:600;line-height:1.5}
+  .resource-nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:var(--acciones)}
+  .resource-nav a{padding:12px 0;color:#bfc0c4;border-bottom:2px solid transparent;font-weight:600;line-height:1.5;font-size:.94rem}
   .resource-nav a[aria-current="page"]{color:#fff;border-color:#ff9900}
   .resource-nav a:hover{color:#ffb544}
 </style>

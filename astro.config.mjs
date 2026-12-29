@@ -17,7 +17,7 @@ export default defineConfig({
       const lastmod = sitemapLastModified(new URL(item.url).pathname);
       return lastmod ? { ...item, lastmod } : item;
     },
-  }), keepFigures({ only: ['index.html', 'sobre-nosotros/index.html'] })],
+  }), keepFigures()],
   output: 'static',
   vite: {
     server: {

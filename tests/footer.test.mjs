@@ -33,7 +33,7 @@ test('footer links lead to built, published pages', () => {
 });
 
 test('the served footer shows all the links without JavaScript and keeps decoration out of its text', () => {
-  for (const page of ['/', '/sobre-nosotros/']) { // las páginas que ya llevan el pie nuevo
+  for (const page of ['/', '/servicios/gestion-de-ppc/', '/guias/']) {
     const footer = footerOf(page);
     const groups = all(footer, (node) => node.tagName === 'details');
     assert.equal(groups.length, footerColumns.flat().length, page);
@@ -43,6 +43,6 @@ test('the served footer shows all the links without JavaScript and keeps decorat
     for (const node of all(footer, (item) => attr(item, 'aria-hidden') === 'true')) assert.equal(text(node).trim(), '', page);
     assert.match(text(footer), /agencia independiente, no afiliada ni respaldada por Amazon/);
   }
-  const current = all(footerOf('/sobre-nosotros/'), (node) => attr(node, 'aria-current') === 'page');
-  assert.deepEqual(current.map((node) => attr(node, 'href')), ['/sobre-nosotros/']);
+  const current = all(footerOf('/servicios/gestion-de-ppc/'), (node) => attr(node, 'aria-current') === 'page');
+  assert.deepEqual(current.map((node) => attr(node, 'href')), ['/servicios/gestion-de-ppc/']);
 });
