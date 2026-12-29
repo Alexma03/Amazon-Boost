@@ -36,7 +36,7 @@
 .ab-phone-title span{color:#d5d5cd;font-size:max(12px,calc(2.35 * var(--mm)));font-weight:500;line-height:1.3}
 .ab-phone-title small{margin-top:calc(.5 * var(--mm));font-family:'Inter Display','Inter',sans-serif;font-weight:600;font-size:calc(5.1 * var(--mm));line-height:1.05;letter-spacing:-.03em}
 .ab-field-pair{display:grid;gap:calc(1.55 * var(--mm))}
-.ab-phone-form label:not(.ab-consent){display:block;padding:calc(1.5 * var(--mm)) calc(2.9 * var(--mm)) calc(1.35 * var(--mm));border-radius:calc(2.7 * var(--mm));background:rgba(255,255,255,.085);color:#b9b9b1;font-size:max(11.5px,calc(2.1 * var(--mm)));font-weight:500;line-height:1.3;cursor:text;transition:background .2s}
+.ab-phone-form label:not(.ab-consent){display:block;padding:calc(1.5 * var(--mm)) calc(2.9 * var(--mm)) calc(1.35 * var(--mm));border-radius:calc(2.7 * var(--mm));background:rgba(255,255,255,.085);color:#b9b9b1;font-size:max(12px,calc(2.1 * var(--mm)));font-weight:500;line-height:1.3;cursor:text;transition:background .2s}
 .ab-phone-form label:not(.ab-consent):hover{background:rgba(255,255,255,.12)}
 .ab-phone-form label:focus-within{outline:2px solid var(--ab-orange);outline-offset:-1px}
 .ab-phone-form :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-height:calc(4.6 * var(--mm));margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;color:#f4f4ef;font:500 max(14.5px,calc(2.8 * var(--mm)))/1.45 'Inter',sans-serif;letter-spacing:-.005em}
@@ -51,14 +51,14 @@
 .ab-consent input:focus-visible{outline:2px solid var(--ab-orange);outline-offset:2px}
 .ab-consent a{color:#f4f4ef;text-decoration:underline;text-decoration-color:var(--ab-orange);text-underline-offset:3px}
 .ab-phone-form button,.ab-call-expert{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;min-height:max(46px,calc(9 * var(--mm)));padding:0 calc(3.2 * var(--mm));border-radius:calc(2.7 * var(--mm));font-family:'Inter',sans-serif;letter-spacing:-.01em}
-.ab-phone-form button{border:0;background:var(--ab-orange);color:#0b0b0b;font-weight:650;font-size:max(15px,calc(2.85 * var(--mm)));cursor:pointer;transition:background .2s}
+.ab-phone-form button{border:0;background:var(--ab-orange);color:#0b0b0b;font-weight:600;font-size:max(15px,calc(2.85 * var(--mm)));cursor:pointer;transition:background .2s}
 .ab-phone-form button:hover{background:#ffad2f}
 .ab-phone-form button:disabled{opacity:.65;cursor:wait}
 .ab-call-expert{min-height:max(44px,calc(8.2 * var(--mm)));gap:8px;border:1px solid rgba(244,244,239,.24);color:#f4f4ef;font-size:max(12.4px,calc(2.45 * var(--mm)));letter-spacing:-.02em;font-weight:500;white-space:nowrap;transition:border-color .2s}
 .ab-call-expert:hover{border-color:#f4f4ef}
 .ab-call-expert strong{color:#ffad2f;font-weight:600;white-space:nowrap}
 .ab-phone-form :is(button,.ab-call-expert):focus-visible{outline:2px solid #f4f4ef;outline-offset:2px}
-.ab-form-note,.ab-form-status{margin:0;padding:0 calc(.6 * var(--mm));color:#a3a39c;font-size:max(11.5px,calc(2.1 * var(--mm)));line-height:1.4}
+.ab-form-note,.ab-form-status{margin:0;padding:0 calc(.6 * var(--mm));color:#a3a39c;font-size:max(12px,calc(2.1 * var(--mm)));line-height:1.4}
 .ab-form-note a{color:#f4f4ef}
 .ab-form-status:empty{margin-top:calc(-1.55 * var(--mm))}
 .ab-phone-form:has(.ab-form-status:not(:empty)) p.ab-form-note{display:none}

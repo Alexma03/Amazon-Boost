@@ -14,7 +14,7 @@ const { parse: parseCSS } = require('postcss');
 const source = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const all = (node, predicate) => [...(predicate(node) ? [node] : []), ...(node.childNodes ?? []).flatMap((child) => all(child, predicate))];
 const attr = (node, name) => node.attrs?.find((item) => item.name === name)?.value;
-const content = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(content).join('');
+const content = (node) => node.nodeName === '#text' ? node.value.replaceAll('\u00a0', ' ') : (node.childNodes ?? []).map(content).join('');
 const tag = (tree, name) => all(tree, (node) => node.tagName === name);
 const meta = (tree, name) => attr(tag(tree, 'meta').find((node) => attr(node, 'name') === name || attr(node, 'property') === name), 'content');
 const originalDates = {

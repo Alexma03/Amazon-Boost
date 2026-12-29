@@ -81,7 +81,9 @@ test('Cloudflare redirects old addresses with HTTP 301 on both slash variants', 
     assert.equal(rules.get(from), to);
     assert.equal(rules.get(from.slice(0, -1)), to);
   }
-  assert.equal(rules.size, (Object.keys(serviceAliases).length + Object.keys(pageRedirects).length) * 2);
+  // Las portadas del blog cambiaron de carpeta al regenerarse con el nombre Amznboost.
+  assert.equal(rules.get('/images/blog-editorial/*'), '/images/blog-portadas/:splat');
+  assert.equal(rules.size, (Object.keys(serviceAliases).length + Object.keys(pageRedirects).length) * 2 + 1);
   for (const [from, to] of Object.entries(serviceAliases)) {
     assert.equal(rules.get(from), to);
     assert.equal(rules.get(from.slice(0, -1)), to);

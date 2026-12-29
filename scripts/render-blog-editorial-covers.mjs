@@ -2,7 +2,7 @@ import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const output = new URL('../public/images/blog-editorial/', import.meta.url);
+const output = new URL('../public/images/blog-portadas/', import.meta.url);
 const fontfile = fileURLToPath(new URL('./assets/InterVariable.ttf', import.meta.url));
 mkdirSync(output, { recursive: true });
 const ink = '#080808';

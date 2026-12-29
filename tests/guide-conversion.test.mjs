@@ -22,7 +22,7 @@ const batch = [
 test('guide hub invites an informed decision and exposes the free audit', () => {
   const tree = parse(source('dist/guias/index.html'));
   const heading = all(tree, (node) => attr(node, 'id') === 'guide-answers-title')[0];
-  assert.equal(content(heading), 'Antes de tomar decisiones,entiende dónde está tu cuenta.');
+  assert.equal(content(heading), 'Antes de tomar decisiones, entiende dónde está tu cuenta.');
   assert.doesNotMatch(content(heading), /mover tu cuenta/);
   const prompt = all(tree, (node) => attr(node, 'class') === 'guide-answer-contact')[0];
   assert.match(content(prompt), /auditoría gratuita y sin compromiso/);

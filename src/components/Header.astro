@@ -116,10 +116,9 @@ const resourcesActive = currentPath.startsWith("/guias/") || currentPath.startsW
   .ab-site-header.scrolled { background: rgba(18, 18, 18, 0.96); }
 
   .ab-header-inner {
-    width: min(1440px, 100%);
+    width: calc(100% - 2 * var(--gutter));
     height: 100%;
     margin: 0 auto;
-    padding: 0 24px;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
@@ -132,14 +131,16 @@ const resourcesActive = currentPath.startsWith("/guias/") || currentPath.startsW
     justify-self: start;
     gap: 10px;
     color: #fff;
-    font-size: 1rem;
-    font-weight: 850;
+    font-family: var(--titulo);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -.03em;
   }
 
   .ab-brand em { color: #ff9900; font-style: normal; }
   .ab-brand-symbol { width: 34px; height: 34px; display: block; border-radius: 4px; object-fit: cover; }
   .ab-desktop-nav { display: flex; align-items: center; gap: 28px; }
-  .ab-desktop-nav > a, .ab-resource-menu > summary { position: relative; min-height: 64px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 0 0; color: #e8e8e5; font-size: .82rem; font-weight: 750; list-style: none; cursor: pointer; }
+  .ab-desktop-nav > a, .ab-resource-menu > summary { position: relative; min-height: 64px; display: inline-flex; align-items: center; gap: 6px; padding: 2px 0 0; color: #e8e8e5; font-size: .875rem; font-weight: 600; list-style: none; cursor: pointer; }
   .ab-resource-menu > summary::-webkit-details-marker { display: none; }
   .ab-desktop-nav > a::after, .ab-resource-menu > summary::after { content: ""; position: absolute; right: 0; bottom: 12px; left: 0; height: 2px; background: #ff9900; transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
   .ab-desktop-nav > a:hover, .ab-resource-menu > summary:hover { color: #fff; }
@@ -148,7 +149,7 @@ const resourcesActive = currentPath.startsWith("/guias/") || currentPath.startsW
   .ab-resource-menu > summary .ab-icon { transition: transform 180ms ease; }
   .ab-resource-menu[open] > summary .ab-icon { transform: rotate(180deg); }
   .ab-resource-popover { position: absolute; top: 55px; left: 50%; width: 218px; padding: 7px; background: #121212; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; box-shadow: 0 18px 44px rgba(0,0,0,.34); transform: translateX(-50%); }
-  .ab-resource-popover a { min-height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border-radius: 4px; color: #d8d8d5; font-size: .78rem; font-weight: 730; }
+  .ab-resource-popover a { min-height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border-radius: 4px; color: #d8d8d5; font-size: .875rem; font-weight: 500; }
   .ab-resource-popover a:hover { background: rgba(255,255,255,.07); color: #fff; }
 
   .ab-header-action {
@@ -163,8 +164,8 @@ const resourcesActive = currentPath.startsWith("/guias/") || currentPath.startsW
     border-radius: 4px;
     background: #ff9900;
     color: #111;
-    font-size: .72rem;
-    font-weight: 850;
+    font-size: .8125rem;
+    font-weight: 600;
     cursor: pointer;
     transition: background 180ms ease, transform 180ms ease;
   }
@@ -178,18 +179,18 @@ const resourcesActive = currentPath.startsWith("/guias/") || currentPath.startsW
   .ab-menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
   .ab-mobile-menu { display: none; position: absolute; top: 64px; right: 0; left: 0; padding: 10px 16px 18px; background: #0b0b0b; border-bottom: 1px solid rgba(255,255,255,.14); }
-  .ab-mobile-menu > a { min-height: 52px; display: flex; align-items: center; justify-content: space-between; color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 1rem; font-weight: 750; }
+  .ab-mobile-menu > a { min-height: 52px; display: flex; align-items: center; justify-content: space-between; color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 1rem; font-weight: 600; }
   .ab-mobile-resources { border-bottom: 1px solid rgba(255,255,255,.12); }
-  .ab-mobile-resources summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: 1rem; font-weight: 750; list-style: none; cursor: pointer; }
+  .ab-mobile-resources summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: 1rem; font-weight: 600; list-style: none; cursor: pointer; }
   .ab-mobile-resources summary::-webkit-details-marker { display: none; }
   .ab-mobile-resources summary .ab-icon { transition: transform 180ms ease; }
   .ab-mobile-resources[open] summary .ab-icon { transform: rotate(180deg); }
   .ab-mobile-resources div { display: grid; padding: 0 0 9px 13px; }
-  .ab-mobile-resources a { min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: #bfc0bc; font-size: .9rem; font-weight: 700; }
+  .ab-mobile-resources a { min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: #bfc0bc; font-size: .94rem; font-weight: 500; }
   .ab-mobile-menu .ab-mobile-cta { margin-top: 12px; padding: 0 14px; border: 0; border-radius: 4px; background: #ff9900; color: #111; }
 
   @media (max-width: 900px) {
-    .ab-header-inner { grid-template-columns: 1fr auto; padding: 0 16px; }
+    .ab-header-inner { grid-template-columns: 1fr auto; }
     .ab-desktop-nav, .ab-desktop-action { display: none; }
     .ab-menu-button { display: block; }
     .ab-mobile-menu.open { display: grid; }

@@ -1,7 +1,7 @@
 import type { BlogPost } from './index';
 
 const dates = { date: '2026-10-20', updatedAt: '2026-10-20', freeAudit: true as const };
-const editorialCover = (slug: string, imageAlt: string) => ({ image: `/images/blog-editorial/${slug}.webp`, imageAlt, imageCaption: 'Esquema editorial de Amznboost. Ilustra el criterio del artículo; no representa datos ni resultados de un cliente.' });
+const editorialCover = (slug: string, imageAlt: string) => ({ image: `/images/blog-portadas/${slug}.webp`, imageAlt, imageCaption: 'Esquema editorial de Amznboost. Ilustra el criterio del artículo; no representa datos ni resultados de un cliente.' });
 const costs = { label: 'Amazon España: conceptos de costes del canal', url: 'https://sell.amazon.es/precios', note: 'Consultada el 13 y revisada el 20 de octubre de 2026. Referencia de costes, no fuente de los escenarios ficticios ni de recomendaciones financieras particulares.' };
 const reports = { label: 'Amazon: informes por fecha, producto y alcance', url: 'https://sell.amazon.com/blog/amazon-business-reports', note: 'Consultada el 13 y revisada el 20 de octubre de 2026. Incluye vistas B2B y totales; confirma el alcance elegido. Los ejemplos y criterios editoriales son propios.' };
 const inventory = { label: 'Amazon: inventario para pequeñas empresas', url: 'https://sell.amazon.com/blog/ecommerce-inventory-management', note: 'Consultada el 13 y revisada el 20 de octubre de 2026. Se utilizan principios de inventario, no tarifas, disponibilidad de programas ni plazos estadounidenses.' };

@@ -18,3 +18,4 @@
 /servicios/agencia-amazon-suplementos/ /guias/vender-complementos-alimenticios-amazon/ 301
 /servicios/agencia-amazon-mascotas /guias/vender-productos-mascotas-amazon/ 301
 /servicios/agencia-amazon-mascotas/ /guias/vender-productos-mascotas-amazon/ 301
+/images/blog-editorial/* /images/blog-portadas/:splat 301

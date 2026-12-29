@@ -5,6 +5,7 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import { siteUrl, indexablePaths, isIndexablePath, sitemapLastModified } from './src/data/site-index.ts';
 import { serviceAliases } from './src/data/service-pages.ts';
+import keepFigures from './src/integrations/cifras-juntas.mjs';
 
 export default defineConfig({
   site: siteUrl,
@@ -16,7 +17,7 @@ export default defineConfig({
       const lastmod = sitemapLastModified(new URL(item.url).pathname);
       return lastmod ? { ...item, lastmod } : item;
     },
-  })],
+  }), keepFigures()],
   output: 'static',
   vite: {
     server: {
