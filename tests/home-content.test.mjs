@@ -9,7 +9,7 @@ const { parse } = createRequire(import.meta.resolve('astro'))('parse5');
 const all = (node, predicate) => [...(predicate(node) ? [node] : []), ...(node.childNodes ?? []).flatMap(child => all(child, predicate))];
 const attr = (node, key) => node.attrs?.find(a => a.name === key)?.value;
 const hasClass = (node, name) => (attr(node, 'class') ?? '').split(/\s+/).includes(name);
-const text = node => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('');
+const text = node => node.nodeName === '#text' ? node.value.replaceAll('\u00a0', ' ') : (node.childNodes ?? []).map(text).join('');
 const home = parse(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'));
 const reviews = all(home, node => attr(node, 'id') === 'resenas')[0];
 

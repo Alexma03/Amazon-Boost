@@ -1,0 +1,78 @@
+/* Escala única de la web: márgenes, espacios, letra y pesos.
+   Las demás hojas toman los valores de aquí; si algo se ve descuadrado, se corrige en este archivo.
+   Pesos: 400 texto, 500 matiz, 600 títulos, botones y etiquetas. No hay más. */
+:root{
+  /* Margen lateral: el mismo para cabecera, contenido y pie */
+  --gutter:max(24px,calc((100vw - 1440px) / 2 + 24px));
+  /* Aire arriba y abajo de una sección (390 px → 52, 1440 px → 95) y de una franja secundaria (40 → 64) */
+  --seccion:clamp(52px,37px + 4vw,96px);
+  --seccion-corta:clamp(40px,32px + 2.2vw,64px);
+  /* Del título de la sección a su contenido, y de la etiqueta a su título */
+  --cabeza:clamp(28px,22px + 1.6vw,46px);
+  --etiqueta:clamp(14px,12px + .5vw,20px);
+  --entrada:clamp(16px,14px + .6vw,24px);
+  /* Arriba de una página (migas) y antes de los botones */
+  --inicio:clamp(20px,16px + .8vw,28px);
+  --acciones:clamp(24px,20px + .8vw,32px);
+
+  /* Letra */
+  --titulo:'Inter Display','Inter',sans-serif;
+  --t-1:clamp(2.6rem,1.7rem + 4vw,5.5rem);            /* título de página: 43 → 85 */
+  --t-1-largo:clamp(2.15rem,1.6rem + 2.45vw,4.1rem);  /* título de página largo o en pregunta: 35 → 61 */
+  --t-2-portada:clamp(2.6rem,2rem + 2.86vw,5.2rem);   /* títulos grandes de la portada: 43 → 73 */
+  --t-2:clamp(2.1rem,1.66rem + 1.9vw,3.5rem);         /* título de sección: 34 → 54 */
+  --t-dato:clamp(3rem,2rem + 4.6vw,6.1rem);           /* la cifra protagonista de un caso: 50 → 98 */
+  --t-3:clamp(1.65rem,1.4rem + 1.1vw,2.6rem);         /* subtítulo: 27 → 38 */
+  --t-cifra:clamp(1.5rem,1.35rem + .55vw,1.9rem);     /* cifras de apoyo: 24 → 30 */
+  --t-articulo:clamp(1.5rem,1.4rem + .45vw,1.85rem);  /* títulos dentro de una guía o un artículo: 24 → 29 */
+  --t-4:clamp(1.3rem,1.2rem + .42vw,1.65rem);         /* título de fila: 21 → 25 */
+  --t-5:clamp(1.1rem,1.05rem + .22vw,1.28rem);        /* título de tarjeta y pregunta: 18 → 20 */
+  --t-entrada:clamp(1.05rem,1rem + .22vw,1.2rem);     /* entradilla: 17 → 19 */
+  --t-texto:1rem;                                     /* texto: 16 */
+  --t-apoyo:.95rem;                                   /* párrafos de tarjetas y filas: 15 */
+  --t-menor:.875rem;                                  /* enlaces y datos pequeños: 14 */
+  --t-nota:.8125rem;                                  /* notas: 13 */
+  --t-etiqueta:.75rem;                                /* etiquetas en mayúsculas: 12, el mínimo */
+}
+@media(max-width:900px){:root{--gutter:16px}}
+
+/* Todos los títulos comparten letra y peso; solo cambia el tamaño */
+main :is(h1,h2,h3,h4){font-family:var(--titulo);font-weight:600;letter-spacing:-.018em}
+main :is(h1,h2){letter-spacing:-.03em}
+main :is(h1,h2,h3){text-wrap:balance}
+@media(max-width:740px){main :is(h1,h2,h3){text-wrap:pretty}main :is(h1,h2,h3):has(br:not(.salto)){text-wrap:balance}main br.salto{display:none}} /* .salto: el corte solo se fuerza en pantallas anchas */
+main p{text-wrap:pretty}
+main :is(strong,b,th){font-weight:600}
+
+/* Botones: mismo alto, letra y esquina en toda la web */
+main :is(.ab-button,.growth-button,.ip-button,.about-button,.sub-button,.training-button){min-height:52px;padding:0 20px;border-radius:4px;font-size:.94rem;font-weight:600;line-height:1.25}
+
+@media(max-width:740px){main :is(.ab-hero-actions,.growth-actions,.ip-actions,.about-actions,.sub-actions,.training-actions)>:is(.ab-button,.growth-button,.ip-button,.about-button,.sub-button,.training-button){width:100%;justify-content:space-between}}
+
+/* Etiqueta de sección, con su raya naranja */
+main :is(.ab-overline,.ip-overline,.sx-overline,.sub-kicker,.visual-case-head>div>p,.about-eyebrow,.training-eyebrow,.legal-kicker,:is(.growth-hero,.growth-section-head,.growth-proof,.growth-contact,.growth-related,.growth-services-directory-intro,.growth-services-consulting,.blog-guide-bridge,.case-story-section,.case-client-voice,.case-summary-copy) .growth-eyebrow){display:flex;align-items:center;gap:12px;margin:0 0 var(--etiqueta);font-size:var(--t-etiqueta);font-weight:600;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:#4a4c47}
+main :is(.visual-case-head>div>p,.about-eyebrow,.training-eyebrow,.legal-kicker,:is(.growth-hero,.growth-section-head,.growth-proof,.growth-contact,.growth-related,.growth-services-directory-intro,.growth-services-consulting,.blog-guide-bridge,.case-story-section,.case-client-voice,.case-summary-copy) .growth-eyebrow)::before{content:"";flex:none;width:30px;height:2px;background:#ff9900}
+main :is(:is(.ab-overline,.ip-overline,.sx-overline) span,.sub-kicker i){flex:none;width:30px;height:2px;background:#ff9900}
+/* gris claro sobre negro, casi negro sobre naranja; el naranja queda para la raya */
+main :is(.x2,.growth-hero,.growth-proof,.ip-hero,.ip-band-dark,.situation-links,.about-hero,.about-direction,.about-evidence,.training-hero,.training-format,.legal-hero,.visual-hero,.review-hero,.review-proof,.visual-case.is-dark,.case-client-voice,.ab-method-section,.ab-client-reviews,.ab-case-section) :is(.ab-overline,.ip-overline,.sx-overline,.sub-kicker,.about-eyebrow,.training-eyebrow,.legal-kicker,.growth-eyebrow,.visual-case-head>div>p){color:#c9cbc6}
+main :is(.growth-contact,.training-contact,.about-services,.sub-final) :is(.growth-eyebrow,.training-eyebrow,.about-eyebrow,.sub-kicker){color:#33230a}
+main :is(.growth-contact,.training-contact,.about-services) :is(.growth-eyebrow,.training-eyebrow,.about-eyebrow)::before,main .sub-final .sub-kicker i{background:currentColor}
+
+/* Enlaces de texto: subrayado naranja, como en la cabecera; negro sobre las franjas naranjas */
+main :is(.growth-text-link,.ip-link,.about-text-link,.training-text-link,.ab-hero-textlink,.ab-link,.ab-strategy-cta,.ab-founder-copy>a,.case-read){min-height:0;padding:4px 0;border:0;font-size:.94rem;font-weight:600;line-height:1.5;text-decoration:underline;text-decoration-color:#ff9900;text-decoration-thickness:2px;text-underline-offset:6px}
+main :is(.growth-contact,.training-contact,.about-services) :is(.growth-text-link,.training-text-link){text-decoration-color:currentColor}
+
+/* Preguntas frecuentes: la misma pregunta y la misma respuesta en todas las páginas */
+main :is(.ab-faq-list,.growth-faqs,.ip-faqs,.training-faqs) summary{font-family:var(--titulo);font-size:var(--t-5);font-weight:600;line-height:1.35;letter-spacing:-.012em}
+main :is(.ab-faq-list,.growth-faqs,.ip-faqs,.training-faqs) details>p{font-size:var(--t-texto);line-height:1.65}
+
+/* Dos secciones seguidas del mismo color comparten un solo hueco */
+main :is(.situation-sources-band + .growth-resources,.sx #preguntas + .growth-resources,.growth-services-directory-band + .growth-resources,.ab-faq-section + .ab-audit-section,.about-facts + .about-intro,.about-services + .growth-contact,.ip-hero + .ip-band-dark,.guide-quick-answers + .growth-band){padding-top:0}
+@media(max-width:1100px){main .ab-founder-section + .ab-faq-section{padding-top:0}} /* en ordenador la foto llega hasta el borde y sí necesita aire */
+/* Si además las separa una línea, el hueco se reparte a los dos lados */
+main :is(.training-programme,.training-programme + .training-band){padding-bottom:var(--seccion-corta)}
+main :is(.training-programme + .training-band,.training-band + .training-instructor,.growth-band + .unlock-first-steps){padding-top:var(--seccion-corta)}
+/* Lo último de una sección no suma su propio margen al de la sección */
+main :is(.case-reading .case-story-section:last-child,.case-story-section:last-child>:last-child,.training-control>*>:last-child,.training-contact-note,.training-shell>p:last-child){margin-bottom:0}
+main :is(.ip-glossary-group:last-child,.ip-glossary-group:last-child .ip-term:last-child,.legal-copy section:last-child,.legal-copy section:last-child>:last-child,.training-roadmap li:last-child,.training-curriculum article:last-child,.training-reading a:last-child){margin-bottom:0;padding-bottom:0}
+@media(max-width:900px){main .ab-strategy-flow>li:last-child{padding-bottom:0}}

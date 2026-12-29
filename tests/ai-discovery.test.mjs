@@ -11,7 +11,7 @@ const { parse } = require('parse5');
 const read = (path) => readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
 const all = (node, predicate) => [...(predicate(node) ? [node] : []), ...(node.childNodes ?? []).flatMap((child) => all(child, predicate))];
 const attr = (node, name) => node.attrs?.find((item) => item.name === name)?.value;
-const content = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(content).join('');
+const content = (node) => node.nodeName === '#text' ? node.value.replaceAll('\u00a0', ' ') : (node.childNodes ?? []).map(content).join('');
 
 test('guide answers, supporting sources and case-study limits are readable without JavaScript', () => {
   for (const guide of guides) {
