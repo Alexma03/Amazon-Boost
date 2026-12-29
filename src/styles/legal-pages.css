@@ -26,5 +26,4 @@
 .legal-copy dd{margin:0}
 .legal-copy a{color:#a45b00;text-decoration:underline;text-underline-offset:3px}
 .legal-copy a:hover{color:#6b3b00}
-.legal-pending{color:#8a4f00;font-weight:700}
 @media(max-width:640px){.legal-shell{width:min(100% - 32px,980px)}.legal-hero{padding:52px 0 48px}.legal-kicker{margin-top:48px}.legal-hero h1{font-size:2.5rem}.legal-lead{font-size:1rem}.legal-nav .legal-shell{gap:24px}.legal-body{padding-block:42px 70px}.legal-copy dl{grid-template-columns:1fr;gap:3px}.legal-copy dd{margin-bottom:14px}}

@@ -67,18 +67,6 @@
 
 /* Reviews */
 .ip-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.ip-review{position:relative;display:flex;flex-direction:column;margin:0;padding:30px;border:1px solid var(--ip-dark-line);border-radius:6px;background:linear-gradient(160deg,#17191c,#0d0e10);color:#fff}
-.ip-review-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-.ip-review-platform{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ip-orange)}
-.ip-review-stars{display:flex;gap:3px;color:#00b67a}
-.ip-review h3{margin:0 0 12px;font-size:1.3rem;line-height:1.25;font-weight:800}
-.ip-review blockquote{margin:0;color:#d5d7d2;font-size:.98rem;line-height:1.7}
-.ip-review figcaption{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:auto;padding-top:26px}
-.ip-review-author{display:flex;align-items:center;gap:12px}
-.ip-review-author i{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:50%;background:rgba(255,153,0,.16);color:var(--ip-orange);font-style:normal;font-size:.8rem;font-weight:800}
-.ip-review-author strong{display:block;font-size:.95rem}
-.ip-review-author span{display:block;color:#a9aba6;font-size:.78rem;line-height:1.45}
-.ip-review a.ip-link{color:#fff;font-size:.8rem;white-space:nowrap}
 .ip-quotes{columns:2;column-gap:56px;border-top:2px solid #111;padding-top:8px}
 .ip-quote{break-inside:avoid;margin:0;padding:30px 0;border-bottom:1px solid var(--ip-line)}
 .ip-quote span{display:block;margin-bottom:10px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#765000}
@@ -111,20 +99,6 @@
 .ip-contact-rows dd a{color:#111}
 .ip-contact-rows dd a:hover{color:#a35f00}
 .ip-contact-rows dd.is-small{font-size:1.05rem;font-weight:650}
-.ip-form{display:grid;gap:18px;padding:38px;border-radius:6px;background:var(--ip-ink);color:#fff}
-.ip-form h2{margin:0 0 6px;font-size:1.9rem;line-height:1.1;font-weight:850}
-.ip-form>p{margin:0 0 6px;color:#a9aba6;font-size:.92rem;line-height:1.6}
-.ip-form-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.ip-form label{display:grid;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#c9cbc6}
-.ip-form input:not([type=checkbox]),.ip-form textarea{width:100%;padding:14px;border:1px solid rgba(255,255,255,.2);border-radius:4px;background:#141516;color:#fff;font:inherit;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none}
-.ip-form input:focus,.ip-form textarea:focus{outline:2px solid var(--ip-orange);outline-offset:1px;border-color:transparent}
-.ip-form .ip-consent{grid-template-columns:auto 1fr;align-items:start;gap:12px;font-size:.84rem;font-weight:400;letter-spacing:0;text-transform:none;color:#a9aba6;line-height:1.55}
-.ip-form .ip-consent input{margin-top:3px;accent-color:var(--ip-orange)}
-.ip-form .ip-consent a{color:#fff;text-decoration:underline}
-.ip-form .ip-button{justify-self:start;border:0}
-.ip-form-status{min-height:1.4em;margin:0;font-size:.9rem}
-.ip-form-status[data-state=success]{color:#7be0a4}
-.ip-form-status[data-state=error]{color:#ff9d93}
 
 /* Closing band */
 .ip-cta{background:var(--ip-ink);color:#fff;padding:88px 0;position:relative;overflow:hidden;isolation:isolate}
@@ -155,13 +129,9 @@
   .ip-price-row.is-featured{padding-left:18px}
   .ip-price-row .ip-button,.ip-actions .ip-button{width:100%}
   .ip-review-grid{grid-template-columns:1fr}
-  .ip-review{padding:24px}
-  .ip-review figcaption{flex-direction:column;align-items:flex-start}
   .ip-quotes{columns:1}
   .ip-glossary-group{grid-template-columns:1fr;gap:12px;padding:28px 0}
   .ip-glossary-letter{font-size:3.2rem}
-  .ip-form{padding:26px 20px}
-  .ip-form-pair{grid-template-columns:1fr}
   .ip-letters{top:56px}
 }
 @media (prefers-reduced-motion:reduce){.ip-button,.ip-price-row,.ip-term{transition:none}}
