@@ -1,0 +1,104 @@
+---
+// Pie: logo y descripción, todas las páginas en columnas, aviso y el nombre a todo lo ancho.
+import { agencyFacts } from "../data/agency-facts";
+import { footerColumns } from "../data/footer-links";
+
+const currentYear = new Date().getFullYear();
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+// Cajas del fondo que se van encendiendo: columna y fila sobre la retícula de pie-cajas.svg, retardo y brillo.
+const lights = [[24,26,5.2,.7],[115,5,3.9,.95],[125,17,.4,.4],[72,30,8.8,.55],[361,39,1,.95],[60,30,1.8,.4],[271,23,1.4,.7],[71,29,6,.95],[135,39,5.8,.95],[270,24,7.3,.55],[65,19,2.1,.4],[159,33,7.1,.7],[138,18,5.5,.55],[96,16,8.6,.55],[20,44,5.7,.4],[12,28,5.6,.4],[277,15,2.5,.4],[82,44,5,.7],[245,31,3.2,.7],[252,22,6.7,.4],[228,8,7.3,.55],[217,29,6.7,.95],[188,10,1.4,.7],[218,12,5.9,.4],[278,6,.7,.95],[236,44,2.7,.4],[159,5,1.9,.4],[112,10,3.2,.7],[60,24,2.9,.95],[305,37,8.3,.7],[234,20,2.9,.95],[126,34,.8,.7],[186,2,6.1,.95],[289,13,3.3,.95],[11,19,2,.4],[332,2,7.6,.95],[297,5,4.9,.4],[40,22,2.5,.4],[324,2,5.9,.4],[216,42,2.2,.55],[266,32,3,.95],[178,26,3,.7],[369,35,.7,.4],[341,27,3.1,.4],[13,41,4.7,.4],[214,8,8.3,.55],[82,16,8.9,.95],[105,21,3.5,.7],[154,8,5.8,.55],[234,4,.2,.95],[101,7,1.7,.55],[120,38,5.4,.95],[261,39,2,.55],[206,18,1.6,.7],[281,41,8.5,.95],[249,17,8,.7]];
+---
+
+<footer class="ab-footer">
+  <div class="ab-footer-boxes" aria-hidden="true">{lights.map(([x, y, delay, glow]) => <i style={`--x:${x};--y:${y};--d:-${delay}s;--o:${glow}`}></i>)}</div>
+
+  <div class="ab-footer-body">
+    <div class="ab-footer-brand">
+      <a class="ab-footer-logo" href="/" aria-label="Amznboost, inicio"><img src="/favicon.svg" alt="" width="40" height="40" loading="lazy" decoding="async" /><span>Amzn<em>boost</em></span></a>
+      <p>Agencia de Amazon independiente con sede en Burgos, fundada en {agencyFacts.foundingYear}. Gestionamos cuentas de Seller Central de marcas privadas en España y Europa.</p>
+      <p class="ab-footer-contact"><!--email_off--><a href="mailto:info@amznboost.es">info@amznboost.es</a><!--/email_off--><a href="tel:+34650606400">{agencyFacts.phone}</a></p>
+    </div>
+    <nav class="ab-footer-map" aria-label="Todas las páginas">
+      {footerColumns.map((column) => <div>{column.map((group) => (
+        <details class="ab-footer-group" open>
+          <summary>{group.title}</summary>
+          <ul>{group.links.map(([label, href]) => <li><a href={href} aria-current={href === path ? "page" : undefined}>{label}</a></li>)}</ul>
+        </details>
+      ))}</div>)}
+    </nav>
+  </div>
+
+  <div class="ab-footer-base"><span>© {currentYear} Amznboost. Burgos, España.</span><p>{agencyFacts.independenceNotice}</p></div>
+  <div class="ab-footer-name" aria-hidden="true"></div>
+</footer>
+
+<script is:inline>
+  // En el móvil los grupos empiezan plegados; en pantallas anchas están siempre abiertos. Sin JavaScript se ve todo.
+  (() => {
+    const phone = matchMedia("(max-width: 640px)");
+    const groups = document.querySelectorAll(".ab-footer-group");
+    const fit = () => groups.forEach((group) => { group.open = !phone.matches; group.firstElementChild.tabIndex = phone.matches ? 0 : -1; });
+    fit();
+    phone.addEventListener("change", fit);
+  })();
+</script>
+
+<style>
+  .ab-footer { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(56px, 5.2vw, 80px); background: #080808; color: #f4f4ef; border-top: 1px solid rgba(244, 244, 239, .12); font-family: 'Inter', sans-serif; }
+
+  /* Fondo: cajas diminutas que se apagan hacia abajo; algunas se van encendiendo. Fuera de pantalla no se dibuja. */
+  .ab-footer-boxes { position: absolute; z-index: -1; inset: 0 0 auto; height: min(620px, 72%); overflow: hidden; background: url("../assets/pie-cajas.svg") 0 0 / 392px 240px; content-visibility: auto; }
+  .ab-footer-boxes::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(8, 8, 8, .8), rgba(8, 8, 8, 0) 15%, rgba(8, 8, 8, 0) 34%, #080808 97%), linear-gradient(90deg, rgba(8, 8, 8, .58), rgba(8, 8, 8, .12) 50%, rgba(8, 8, 8, 0) 72%); }
+  .ab-footer-boxes i { position: absolute; left: calc(var(--x) * 7px); top: calc(var(--y) * 12px); width: 7px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath fill='%23ffc266' d='M3.5 0 7 2 3.5 4 0 2z'/%3E%3Cpath fill='%23ff9900' d='M0 2l3.5 2v4L0 6z'/%3E%3Cpath fill='%23b36b00' d='M7 2 3.5 4v4L7 6z'/%3E%3C/svg%3E"); opacity: 0; animation: pie-enciende 9s ease-in-out var(--d) infinite; }
+  .ab-footer-boxes i:nth-child(3n) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8'%3E%3Cpath fill='%23ffffff' d='M3.5 0 7 2 3.5 4 0 2z'/%3E%3Cpath fill='%23d9d9d3' d='M0 2l3.5 2v4L0 6z'/%3E%3Cpath fill='%239c9c95' d='M7 2 3.5 4v4L7 6z'/%3E%3C/svg%3E"); }
+  @keyframes pie-enciende { 0%, 68%, 100% { opacity: 0; } 18%, 44% { opacity: var(--o); } }
+
+  .ab-footer-body, .ab-footer-base { width: calc(100% - 2 * var(--gutter)); margin: 0 auto; }
+  .ab-footer-body { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 52px clamp(40px, 5vw, 88px); }
+  .ab-footer-logo { display: inline-flex; align-items: center; gap: 12px; color: #fff; font-family: var(--titulo); font-size: 1.35rem; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+  .ab-footer-logo img { display: block; border-radius: 5px; }
+  .ab-footer-logo em { color: #ff9900; font-style: normal; }
+  .ab-footer-brand p { max-width: 24.5rem; margin: 26px 0 0; color: #b4b4ac; font-size: var(--t-texto); line-height: 1.6; text-wrap: pretty; }
+  .ab-footer-brand .ab-footer-contact { display: grid; justify-items: start; gap: 2px; margin-top: 20px; }
+  .ab-footer-contact a { padding-block: 5px; color: #f4f4ef; font-weight: 500; }
+
+  .ab-footer-map { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 40px clamp(24px, 3vw, 56px); }
+  .ab-footer-group + .ab-footer-group { margin-top: 34px; }
+  .ab-footer-group summary { margin: 5px 0 8px; color: #f4f4ef; font-size: var(--t-apoyo); font-weight: 600; line-height: 1.4; list-style: none; pointer-events: none; }
+  .ab-footer-group summary::-webkit-details-marker { display: none; }
+  .ab-footer-group ul { margin: 0; padding: 0; list-style: none; }
+  .ab-footer-group a { display: inline-block; padding-block: 6px; color: #b4b4ac; font-size: var(--t-apoyo); line-height: 1.35; }
+  .ab-footer a { text-decoration: none; transition: color .16s; }
+  .ab-footer :is(.ab-footer-group, .ab-footer-contact) a:hover, .ab-footer-group a[aria-current] { color: #fff; text-decoration: underline; text-decoration-color: #ff9900; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .ab-footer :is(a, summary):focus-visible { outline: 2px solid #ff9900; outline-offset: 4px; border-radius: 2px; }
+
+  .ab-footer-base { position: relative; display: flex; justify-content: space-between; gap: 6px 48px; margin-top: clamp(40px, 3.6vw, 60px); color: #a3a39c; font-size: var(--t-menor); line-height: 1.5; }
+  .ab-footer-base::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgba(244, 244, 239, .13); }
+  .ab-footer-base :is(span, p) { margin: 0; padding-top: 24px; }
+  .ab-footer-base p { max-width: 27em; text-align: right; text-wrap: balance; }
+  .ab-footer-name { width: calc(100% - 2 * clamp(12px, 2.6vw, 52px)); aspect-ratio: 4788 / 716; margin: clamp(32px, 3.8vw, 70px) auto 0; background: url("../assets/pie-nombre.svg?no-inline") 0 0 / 100% auto no-repeat; }
+
+  @media (max-width: 1240px) {
+    .ab-footer-body { grid-template-columns: minmax(0, 1fr); }
+    .ab-footer-brand p { max-width: 36em; }
+  }
+  @media (max-width: 860px) {
+    .ab-footer-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .ab-footer-body { gap: 36px; }
+    .ab-footer-map { display: block; }
+    .ab-footer-group, .ab-footer-group + .ab-footer-group { margin: 0; border-top: 1px solid rgba(244, 244, 239, .13); }
+    .ab-footer-group summary { position: relative; margin: 0; padding: 16px 32px 16px 0; font-size: 1rem; cursor: pointer; pointer-events: auto; }
+    .ab-footer-group summary::after { content: ""; position: absolute; top: 50%; right: 6px; width: 8px; height: 8px; margin-top: -7px; border: solid #ff9900; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .18s, margin .18s; }
+    .ab-footer-group[open] summary::after { margin-top: -2px; transform: rotate(225deg); }
+    .ab-footer-group ul { padding-bottom: 14px; }
+    .ab-footer-group a { display: block; padding-block: 9px; font-size: 1rem; }
+    .ab-footer-base { flex-direction: column; margin-top: 0; }
+    .ab-footer-base p { padding-top: 0; text-align: left; }
+    /* El nombre termina por encima del botón de WhatsApp, que en el móvil va fijo en la esquina. */
+    .ab-footer-name { margin-bottom: 72px; }
+    .ab-footer-boxes { opacity: .7; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ab-footer-boxes i { animation: none; opacity: calc(var(--o) * .6); } .ab-footer a, .ab-footer-group summary::after { transition: none; } }
+</style>

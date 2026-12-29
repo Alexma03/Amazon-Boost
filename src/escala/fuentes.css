@@ -1,0 +1,4 @@
+/* Mismos ficheros que el resto de la web, en una hoja aparte para no reordenar el CSS de las demás páginas. */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';

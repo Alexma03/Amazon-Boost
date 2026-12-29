@@ -1,11 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../escala/Layout.astro';
 import Icon from '../components/Icon.astro';
 import SubpageBreadcrumbs from '../components/SubpageBreadcrumbs.astro';
 import ServiceContact from '../components/ServiceContact.astro';
 import { homeShowcase, trustpilotProfileUrl } from '../data/home-showcase';
 import { agencyFacts } from '../data/agency-facts';
-import '../styles/growth-pages.css';
+import '../escala/growth-pages.css';
 import '../styles/about-page.css';
 
 export const prerender = true;
@@ -54,7 +54,7 @@ const serviceLinks = [
       <div class="about-shell about-hero-content">
         <SubpageBreadcrumbs items={[{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }]} />
         <p class="about-eyebrow">Amznboost / Sobre nosotros</p>
-        <h1>Sobre Amznboost<br />Agencia Amazon para marcas privadas</h1>
+        <h1>Sobre Amznboost <br />Agencia Amazon para marcas privadas</h1>
         <p class="about-hero-promise">Dirección estratégica, gestión clara y un equipo al que puedes delegar Amazon sin perder el control.</p>
         <p class="about-hero-lead">Trabajamos con marcas que venden o quieren crecer en España, Alemania y el resto de Europa. Conectamos Seller Central, Amazon Ads, contenido, catálogo y stock para que cada decisión responda al mismo objetivo.</p>
         <div class="about-actions">
@@ -195,7 +195,7 @@ const serviceLinks = [
           <a class="about-text-link" href={featuredCase.href}>Abrir el caso completo <Icon name="arrow-right" size={17} /></a>
           {trustpilotReview && (
             <blockquote class="about-review">
-              <div class="about-review-stars" aria-label="Cinco de cinco estrellas"><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /></div>
+              <div class="about-review-stars" role="img" aria-label="Cinco de cinco estrellas"><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /><Icon name="star" size={15} filled /></div>
               <p>“{trustpilotReview.fullQuote}”</p>
               <footer>{trustpilotReview.author} · Opinión publicada en Trustpilot</footer>
               <a href={trustpilotReview.url} target="_blank" rel="noopener noreferrer">Ver la reseña externa <Icon name="arrow-up-right" size={15} /></a>
