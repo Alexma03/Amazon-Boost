@@ -21,7 +21,7 @@
   .pm-mas::before{height:2.5px}.pm-mas::after{width:2.5px}
   :is(.is-open,details[open]) .pm-mas::after{transform:scaleY(0)}
   .pm-cuerpo{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--out),visibility 0s .45s}
-  .pm-cuerpo>div{min-height:0;overflow:hidden}
+  .pm-cuerpo>div{min-height:0;overflow:hidden;overflow:clip}
   .is-open>.pm-cuerpo{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--out)}
   .sin-paso .pm-cuerpo{transition:none!important}
   [data-acordeon]{overflow-anchor:none}
@@ -105,11 +105,11 @@
   .pm-s2 .pm-mandos span{margin-right:auto}
 
   /* 3 · Servicios: el engranaje */
-  html[data-sx="3"] #services{padding-bottom:0;overflow:hidden}
+  html[data-sx="3"] #services{padding-bottom:0}
   .pm-s3{--avance:0;position:relative;container-type:inline-size;margin-inline:calc(var(--gutter) * -1);color:#fff;background:linear-gradient(transparent 30cqw,#0b0b0b 0)}
-  .s3-ruedas{position:absolute;inset:0;pointer-events:none;clip-path:inset(-120px 0 0)} /* la rueda pequeña asoma por arriba; por abajo se corta */
+  .s3-ruedas{--alza:110px;position:absolute;inset:calc(var(--alza) * -1) 0 0;pointer-events:none;overflow:hidden;overflow:clip} /* sube para que asome la rueda pequeña; clip: la caja no se puede desplazar por dentro */
   .s3-ruedas svg{position:absolute;display:block;overflow:visible;will-change:transform}
-  .s3-grande{left:50%;top:0;translate:-50% 0;rotate:calc(var(--avance) * var(--salto) * -1);fill:#0b0b0b}
+  .s3-grande{left:50%;top:var(--alza);translate:-50% 0;rotate:calc(var(--avance) * var(--salto) * -1);fill:#0b0b0b}
   .s3-grande circle{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.5}
   .s3-grande text{fill:#9b9b94;font-family:'Inter',sans-serif;font-size:16px;font-weight:600;text-anchor:middle;transition:fill .25s}
   .s3-grande text.is-on{fill:var(--ab-orange)}

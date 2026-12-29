@@ -61,7 +61,7 @@ const verbos = [...services, ...services].map((service) => service.step);
       <circle r={R - 66} />
       {verbos.map((verbo, i) => <text data-verbo={i} transform={`rotate(${(i * SALTO).toFixed(3)}) translate(0 ${-(R - 42)})`}>{verbo}</text>)}
     </svg>
-    <svg class="s3-chica" viewBox={`${-ladoChica / 2} ${-ladoChica / 2} ${ladoChica} ${ladoChica}`} style={`width:${cq(ladoChica)};left:${cq(chicaX - ladoChica / 2)};top:${cq(chicaY - ladoChica / 2)}`}>
+    <svg class="s3-chica" viewBox={`${-ladoChica / 2} ${-ladoChica / 2} ${ladoChica} ${ladoChica}`} style={`width:${cq(ladoChica)};left:${cq(chicaX - ladoChica / 2)};top:calc(var(--alza) + ${cq(chicaY - ladoChica / 2)})`}>
       <path d={`${rueda(CHICA)}M0 -20a20 20 0 1 0 .01 0Z`} fill-rule="evenodd" />
     </svg>
   </div>
