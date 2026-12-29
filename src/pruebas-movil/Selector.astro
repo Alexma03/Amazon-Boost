@@ -25,7 +25,7 @@ const grupos = [{ id: "dx", ancla: "diagnostico", nombre: "Diagnóstico" }, { id
   (function () {
     var q = new URLSearchParams(location.search), raiz = document.documentElement, dx = q.get('d') || '1', sx = q.get('s') || '1', solo = q.get('solo');
     raiz.dataset.dx = dx; raiz.dataset.sx = sx;
-    if (solo) { raiz.dataset.solo = solo; var s = document.getElementById(solo); if (s) s.setAttribute('data-solo-esta', ''); }
+    if (solo) { raiz.dataset.solo = solo; var s = document.getElementById(solo); if (s) s.setAttribute('data-solo-esta', ''); document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('src'); v.querySelectorAll('source').forEach(function (f) { f.remove(); }); v.load(); }); }
   })();
 </script>
 <script>
