@@ -1,0 +1,51 @@
+---
+// Cuatro dibujos con la misma lectura: a la izquierda la fuga, a la derecha arreglada. Heredan el color del texto.
+interface Props { id: "ads" | "listing" | "catalog" | "stock"; class?: string }
+const { id, class: className } = Astro.props;
+
+const W = 320, H = 168;
+const spend = [58, 82, 108, 134, 138, 140, 142, 144];
+const useful = [22, 24, 23, 25, 56, 90, 122, 144];
+const visits = Array.from({ length: 18 }, (_, i) => ({ col: Math.floor(i / 3), row: i % 3 }));
+const buys = new Set(["1-2", "2-1", "3-0", "3-2", "4-0", "4-1", "4-2", "5-0", "5-1", "5-2"]);
+// desplazamiento y giro con los que empieza cada ficha; las dos primeras columnas se quedan descolocadas
+const loose = [[-3, 5, -15], [6, -6, 11], [-4, 2, -8], [5, -7, 9], [-6, 4, -13], [4, 6, 12], [-5, 3, -7], [4, -5, 8], [-3, -4, -6], [5, 5, 9], [-6, -3, -10], [4, 4, 7], [-4, 5, -8], [6, -4, 6], [-5, 4, -9]];
+// cajas por columna: del hueco vacío al almacén lleno
+const boxes = [0, 0, 1, 2, 3, 4, 4].flatMap((count, col) => Array.from({ length: 4 }, (_, row) => ({ col, row, full: row < count })));
+---
+
+<svg class:list={["esc", `esc-${id}`, className]} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+  {id === "ads" && spend.map((height, i) => (
+    <g style={`--i:${i}`}>
+      <rect class="esc-bar" x={i * 41 + 1.25} y={H - height + 1.25} width="30.5" height={height - 2.5} fill="none" stroke="currentColor" stroke-width="2.5" rx="1.5" />
+      <rect class="esc-fill" x={i * 41} y={H - useful[i]} width="33" height={useful[i]} fill="currentColor" rx="1.5" />
+    </g>
+  ))}
+
+  {id === "listing" && visits.map(({ col, row }) => {
+    const x = col * 55.6 + 21, y = row * 63 + 21, buy = buys.has(`${col}-${row}`);
+    return (
+      <g style={`--i:${col}`}>
+        <circle class="esc-dot" cx={x} cy={y} r="19.5" fill="none" stroke="currentColor" stroke-width="2.5" />
+        {buy && <g class="esc-buy" style={`transform-origin:${x}px ${y}px`}><circle cx={x} cy={y} r="21" fill="currentColor" /><path d={`M${x - 8} ${y + 0.5}l5.5 5.5 10.5-11`} fill="none" stroke="var(--esc-fondo)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></g>}
+      </g>
+    );
+  })}
+
+  {id === "catalog" && loose.map(([dx, dy, turn], i) => {
+    const col = Math.floor(i / 3), tidy = col > 1, x = tidy ? 134 + (col - 2) * 67 : 3 + col * 59, y = (i % 3) * 61 + 1.5;
+    return (
+      <g class:list={["esc-card", { "is-tidy": tidy }]} style={`--i:${col};--dx:${dx}px;--dy:${dy}px;--turn:${turn}deg;transform-origin:${x + 25}px ${y + 22}px`}>
+        <rect x={x} y={y} width="50" height="43" rx="3" fill={tidy ? "currentColor" : "none"} stroke="currentColor" stroke-width="2.5" />
+        <g fill={tidy ? "var(--esc-fondo)" : "currentColor"}><rect x={x + 8} y={y + 10} width="12" height="23" rx="1.5" /><rect x={x + 25} y={y + 14} width="17" height="4" rx="1" /><rect x={x + 25} y={y + 24} width="10" height="4" rx="1" /></g>
+      </g>
+    );
+  })}
+
+  {id === "stock" && boxes.map(({ col, row, full }) => {
+    const x = col * 47, y = H - 36 - row * 44;
+    return full
+      ? <g class="esc-box" style={`--i:${col * 1.5 + row}`}><rect x={x} y={y} width="38" height="36" rx="3" fill="currentColor" /><path d={`M${x + 19} ${y}v12`} stroke="var(--esc-fondo)" stroke-width="5" /></g>
+      : <rect class="esc-hueco" x={x + 1} y={y + 1} width="36" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" />;
+  })}
+</svg>

@@ -11,6 +11,11 @@ import X2 from "./cabeceras/X2.astro";
 import PhoneFrame from "./PhoneFrame.astro";
 import "../styles/home-nuevo.css";
 import "../styles/phone-form.css";
+import DiagnosticoMovil from "../pruebas-movil/DiagnosticoMovil.astro";
+import ServiciosMovil from "../pruebas-movil/ServiciosMovil.astro";
+import CierreServicios from "../pruebas-movil/CierreServicios.astro";
+import Selector from "../pruebas-movil/Selector.astro";
+import "../pruebas-movil/movil.css";
 
 const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20hablar%20sobre%20mi%20cuenta%20de%20Amazon.";
 
@@ -264,6 +269,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 <section class="ab-signal-section" id="diagnostico">
   <div class="ab-section-intro" data-reveal><p class="ab-overline ab-overline-dark"><span></span> Diagnóstico inicial</p><h2><span>¿Dónde se está escapando </span><span>el crecimiento?</span></h2><p>Analizamos dónde se pierden ventas y rentabilidad para decidir qué cambiar primero.</p></div>
   <DiagnosticExperience />
+  <DiagnosticoMovil />
 </section>
 
 <FeaturedCases />
@@ -319,6 +325,8 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
       </a>
     ))}
   </div>
+  <ServiciosMovil services={services} />
+  <CierreServicios />
   <p class="ab-services-more"><a class="ab-link" href="/servicios/">Ver todos los servicios, incluidos lanzamiento de marca y expansión en Europa <Icon name="arrow-up-right" size={18} /></a></p>
 </section>
 
@@ -383,3 +391,9 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     </form></PhoneFrame>
   </div>
 </section>
+
+<Selector />
+<script>
+  import { montar } from "../pruebas-movil/movil";
+  montar();
+</script>

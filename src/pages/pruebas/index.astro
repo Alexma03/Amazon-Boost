@@ -1,0 +1,46 @@
+---
+// Solo para la vista previa: las versiones del móvil, una al lado de otra, para verlas desde un ordenador.
+import Layout from "../../layouts/Layout.astro";
+export const prerender = true;
+const filas = [
+  { titulo: "Diagnóstico inicial", id: "diagnostico", clave: "d", versiones: ["Hoy", "1 · Pestañas y pantalla", "2 · Tarjetas de color", "3 · Las cuatro a la vista"] },
+  { titulo: "Servicios", id: "services", clave: "s", versiones: ["Hoy", "1 · Lista que se abre", "2 · Verbos gigantes", "3 · Engranaje"] },
+];
+---
+<Layout title="Pruebas para el móvil" description="Vista previa privada de dos secciones de la portada en el móvil." noindex>
+  <script is:inline>if (innerWidth <= 760) location.replace('/?d=1&s=1#diagnostico');</script>
+  <div class="pr">
+    <h1>Pruebas para el móvil</h1>
+    <p>Cada pantalla funciona: pulsa las pestañas, las flechas y las filas, o desplázate dentro.</p>
+    {filas.map((fila) => (
+      <section aria-labelledby={`pr-${fila.id}`}>
+        <h2 id={`pr-${fila.id}`}>{fila.titulo}</h2>
+        <div class="pr-fila">
+          {fila.versiones.map((nombre, v) => (
+            <figure><figcaption>{nombre}</figcaption><div class="pr-movil"><iframe src={`/?${fila.clave}=${v}&solo=${fila.id}`} title={`${fila.titulo}: ${nombre}`} loading="lazy"></iframe></div></figure>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>
+<style>
+  .pr{padding:40px var(--gutter) 80px;background:#e4e4de;color:#0b0b0b}
+  .pr h1{margin:0;font-size:var(--t-2)}
+  .pr>p{margin:12px 0 0;font-size:var(--t-entrada)}
+  .pr h2{margin:56px 0 20px;font-size:var(--t-3)}
+  .pr-fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+  .pr figure{margin:0;min-width:0}
+  .pr figcaption{margin-bottom:12px;font-size:1rem;font-weight:600}
+  .pr-movil{aspect-ratio:390/844;overflow:hidden;border:8px solid #0b0b0b;border-radius:34px;background:#fff}
+  .pr iframe{display:block;width:390px;height:844px;border:0;transform-origin:0 0}
+  @media(max-width:1100px){.pr-fila{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>
+  // 390 px por dentro, ajustados al hueco de cada pantalla
+  const ajustar = () => document.querySelectorAll<HTMLElement>('.pr-movil').forEach((caja) => { const marco = caja.querySelector('iframe')!, escala = caja.clientWidth / 390; marco.style.transform = `scale(${escala})`; marco.style.height = `${Math.ceil(caja.clientHeight / escala)}px`; });
+  ajustar(); addEventListener('resize', ajustar);
+</script>
+<style is:global>
+  body:has(.pr) :is(footer,.ab-whatsapp-float,.ab-site-header){display:none!important}
+</style>

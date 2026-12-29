@@ -1,0 +1,53 @@
+---
+// Barra de la vista previa para cambiar de versión. No llega a la web publicada.
+const grupos = [{ id: "dx", ancla: "diagnostico", nombre: "Diagnóstico" }, { id: "sx", ancla: "services", nombre: "Servicios" }];
+---
+<div class="sel" data-sel>
+  <div class="sel-secciones">{grupos.map((g) => <button type="button" data-ancla={g.ancla} data-grupo={g.id}>{g.nombre}</button>)}</div>
+  <div class="sel-versiones" role="group" aria-label="Versión">{["Hoy", "1", "2", "3"].map((v, i) => <button type="button" data-version={i}>{v}</button>)}</div>
+</div>
+<p class="sel-pc">Estas pruebas solo cambian el móvil. <button type="button" data-ver-pc>Verlas en pantallas de móvil</button></p>
+<style is:global>
+  .sel{position:fixed;z-index:60;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));display:none;justify-content:space-between;gap:6px;padding:5px;border-radius:12px;background:#0b0b0b;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.45);font:600 14px/1 Inter,sans-serif}
+  .sel button{min-height:44px;padding:0 9px;border:0;border-radius:8px;background:none;color:#b9b9b2;font:inherit;cursor:pointer}
+  .sel-secciones,.sel-versiones{display:flex}
+  .sel-versiones button{min-width:38px}
+  .sel button[aria-pressed="true"]{color:#fff}
+  .sel-versiones button[aria-pressed="true"]{background:#ff9900;color:#0b0b0b}
+  .sel-pc{position:fixed;z-index:60;left:24px;bottom:24px;margin:0;padding:14px 18px;border-radius:8px;background:#0b0b0b;color:#fff;font:500 15px/1.4 Inter,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+  .sel-pc button{padding:0;border:0;background:none;color:#ff9900;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  @media(max-width:760px){.sel{display:flex}.sel-pc{display:none}.ab-whatsapp-float{bottom:78px!important}}
+  html[data-solo] :is(body,main){padding-top:0!important;margin-top:0!important}
+  html[data-solo] :is(.sel,.sel-pc,.ab-site-header,.ab-whatsapp-float,footer,main>*:not([data-solo-esta])){display:none!important}
+</style>
+<script is:inline>
+  // antes de pintar: qué versión toca, por la dirección (?d=1&s=2) o por la última elegida
+  (function () {
+    var q = new URLSearchParams(location.search), raiz = document.documentElement, dx = q.get('d') || '1', sx = q.get('s') || '1', solo = q.get('solo');
+    raiz.dataset.dx = dx; raiz.dataset.sx = sx;
+    if (solo) { raiz.dataset.solo = solo; var s = document.getElementById(solo); if (s) s.setAttribute('data-solo-esta', ''); }
+  })();
+</script>
+<script>
+  const raiz = document.documentElement, barra = document.querySelector<HTMLElement>('[data-sel]')!;
+  const secciones = [...barra.querySelectorAll<HTMLButtonElement>('[data-grupo]')], versiones = [...barra.querySelectorAll<HTMLButtonElement>('[data-version]')];
+  let grupo = 'dx';
+  const pintar = () => {
+    secciones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grupo === grupo)));
+    versiones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.version === raiz.dataset[grupo])));
+  };
+  const ver = (id: string, suave: boolean) => { const y = document.getElementById(id)!.getBoundingClientRect().top + scrollY - 64; scrollTo({ top: y, behavior: suave ? 'smooth' : 'instant' }); };
+  secciones.forEach((b) => b.addEventListener('click', () => { grupo = b.dataset.grupo!; ver(b.dataset.ancla!, true); pintar(); }));
+  versiones.forEach((b) => b.addEventListener('click', () => {
+    raiz.dataset[grupo] = b.dataset.version!;
+    const q = new URLSearchParams(location.search); q.set('d', raiz.dataset.dx!); q.set('s', raiz.dataset.sx!); history.replaceState(null, '', '?' + q + location.hash);
+    ver(secciones.find((s) => s.dataset.grupo === grupo)!.dataset.ancla!, false); pintar();
+  }));
+  // la barra sigue a la sección que se está viendo
+  addEventListener('scroll', () => {
+    const cerca = secciones.map((b) => { const r = document.getElementById(b.dataset.ancla!)!.getBoundingClientRect(); return { id: b.dataset.grupo!, d: r.top > innerHeight * .5 ? r.top : r.bottom < innerHeight * .3 ? innerHeight - r.bottom : 0 }; }).sort((a, b) => a.d - b.d)[0];
+    if (cerca.id !== grupo) { grupo = cerca.id; pintar(); }
+  }, { passive: true });
+  document.querySelector('[data-ver-pc]')!.addEventListener('click', () => { location.href = '/pruebas/'; });
+  pintar();
+</script>
