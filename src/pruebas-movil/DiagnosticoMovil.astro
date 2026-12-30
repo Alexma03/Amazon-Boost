@@ -63,7 +63,8 @@ const iconos = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid
     <canvas data-lienzo></canvas>
     <div class="d4-datos">{areas.map(([, area]) => <p data-dato>{area.detail}</p>)}</div>
     <div class="d4-zonas" data-zonas><span>FBA</span><span>FBM</span></div>
-    <span class="d4-linea" data-linea>Inversión</span>
+    <span class="d4-linea" data-linea><b>Inversión</b></span>
+    <span class="d4-linea d4-minimo" data-minimo><b>Mínimo</b></span>
   </div>
   <div class="d4-pista" data-pista>
     {areas.map(([id, area]) => (

@@ -3,11 +3,11 @@
 import {
   ACESFilmicToneMapping, AdditiveBlending, BoxGeometry, Color, DirectionalLight, Euler, Group, HemisphereLight, InstancedMesh,
   Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight,
-  InstancedBufferAttribute, Quaternion, Scene, ShaderMaterial, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer,
+  BufferAttribute, BufferGeometry, InstancedBufferAttribute, Points, Quaternion, Scene, ShaderMaterial, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
-const PAQUETES = 36, LUCES = 25, H = .735, TAU = Math.PI * 2;
+const PAQUETES = 36, LUCES = 25, MOTAS = 70, H = .735, TAU = Math.PI * 2;
 const limite = (n: number) => Math.min(1, Math.max(0, n));
 const suave = (n: number) => { const t = limite(n); return t * t * t * (t * (6 * t - 15) + 10); };
 const frena = (n: number) => 1 - (1 - limite(n)) ** 3;
@@ -42,9 +42,14 @@ const formar: ((i: number, t: number, p: Pose) => void)[] = [
     const lx = (v & 1 ? 1 : -1) * (.395 + abre * .17), ly = (v >> 1) * (H * s + abre * .16), c = Math.cos(giro), d = Math.sin(giro);
     poner(p, (col - 1) * 3.02 + lx * c, fila * 1.98 + .5 * H * s + ly + abre * .1 + .03, -lx * d, 0, giro, 0, s * (1 - abre * .06));
   },
-  (i, t, p) => { // stock: dos zonas; por abajo sale y por arriba llega
-    const zona = Math.floor(i / 18), r = i % 18, c = r % 3, f = Math.floor(r / 3), q = ((f - t * .36 - zona * 2.6) % 6 + 6) % 6, cae = q > 5 ? (q - 5) : 0, llega = Math.max(0, cae - .28 - c * .13) / .5;
-    poner(p, (zona ? 2.42 : -2.42) + (c - 1) * 1.05 + (azar(i) - .5) * .03, (q - .5) * H + llega ** 2 * 5.2, (azar(i, 1) - .5) * .07, 0, (azar(i, 2) - .5) * .08 + llega * .5, llega * (azar(i, 3) - .5) * .7);
+  (i, t, p) => { // stock: los pedidos salen por los lados y, antes de tocar el mínimo, llega la reposición
+    const zona = Math.floor(i / 18), dir = zona ? 1 : -1, r = i % 18, c = r % 3, f = Math.floor(r / 3), g = (((t + 1.1 - zona * 4) % 8) + 8) % 8;
+    poner(p, dir * 2.42 + (c - 1) * 1.05 + (azar(i) - .5) * .03, (f + .5) * H, (azar(i, 1) - .5) * .07, 0, (azar(i, 2) - .5) * .08);
+    if (f < 3) return;
+    const va = g - .3 - ((5 - f) * 3 + (zona ? 2 - c : c)) * .34, sale = limite(va / .85), sube = limite((va - .85) / .1), vuelve = limite((va - .95) / .1);
+    const cae = g - 4.45 - ((f - 3) * 3 + c) * .13, llega = limite(cae / .6), bota = limite((cae - .6) / .32);
+    p.x += dir * 5.4 * sale * sale * (1 - vuelve); p.y += suave(sale * 3.4) * .14 * (1 - llega) + 9 * sube * (1 - llega * llega) + Math.sin(Math.PI * bota) * .11 * (1 - bota);
+    p.ry += dir * sale * .55 * (1 - vuelve); p.rz += -dir * sale * .16 * (1 - vuelve) + sube * (1 - llega) * (azar(i, 3) - .5) * .9;
   },
 ];
 
@@ -59,7 +64,7 @@ const encender: ((i: number, t: number, l: Luz) => void)[] = [
     l.largo = Math.hypot(bx - ax, by - ay) / n * 1.16;
   },
   (i, _t, l) => { const f = Math.floor(i / 8), k = i % 8; poner(l, i > 23 ? 0 : (k - 3.5) * 1.16, i > 23 ? 1.98 : f * 1.98, .05, 0, 0, 0, i > 23 ? .001 : 1); l.largo = 1.1; },
-  (i, _t, l) => { const z = i >= 12 ? 1 : 0, n = Math.floor((i % 12) / 6), k = i % 6; poner(l, i > 23 ? 0 : (z ? 2.42 : -2.42) + (k - 2.5) * .62, i > 23 ? 2 : n ? 3.72 : 1.32, .62, 0, 0, 0, i > 23 ? .001 : 1); l.largo = .36; },
+  (i, _t, l) => { const z = i >= 12 ? 1 : 0, n = Math.floor((i % 12) / 6), k = i % 6; poner(l, i > 23 ? 0 : (z ? 2.42 : -2.42) + (k - 2.5) * .575, i > 23 ? 2 : n ? 6 * H + .06 : 3 * H, .62, 0, 0, 0, i > 23 ? .001 : 1); l.largo = .36; },
 ];
 
 /* ---------- El paquete: caja de cantos redondeados con cada cara en su hueco del atlas ---------- */
@@ -74,7 +79,7 @@ function caja() {
 
 export async function diorama(root: HTMLElement) {
   const lienzo = root.querySelector<HTMLCanvasElement>('[data-lienzo]')!, pista = root.querySelector<HTMLElement>('[data-pista]')!, paneles = [...pista.querySelectorAll<HTMLElement>('[data-panel]')];
-  const siglas = [...root.querySelectorAll<HTMLElement>('[data-sigla]')], datos = [...root.querySelectorAll<HTMLElement>('[data-dato]')], zonas = root.querySelector<HTMLElement>('[data-zonas]')!, linea = root.querySelector<HTMLElement>('[data-linea]')!, boton = root.querySelector<HTMLButtonElement>('[data-pausa-3d]')!;
+  const siglas = [...root.querySelectorAll<HTMLElement>('[data-sigla]')], datos = [...root.querySelectorAll<HTMLElement>('[data-dato]')], zonas = root.querySelector<HTMLElement>('[data-zonas]')!, linea = root.querySelector<HTMLElement>('[data-linea]')!, minimo = root.querySelector<HTMLElement>('[data-minimo]')!, boton = root.querySelector<HTMLButtonElement>('[data-pausa-3d]')!;
   const renderer = new WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06; renderer.autoClear = false;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
@@ -105,11 +110,21 @@ export async function diorama(root: HTMLElement) {
   // el halo de cada luz es su propia forma desenfocada: dos luces que se tocan suman una sola, sin nudos
   const medidas = new InstancedBufferAttribute(new Float32Array(LUCES * 2), 2), halo = new PlaneGeometry(1, 1); halo.setAttribute('aMedida', medidas);
   const brillo = new ShaderMaterial({
-    transparent: true, premultipliedAlpha: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uTono: tono, uFuerza: { value: 1 } },
-    vertexShader: 'attribute vec2 aMedida; varying vec2 vSitio; varying vec2 vMedida; void main(){ vMedida = aMedida; vSitio = position.xy * vec2(aMedida.x + 2.4, 2.4); gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }',
-    fragmentShader: 'uniform vec3 uTono; uniform float uFuerza; varying vec2 vSitio; varying vec2 vMedida; float caja(float x, float l, float s){ return .5 * (tanh((l * .5 - x) / s) + tanh((l * .5 + x) / s)); } void main(){ vec2 q = vSitio; float cerca = caja(q.x, vMedida.x, .11) * exp(-q.y * q.y / .012), lejos = caja(q.x, vMedida.x, .34) * exp(-q.y * q.y / .13); float g = (cerca * .62 + lejos * .34) * vMedida.y * uFuerza; gl_FragColor = vec4(uTono * g, 0.); }',
+    transparent: true, premultipliedAlpha: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uTono: tono, uFuerza: { value: 1 }, uReflejo: reflejo },
+    vertexShader: 'attribute vec2 aMedida; varying vec2 vSitio; varying vec2 vMedida; varying float vAlto; void main(){ vAlto = (modelMatrix * instanceMatrix * vec4(position, 1.)).y; vMedida = aMedida; vSitio = position.xy * vec2(aMedida.x + 2.4, 2.4); gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }',
+    fragmentShader: 'uniform vec3 uTono; uniform float uFuerza; uniform float uReflejo; varying vec2 vSitio; varying vec2 vMedida; varying float vAlto; float caja(float x, float l, float s){ return .5 * (tanh((l * .5 - x) / s) + tanh((l * .5 + x) / s)); } void main(){ vec2 q = vSitio; float cerca = caja(q.x, vMedida.x, .11) * exp(-q.y * q.y / .012), lejos = caja(q.x, vMedida.x, .34) * exp(-q.y * q.y / .13); float g = mix(cerca * .62 + lejos * .34, lejos * .42 * exp(min(0., vAlto) * .34), uReflejo) * vMedida.y * uFuerza; gl_FragColor = vec4(uTono * g, 0.); }',
   });
   const resplandor = new InstancedMesh(halo, brillo, LUCES); resplandor.frustumCulled = false; raiz.add(resplandor);
+
+  const motas = new BufferGeometry(), sitios = new Float32Array(MOTAS * 3), rasgos = new Float32Array(MOTAS * 2);
+  for (let i = 0; i < MOTAS; i++) { sitios.set([(azar(i, 50) - .5) * 11, azar(i, 51) * 7.6 + .1, azar(i, 52) * 6 - 2.4], i * 3); rasgos.set([1.1 + azar(i, 53) ** 3 * 2.6, azar(i, 54)], i * 2); }
+  motas.setAttribute('position', new BufferAttribute(sitios, 3)); motas.setAttribute('aRasgo', new BufferAttribute(rasgos, 2));
+  const aire = new ShaderMaterial({
+    transparent: true, premultipliedAlpha: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uTono: tono, uHora: { value: 0 }, uFoco: { value: 0 }, uPunto: { value: 1 }, uSale: { value: 0 } },
+    vertexShader: 'attribute vec2 aRasgo; uniform float uHora; uniform float uFoco; uniform float uPunto; varying float vLuz; void main(){ vec3 p = position; float f = aRasgo.y * 6.283; p.x += sin(uHora * .21 + f) * .5 + sin(uHora * .5 + f * 3.) * .12; p.y = mod(p.y - uHora * (.05 + aRasgo.y * .09), 7.7) + .05; p.z += cos(uHora * .17 + f) * .4; float angulo = atan(abs(p.x - uFoco), 8.6 - p.y); vLuz = smoothstep(.62, .1, angulo) * smoothstep(0., 1.4, p.y) * (.55 + .45 * sin(uHora * 1.3 + f * 5.)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_PointSize = aRasgo.x * uPunto * (26. / gl_Position.w); }',
+    fragmentShader: 'uniform vec3 uTono; uniform float uSale; varying float vLuz; void main(){ float d = length(gl_PointCoord - .5) * 2.; float g = smoothstep(1., .1, d) * vLuz * uSale; gl_FragColor = vec4(mix(uTono, vec3(1.), .45) * g * .85, 0.); }',
+  });
+  const polvo = new Points(motas, aire); polvo.frustumCulled = false; raiz.add(polvo);
 
   // luz principal arriba a la izquierda, contraluces del color de cada área y un punto que acompaña a las luces
   const foco = new DirectionalLight('#ffeacb', 2.7); foco.position.set(-6.5, 10, 6.4); foco.castShadow = true; foco.shadow.mapSize.set(1024, 1024); foco.shadow.bias = -.0006; foco.shadow.normalBias = .02; foco.shadow.radius = 5;
@@ -117,15 +132,15 @@ export async function diorama(root: HTMLElement) {
   const contraA = new DirectionalLight('#fff', 2.6), contraB = new DirectionalLight('#fff', 2.0), punto = new PointLight('#fff', 3.2, 9, 1.6), cielo = new HemisphereLight('#dfe6ff', '#1a120a', .16);
   contraA.position.set(8, 5, -7); contraB.position.set(-8, 3, -6); raiz.add(foco, foco.target, contraA, contraB, punto, cielo);
 
-  let ancho = 0, alto = 0, paso = 1, nivel = 0, media = 16, visible = false, pausado = false, tiempo = 0, entrada = 0, antes = 0, pedido = 0, avance = 0, giroY = 0, subida = 0, congelado = false;
+  let ancho = 0, alto = 0, paso = 1, nivel = 0, media = 16, visible = false, pausado = false, tiempo = 2.4, entrada = 0, antes = 0, pedido = 0, avance = 0, giroY = 0, subida = 0, congelado = false, toqueX = 0, toque = 9;
   const medir = () => {
     const c = lienzo.getBoundingClientRect(); if (!c.width) return;
     ancho = c.width; alto = c.height; paso = paneles[1].offsetLeft - paneles[0].offsetLeft || 1;
-    renderer.setPixelRatio(Math.min([2, 1.5, 1.1][nivel], devicePixelRatio || 1)); renderer.setSize(ancho, alto, false);
+    renderer.setPixelRatio(Math.min([2, 1.5, 1.1][nivel], devicePixelRatio || 1)); renderer.setSize(ancho, alto, false); aire.uniforms.uPunto.value = renderer.getPixelRatio() * ancho / 390;
     camara.aspect = ancho / alto; camara.updateProjectionMatrix(); pedir();
   };
 
-  const A = pose(), B = pose(), LA: Luz = { ...pose(), largo: 1 }, LB: Luz = { ...pose(), largo: 1 }, m = new Matrix4(), pos = new Vector3(), q = new Quaternion(), e = new Euler(), esc = new Vector3(), c1 = new Color(), c2 = new Color(), blanco = new Color('#ffffff');
+  const A = pose(), B = pose(), LA: Luz = { ...pose(), largo: 1 }, LB: Luz = { ...pose(), largo: 1 }, m = new Matrix4(), pos = new Vector3(), q = new Quaternion(), e = new Euler(), esc = new Vector3(), c1 = new Color(), blanco = new Color('#ffffff');
   const pintar = () => {
     const a = limite(avance / 3) * 3, k = Math.min(2, Math.floor(a)), u = a - k; let mx = 0, my = 0, mz = 0;
     for (let i = 0; i < PAQUETES; i++) {
@@ -137,7 +152,8 @@ export async function diorama(root: HTMLElement) {
         A.rx += (B.rx - A.rx) * v + TAU * v * vx; A.ry += (B.ry - A.ry) * v + TAU * v * vy; A.rz += (B.rz - A.rz) * v + arco * (azar(i, 15) - .5) * 1.4;
         if (A.y < .3 && arco > .02) A.y += (.3 - A.y) * limite(arco * 6);
       }
-      if (entrada < 1) { const r = limite((entrada * 2.3 - .2 - azar(i, 20) * .9) / .75); p.y += (1 - r * r) * 9; p.rx += (1 - frena(r)) * (azar(i, 21) - .5) * 5; p.rz += (1 - frena(r)) * (azar(i, 22) - .5) * 4; }
+      if (entrada < 1) { const r = limite((entrada * 2.3 - .02 - azar(i, 20) * .9) / .75); p.y += (1 - r * r) * 9; p.rx += (1 - frena(r)) * (azar(i, 21) - .5) * 5; p.rz += (1 - frena(r)) * (azar(i, 22) - .5) * 4; }
+      if (toque < 1.4) { const d = Math.abs(p.x - toqueX), n = limite((toque - d * .045 - p.y * .02) / .62), sube = 4 * n * (1 - n) * Math.max(0, 1.15 - d * .13); p.y += sube * (.25 + p.y * .16); p.rz += sube * (azar(i, 40) - .5) * .5; }
       m.compose(pos.set(p.x, p.y, p.z), q.setFromEuler(e.set(p.rx, p.ry, p.rz)), esc.setScalar(p.s)); paquetes.setMatrixAt(i, m);
     }
     paquetes.instanceMatrix.needsUpdate = true;
@@ -150,6 +166,7 @@ export async function diorama(root: HTMLElement) {
       m.compose(pos.set(LA.x, LA.y, LA.z), q, esc.set(LA.largo * s, s, s)); nucleo.setMatrixAt(i, m);
       m.compose(pos.set(LA.x, LA.y, LA.z + .05), q, esc.set((LA.largo + 2.4) * Math.max(.001, s), 2.4 * Math.max(.001, s), 1)); resplandor.setMatrixAt(i, m); medidas.setXY(i, LA.largo, limite(s)); mx += LA.x / LUCES; my += LA.y / LUCES; mz += LA.z / LUCES;
     }
+    Object.assign(aire.uniforms.uHora, { value: tiempo }); aire.uniforms.uFoco.value = (a - 1.5) * 2.44; aire.uniforms.uSale.value = suave(entrada * 1.4 - .4);
     foco.position.set(-7 + a * 4.7, 10, 6.2); // el foco está en la pestaña activa: al deslizar, las sombras giran
     nucleo.instanceMatrix.needsUpdate = resplandor.instanceMatrix.needsUpdate = medidas.needsUpdate = true; punto.position.set(mx, my, mz + 1.6);
 
@@ -158,13 +175,14 @@ export async function diorama(root: HTMLElement) {
     camara.position.set(Math.sin(az) * Math.cos(el) * lejos, 2.35 + Math.sin(el) * lejos, Math.cos(az) * Math.cos(el) * lejos); camara.lookAt(0, 2.12, 0);
 
     renderer.clear();
-    const luz = (nucleo.material as MeshBasicMaterial).color; c2.copy(luz);
-    raiz.scale.y = -1; reflejo.value = 1; luz.multiplyScalar(.22); brillo.uniforms.uFuerza.value = .2; renderer.render(escena, camara); renderer.clearDepth();
-    raiz.scale.y = 1; reflejo.value = 0; luz.copy(c2); brillo.uniforms.uFuerza.value = 1; renderer.render(escena, camara);
+    raiz.scale.y = -1; reflejo.value = 1; nucleo.visible = polvo.visible = false; renderer.render(escena, camara); renderer.clearDepth();
+    raiz.scale.y = 1; reflejo.value = 0; nucleo.visible = polvo.visible = true; renderer.render(escena, camara);
 
-    root.style.setProperty('--c', c1.getStyle());
+    root.style.setProperty('--c', c1.getStyle()); root.style.setProperty('--vista', a.toFixed(4));
     siglas.forEach((s, i) => { const d = i - a; s.style.opacity = String(limite(1 - Math.abs(d) * 2.1)); s.style.transform = `translate3d(${(d * 46).toFixed(2)}%,0,0)`; });
-    datos.forEach((s, i) => { s.style.opacity = String(limite(1 - Math.abs(i - a) * 2.6)); }); zonas.style.opacity = String(limite(1 - (3 - a) * 3)); linea.style.opacity = String(limite(1 - a * 4) * limite(entrada * 5 - 4));
+    const clavar = (el: HTMLElement, x: number, y: number, z: number, ve: number) => { el.style.opacity = String(ve); if (ve) { pos.set(x, y, z).project(camara); el.style.transform = `translate3d(${((pos.x + 1) / 2 * ancho).toFixed(1)}px,${((1 - pos.y) / 2 * alto).toFixed(1)}px,0)`; } };
+    clavar(linea, -4.72, 1.66, .66, limite(1 - a * 4) * limite(entrada * 5 - 4)); clavar(minimo, 0, 3 * H, .62, limite(1 - (3 - a) * 3) * limite(entrada * 5 - 4));
+    datos.forEach((s, i) => { s.style.opacity = String(limite(1 - Math.abs(i - a) * 2.6)); }); zonas.style.opacity = String(limite(1 - (3 - a) * 3));
   };
 
   const cuadro = (ahora: number) => {
@@ -173,14 +191,19 @@ export async function diorama(root: HTMLElement) {
     if (entre < 400 && entrada === 1 && !congelado) { media += (entre - media) * .05; if (media > [42, 60, 1e9][nivel]) { nivel++; media = 16; medir(); } }
     if (marcha && !congelado) tiempo += dt;
     if (visible) entrada = Math.min(1, entrada + dt / 2.1);
-    avance = pista.scrollLeft / paso; const caja = lienzo.getBoundingClientRect(); subida += (Math.min(1, Math.max(-1, (caja.top + caja.height / 2 - innerHeight / 2) / innerHeight)) - subida) * .12;
-    pintar(); if ((marcha || entrada < 1) && !congelado) pedir();
+    // los paquetes pesan: siguen al dedo con inercia y un cambio de pestaña dura lo justo para ver el vuelo
+    const falta = pista.scrollLeft / paso - avance, tope = dt * (1.25 + Math.abs(falta) * .95), mueve = falta * (1 - Math.exp(-dt * 7.5));
+    avance = Math.abs(falta) < .0015 ? pista.scrollLeft / paso : avance + Math.min(tope, Math.max(-tope, mueve)); toque += dt;
+    const caja = lienzo.getBoundingClientRect(); subida += (Math.min(1, Math.max(-1, (caja.top + caja.height / 2 - innerHeight / 2) / innerHeight)) - subida) * .12;
+    pintar(); if ((marcha || (visible && (entrada < 1 || toque < 1.4 || avance !== pista.scrollLeft / paso))) && !congelado) pedir();
   };
   function pedir() { pedido ||= requestAnimationFrame(cuadro); }
 
   new ResizeObserver(medir).observe(lienzo); pista.addEventListener('scroll', pedir, { passive: true }); addEventListener('scroll', () => { if (visible) pedir(); }, { passive: true });
   new IntersectionObserver(([v]) => { visible = v.isIntersecting; antes = performance.now(); if (visible) pedir(); }, { threshold: .22 }).observe(lienzo);
+  // tocar los paquetes los hace saltar, en onda desde el dedo
+  pista.addEventListener('click', (ev) => { const c = lienzo.getBoundingClientRect(), y = (ev.clientY - c.top) / c.height; if ((ev.target as HTMLElement).closest('a') || y < 0 || y > .8) return; toqueX = ((ev.clientX - c.left) / c.width - .5) * 10.4; toque = 0; pedir(); });
   boton.addEventListener('click', () => { pausado = !pausado; boton.setAttribute('aria-pressed', String(pausado)); boton.setAttribute('aria-label', pausado ? 'Reanudar animación' : 'Pausar animación'); antes = performance.now(); pedir(); });
-  root.addEventListener('congelar', (ev) => { const d = (ev as CustomEvent<{ t: number; entrada?: number }>).detail; congelado = true; tiempo = d.t; entrada = d.entrada ?? 1; visible = true; avance = pista.scrollLeft / paso; pintar(); }); // solo para las capturas de prueba
+  root.addEventListener('congelar', (ev) => { const d = (ev as CustomEvent<{ t: number; entrada?: number; toque?: number; x?: number }>).detail; congelado = true; tiempo = d.t; entrada = d.entrada ?? 1; toque = d.toque ?? 9; toqueX = d.x ?? 0; visible = true; avance = pista.scrollLeft / paso; pintar(); }); // solo para las capturas de prueba
   medir(); root.classList.add('is-3d');
 }
