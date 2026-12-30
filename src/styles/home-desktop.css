@@ -10,11 +10,12 @@
   .has-stage .ab-stage-rail{height:calc(100svh - 64px + var(--travel));margin:calc(64px - 100svh) calc(var(--gutter) * -1) 0}
   .has-stage .ab-stage{--column:clamp(400px,38cqw,620px);--below:clamp(88px,20cqh,260px);position:sticky;top:64px;display:block;container-type:size;height:calc(100svh - 64px)}
 
-  /* el titular de la sección va dentro, arriba a la izquierda: una capa del tamaño del escenario, que se queda fija y se suelta con él */
+  /* el titular de la sección va dentro, arriba a la izquierda y en una línea: una capa del tamaño del escenario, que se queda fija y se suelta con él */
   .has-stage .ab-section-intro{position:sticky;z-index:2;top:64px;height:calc(100svh - 64px);margin:0;padding-top:calc(var(--tabs) + clamp(16px,4.4svh,44px));color:#fff;pointer-events:none}
   .has-stage .ab-section-intro .ab-overline{color:#c9cbc6}
   .has-stage.has-stage .ab-section-intro>h2:not(.ab-overline){font-size:var(--t-2-dentro);line-height:1.06}
-  .has-stage.has-stage .ab-section-intro>p:last-child{max-width:25em;margin:12px 0 0;color:#c3c9d1;font-size:var(--t-texto);line-height:1.55}
+  .has-stage.has-stage .ab-section-intro>h2:not(.ab-overline) span{display:inline}
+  .has-stage.has-stage .ab-section-intro>p:last-child{max-width:none;margin:10px 0 0;color:#c3c9d1;font-size:var(--t-texto);line-height:1.55}
 
   .has-stage .ab-stage-tabs{height:var(--tabs);padding-inline:var(--gutter)}
   .has-stage .ab-stage-tabs button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.05rem}
@@ -51,6 +52,21 @@
   .has-stage .ab-stage-panel>:is(p,a){transition:opacity .5s .22s,translate .7s var(--out) .22s}
   .has-stage .ab-stage-panel:not(.is-current) .ab-stage-word>span{translate:0 115%;transition-duration:.3s;transition-delay:0s}
   .has-stage .ab-stage-panel:not(.is-current)>:is(p,a){opacity:0;translate:0 16px;transition-duration:.25s;transition-delay:0s}
+}
+
+/* ---------- Ventanas bajas: el titular y el texto de cada área comparten la altura que hay, y lo último en irse es la pregunta ---------- */
+@media(min-width:1024px) and (min-height:540px) and (max-height:839px){
+  .has-stage{--t-2-escena:clamp(2.1rem,min(4.6vw,8.1svh),4.5rem)}
+  .has-stage .ab-section-intro{padding-top:calc(var(--tabs) + clamp(16px,3.4svh,28px))}
+  .has-stage .ab-stage:not(.ab-cases) .ab-stage-track{bottom:clamp(36px,8cqh,64px)}
+  .has-stage .ab-stage{--below:clamp(134px,20cqh,260px)} /* los nombres de las torres, por encima del botón de WhatsApp */
+  .has-stage .ab-stage-metrics{max-width:calc((100cqh - var(--tabs) - var(--below) - 46px) * 1.66)} /* y la más alta, sin tocar su frase */
+}
+@media(min-width:1024px) and (min-height:540px) and (max-height:719px){
+  .has-stage.has-stage .ab-section-intro>p:last-child{display:none}
+}
+@media(min-width:1024px) and (min-height:540px) and (max-height:639px){
+  .has-stage .ab-section-intro .ab-overline-dark{display:none}
 }
 
 @media(min-width:1024px){

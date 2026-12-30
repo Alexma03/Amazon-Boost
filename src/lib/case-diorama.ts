@@ -222,35 +222,36 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
   const TOTAL = Math.max(...casos.map((c) => c.total)),
     sitios = new Float32Array(TOTAL * casos.length * 8);
   casos.forEach(({ w, d, grupos }, caso) => {
-    const fila = caso * 2 * TOTAL * 4,
-      quien = Array.from({ length: TOTAL }, (_, i) => i);
-    if (caso) quien.sort((a, b) => azar(a, 7 + caso) - azar(b, 7 + caso)); // mezclados: si no, viajarían en bloque
-    let i = 0;
+    const lugares: { cerca: number; sitio: number[]; orden: number[] }[] = [];
     grupos.forEach((g, k) => {
       const capas = Math.ceil(g.n / (w * d));
-      for (let j = 0; j < g.n; j++, i++) {
-        const p = quien[i] * 4,
+      for (let j = 0; j < g.n; j++) {
+        const i = lugares.length,
           capa = Math.floor(j / (w * d)),
           q = j % (w * d),
-          col = capa % 2 ? w - 1 - (q % w) : q % w; // la capa de arriba, a medias, se llena desde el fondo
-        sitios.set(
-          [
-            g.x + (col - (w - 1) / 2) * LADO * 1.01 + (azar(i, 1) - 0.5) * 0.02,
-            (capa + 0.5) * ALTO,
-            (Math.floor(q / w) - (d - 1) / 2) * FONDO + (azar(i, 2) - 0.5) * 0.05,
-            k,
-          ],
-          fila + p,
-        );
-        const cuando = caso ? -99 : g.turno[0] + (g.turno[1] * j) / g.n + azar(i, 3) * 0.05;
-        sitios.set([cuando, limite((capa / capas) * 0.62 + azar(i, 4) * 0.38), 1, 0], fila + TOTAL * 4 + p);
+          col = capa % 2 ? w - 1 - (q % w) : q % w, // la capa de arriba, a medias, se llena desde el fondo
+          z = (Math.floor(q / w) - (d - 1) / 2) * FONDO + (azar(i, 2) - 0.5) * 0.05,
+          cuando = caso ? -99 : g.turno[0] + (g.turno[1] * j) / g.n + azar(i, 3) * 0.05;
+        lugares.push({
+          cerca: z + (azar(i, 7 + caso) - 0.5) * FONDO * 1.4,
+          sitio: [g.x + (col - (w - 1) / 2) * LADO * 1.01 + (azar(i, 1) - 0.5) * 0.02, (capa + 0.5) * ALTO, z, k],
+          orden: [cuando, limite((capa / capas) * 0.62 + azar(i, 4) * 0.38), 1, 0],
+        });
       }
     });
+    // primero los de delante, que tapan a los demás y ahorran pintarlos; el azar hace que no viajen en bloque
+    lugares.sort((a, b) => b.cerca - a.cerca);
     // los que sobran en este caso esperan arriba, fuera de la vista
-    for (; i < TOTAL; i++) {
-      sitios.set([(azar(i, 5) - 0.5) * 12 * plano.radio, 12 + azar(i, 6) * 5, (azar(i, 8) - 0.5) * 5, -1], fila + quien[i] * 4);
-      sitios.set([-99, azar(i, 9), 0, 0], fila + TOTAL * 4 + quien[i] * 4);
-    }
+    for (let i = lugares.length; i < TOTAL; i++)
+      lugares.push({
+        cerca: 0,
+        sitio: [(azar(i, 5) - 0.5) * 12 * plano.radio, 12 + azar(i, 6) * 5, (azar(i, 8) - 0.5) * 5, -1],
+        orden: [-99, azar(i, 9), 0, 0],
+      });
+    lugares.forEach(({ sitio, orden }, i) => {
+      sitios.set(sitio, (caso * 2 * TOTAL + i) * 4);
+      sitios.set(orden, ((caso * 2 + 1) * TOTAL + i) * 4);
+    });
   });
   const mapa = new DataTexture(sitios, TOTAL, casos.length * 2, RGBAFormat, FloatType);
   mapa.needsUpdate = true;
@@ -280,7 +281,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     uLuz: { value: 0 },
     uReflejo: { value: 0 },
   };
-  const material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, bumpMap: relieve, bumpScale: 0.5, metalness: 0 });
+  const material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, metalness: 0 });
   material.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader
@@ -303,8 +304,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
       )
       .replace(
         '#include <map_fragment>',
-        `if (uReflejo > .5 ? vAlto > 0. : vAlto < 0.) discard;
-        #include <map_fragment>
+        `#include <map_fragment>
         vec2 celda = fract(vMapUv * vec2(3., 2.)), filo = smoothstep(vec2(0.), vec2(.045, .06), min(celda, 1. - celda));
         diffuseColor.rgb *= mix(.34, 1., filo.x * filo.y);
         float cinta = texture2D(roughnessMap, vRoughnessMapUv).b; diffuseColor.rgb = mix(diffuseColor.rgb, uTono * (diffuseColor.r * 1.25), cinta);`,
