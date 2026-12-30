@@ -14,7 +14,7 @@ export function stageScroll(rail: HTMLElement, stage: HTMLElement) {
   let current = -1;
   let frame = 0;
 
-  const start = () => parseFloat(getComputedStyle(stage).top) - rail.getBoundingClientRect().top; // lo que se ha bajado desde que se fija
+  const start = () => (parseFloat(getComputedStyle(stage).top) || 0) - rail.getBoundingClientRect().top; // lo que se ha bajado desde que se fija
   const travel = () => rail.offsetHeight - stage.offsetHeight;
   const leg = () => limit((start() / (travel() || 1)) * legs - HOLD, last);
 
@@ -39,6 +39,7 @@ export function stageScroll(rail: HTMLElement, stage: HTMLElement) {
   return {
     go,
     position: () => {
+      if (travel() < 1) return Math.max(0, current); // con la ventana más estrecha, el 3D espera donde estaba
       const now = leg(), from = Math.min(last - 1, Math.floor(now));
       return from + ease((now - from - REST) / (1 - 2 * REST));
     },

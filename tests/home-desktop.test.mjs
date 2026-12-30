@@ -71,5 +71,8 @@ test('scrolling takes the stage through the four areas and every tab goes to its
     // si la ventana se estrecha y el escenario deja de estar fijo, una pestaña no mueve la página
     rail.offsetHeight = 756; const y = page.y;
     tabs[0].click(); assert.equal(page.y, y); assert.equal(shown(), '3');
+    // y el 3D sigue teniendo un sitio: sin «top» no hay cuenta que hacer y se queda donde estaba
+    globalThis.getComputedStyle = () => ({ top: 'auto' });
+    assert.equal(position(), 3);
   } finally { Object.assign(globalThis, kept); delete globalThis.scrollY; }
 });

@@ -71,7 +71,7 @@
 
   /* el texto, arriba a la izquierda, sobre las barras bajas; cada panel cubre el escenario para que sus nombres caigan en su sitio */
   .has-stage .ab-cases .ab-stage-track{inset:0;display:block;width:auto}
-  .has-stage .ab-cases .ab-stage-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:0 var(--gutter) calc(var(--below) + clamp(20px,20px + (100cqh - 700px) * .45,150px))}
+  .has-stage .ab-cases .ab-stage-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:0 var(--gutter) calc(var(--below) + clamp(20px,min(20px + (100cqh - 700px) * .9,52px + (100cqh - 736px) * .3),150px))}
   .has-stage .ab-cases .ab-stage-panel>:is(h3,p){cursor:auto}
   .has-stage .ab-cases .ab-stage-panel>h3{max-width:var(--column);margin:0 0 clamp(10px,2cqh,18px);font-size:var(--t-2-caso);line-height:1.03}
   .has-stage .ab-cases .ab-stage-panel>p:not(.ab-cases-note){max-width:min(30em,var(--column));margin:0 0 clamp(14px,2.8cqh,24px);color:#c3c9d1;line-height:1.5}
@@ -87,13 +87,19 @@
   .has-stage .ab-cases-bars>.is-on dt{color:#fff}
   .has-stage .ab-cases-bars dd[data-figure]{color:transparent!important}
 }
-@media(min-width:1024px) and (min-height:540px) and (max-height:739px){
-  /* ventanas bajas: el texto a la izquierda y las barras a su lado, como en el diagnóstico */
-  .has-stage .ab-stage.ab-cases{--below:176px}
+@media(min-width:1024px) and (min-height:540px) and (max-height:739px),(min-width:1024px) and (max-width:1239px) and (min-height:540px) and (max-height:899px){
+  /* ventanas bajas o estrechas: el texto a la izquierda y las barras a su lado, como en el diagnóstico */
+  .has-stage .ab-stage.ab-cases{--lift:clamp(0px,(100cqh - 640px) * .8,140px);--below:calc(176px + var(--lift))}
   .has-stage .ab-cases-frame{left:calc(var(--gutter) + var(--column) + 12px)}
-  .has-stage .ab-cases .ab-stage-panel{padding-bottom:clamp(84px,15cqh,100px)}
+  .has-stage .ab-cases .ab-stage-panel{padding-bottom:calc(clamp(84px,15cqh,100px) + var(--lift))}
 }
 
-/* La cifra que va subiendo se pinta encima; la de verdad está en la página y no cambia */
-.is-live .ab-cases-bars dd[data-figure]::after{content:attr(data-figure);position:absolute;inset:0;display:flex;justify-content:center;color:#fff}
-@media(min-width:761px) and (max-width:1023px){.ab-cases-bars dd[data-figure]::after{display:none}}
+/* En los dos escenarios, la cifra que va subiendo se pinta encima; la de verdad está en la página y no cambia */
+@media(max-width:760px),(min-width:1024px) and (min-height:540px){
+  .is-live .ab-cases-bars dd[data-figure]::after{content:attr(data-figure) attr(data-unit);position:absolute;inset:0;display:flex;justify-content:center;color:#fff}
+}
+/* En teléfonos, seis cifras seguidas caben mejor sin el símbolo del euro: ya lo llevan el título y la nota. Quien no ve la pantalla lo sigue oyendo */
+@media(max-width:419px){
+  .ab-cases-bars.is-dense dd span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .is-live .ab-cases-bars.is-dense dd[data-figure]::after{content:attr(data-figure)}
+}

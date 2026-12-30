@@ -31,8 +31,11 @@ const ROWS = 15; // la barra más alta, en filas de paquetes
               <h3>{item.title}</h3>
               <p>{item.text}</p>
               <a class="ab-button" href={item.href}>Ampliar el caso <Icon name="arrow-right" size={18} /></a>
-              <dl class="ab-cases-bars" style={`--bars:${item.bars.length}`}>
-                {item.bars.map((bar) => <div data-packs={bar.packs} style={`--rows:${Math.max(1, Math.round((ROWS * bar.packs) / most))}`}><dt>{bar.label}</dt><dd>{bar.value}</dd></div>)}
+              <dl class:list={["ab-cases-bars", { "is-dense": item.bars.length > 3 }]} style={`--bars:${item.bars.length}`}>
+                {item.bars.map((bar) => {
+                  const [, figure, unit] = bar.value.match(/^([\d.,]+)(.*)$/)!;
+                  return <div data-packs={bar.packs} style={`--rows:${Math.max(1, Math.round((ROWS * bar.packs) / most))}`}><dt>{bar.label}</dt><dd data-unit={unit}>{figure}<span>{unit}</span></dd></div>;
+                })}
               </dl>
               <p class="ab-cases-note">{item.note}</p>
             </article>

@@ -73,7 +73,6 @@ interface Grupo {
   cifra: HTMLElement;
   valor: number;
   decimales: number;
-  resto: string;
 }
 
 /* ---------- Dónde está cada paquete, en la tarjeta gráfica ---------- */
@@ -199,7 +198,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     const grupos = filas.map((fila, k): Grupo => {
       const n = Number(fila.dataset.packs),
         cifra = fila.querySelector('dd')!,
-        [, numero, decimal = '', resto] = cifra.textContent!.trim().match(/^([\d.]+)(,\d+)?(.*)$/)!,
+        [, numero, decimal = ''] = cifra.textContent!.match(/^([\d.]+)(,\d+)?/)!,
         dura = 0.16 + 0.95 * (n / mayor),
         turno: [number, number] = [hora, dura];
       hora += dura * 0.62 + 0.16;
@@ -214,7 +213,6 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
         cifra,
         valor: Number((numero.replaceAll('.', '') + decimal).replace(',', '.')),
         decimales: Math.max(0, decimal.length - 1),
-        resto,
       };
     });
     return { panel, w, d, mayor, grupos, total: grupos.reduce((s, g) => s + g.n, 0), signo: panel.dataset.sign!, antes: panel.dataset.prefix ?? '' };
@@ -556,7 +554,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
       delete g.cifra.dataset.figure;
       return;
     }
-    g.cifra.dataset.figure = spanishNumber(g.valor * parte, g.decimales) + g.resto;
+    g.cifra.dataset.figure = spanishNumber(g.valor * parte, g.decimales); // el símbolo o la unidad los pone la hoja de estilos
   };
 
   const pintar = () => {

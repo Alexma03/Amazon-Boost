@@ -11,7 +11,8 @@ const { parse } = createRequire(import.meta.resolve('astro'))('parse5');
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const attr = (node, key) => node.attrs?.find((item) => item.name === key)?.value;
 const all = (node, check) => [...(check(node) ? [node] : []), ...(node.childNodes ?? []).flatMap((child) => all(child, check))];
-const text = (node) => (node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(text).join('')).replaceAll('\u00a0', ' ').replace(/\s+/g, ' ').trim();
+const raw = (node) => (node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(raw).join(''));
+const text = (node) => raw(node).replaceAll('\u00a0', ' ').replace(/\s+/g, ' ').trim();
 const plain = (copy) => copy.replaceAll('\u00a0', ' ');
 const number = (copy) => Number(copy.match(/[\d.]+(,\d+)?/)[0].replaceAll('.', '').replace(',', '.'));
 const section = all(parse(read('dist/index.html')), (node) => attr(node, 'id') === 'caso-real')[0];
@@ -71,7 +72,9 @@ test('the figure that counts up is painted apart: the real one never changes in 
   const engine = read('src/lib/case-diorama.ts');
   assert.match(engine, /cifra\.dataset\.figure = /);
   assert.doesNotMatch(engine, /cifra\.(textContent|innerHTML|innerText) ?=/);
-  assert.match(read('src/styles/featured-cases.css'), /dd\[data-figure\]::after\{content:attr\(data-figure\)/);
+  assert.match(read('src/styles/featured-cases.css'), /dd\[data-figure\]::after\{content:attr\(data-figure\) attr\(data-unit\)/);
+  // la unidad va aparte para poder quitarla de la vista en teléfonos sin quitarla de la página
+  for (const node of all(section, (item) => attr(item, 'data-unit') !== undefined)) assert.ok(raw(node).endsWith(attr(node, 'data-unit')), text(node));
 });
 
 test('thousands always carry their dot, whatever builds or opens the page', () => {
