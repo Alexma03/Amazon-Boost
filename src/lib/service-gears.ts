@@ -86,6 +86,7 @@ export function serviceGears(root: HTMLElement, ir: (servicio: number) => void) 
     paso = paneles[1].offsetLeft - paneles[0].offsetLeft || 1;
     lienzo.width = Math.round(ancho * dpr);
     lienzo.height = Math.round(alto * dpr);
+    turno = true; // al cambiar de tamaño el lienzo se borra: el siguiente cuadro no se salta
     pedir();
   };
 
