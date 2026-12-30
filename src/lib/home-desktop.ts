@@ -17,6 +17,7 @@ function mountStage(section: HTMLElement) {
 
   // Sin 3D vuelve el panel de siempre, que es más bajo: quien ya esté más abajo sigue viendo lo mismo
   const drop = () => {
+    near.disconnect();
     const next = section.nextElementSibling!;
     const before = next.getBoundingClientRect().top;
     section.classList.remove('has-stage');
@@ -25,19 +26,20 @@ function mountStage(section: HTMLElement) {
   const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();
+    if (!able()) { drop(); return; }
     import('./diagnostic-diorama')
       .then(({ diorama }) => diorama(stage, { position, frame: stage.querySelector<HTMLElement>('[data-frame]')! }))
       .catch(drop);
   }, { rootMargin: '1200px 0px' });
 
-  // El escenario está justo debajo de la cabecera: para no competir con ella, se mira si el equipo puede con él en un rato libre
-  // y se descarga con el primer movimiento de la página
-  const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 300));
-  idle(() => {
-    if (!hasGraphics()) { drop(); return; }
-    const watch = () => near.observe(stage);
-    if (scrollY > 0) watch(); else addEventListener('scroll', watch, { once: true, passive: true });
-  });
+  // El escenario está justo debajo de la cabecera: para no competir con ella, se descarga con el primer movimiento de la página
+  const watch = () => near.observe(stage);
+  if (scrollY > 0) watch(); else addEventListener('scroll', watch, { once: true, passive: true });
+  // Si el equipo puede con él se mira antes, en un rato libre; así, cuando no puede, el cambio no lo ve nadie
+  let graphics: boolean | undefined;
+  const able = () => (graphics ??= hasGraphics());
+  const early = () => { if (!able()) drop(); };
+  if ('requestIdleCallback' in window) requestIdleCallback(early, { timeout: 2000 }); else setTimeout(early, 300);
 }
 
 // Sin tarjeta gráfica, el navegador dibuja el 3D con el procesador y va a tirones

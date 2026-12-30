@@ -17,8 +17,9 @@ test('the desktop version is decided before painting and never without what it n
   // sin 3D, tanto si se sabe antes como si falla al montarlo, vuelve el panel de siempre
   const mount = read('src/lib/home-desktop.ts');
   assert.match(mount, /const drop = \(\) => \{[^}]*section\.classList\.remove\('has-stage'\)/);
+  assert.match(mount, /graphics \?\?= hasGraphics\(\)/);
   assert.match(mount, /import\('\.\/diagnostic-diorama'\)[^]*\.catch\(drop\)/);
-  assert.match(mount, /if \(!hasGraphics\(\)\) \{ drop\(\)/);
+  assert.match(mount, /if \(!able\(\)\) \{ drop\(\)/);
   assert.doesNotMatch(read('src/lib/home-desktop.ts'), /from '(three|\.\/diagnostic-diorama)'/);
 });
 

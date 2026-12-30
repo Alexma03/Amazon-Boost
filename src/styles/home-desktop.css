@@ -17,7 +17,7 @@
 
   /* el haz sale de la pestaña y apunta a la formación: el motor da el sitio y el ángulo */
   .has-stage .ab-stage-scene{inset:var(--tabs) 0 0;overflow:clip}
-  .has-stage .ab-stage-beam{position:absolute;left:0;top:0;transform:translateX(var(--lamp,0)) rotate(var(--tilt,0rad));will-change:transform}
+  .has-stage .ab-stage-beam{position:absolute;left:0;top:0;transform:translateX(var(--lamp,calc(var(--gutter) + (100cqw - 2 * var(--gutter)) / 8))) rotate(var(--tilt,-1.15rad));will-change:transform}
   .has-stage .ab-stage-beam::before{content:"";position:absolute;left:-60cqw;top:-20cqh;width:120cqw;height:150cqh;background:conic-gradient(from 150deg at 50% -8cqh,transparent,color-mix(in srgb,var(--c) 58%,transparent) 25deg,color-mix(in srgb,var(--c) 58%,transparent) 35deg,transparent 60deg);-webkit-mask:linear-gradient(#000 20cqh,transparent 96%);mask:linear-gradient(#000 20cqh,transparent 96%);opacity:.7}
   .has-stage .ab-stage-scene::before{content:"";position:absolute;left:calc(var(--gutter) + var(--column) - 8cqw);right:-6cqw;bottom:calc(var(--below) - 20cqh);height:44cqh;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 24%,transparent),transparent)}
   .has-stage .ab-stage-scene::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--below) * .8);background:linear-gradient(transparent,#08090b 92%)}
