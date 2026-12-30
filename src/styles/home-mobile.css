@@ -14,7 +14,7 @@
 
   .ab-stage-tabs{padding-inline:8px}
   .ab-stage .ab-stage-tabs button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:84px;font-size:var(--t-etiqueta);line-height:1.2}
-  .ab-stage-lamp{left:8px;width:calc((100% - 16px) / 4)}
+  .ab-stage-lamp{left:8px;width:calc((100% - 16px) / var(--areas,4))}
   .ab-stage-lamp::before{inset:0 18%;box-shadow:0 0 10px 1px var(--c),0 0 26px 4px var(--c)}
 
   .ab-stage-scene{inset:84px 0 auto;height:112vw;height:112cqw}

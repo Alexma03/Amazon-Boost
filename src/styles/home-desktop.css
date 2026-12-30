@@ -1,18 +1,25 @@
-/* Portada en ordenador, desde 1024 px: el diagnóstico en 3D a todo el ancho y el mecanismo de servicios completo.
-   .has-stage y .has-gears se ponen antes de pintar la página, con un script junto a cada sección. */
+/* Portada en ordenador, desde 1024 px: el diagnóstico y los casos de éxito en 3D a todo el ancho, y el mecanismo de servicios completo.
+   .has-stage y .has-gears se ponen antes de pintar la página, con un script junto a cada sección.
+   Aquí está lo que comparten los dos escenarios y lo propio del diagnóstico; lo propio de los casos, en featured-cases.css. */
 @media(min-width:1024px) and (min-height:540px){
   main{display:flow-root;overflow:clip} /* con overflow:hidden el escenario no se podría quedar fijo */
 
-  /* ---------- Diagnóstico: el escenario se queda bajo la cabecera y, al bajar, los paquetes pasan de un área a la siguiente ---------- */
-  .has-stage{padding-bottom:0}
+  /* ---------- Los escenarios se quedan bajo la cabecera y, al bajar, los paquetes pasan de un área o de un caso al siguiente ---------- */
+  .has-stage.has-stage{--tabs:clamp(60px,10svh,76px);--travel:135svh;padding-block:0;background:#08090b}
   .has-stage .diagnostic-experience{display:none}
-  .has-stage .ab-stage-rail{height:calc(100svh - 64px + 135svh);margin-inline:calc(var(--gutter) * -1)}
-  .has-stage .ab-stage{--tabs:clamp(60px,10svh,76px);--column:clamp(400px,38cqw,620px);--below:clamp(88px,20cqh,260px);position:sticky;top:64px;display:block;container-type:size;height:calc(100svh - 64px)}
+  .has-stage .ab-stage-rail{height:calc(100svh - 64px + var(--travel));margin:calc(64px - 100svh) calc(var(--gutter) * -1) 0}
+  .has-stage .ab-stage{--column:clamp(400px,38cqw,620px);--below:clamp(88px,20cqh,260px);position:sticky;top:64px;display:block;container-type:size;height:calc(100svh - 64px)}
+
+  /* el titular de la sección va dentro, arriba a la izquierda: una capa del tamaño del escenario, que se queda fija y se suelta con él */
+  .has-stage .ab-section-intro{position:sticky;z-index:2;top:64px;height:calc(100svh - 64px);margin:0;padding-top:calc(var(--tabs) + clamp(16px,4.4svh,44px));color:#fff;pointer-events:none}
+  .has-stage .ab-section-intro .ab-overline{color:#c9cbc6}
+  .has-stage.has-stage .ab-section-intro>h2:not(.ab-overline){font-size:var(--t-2-dentro);line-height:1.06}
+  .has-stage.has-stage .ab-section-intro>p:last-child{max-width:25em;margin:12px 0 0;color:#c3c9d1;font-size:var(--t-texto);line-height:1.55}
 
   .has-stage .ab-stage-tabs{height:var(--tabs);padding-inline:var(--gutter)}
   .has-stage .ab-stage-tabs button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.05rem}
   .has-stage .ab-stage-tabs button:hover{color:#fff}
-  .has-stage .ab-stage-lamp{left:var(--gutter);width:calc((100% - 2 * var(--gutter)) / 4)}
+  .has-stage .ab-stage-lamp{left:var(--gutter);width:calc((100% - 2 * var(--gutter)) / var(--areas,4))}
   .has-stage .ab-stage-lamp::before{inset:0 22%;box-shadow:0 0 14px 1px var(--c),0 0 40px 6px var(--c)}
 
   /* el haz sale de la pestaña y apunta a la formación: el motor da el sitio y el ángulo */

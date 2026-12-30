@@ -12,13 +12,11 @@ import {
   HemisphereLight,
   InstancedMesh,
   Matrix4,
-  Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
   PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
-  PMREMGenerator,
   PointLight,
   BufferAttribute,
   BufferGeometry,
@@ -28,31 +26,19 @@ import {
   Scene,
   ShaderMaterial,
   SRGBColorSpace,
-  TextureLoader,
   Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { azar, cargarCarton, estudioDeLuz, forrar, frena, limite, rebota, suave, TAU } from './parcel-kit';
 import { pauseButton, renew } from './pause-button';
 
 const PAQUETES = 36,
   LUCES = 25,
   H = 0.735,
   MIRA = 2.12, // altura a la que mira
-  LADO = 10.2, // unidades que ocupa la formación de lado a lado, con su aire
-  TAU = Math.PI * 2;
-const limite = (n: number) => Math.min(1, Math.max(0, n));
-const suave = (n: number) => {
-  const t = limite(n);
-  return t * t * t * (t * (6 * t - 15) + 10);
-};
-const frena = (n: number) => 1 - (1 - limite(n)) ** 3;
-const rebota = (n: number) => {
-  const t = limite(n),
-    c = 1.70158 * 1.05;
-  return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2;
-};
+  LADO = 10.2; // unidades que ocupa la formación de lado a lado, con su aire
 // el color pasa de un área a otra dando la vuelta por el círculo, así nunca se apaga a medio camino
 const TONOS = [
   [36, 1, 0.5],
@@ -67,11 +53,6 @@ const mezclar = (c: Color, a: number) => {
     v = (j: number) => x[j] + (y[j] - x[j]) * t;
   return c.setHSL((v(0) % 360) / 360, v(1), v(2), SRGBColorSpace);
 };
-const azar = (i: number, s = 0) => {
-  const v = Math.sin(i * 127.1 + s * 311.7 + 74.7) * 43758.5453;
-  return v - Math.floor(v);
-};
-
 type Pose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number };
 const pose = (): Pose => ({ x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 });
 const poner = (p: Pose, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, s = 1) => {
@@ -214,27 +195,8 @@ const encender: ((i: number, t: number, l: Luz) => void)[] = [
   },
 ];
 
-/* ---------- El paquete: caja de cantos redondeados con cada cara en su hueco del atlas ---------- */
-function caja() {
-  const g = new RoundedBoxGeometry(1, 0.72, 0.86, 3, 0.028),
-    uv = g.attributes.uv,
-    n = uv.count / 6;
-  const hueco = [
-    [0, 0],
-    [1, 0],
-    [2, 1],
-    [2, 0],
-    [0, 1],
-    [1, 1],
-  ]; // orden de caras: derecha, izquierda, tapa, base, frente, espalda
-  for (let cara = 0; cara < 6; cara++)
-    for (let k = 0; k < n; k++) {
-      const q = cara * n + k,
-        [cx, cy] = hueco[cara];
-      uv.setXY(q, (cx + 0.004 + Math.min(1, Math.max(0, uv.getX(q))) * 0.992) / 3, (cy + 0.004 + Math.min(1, Math.max(0, uv.getY(q))) * 0.992) / 2);
-    }
-  return g;
-}
+// el paquete: una caja de cantos redondeados
+const caja = () => forrar(new RoundedBoxGeometry(1, 0.72, 0.86, 3, 0.028));
 
 export interface Mando {
   position: () => number; // área que toca, de 0 a 3, con decimales a mitad de camino
@@ -257,35 +219,13 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
 
-  const cargar = new TextureLoader(),
-    foto = async (ruta: string, color: boolean) => {
-      const x = await cargar.loadAsync(ruta);
-      if (color) x.colorSpace = SRGBColorSpace;
-      x.anisotropy = 8;
-      return x;
-    };
-  const [piel, relieve] = await Promise.all([
-    foto('/images/diagnostico/paquete.webp', true),
-    foto('/images/diagnostico/paquete-relieve.webp', false),
-  ]);
+  const [piel, relieve] = await cargarCarton();
 
   const escena = new Scene(),
     raiz = new Group(),
     camara = new PerspectiveCamera(24, 1, 1, 60);
   escena.add(raiz);
-  // un estudio pequeño para los brillos: una ventana de luz arriba y dos tiras a los lados
-  const estudio = new Scene(),
-    tira = (w: number, h: number, x: number, y: number, z: number, f: number) => {
-      const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(f, f, f) }));
-      m.position.set(x, y, z);
-      m.lookAt(0, 0, 0);
-      estudio.add(m);
-    };
-  tira(9, 5, 0, 9, 4, 5);
-  tira(2, 8, -9, 2, 2, 4);
-  tira(2, 8, 9, 2, 0, 2.4);
-  tira(12, 2, 0, 1, 11, 0.5);
-  escena.environment = new PMREMGenerator(renderer).fromScene(estudio, 0.03).texture;
+  escena.environment = estudioDeLuz(renderer);
   escena.environmentIntensity = 0.2;
 
   const tono = { value: new Color('#ff9900') },

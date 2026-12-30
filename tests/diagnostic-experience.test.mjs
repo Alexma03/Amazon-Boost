@@ -147,9 +147,6 @@ test('each area has a distinct decorative scene without numerical datasets or da
   assert.match(artwork, /\[data-loop\] \{ animation: none !important; \}/);
   assert.match(artwork, /animation-play-state: var\(--diagnostic-motion-state, paused\) !important/, 'La pausa tiene que llegar a los cuatro dibujos');
   assert.match(component, /data-motion-toggle/);
-  const cases = readFileSync(new URL('../src/components/FeaturedCases.astro', import.meta.url), 'utf8');
-  assert.match(cases, /chart\.js\/auto/);
-  assert.match(cases, /caseChartSeries/);
 });
 
 test('stock animation stays in a healthy range while the advertising investment line is fixed', () => {
