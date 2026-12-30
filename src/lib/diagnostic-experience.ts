@@ -7,6 +7,7 @@ export function mountDiagnosticExperience(root: HTMLElement): () => void {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const events = new AbortController();
   let paused = false;
+  let still = false;
   let visible = false;
   let transitions: Animation[] = [];
 
@@ -15,7 +16,7 @@ export function mountDiagnosticExperience(root: HTMLElement): () => void {
     transitions = [];
   };
   const syncMotion = () => {
-    root.dataset.motion = !paused && visible && !document.hidden && !motion.matches ? "running" : "paused";
+    root.dataset.motion = !paused && visible && !document.hidden && !motion.matches ? "running" : still ? "still" : "paused";
     toggle.setAttribute("aria-pressed", String(paused));
     const label = paused ? "Reanudar animación" : "Pausar animación";
     toggle.setAttribute("aria-label", label);
@@ -29,6 +30,7 @@ export function mountDiagnosticExperience(root: HTMLElement): () => void {
       const next = diagnosticSignals[button.dataset.signal as keyof typeof diagnosticSignals];
       if (!next) return;
       cancelTransitions();
+      if (paused) { still = true; syncMotion(); }
       root.dataset.tone = next.tone;
       scenes.forEach(scene => { scene.hidden = scene.dataset.diagnosticScene !== button.dataset.signal; });
       buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
@@ -45,7 +47,7 @@ export function mountDiagnosticExperience(root: HTMLElement): () => void {
     }, { signal: events.signal });
   });
   toggle.disabled = false;
-  toggle.addEventListener("click", () => { paused = !paused; syncMotion(); }, { signal: events.signal });
+  toggle.addEventListener("click", () => { paused = !paused; still = false; syncMotion(); }, { signal: events.signal });
   const observer = new IntersectionObserver(entries => {
     visible = entries.some(entry => entry.isIntersecting);
     syncMotion();

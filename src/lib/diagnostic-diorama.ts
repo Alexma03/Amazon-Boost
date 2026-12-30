@@ -1,0 +1,610 @@
+// «Diagnóstico inicial» en 3D: un escenario con 36 paquetes y 25 luces, siempre los mismos, que se recolocan al deslizar.
+// Ventas (1+2+…+8), pedidos (5 pilas), catálogo (9 productos de 4 variantes) y stock (FBA y FBM, 18 y 18) suman 36.
+import {
+  ACESFilmicToneMapping,
+  AdditiveBlending,
+  BoxGeometry,
+  Color,
+  DirectionalLight,
+  Euler,
+  Group,
+  HemisphereLight,
+  InstancedMesh,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  MeshStandardMaterial,
+  PCFShadowMap,
+  PerspectiveCamera,
+  PlaneGeometry,
+  PMREMGenerator,
+  PointLight,
+  BufferAttribute,
+  BufferGeometry,
+  InstancedBufferAttribute,
+  Points,
+  Quaternion,
+  Scene,
+  ShaderMaterial,
+  SRGBColorSpace,
+  TextureLoader,
+  Vector3,
+  WebGLRenderer,
+} from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { pauseButton } from './pause-button';
+
+const PAQUETES = 36,
+  LUCES = 25,
+  MOTAS = 70,
+  H = 0.735,
+  TAU = Math.PI * 2;
+const limite = (n: number) => Math.min(1, Math.max(0, n));
+const suave = (n: number) => {
+  const t = limite(n);
+  return t * t * t * (t * (6 * t - 15) + 10);
+};
+const frena = (n: number) => 1 - (1 - limite(n)) ** 3;
+const rebota = (n: number) => {
+  const t = limite(n),
+    c = 1.70158 * 1.05;
+  return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2;
+};
+// el color pasa de un área a otra dando la vuelta por el círculo, así nunca se apaga a medio camino
+const TONOS = [
+  [36, 1, 0.5],
+  [78, 1, 0.62],
+  [219, 1, 0.735],
+  [365, 1, 0.69],
+];
+const mezclar = (c: Color, a: number) => {
+  const k = Math.min(2, Math.floor(a)),
+    t = suave((a - k - 0.15) / 0.7),
+    [x, y] = [TONOS[k], TONOS[k + 1]],
+    v = (j: number) => x[j] + (y[j] - x[j]) * t;
+  return c.setHSL((v(0) % 360) / 360, v(1), v(2), SRGBColorSpace);
+};
+const azar = (i: number, s = 0) => {
+  const v = Math.sin(i * 127.1 + s * 311.7 + 74.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+
+type Pose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number };
+const pose = (): Pose => ({ x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 });
+const poner = (p: Pose, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, s = 1) => {
+  p.x = x;
+  p.y = y;
+  p.z = z;
+  p.rx = rx;
+  p.ry = ry;
+  p.rz = rz;
+  p.s = s;
+};
+
+/* ---------- Las cuatro formaciones ---------- */
+const barras: [number, number][] = [];
+for (let c = 0; c < 8; c++) for (let f = 0; f <= c; f++) barras.push([c, f]);
+const FILAS = [1, 2, 3, 5, 7],
+  pilas: [number, number, number][] = [];
+FILAS.forEach((n, p) => {
+  for (let f = 0; f < n; f++) pilas.push([p, f, -1], [p, f, 1]);
+});
+
+// Las barras crecen, se quedan arriba y vuelven a empezar, como en el dibujo de siempre
+const ciclo = (t: number, retraso: number, minimo: number, dura = 7) => {
+  const p = ((t % dura) + dura) % dura;
+  return minimo + (1 - minimo) * (rebota((p - 0.25 - retraso) / 1.5) - suave((p - dura + 0.95 + retraso * 0.25) / 0.85));
+};
+
+const formar: ((i: number, t: number, p: Pose) => void)[] = [
+  (i, t, p) => {
+    // ventas: ocho barras
+    const [c, f] = barras[i],
+      g = ciclo(t, c * 0.09, 0.34);
+    poner(
+      p,
+      (c - 3.5) * 1.12 + (azar(i) - 0.5) * 0.05,
+      (f + 0.5) * H - (1 - g) * (c + 1) * H,
+      (azar(i, 1) - 0.5) * 0.08,
+      0,
+      (azar(i, 2) - 0.5) * 0.09,
+    );
+  },
+  (i, t, p) => {
+    // pedidos: cinco pilas de dos en dos
+    const [q, f, l] = pilas[i],
+      s = 0.79,
+      g = ciclo(t, q * 0.16, 0.25);
+    poner(
+      p,
+      (q - 2) * 1.9 + l * 0.415 + (azar(i) - 0.5) * 0.03,
+      (f + 0.5 - (1 - g) * FILAS[q]) * H * s,
+      (azar(i, 1) - 0.5) * 0.06,
+      0,
+      (azar(i, 2) - 0.5) * 0.08,
+      0,
+      s,
+    );
+  },
+  (i, t, p) => {
+    // catálogo: nueve productos que se abren en sus cuatro variantes y giran
+    const n = i >> 2,
+      v = i & 3,
+      col = n % 3,
+      fila = Math.floor(n / 3),
+      s = 0.76,
+      fase = (((t - n * 0.34) % 7) + 7) % 7,
+      abre = Math.sin(Math.PI * limite(fase / 2.6)),
+      giro = TAU * suave(fase / 2.6);
+    const lx = (v & 1 ? 1 : -1) * (0.395 + abre * 0.17),
+      ly = (v >> 1) * (H * s + abre * 0.16),
+      c = Math.cos(giro),
+      d = Math.sin(giro);
+    poner(p, (col - 1) * 3.02 + lx * c, fila * 1.98 + 0.5 * H * s + ly + abre * 0.1 + 0.03, -lx * d, 0, giro, 0, s * (1 - abre * 0.06));
+  },
+  (i, t, p) => {
+    // stock: los pedidos salen por los lados y, antes de tocar el mínimo, llega la reposición
+    const zona = Math.floor(i / 18),
+      dir = zona ? 1 : -1,
+      r = i % 18,
+      c = r % 3,
+      f = Math.floor(r / 3),
+      g = (((t + 1.1 - zona * 4) % 8) + 8) % 8;
+    poner(p, dir * 2.42 + (c - 1) * 1.05 + (azar(i) - 0.5) * 0.03, (f + 0.5) * H, (azar(i, 1) - 0.5) * 0.07, 0, (azar(i, 2) - 0.5) * 0.08);
+    if (f < 3) return;
+    const va = g - 0.3 - ((5 - f) * 3 + (zona ? 2 - c : c)) * 0.34,
+      sale = limite(va / 0.85),
+      sube = limite((va - 0.85) / 0.1),
+      vuelve = limite((va - 0.95) / 0.1);
+    const cae = g - 4.45 - ((f - 3) * 3 + c) * 0.13,
+      llega = limite(cae / 0.6),
+      bota = limite((cae - 0.6) / 0.32);
+    p.x += dir * 5.4 * sale * sale * (1 - vuelve);
+    p.y += suave(sale * 3.4) * 0.14 * (1 - llega) + 9 * sube * (1 - llega * llega) + Math.sin(Math.PI * bota) * 0.11 * (1 - bota);
+    p.ry += dir * sale * 0.55 * (1 - vuelve);
+    p.rz += -dir * sale * 0.16 * (1 - vuelve) + sube * (1 - llega) * (azar(i, 3) - 0.5) * 0.9;
+  },
+];
+
+// Las luces: la línea de inversión, cinco vistos buenos, tres baldas y dos niveles por zona de stock
+type Luz = Pose & { largo: number };
+const encender: ((i: number, t: number, l: Luz) => void)[] = [
+  (i, _t, l) => {
+    poner(l, (i - 12) * 0.385, 1.66, 0.66);
+    l.largo = 0.24;
+  },
+  (i, t, l) => {
+    const q = Math.floor(i / 5),
+      k = i % 5,
+      sale = rebota(((((t % 7) + 7) % 7) - 1.15 - q * 0.16) / 0.55) * (1 - suave(((((t % 7) + 7) % 7) - 6.0) / 0.5)),
+      g = ciclo(t, q * 0.16, 0.25);
+    const [ax, ay, bx, by, n, j] = k < 2 ? [-0.44, 0.04, -0.13, -0.27, 2, k] : [-0.13, -0.27, 0.48, 0.4, 3, k - 2],
+      m = (j + 0.5) / n,
+      x = ax + (bx - ax) * m,
+      y = ay + (by - ay) * m,
+      giro = (1 - limite(sale)) * 2.4,
+      s = Math.max(0.001, sale);
+    poner(
+      l,
+      (q - 2) * 1.9 + x * s * Math.cos(giro),
+      FILAS[q] * H * 0.79 * g + 0.74 + y * s + Math.sin(t * 1.7 + q) * 0.035,
+      0.1 - x * s * Math.sin(giro),
+      0,
+      giro,
+      Math.atan2(by - ay, bx - ax),
+      s,
+    );
+    l.largo = (Math.hypot(bx - ax, by - ay) / n) * 1.16;
+  },
+  (i, _t, l) => {
+    const f = Math.floor(i / 8),
+      k = i % 8;
+    poner(l, i > 23 ? 0 : (k - 3.5) * 1.16, i > 23 ? 1.98 : f * 1.98, 0.05, 0, 0, 0, i > 23 ? 0.001 : 1);
+    l.largo = 1.1;
+  },
+  (i, _t, l) => {
+    const z = i >= 12 ? 1 : 0,
+      n = Math.floor((i % 12) / 6),
+      k = i % 6;
+    poner(l, i > 23 ? 0 : (z ? 2.42 : -2.42) + (k - 2.5) * 0.575, i > 23 ? 2 : n ? 6 * H + 0.06 : 3 * H, 0.62, 0, 0, 0, i > 23 ? 0.001 : 1);
+    l.largo = 0.36;
+  },
+];
+
+/* ---------- El paquete: caja de cantos redondeados con cada cara en su hueco del atlas ---------- */
+function caja() {
+  const g = new RoundedBoxGeometry(1, 0.72, 0.86, 3, 0.028),
+    uv = g.attributes.uv,
+    n = uv.count / 6;
+  const hueco = [
+    [0, 0],
+    [1, 0],
+    [2, 1],
+    [2, 0],
+    [0, 1],
+    [1, 1],
+  ]; // orden de caras: derecha, izquierda, tapa, base, frente, espalda
+  for (let cara = 0; cara < 6; cara++)
+    for (let k = 0; k < n; k++) {
+      const q = cara * n + k,
+        [cx, cy] = hueco[cara];
+      uv.setXY(q, (cx + 0.004 + Math.min(1, Math.max(0, uv.getX(q))) * 0.992) / 3, (cy + 0.004 + Math.min(1, Math.max(0, uv.getY(q))) * 0.992) / 2);
+    }
+  return g;
+}
+
+export async function diorama(root: HTMLElement) {
+  const lienzo = root.querySelector<HTMLCanvasElement>('[data-canvas]')!,
+    pista = root.querySelector<HTMLElement>('[data-track]')!,
+    paneles = [...pista.querySelectorAll<HTMLElement>('[data-panel]')];
+  const siglas = [...root.querySelectorAll<HTMLElement>('[data-metric]')],
+    datos = [...root.querySelectorAll<HTMLElement>('[data-detail]')],
+    zonas = root.querySelector<HTMLElement>('[data-zones]')!,
+    linea = root.querySelector<HTMLElement>('[data-mark="investment"]')!,
+    minimo = root.querySelector<HTMLElement>('[data-mark="minimum"]')!,
+    boton = root.querySelector<HTMLButtonElement>(':scope > [data-pause]')!;
+  const renderer = new WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  renderer.autoClear = false;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFShadowMap;
+
+  const cargar = new TextureLoader(),
+    foto = async (ruta: string, color: boolean) => {
+      const x = await cargar.loadAsync(ruta);
+      if (color) x.colorSpace = SRGBColorSpace;
+      x.anisotropy = 8;
+      return x;
+    };
+  const [piel, relieve] = await Promise.all([
+    foto('/images/diagnostico/paquete.webp', true),
+    foto('/images/diagnostico/paquete-relieve.webp', false),
+  ]);
+
+  const escena = new Scene(),
+    raiz = new Group(),
+    camara = new PerspectiveCamera(24, 1, 1, 60);
+  escena.add(raiz);
+  // un estudio pequeño para los brillos: una ventana de luz arriba y dos tiras a los lados
+  const estudio = new Scene(),
+    tira = (w: number, h: number, x: number, y: number, z: number, f: number) => {
+      const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(f, f, f) }));
+      m.position.set(x, y, z);
+      m.lookAt(0, 0, 0);
+      estudio.add(m);
+    };
+  tira(9, 5, 0, 9, 4, 5);
+  tira(2, 8, -9, 2, 2, 4);
+  tira(2, 8, 9, 2, 0, 2.4);
+  tira(12, 2, 0, 1, 11, 0.5);
+  escena.environment = new PMREMGenerator(renderer).fromScene(estudio, 0.03).texture;
+  escena.environmentIntensity = 0.2;
+
+  const tono = { value: new Color('#ff9900') },
+    reflejo = { value: 0 };
+  const material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, bumpMap: relieve, bumpScale: 0.7, metalness: 0 });
+  material.onBeforeCompile = (s) => {
+    s.uniforms.uTono = tono;
+    s.uniforms.uReflejo = reflejo;
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vAlto;')
+      .replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>\nvec4 sitio = vec4(transformed, 1.); \n#ifdef USE_INSTANCING\nsitio = instanceMatrix * sitio;\n#endif\nvAlto = (modelMatrix * sitio).y;',
+      );
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vAlto; uniform vec3 uTono; uniform float uReflejo;')
+      .replace(
+        '#include <map_fragment>',
+        'if (uReflejo > .5 ? vAlto > 0. : vAlto < 0.) discard;\n#include <map_fragment>\nfloat cinta = texture2D(roughnessMap, vRoughnessMapUv).b; diffuseColor.rgb = mix(diffuseColor.rgb, uTono * (diffuseColor.r * 1.25), cinta);',
+      )
+      .replace(
+        '#include <opaque_fragment>',
+        'float canto = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); outgoingLight += uTono * canto * .42 + uTono * cinta * .07;\n#include <opaque_fragment>',
+      )
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif (uReflejo > .5) gl_FragColor *= .42 * exp(vAlto * .8);');
+  };
+  const paquetes = new InstancedMesh(caja(), material, PAQUETES);
+  paquetes.castShadow = paquetes.receiveShadow = true;
+  paquetes.frustumCulled = false;
+  raiz.add(paquetes);
+  for (let i = 0; i < PAQUETES; i++) {
+    const b = 0.9 + azar(i, 5) * 0.16;
+    paquetes.setColorAt(i, new Color(b * (1 + azar(i, 6) * 0.04), b, b * (1 - azar(i, 7) * 0.05)));
+  }
+
+  const nucleo = new InstancedMesh(new BoxGeometry(1, 0.062, 0.062), new MeshBasicMaterial({ toneMapped: false }), LUCES);
+  nucleo.frustumCulled = false;
+  raiz.add(nucleo);
+  // el halo de cada luz es su propia forma desenfocada: dos luces que se tocan suman una sola, sin nudos
+  const medidas = new InstancedBufferAttribute(new Float32Array(LUCES * 2), 2),
+    halo = new PlaneGeometry(1, 1);
+  halo.setAttribute('aMedida', medidas);
+  const brillo = new ShaderMaterial({
+    transparent: true,
+    premultipliedAlpha: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    uniforms: { uTono: tono, uFuerza: { value: 1 }, uReflejo: reflejo },
+    vertexShader:
+      'attribute vec2 aMedida; varying vec2 vSitio; varying vec2 vMedida; varying float vAlto; void main(){ vAlto = (modelMatrix * instanceMatrix * vec4(position, 1.)).y; vMedida = aMedida; vSitio = position.xy * vec2(aMedida.x + 2.4, 2.4); gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }',
+    fragmentShader:
+      'uniform vec3 uTono; uniform float uFuerza; uniform float uReflejo; varying vec2 vSitio; varying vec2 vMedida; varying float vAlto; float caja(float x, float l, float s){ return .5 * (tanh((l * .5 - x) / s) + tanh((l * .5 + x) / s)); } void main(){ vec2 q = vSitio; float cerca = caja(q.x, vMedida.x, .11) * exp(-q.y * q.y / .012), lejos = caja(q.x, vMedida.x, .34) * exp(-q.y * q.y / .13); float g = mix(cerca * .62 + lejos * .34, lejos * .42 * exp(min(0., vAlto) * .34), uReflejo) * vMedida.y * uFuerza; gl_FragColor = vec4(uTono * g, 0.); }',
+  });
+  const resplandor = new InstancedMesh(halo, brillo, LUCES);
+  resplandor.frustumCulled = false;
+  raiz.add(resplandor);
+
+  const motas = new BufferGeometry(),
+    sitios = new Float32Array(MOTAS * 3),
+    rasgos = new Float32Array(MOTAS * 2);
+  for (let i = 0; i < MOTAS; i++) {
+    sitios.set([(azar(i, 50) - 0.5) * 11, azar(i, 51) * 7.6 + 0.1, azar(i, 52) * 6 - 2.4], i * 3);
+    rasgos.set([1.1 + azar(i, 53) ** 3 * 2.6, azar(i, 54)], i * 2);
+  }
+  motas.setAttribute('position', new BufferAttribute(sitios, 3));
+  motas.setAttribute('aRasgo', new BufferAttribute(rasgos, 2));
+  const aire = new ShaderMaterial({
+    transparent: true,
+    premultipliedAlpha: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    uniforms: { uTono: tono, uHora: { value: 0 }, uFoco: { value: 0 }, uPunto: { value: 1 }, uSale: { value: 0 } },
+    vertexShader:
+      'attribute vec2 aRasgo; uniform float uHora; uniform float uFoco; uniform float uPunto; varying float vLuz; void main(){ vec3 p = position; float f = aRasgo.y * 6.283; p.x += sin(uHora * .21 + f) * .5 + sin(uHora * .5 + f * 3.) * .12; p.y = mod(p.y - uHora * (.05 + aRasgo.y * .09), 7.7) + .05; p.z += cos(uHora * .17 + f) * .4; float angulo = atan(abs(p.x - uFoco), 8.6 - p.y); vLuz = smoothstep(.62, .1, angulo) * smoothstep(0., 1.4, p.y) * (.55 + .45 * sin(uHora * 1.3 + f * 5.)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_PointSize = aRasgo.x * uPunto * (26. / gl_Position.w); }',
+    fragmentShader:
+      'uniform vec3 uTono; uniform float uSale; varying float vLuz; void main(){ float d = length(gl_PointCoord - .5) * 2.; float g = smoothstep(1., .1, d) * vLuz * uSale; gl_FragColor = vec4(mix(uTono, vec3(1.), .45) * g * .85, 0.); }',
+  });
+  const polvo = new Points(motas, aire);
+  polvo.frustumCulled = false;
+  raiz.add(polvo);
+
+  // luz principal arriba a la izquierda, contraluces del color de cada área y un punto que acompaña a las luces
+  const foco = new DirectionalLight('#ffeacb', 2.7);
+  foco.position.set(-6.5, 10, 6.4);
+  foco.castShadow = true;
+  foco.shadow.mapSize.set(1024, 1024);
+  foco.shadow.bias = -0.0006;
+  foco.shadow.normalBias = 0.02;
+  foco.shadow.radius = 5;
+  Object.assign(foco.shadow.camera, { left: -7, right: 7, top: 8, bottom: -6, near: 2, far: 32 });
+  foco.target.position.set(0, 2, 0);
+  const contraA = new DirectionalLight('#fff', 2.6),
+    contraB = new DirectionalLight('#fff', 2.0),
+    punto = new PointLight('#fff', 3.2, 9, 1.6),
+    cielo = new HemisphereLight('#dfe6ff', '#1a120a', 0.16);
+  contraA.position.set(8, 5, -7);
+  contraB.position.set(-8, 3, -6);
+  raiz.add(foco, foco.target, contraA, contraB, punto, cielo);
+
+  let ancho = 0,
+    alto = 0,
+    paso = 1,
+    nivel = 0,
+    media = 16,
+    visible = false,
+    pausado = false,
+    tiempo = 2.4,
+    entrada = 0,
+    antes = 0,
+    pedido = 0,
+    avance = 0,
+    giroY = 0,
+    subida = 0,
+    toqueX = 0,
+    toque = 9;
+  const medir = () => {
+    const c = lienzo.getBoundingClientRect();
+    if (!c.width) return;
+    ancho = c.width;
+    alto = c.height;
+    paso = paneles[1].offsetLeft - paneles[0].offsetLeft || 1;
+    renderer.setPixelRatio(Math.min([2, 1.5, 1.1][nivel], devicePixelRatio || 1));
+    renderer.setSize(ancho, alto, false);
+    aire.uniforms.uPunto.value = (renderer.getPixelRatio() * ancho) / 390;
+    camara.aspect = ancho / alto;
+    camara.updateProjectionMatrix();
+    pedir();
+  };
+
+  const A = pose(),
+    B = pose(),
+    LA: Luz = { ...pose(), largo: 1 },
+    LB: Luz = { ...pose(), largo: 1 },
+    m = new Matrix4(),
+    pos = new Vector3(),
+    q = new Quaternion(),
+    e = new Euler(),
+    esc = new Vector3(),
+    c1 = new Color(),
+    blanco = new Color('#ffffff');
+  const pintar = () => {
+    const a = limite(avance / 3) * 3,
+      k = Math.min(2, Math.floor(a)),
+      u = a - k;
+    let mx = 0,
+      my = 0,
+      mz = 0;
+    for (let i = 0; i < PAQUETES; i++) {
+      formar[k](i, tiempo, A);
+      let p = A;
+      if (u > 0.0005) {
+        formar[k + 1](i, tiempo, B);
+        const v = suave((u - azar(i, 9) * 0.4) / 0.6),
+          arco = Math.sin(Math.PI * v),
+          vx = Math.round(azar(i, 11) * 2 - 1) || 1,
+          vy = Math.round(azar(i, 12) * 2 - 1);
+        p = A;
+        A.x += (B.x - A.x) * v;
+        A.y += (B.y - A.y) * v + arco * (0.5 + azar(i, 13) * 2.4);
+        A.z += (B.z - A.z) * v + arco * (1.2 + azar(i, 14) * 6.2);
+        A.s += (B.s - A.s) * v;
+        A.rx += (B.rx - A.rx) * v + TAU * v * vx;
+        A.ry += (B.ry - A.ry) * v + TAU * v * vy;
+        A.rz += (B.rz - A.rz) * v + arco * (azar(i, 15) - 0.5) * 1.4;
+        if (A.y < 0.3 && arco > 0.02) A.y += (0.3 - A.y) * limite(arco * 6);
+      }
+      if (entrada < 1) {
+        const r = limite((entrada * 2.3 - 0.02 - azar(i, 20) * 0.9) / 0.75);
+        p.y += (1 - r * r) * 9;
+        p.rx += (1 - frena(r)) * (azar(i, 21) - 0.5) * 5;
+        p.rz += (1 - frena(r)) * (azar(i, 22) - 0.5) * 4;
+      }
+      if (toque < 1.4) {
+        const d = Math.abs(p.x - toqueX),
+          n = limite((toque - d * 0.045 - p.y * 0.02) / 0.62),
+          sube = 4 * n * (1 - n) * Math.max(0, 1.15 - d * 0.13);
+        p.y += sube * (0.25 + p.y * 0.16);
+        p.rz += sube * (azar(i, 40) - 0.5) * 0.5;
+      }
+      m.compose(pos.set(p.x, p.y, p.z), q.setFromEuler(e.set(p.rx, p.ry, p.rz)), esc.setScalar(p.s));
+      paquetes.setMatrixAt(i, m);
+    }
+    paquetes.instanceMatrix.needsUpdate = true;
+    mezclar(c1, a);
+    tono.value.copy(c1);
+    contraA.color.copy(c1);
+    contraB.color.copy(c1);
+    punto.color.copy(c1);
+    (nucleo.material as MeshBasicMaterial).color.lerpColors(c1, blanco, 0.62);
+    for (let i = 0; i < LUCES; i++) {
+      encender[k](i, tiempo, LA);
+      if (u > 0.0005) {
+        encender[k + 1](i, tiempo, LB);
+        const v = suave((u - azar(i, 30) * 0.3) / 0.7),
+          arco = Math.sin(Math.PI * v);
+        LA.x += (LB.x - LA.x) * v;
+        LA.y += (LB.y - LA.y) * v + arco * (azar(i, 31) - 0.3) * 2.2;
+        LA.z += (LB.z - LA.z) * v + arco * (1 + azar(i, 32) * 3);
+        LA.rz += (LB.rz - LA.rz) * v + arco * (azar(i, 33) - 0.5) * 3;
+        LA.ry += (LB.ry - LA.ry) * v;
+        LA.s += (LB.s - LA.s) * v;
+        LA.largo += (LB.largo - LA.largo) * v;
+      }
+      const s = LA.s * limite(entrada * 5 - 3.4 - i * 0.05);
+      q.setFromEuler(e.set(0, LA.ry, LA.rz));
+      m.compose(pos.set(LA.x, LA.y, LA.z), q, esc.set(LA.largo * s, s, s));
+      nucleo.setMatrixAt(i, m);
+      m.compose(pos.set(LA.x, LA.y, LA.z + 0.05), q, esc.set((LA.largo + 2.4) * Math.max(0.001, s), 2.4 * Math.max(0.001, s), 1));
+      resplandor.setMatrixAt(i, m);
+      medidas.setXY(i, LA.largo, limite(s));
+      mx += LA.x / LUCES;
+      my += LA.y / LUCES;
+      mz += LA.z / LUCES;
+    }
+    Object.assign(aire.uniforms.uHora, { value: tiempo });
+    aire.uniforms.uFoco.value = (a - 1.5) * 2.44;
+    aire.uniforms.uSale.value = suave(entrada * 1.4 - 0.4);
+    foco.position.set(-7 + a * 4.7, 10, 6.2); // el foco está en la pestaña activa: al deslizar, las sombras giran
+    nucleo.instanceMatrix.needsUpdate = resplandor.instanceMatrix.needsUpdate = medidas.needsUpdate = true;
+    punto.position.set(mx, my, mz + 1.6);
+
+    // la cámara gira un poco con el dedo y baja al bajar la página
+    const lejos = 26 * Math.max(1, 0.92 / camara.aspect) + Math.sin(Math.PI * u) * 1.6,
+      az = (a - 1.5) * -0.1 + Math.sin(tiempo * 0.23) * 0.035 + giroY,
+      el = 0.13 + subida * 0.14;
+    camara.position.set(Math.sin(az) * Math.cos(el) * lejos, 2.35 + Math.sin(el) * lejos, Math.cos(az) * Math.cos(el) * lejos);
+    camara.lookAt(0, 2.12, 0);
+
+    renderer.clear();
+    raiz.scale.y = -1;
+    reflejo.value = 1;
+    nucleo.visible = polvo.visible = false;
+    renderer.render(escena, camara);
+    renderer.clearDepth();
+    raiz.scale.y = 1;
+    reflejo.value = 0;
+    nucleo.visible = polvo.visible = true;
+    renderer.render(escena, camara);
+
+    root.style.setProperty('--c', c1.getStyle());
+    root.style.setProperty('--view', a.toFixed(4));
+    siglas.forEach((s, i) => {
+      const d = i - a;
+      s.style.opacity = String(limite(1 - Math.abs(d) * 2.1));
+      s.style.transform = `translate3d(${(d * 46).toFixed(2)}%,0,0)`;
+    });
+    const clavar = (el: HTMLElement, x: number, y: number, z: number, ve: number) => {
+      el.style.opacity = String(ve);
+      if (ve) {
+        pos.set(x, y, z).project(camara);
+        el.style.transform = `translate3d(${(((pos.x + 1) / 2) * ancho).toFixed(1)}px,${(((1 - pos.y) / 2) * alto).toFixed(1)}px,0)`;
+      }
+    };
+    clavar(linea, -4.72, 1.66, 0.66, limite(1 - a * 4) * limite(entrada * 5 - 4));
+    clavar(minimo, 0, 3 * H, 0.62, limite(1 - (3 - a) * 3) * limite(entrada * 5 - 4));
+    datos.forEach((s, i) => {
+      s.style.opacity = String(limite(1 - Math.abs(i - a) * 2.6));
+    });
+    zonas.style.opacity = String(limite(1 - (3 - a) * 3));
+  };
+
+  const cuadro = (ahora: number) => {
+    pedido = 0;
+    const entre = ahora - antes;
+    antes = ahora;
+    if (!ancho) return;
+    const dt = Math.min(0.05, entre / 1000 || 0),
+      marcha = visible && !pausado;
+    if (entre < 400 && entrada === 1) {
+      media += (entre - media) * 0.05;
+      if (media > [42, 60, 1e9][nivel]) {
+        nivel++;
+        media = 16;
+        medir();
+      }
+    }
+    if (marcha) tiempo += dt;
+    if (visible) entrada = Math.min(1, entrada + dt / 2.1);
+    // los paquetes pesan: siguen al dedo con inercia y un cambio de pestaña dura lo justo para ver el vuelo
+    const falta = pista.scrollLeft / paso - avance,
+      tope = dt * (1.25 + Math.abs(falta) * 0.95),
+      mueve = falta * (1 - Math.exp(-dt * 7.5));
+    avance = Math.abs(falta) < 0.0015 ? pista.scrollLeft / paso : avance + Math.min(tope, Math.max(-tope, mueve));
+    toque += dt;
+    const caja = lienzo.getBoundingClientRect();
+    subida += (Math.min(1, Math.max(-1, (caja.top + caja.height / 2 - innerHeight / 2) / innerHeight)) - subida) * 0.12;
+    pintar();
+    if (marcha || (visible && (entrada < 1 || toque < 1.4 || avance !== pista.scrollLeft / paso))) pedir();
+  };
+  function pedir() {
+    pedido ||= requestAnimationFrame(cuadro);
+  }
+
+  new ResizeObserver(medir).observe(lienzo);
+  pista.addEventListener('scroll', pedir, { passive: true });
+  addEventListener(
+    'scroll',
+    () => {
+      if (visible) pedir();
+    },
+    { passive: true },
+  );
+  new IntersectionObserver(
+    ([v]) => {
+      visible = v.isIntersecting;
+      antes = performance.now();
+      if (visible) pedir();
+    },
+    { threshold: 0.22 },
+  ).observe(lienzo);
+  // tocar los paquetes los hace saltar, en onda desde el dedo
+  pista.addEventListener('click', (ev) => {
+    const c = lienzo.getBoundingClientRect(),
+      y = (ev.clientY - c.top) / c.height;
+    if ((ev.target as HTMLElement).closest('a') || y < 0 || y > 0.8) return;
+    toqueX = ((ev.clientX - c.left) / c.width - 0.5) * 10.4;
+    toque = 0;
+    pedir();
+  });
+  pauseButton(boton, (pausa) => {
+    pausado = pausa;
+    antes = performance.now();
+    pedir();
+  });
+  await renderer.compileAsync(escena, camara); // los programas se preparan antes del primer cuadro, sin tirón al bajar la página
+  medir();
+  root.classList.add('is-live');
+}

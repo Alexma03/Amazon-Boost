@@ -43,10 +43,5 @@
 @media(max-width:900px){
   .ab-head{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:760px){
-  .ab-service-row{grid-template-columns:minmax(0,1fr) 24px}
-  .ab-service-row p,.ab-service-row .ab-service-tags{grid-column:1;grid-row:auto}
-  .ab-service-row>.ab-icon{grid-column:2;grid-row:2;align-self:start;margin-top:.35em}
-}
 @media(prefers-reduced-motion:reduce){.ab-service-row::before{transition:none}}
 :root{--display:var(--titulo)}

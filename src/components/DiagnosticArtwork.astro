@@ -133,7 +133,9 @@
     57% { opacity: 1; transform: translateY(22px); }
     62% { opacity: 0; transform: translateY(28px); }
   }
-  [data-loop] { animation-play-state: var(--diagnostic-motion-state, paused); animation-fill-mode: both; }
+  /* !important: cada dibujo define su animación con más peso y, sin esto, la pausa no le llegaba */
+  [data-loop] { animation-play-state: var(--diagnostic-motion-state, paused) !important; animation-fill-mode: both !important; }
+  :global([data-motion="still"]) [data-loop] { animation: none !important; }
   @container diagnostic-visual (max-width: 400px) {
     .scene { gap: 10px; }
     .scene-legend { font-size: .62rem; }
@@ -154,7 +156,7 @@
     .scene-legend { gap: 6px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-loop] { animation: none; }
+    [data-loop] { animation: none !important; }
     .stock-delivery { visibility: hidden; }
   }
 </style>
