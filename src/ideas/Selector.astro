@@ -1,0 +1,39 @@
+---
+// Rama de pruebas: para pasar de una idea a otra con toda la portada delante.
+import { IDEAS } from "./datos";
+const grupos = [["casos", "Casos de éxito"], ["servicios", "Servicios"]] as const;
+---
+<div class="idea-selector" role="group" aria-label="Elegir idea" data-selector>
+  {grupos.map(([clave, titulo]) => (
+    <div><span>{titulo}</span>{IDEAS[clave].map((idea, i) => <button type="button" data-elige={`${clave}-${idea.id}`} aria-pressed={i === 0 ? "true" : "false"}><b>{i + 1}</b><i>{idea.nombre}</i></button>)}</div>
+  ))}
+  <button type="button" class="idea-cierra" data-cierra aria-label="Plegar el selector" aria-expanded="true"><b>×</b><i>Ideas</i></button>
+</div>
+<script>
+  import { arrancar } from "./ideas";
+  arrancar();
+</script>
+<style is:global>
+  .idea-selector{position:fixed;z-index:60;left:50%;bottom:18px;display:flex;gap:4px;translate:-50% 0;padding:6px;border:1px solid #3a3b3e;border-radius:14px;background:rgb(18 18 19/.94);box-shadow:0 12px 40px rgb(0 0 0/.5);color:#fff;font:600 13px/1 'Inter',sans-serif}
+  .idea-selector>div{display:flex;align-items:center;gap:2px;padding:0 6px}
+  .idea-selector>div+div{border-left:1px solid #3a3b3e}
+  .idea-selector span{padding:0 8px 0 4px;color:#b9b9b1;font-weight:500;white-space:nowrap}
+  .idea-selector button{display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border:0;border-radius:9px;background:none;color:#fff;font:inherit;white-space:nowrap;cursor:pointer}
+  .idea-selector button:hover{background:#2b2c2f}
+  .idea-selector button[aria-pressed="true"]{background:#ff9900;color:#131513}
+  .idea-selector i{font-style:normal}
+  .idea-selector .idea-cierra{color:#b9b9b1}
+  .idea-selector .idea-cierra i{display:none}
+  .idea-selector.is-plegado>div{display:none}
+  .idea-selector.is-plegado .idea-cierra b{display:none}.idea-selector.is-plegado .idea-cierra i{display:block;color:#fff}
+  @media(max-width:1279px){.idea-selector>div i{display:none}}
+  @media(max-width:760px){
+    .idea-selector{bottom:10px;left:10px;translate:none;flex-direction:column;gap:0;padding:4px}
+    .idea-selector>div{justify-content:space-between;padding:0 4px}
+    .idea-selector>div+div{border-left:0;border-top:1px solid #3a3b3e}
+    .idea-selector span{font-size:12px}
+    .idea-selector button{height:36px;padding:0 13px}
+    .idea-selector .idea-cierra{position:absolute;left:100%;bottom:0;margin-left:6px;height:40px;background:rgb(18 18 19/.94);border:1px solid #3a3b3e}
+    .idea-selector.is-plegado{border:0;padding:0;background:none;box-shadow:none}.idea-selector.is-plegado .idea-cierra{position:static;margin:0}
+  }
+</style>

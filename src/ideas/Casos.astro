@@ -1,0 +1,38 @@
+---
+// Rama de pruebas: una idea para «Casos de éxito». El esqueleto es el del escenario del diagnóstico; cambia la escena.
+import FlaskConical from "@lucide/astro/icons/flask-conical";
+import Sprout from "@lucide/astro/icons/sprout";
+import Icon from "../components/Icon.astro";
+import { euros } from "../lib/spanish-number";
+import { casos } from "./datos";
+interface Props { idea: "puerta" | "cifra" | "hilo" }
+const { idea } = Astro.props;
+const iconos = [Sprout, FlaskConical];
+---
+<section class:list={["ab-case-section idea-casos", `idea-${idea}`]} data-idea={`casos-${idea}`} aria-label="Casos de éxito" hidden>
+  <div class="ab-section-intro"><h2 class="ab-overline"><span></span> Casos de éxito</h2></div>
+  <div class="ab-stage-rail" data-stage-rail>
+    <div class="ab-stage" data-stage style="--areas:2">
+      <div class="ab-stage-tabs" role="group" aria-label="Elegir caso de éxito">
+        {casos.map((caso, i) => { const Dibujo = iconos[i]; return <button type="button" data-go={i} aria-pressed={i === 0 ? "true" : "false"}><Dibujo size={22} stroke-width={1.75} aria-hidden="true" /><span>{caso.tab}</span></button>; })}
+        <i class="ab-stage-lamp" aria-hidden="true"></i>
+      </div>
+      <div class="ab-stage-scene" aria-hidden="true"><canvas data-canvas></canvas><slot name="escena" /></div>
+      <div class="ab-stage-track" data-track>
+        {casos.map((caso, i) => {
+          const lista = idea === "hilo" ? caso.meses : caso.pasos;
+          return (
+            <article class:list={["ab-stage-panel", { "is-current": i === 0 }]} data-panel data-sign={caso.sign} data-prefix={caso.prefix} data-meta={caso.meta}>
+              <h3>{caso.title}</h3>
+              <p>{caso.text}</p>
+              <a class="ab-button" href={caso.href}>Ampliar el caso <Icon name="arrow-right" size={18} /></a>
+              <dl class="idea-pasos" style={`--n:${lista.length}`}>{lista.map((paso, n) => <div class:list={{ "es-meta": n === caso.meta && idea !== "hilo" }} data-importe={paso.importe}><dt>{paso.nombre}</dt><dd>{euros(paso.importe)}</dd></div>)}</dl>
+              <p class="idea-nota">{idea === "hilo" ? caso.notaMeses : caso.nota}</p>
+            </article>
+          );
+        })}
+      </div>
+      <button class="ab-motion" type="button" data-pause aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+</section>

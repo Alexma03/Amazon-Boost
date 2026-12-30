@@ -1,0 +1,36 @@
+---
+// Rama de pruebas: una idea para «Servicios». La lista es la publicada; cambia la escena.
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import Icon from "../components/Icon.astro";
+interface Props { idea: "caja" | "cinta" | "dentro"; services: { step: string; name: string; copy: string; tags: string[]; href: string }[] }
+const { idea, services } = Astro.props;
+---
+<section class:list={["ab-services-section idea-servicios", `idea-${idea}`]} data-idea={`servicios-${idea}`} aria-label="Servicios" hidden>
+  <header class="ab-head">
+    <h2>No gestionamos piezas sueltas. Gestionamos el paquete completo.</h2>
+    <div class="ab-services-answer"><h3>¿Qué servicios ofrece Amznboost como agencia de Amazon?</h3><p>Amznboost ofrece siete servicios a marcas privadas que venden en Amazon España y Europa: auditoría de cuenta, desbloqueo de cuentas e incidencias, gestión de PPC y Amazon Ads, optimización de listings, imágenes de producto, formación para equipos y gestión integral de Seller Central. Se pueden contratar por separado o como gestión completa de la cuenta.</p></div>
+  </header>
+  <div class="idea-franja" data-stage data-clips={services.map((s) => s.step.toLowerCase()).join(" ")}>
+    <div class="idea-escena" data-escena aria-hidden="true"><canvas data-canvas></canvas></div>
+    <div class="idea-lista" data-lista>
+      {services.map((s, i) => (
+        <a class:list={["idea-fila", { "is-open": i === 0 }]} href={s.href} data-fila>
+          <span class="idea-verbo">{s.step}</span>
+          <h3>{s.name}</h3>
+          <p>{s.copy}</p>
+          <span class="idea-ir">Ver servicio <Icon name="arrow-up-right" size={18} /></span>
+        </a>
+      ))}
+    </div>
+    <button class="ab-motion" type="button" data-pause aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
+    <div class="idea-mandos">
+      <button type="button" data-paso="-1" aria-label="Servicio anterior"><ArrowLeft size={24} aria-hidden="true" /></button>
+      <button type="button" data-paso="1" aria-label="Servicio siguiente"><Icon name="arrow-right" size={24} /></button>
+      <span data-cuenta>1 / {services.length}</span>
+    </div>
+  </div>
+  <div class="idea-fin">
+    <a class="ab-button ab-button-primary ab-services-cta" href="#auditoria">Solicitar auditoría gratuita <Icon name="arrow-right" size={18} /></a>
+    <p><a class="ab-link" href="/servicios/">Ver todos los servicios <Icon name="arrow-up-right" size={18} /></a></p>
+  </div>
+</section>

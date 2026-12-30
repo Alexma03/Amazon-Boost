@@ -1,4 +1,7 @@
 ---
+import Casos from "../ideas/Casos.astro";
+import Selector from "../ideas/Selector.astro";
+import Servicios from "../ideas/Servicios.astro";
 import "../styles/home-redesign.css";
 import "../styles/macbook-scroll.css";
 import { homeFaqs } from "../data/home-faq";
@@ -17,11 +20,14 @@ import "../styles/home-scenes.css";
 import "../styles/home-mobile.css";
 import "../styles/home-desktop.css";
 import "../styles/featured-cases.css";
+import "../ideas/ideas.css";
 
 const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20hablar%20sobre%20mi%20cuenta%20de%20Amazon.";
 
 // Few words, large and slow: the band reads as a statement, not as a list of keywords.
 const tickerItems = ["Amazon Ads", "Catálogo y A+", "Stock FBA", "Rentabilidad", "Europa"];
+
+const { ideas = false } = Astro.props as { ideas?: boolean }; // rama de pruebas
 
 const services = [
   { step: "Detectar", name: "Auditoría de cuenta", copy: "Leemos Seller Central para detectar qué frena ventas, margen y posicionamiento.", tags: ["Cuenta", "Catálogo", "Oportunidades"], href: "/servicios/auditoria-de-cuenta/" },
@@ -283,7 +289,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
   <DiagnosticStage />
 </section>
 
-<FeaturedCases />
+{ideas ? <Fragment><Casos idea="puerta" /><Casos idea="cifra" /><Casos idea="hilo" /></Fragment> : <FeaturedCases />}
 
 <section class="ab-client-reviews" id="resenas">
   <div class="ab-client-reviews-heading is-unified" data-reveal>
@@ -320,6 +326,8 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
   ))}
 </section>
 
+{ideas && <Fragment><Servicios idea="caja" services={services} /><Servicios idea="cinta" services={services} /><Servicios idea="dentro" services={services} /><Selector /></Fragment>}
+{!ideas && <Fragment>
 <section class="ab-services-section" id="services">
   <header class="ab-head">
     <h2>No gestionamos piezas sueltas. Gestionamos el mecanismo completo.</h2>
@@ -360,6 +368,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     document.querySelector(".ab-service-row:last-child").classList.add("is-open");
   }
 </script>
+</Fragment>}
 
 <section class="ab-method-section" id="direccion-estrategica" aria-labelledby="ab-strategy-title">
   <div class="ab-strategy-shell">
