@@ -67,6 +67,7 @@ export function mecanismo(root: HTMLElement) {
   };
 
   const girar = (fotos: HTMLImageElement[], x: number, y: number, medio: number, angulo: number, dientes: number, alfa: number) => {
+    ctx.imageSmoothingQuality = medio < 130 ? 'medium' : 'low'; // de lejos, los dientes sin dientes de sierra
     const diente = TAU / dientes, f = ((((angulo / diente) % 1) + 1) % 1) * FOTOS, i = Math.floor(f) % FOTOS, t = f - Math.floor(f);
     const poner = (img: HTMLImageElement, resto: number, opaco: number) => {
       const c = Math.cos(resto) * dpr, s = Math.sin(resto) * dpr;
