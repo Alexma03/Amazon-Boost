@@ -642,7 +642,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     const entre = ahora - antes;
     antes = ahora;
     if (!ancho) return;
-    const dt = Math.min(0.05, entre / 1000 || 0),
+    const dt = Math.min(0.05, Math.max(0, entre / 1000 || 0)),
       marcha = visible && !pausado;
     if (entre < 400 && reloj > FIN) {
       media += (entre - media) * 0.05;

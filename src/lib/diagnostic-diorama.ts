@@ -557,7 +557,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     const entre = ahora - antes;
     antes = ahora;
     if (!ancho) return;
-    const dt = Math.min(0.05, entre / 1000 || 0),
+    const dt = Math.min(0.05, Math.max(0, entre / 1000 || 0)),
       marcha = visible && !pausado;
     if (entre < 400 && entrada === 1) {
       media += (entre - media) * 0.05;

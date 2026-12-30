@@ -120,7 +120,7 @@ export function serviceMechanism(root: HTMLElement) {
         medir();
       }
     }
-    const dt = Math.min(0.05, (ahora - antes) / 1000 || 0),
+    const dt = Math.min(0.05, Math.max(0, (ahora - antes) / 1000 || 0)),
       marcha = visible && !pausado && !quieto,
       arriba = lienzo.getBoundingClientRect().top + cy,
       // cada pieza espera a que se vea su sitio y a que la anterior esté bajando; la rueda se abre cuando están todas

@@ -105,7 +105,7 @@ export function serviceGears(root: HTMLElement, ir: (servicio: number) => void) 
     const marcha = visible && !pausado && !quieto.matches;
     turno = !turno;
     if (kit.listo() && marcha && turno && entrada === 1 && ahora - movido > 250 && ritmo < 0.5) return pedir();
-    const dt = Math.min(0.05, (ahora - antes) / 1000 || 0);
+    const dt = Math.min(0.05, Math.max(0, (ahora - antes) / 1000 || 0));
     antes = ahora;
     if (!kit.listo() || !ancho) return;
     // al completarse arranca con fuerza y luego se asienta
