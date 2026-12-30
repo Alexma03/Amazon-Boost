@@ -20,6 +20,7 @@ const grupos = [
   .sel-pc{position:fixed;z-index:60;left:24px;bottom:24px;margin:0;padding:14px 18px;border-radius:8px;background:#0b0b0b;color:#fff;font:500 15px/1.4 Inter,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
   .sel-pc button{padding:0;border:0;background:none;color:#ff9900;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
   @media(max-width:760px){.sel{display:flex}.sel-pc{display:none}.ab-whatsapp-float{bottom:78px!important}}
+  html[data-solo]{scrollbar-width:none}html[data-solo]::-webkit-scrollbar{display:none}
   html[data-solo] :is(body,main){padding-top:0!important;margin-top:0!important}
   html[data-solo] :is(.sel,.sel-pc,.ab-site-header,.ab-whatsapp-float,footer,main>*:not([data-solo-esta])){display:none!important}
 </style>
