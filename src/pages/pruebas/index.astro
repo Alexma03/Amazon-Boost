@@ -3,7 +3,7 @@
 import Layout from "../../layouts/Layout.astro";
 export const prerender = true;
 const filas = [
-  { titulo: "Diagnóstico inicial", id: "diagnostico", clave: "d", versiones: [["0", "Hoy"], ["1", "1 · Pestañas arriba"], ["3", "3 · Las cuatro a la vista"]] },
+  { titulo: "Diagnóstico inicial", id: "diagnostico", clave: "d", versiones: [["0", "Hoy"], ["1", "1 · Pestañas arriba"], ["3", "3 · Las cuatro a la vista"], ["4", "3D · Los 36 paquetes"]] },
   { titulo: "Servicios", id: "services", clave: "s", versiones: [["0", "Hoy"], ["3", "Nuevo · El mecanismo"]] },
 ];
 ---
@@ -29,7 +29,7 @@ const filas = [
   .pr h1{margin:0;font-size:var(--t-2)}
   .pr>p{margin:12px 0 0;font-size:var(--t-entrada)}
   .pr h2{margin:56px 0 20px;font-size:var(--t-3)}
-  .pr-fila{display:grid;grid-template-columns:repeat(3,minmax(0,406px));gap:28px}
+  .pr-fila{display:grid;grid-template-columns:repeat(4,minmax(0,406px));gap:28px}
   .pr figure{margin:0;min-width:0}
   .pr figcaption{margin-bottom:12px;font-size:1rem;font-weight:600}
   .pr-movil{position:relative;aspect-ratio:390/844;overflow:hidden;border:8px solid #0b0b0b;border-radius:34px;background:#fff}

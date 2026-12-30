@@ -93,4 +93,10 @@ export function montar() {
   document.querySelectorAll<HTMLElement>('[data-acordeon]').forEach((root) => { acordeon(root); medirCabezas(root); });
   document.querySelectorAll<HTMLElement>('[data-ilustraciones]').forEach(ilustraciones);
   document.querySelectorAll<HTMLElement>('[data-mecanismo]').forEach(mecanismo);
+  // El 3D se pide al acercarse a la sección, y solo si el móvil puede; si no, se queda el dibujo de siempre
+  document.querySelectorAll<HTMLElement>('[data-diorama]').forEach((root) => {
+    if (quieto.matches || !document.createElement('canvas').getContext('webgl2')) return;
+    const vista = new IntersectionObserver(([v]) => { if (!v.isIntersecting) return; vista.disconnect(); import('./diorama').then((m) => m.diorama(root)).catch(() => root.classList.remove('is-3d')); }, { rootMargin: '900px 0px' });
+    vista.observe(root);
+  });
 }

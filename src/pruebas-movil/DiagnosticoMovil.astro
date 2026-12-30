@@ -1,5 +1,5 @@
 ---
-// Dos versiones del diagnóstico para el móvil, las dos con el dibujo animado publicado.
+// Versiones del diagnóstico para el móvil: 1 y 3, con el dibujo animado publicado; E, el mismo diagnóstico en 3D.
 import { diagnosticSignals } from "../data/home-signals";
 import Icon from "../components/Icon.astro";
 import LayoutGrid from "@lucide/astro/icons/layout-grid";
@@ -46,4 +46,34 @@ const iconos = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid
       </div></div>
     </article>
   ))}
+</div>
+
+{/* E · El diagnóstico en 3D: los mismos 36 paquetes forman las ventas, los pedidos, el catálogo y el stock. Sin 3D, sale el dibujo de siempre */}
+<div class="pm pm-d4" data-carrusel data-diorama data-ilustraciones>
+  <div class="d4-tabs" role="group" aria-label="Áreas de diagnóstico">
+    {areas.map(([id, area], index) => {
+      const Dibujo = iconos[id];
+      return <button type="button" data-ir={index} aria-pressed={index === 0 ? "true" : "false"}><Dibujo size={22} stroke-width={1.75} aria-hidden="true" /><span>{area.label}</span></button>;
+    })}
+    <i class="d4-foco" aria-hidden="true"></i>
+  </div>
+  <div class="d4-escena" aria-hidden="true">
+    <div class="d4-haz"></div>
+    <div class="d4-siglas">{areas.map(([, area]) => <strong data-sigla>{area.metric}</strong>)}</div>
+    <canvas data-lienzo></canvas>
+    <div class="d4-datos">{areas.map(([, area]) => <p data-dato>{area.detail}</p>)}</div>
+    <div class="d4-zonas" data-zonas><span>FBA</span><span>FBM</span></div>
+    <span class="d4-linea" data-linea>Inversión</span>
+  </div>
+  <div class="d4-pista" data-pista>
+    {areas.map(([id, area]) => (
+      <article class={`d4-panel tono-${id}`} data-panel aria-label={area.label}>
+        <div class="d4-reserva"><Ilustracion area={id} /></div>
+        <h3>{area.title.split(" ").map((palabra, n) => <><span class="d4-palabra"><span style={`--n:${n}`}>{palabra}</span></span>{" "}</>)}</h3>
+        <p class="d4-texto">{area.text}</p>
+        <a class="pm-boton" href="#auditoria">Analizar mi cuenta <Icon name="arrow-right" size={18} /></a>
+      </article>
+    ))}
+  </div>
+  <button class="ilus-pausa d4-pausa" type="button" data-pausa-3d aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
 </div>

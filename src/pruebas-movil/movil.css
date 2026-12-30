@@ -1,10 +1,10 @@
 /* Pruebas de las dos secciones en el móvil. Fuera del móvil no pinta nada: el ordenador se queda como está. */
 .pm{display:none}
 @media(max-width:760px){
-  html[data-dx="1"] .pm-d1,html[data-dx="3"] .pm-d3,html[data-sx="3"] .pm-s3{display:block}
+  html[data-dx="1"] .pm-d1,html[data-dx="3"] .pm-d3,html[data-dx="4"] .pm-d4,html[data-sx="3"] .pm-s3{display:block}
   html[data-sx="3"] .pm-cierre{display:grid}
-  html:is([data-dx="1"],[data-dx="3"]) #diagnostico .diagnostic-experience,html[data-sx="3"] #services :is(.ab-services-answer,.ab-service-list,.ab-services-more){display:none}
-  html:is([data-dx="1"],[data-dx="3"]) #diagnostico .ab-section-intro>p:last-child{font-size:var(--t-texto);line-height:1.55}
+  html:is([data-dx="1"],[data-dx="3"],[data-dx="4"]) #diagnostico .diagnostic-experience,html[data-sx="3"] #services :is(.ab-services-answer,.ab-service-list,.ab-services-more){display:none}
+  html:is([data-dx="1"],[data-dx="3"],[data-dx="4"]) #diagnostico .ab-section-intro>p:last-child{font-size:var(--t-texto);line-height:1.55}
 
   .tono-ads{--c:var(--ab-orange)}.tono-listing{--c:var(--ab-lime)}.tono-catalog{--c:var(--ab-blue)}.tono-stock{--c:var(--ab-red)}
 
@@ -59,6 +59,38 @@
   .d3-fuga .pm-boton{margin-bottom:24px;background:#11151b;color:#fff}
   .d3-cerrar{position:absolute;right:calc(var(--gutter) + 14px);top:50%;width:18px;height:2.5px;background:currentColor;opacity:0;transition:opacity .2s}
   .is-open .d3-cerrar{opacity:1;transition-delay:.3s}
+
+  /* E · Diagnóstico en 3D: un escenario negro de lado a lado; la pestaña activa es el foco que lo ilumina */
+  html[data-dx="4"] #diagnostico{padding-bottom:0}
+  .pm-d4{--c:#ff9900;--avance:0;position:relative;isolation:isolate;container-type:inline-size;margin-inline:calc(var(--gutter) * -1);background:#08090b;color:#fff;overflow:hidden;overflow:clip}
+  .d4-tabs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:8px}
+  .pm-d4 .d4-tabs button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:84px;color:#a3a8ad;font-size:var(--t-etiqueta);font-weight:600;line-height:1.2;transition:color .3s}
+  .pm-d4 .d4-tabs button[aria-pressed="true"]{color:#fff}
+  .d4-foco{position:absolute;left:8px;bottom:0;width:calc((100% - 16px) / 4);height:2px;translate:calc(var(--avance) * 100%) 0;pointer-events:none}
+  .d4-foco::before{content:"";position:absolute;inset:0 18%;border-radius:2px;background:color-mix(in srgb,var(--c) 40%,#fff);box-shadow:0 0 10px 1px var(--c),0 0 26px 4px var(--c)}
+  .d4-escena{position:absolute;z-index:-1;inset:84px 0 auto;height:112cqw;pointer-events:none}
+  .d4-haz{position:absolute;inset:0;background:radial-gradient(64% 30% at 50% 78%,color-mix(in srgb,var(--c) 26%,transparent),transparent 72%)}
+  .d4-haz::before{content:"";position:absolute;top:-1px;left:calc(8px + (100% - 16px) / 8 + var(--avance) * (100% - 16px) / 4);width:240cqw;height:100%;margin-left:-120cqw;background:conic-gradient(from 146deg at 50% -5cqw,transparent,color-mix(in srgb,var(--c) 60%,transparent) 32deg,color-mix(in srgb,var(--c) 60%,transparent) 36deg,transparent 68deg);-webkit-mask:linear-gradient(#000,transparent 86%);mask:linear-gradient(#000,transparent 86%);opacity:.72}
+  .d4-siglas{position:absolute;inset:0}
+  .d4-siglas strong{position:absolute;left:0;right:0;top:5cqw;font-family:var(--titulo);font-size:43cqw;font-weight:600;line-height:.9;letter-spacing:-.065em;text-align:center;color:transparent;background:linear-gradient(var(--c) 8%,color-mix(in srgb,var(--c) 10%,transparent) 92%);-webkit-background-clip:text;background-clip:text;will-change:transform}
+  .d4-siglas strong:nth-child(3){font-size:36cqw;line-height:1.07}
+  .d4-escena canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+  .d4-escena::after{content:"";position:absolute;inset:0;background:linear-gradient(#08090b,transparent 4%,transparent 80%,#08090b 97%)}
+  .is-3d .d4-escena canvas{opacity:1}
+  .d4-zonas{position:absolute;z-index:1;left:0;right:0;top:73.5%;display:grid;grid-template-columns:1fr 1fr;padding-inline:3cqw;opacity:0;color:#fff;font-size:var(--t-texto);font-weight:600;text-align:center}
+  .d4-linea{position:absolute;z-index:1;left:var(--gutter);top:47.6%;opacity:0;color:#fff;font-size:var(--t-menor);font-weight:500}
+  .d4-datos p{position:absolute;z-index:1;left:var(--gutter);right:var(--gutter);bottom:2px;margin:0;color:#b9bec4;font-size:var(--t-menor);text-align:center}
+  .d4-pista{position:relative}
+  .d4-panel{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:0 var(--gutter) 34px}
+  .d4-reserva{display:grid;align-items:center;height:112cqw;margin-bottom:18px}.is-3d .d4-reserva>*{display:none}
+  .d4-panel>:is(p,a){transition:opacity .4s .12s,translate .6s var(--out) .12s}.d4-panel:not(.is-on)>:is(p,a){opacity:0;translate:0 16px;transition-delay:0s}
+  .d4-palabra{display:inline-block;overflow:hidden;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+  .d4-palabra>span{display:inline-block;transition:translate .7s var(--out);transition-delay:calc(var(--n) * 38ms)}.d4-panel:not(.is-on) .d4-palabra>span{translate:0 115%;transition-duration:.3s;transition-delay:0s}
+  .d4-panel h3{margin:0 0 10px;font-size:var(--t-2);line-height:1.04}
+  .d4-texto{margin:0 0 24px;color:#c3c9d1;font-size:var(--t-texto);line-height:1.55}
+  .d4-panel .pm-boton{margin-top:auto;background:var(--c);color:#131513}
+  .pm .d4-pausa{top:92px;right:6px;z-index:2;color:#c9cbc6}
+  .pm-d4:not(.is-3d) :is(.d4-pausa,.d4-escena){display:none}
 
   /* Servicios: el mecanismo. Las medidas van en cqw porque la escena crece con el ancho del móvil */
   html[data-sx="3"] #services{padding-bottom:0}
