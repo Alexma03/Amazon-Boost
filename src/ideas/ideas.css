@@ -147,7 +147,7 @@
   :is(.idea-caja,.idea-dentro) .idea-fila h3{grid-area:1/2;color:#8a8b85;font-size:var(--t-5);font-weight:500;line-height:1.25;letter-spacing:-.01em;transition:color .45s}
   :is(.idea-caja,.idea-dentro) .idea-fila.is-open h3{color:#fff}
   .idea-dentro .idea-fila h3{color:#c9cac6}
-  :is(.idea-caja,.idea-dentro) .idea-fila p{grid-area:2/1/auto/-1;min-height:0;max-width:31em;overflow:hidden;opacity:0;transition:opacity .3s}
+  :is(.idea-caja,.idea-dentro) .idea-fila p{grid-area:2/1/auto/-1;align-self:stretch;min-height:0;max-width:31em;overflow:hidden;opacity:0;transition:opacity .3s}
   :is(.idea-caja,.idea-dentro) .idea-fila p::before{content:"";float:left;height:calc(2*1.55em + 14px)}
   :is(.idea-caja,.idea-dentro) .idea-fila.is-open p{opacity:1;transition:opacity .4s .15s;padding-top:4px}
   :is(.idea-caja,.idea-dentro) :is(.idea-ir,.idea-mandos){display:none}

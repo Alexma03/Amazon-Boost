@@ -52,7 +52,9 @@ export function arrancar() {
     pedido.set(grupo, id);
     history.replaceState(null, '', `?${pedido}`);
     dispatchEvent(new Event('resize'));
-    scrollTo({ top: seccion.getBoundingClientRect().top + scrollY - (seccion.classList.contains('has-stage') ? 62 : 62), behavior: 'instant' });
+    const rail = seccion.querySelector<HTMLElement>('[data-stage-rail]'), stage = seccion.querySelector<HTMLElement>('[data-stage]')!, fijo = seccion.classList.contains('has-stage');
+    const top = (fijo ? rail! : stage).getBoundingClientRect().top + scrollY - (fijo ? 64 - (rail!.offsetHeight - stage.offsetHeight) * 0.18 : 64);
+    scrollTo({ top, behavior: 'instant' });
   };
   for (const [grupo, primera] of [['casos', 'puerta'], ['servicios', 'caja']]) {
     const clave = `${grupo}-${pedido.get(grupo) ?? primera}`;

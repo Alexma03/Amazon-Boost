@@ -11,7 +11,9 @@ export function elegir(root: HTMLElement, { wide, cada = 5.2, avisar }: { wide: 
   if (wide) {
     const lista = root.querySelector<HTMLElement>('[data-lista]')!; let sobre = -1;
     const armar = () => { clearTimeout(temporizador); temporizador = window.setTimeout(() => { if (quieta() < HOVER_WAIT) armar(); else if (sobre >= 0) { tocado = true; root.classList.add('is-picking'); poner(sobre); } }, HOVER_WAIT); };
-    lista.addEventListener('pointerover', (ev) => { if (ev.pointerType !== 'mouse') return; const n = filas.indexOf((ev.target as HTMLElement).closest<HTMLElement>('[data-fila]')!); if (n === sobre) return; sobre = n; clearTimeout(temporizador); if (n >= 0) armar(); });
+    // cuenta el ratón que se mueve, no la lista: al abrirse una fila las demás se corren, y eso no elige otra
+    let x0 = -9, y0 = -9;
+    lista.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || Math.hypot(ev.clientX - x0, ev.clientY - y0) < 3) return; x0 = ev.clientX; y0 = ev.clientY; const n = filas.indexOf((ev.target as HTMLElement).closest<HTMLElement>('[data-fila]')!); if (n === sobre) return; sobre = n; clearTimeout(temporizador); if (n >= 0) armar(); });
     lista.addEventListener('pointerleave', () => { sobre = -1; clearTimeout(temporizador); root.classList.remove('is-picking'); tocado = false; reloj = -2; });
     filas.forEach((f, i) => f.addEventListener('focus', () => { if (f.matches(':focus-visible')) { tocado = true; poner(i); } }));
   }
