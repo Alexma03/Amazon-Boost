@@ -318,7 +318,8 @@ export async function diorama(root: HTMLElement) {
   const nucleo = new InstancedMesh(new BoxGeometry(1, 0.062, 0.062), new MeshBasicMaterial({ toneMapped: false }), LUCES);
   nucleo.frustumCulled = false;
   raiz.add(nucleo);
-  // el halo de cada luz es su propia forma desenfocada: dos luces que se tocan suman una sola, sin nudos
+  // el halo de cada luz es su propia forma desenfocada: dos luces que se tocan suman una sola, sin nudos.
+  // Lleva su propia opacidad: con opacidad cero, las pantallas de color ampliado (Mac, iPhone) no lo pintan fuera de los paquetes
   const medidas = new InstancedBufferAttribute(new Float32Array(LUCES * 2), 2),
     halo = new PlaneGeometry(1, 1);
   halo.setAttribute('aMedida', medidas);
@@ -331,7 +332,7 @@ export async function diorama(root: HTMLElement) {
     vertexShader:
       'attribute vec2 aMedida; varying vec2 vSitio; varying vec2 vMedida; varying float vAlto; void main(){ vAlto = (modelMatrix * instanceMatrix * vec4(position, 1.)).y; vMedida = aMedida; vSitio = position.xy * vec2(aMedida.x + 2.4, 2.4); gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }',
     fragmentShader:
-      'uniform vec3 uTono; uniform float uFuerza; uniform float uReflejo; varying vec2 vSitio; varying vec2 vMedida; varying float vAlto; float caja(float x, float l, float s){ return .5 * (tanh((l * .5 - x) / s) + tanh((l * .5 + x) / s)); } void main(){ vec2 q = vSitio; float cerca = caja(q.x, vMedida.x, .11) * exp(-q.y * q.y / .012), lejos = caja(q.x, vMedida.x, .34) * exp(-q.y * q.y / .13); float g = mix(cerca * .62 + lejos * .34, lejos * .42 * exp(min(0., vAlto) * .34), uReflejo) * vMedida.y * uFuerza; gl_FragColor = vec4(uTono * g, 0.); }',
+      'uniform vec3 uTono; uniform float uFuerza; uniform float uReflejo; varying vec2 vSitio; varying vec2 vMedida; varying float vAlto; float caja(float x, float l, float s){ return .5 * (tanh((l * .5 - x) / s) + tanh((l * .5 + x) / s)); } void main(){ vec2 q = vSitio; float cerca = caja(q.x, vMedida.x, .11) * exp(-q.y * q.y / .012), lejos = caja(q.x, vMedida.x, .34) * exp(-q.y * q.y / .13); float g = mix(cerca * .62 + lejos * .34, lejos * .42 * exp(min(0., vAlto) * .34), uReflejo) * vMedida.y * uFuerza; gl_FragColor = vec4(uTono * g, min(1., g)); }',
   });
   const resplandor = new InstancedMesh(halo, brillo, LUCES);
   resplandor.frustumCulled = false;
@@ -355,7 +356,7 @@ export async function diorama(root: HTMLElement) {
     vertexShader:
       'attribute vec2 aRasgo; uniform float uHora; uniform float uFoco; uniform float uPunto; varying float vLuz; void main(){ vec3 p = position; float f = aRasgo.y * 6.283; p.x += sin(uHora * .21 + f) * .5 + sin(uHora * .5 + f * 3.) * .12; p.y = mod(p.y - uHora * (.05 + aRasgo.y * .09), 7.7) + .05; p.z += cos(uHora * .17 + f) * .4; float angulo = atan(abs(p.x - uFoco), 8.6 - p.y); vLuz = smoothstep(.62, .1, angulo) * smoothstep(0., 1.4, p.y) * (.55 + .45 * sin(uHora * 1.3 + f * 5.)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_PointSize = aRasgo.x * uPunto * (26. / gl_Position.w); }',
     fragmentShader:
-      'uniform vec3 uTono; uniform float uSale; varying float vLuz; void main(){ float d = length(gl_PointCoord - .5) * 2.; float g = smoothstep(1., .1, d) * vLuz * uSale; gl_FragColor = vec4(mix(uTono, vec3(1.), .45) * g * .85, 0.); }',
+      'uniform vec3 uTono; uniform float uSale; varying float vLuz; void main(){ float d = length(gl_PointCoord - .5) * 2.; float g = smoothstep(1., .1, d) * vLuz * uSale * .85; gl_FragColor = vec4(mix(uTono, vec3(1.), .45) * g, g); }',
   });
   const polvo = new Points(motas, aire);
   polvo.frustumCulled = false;
