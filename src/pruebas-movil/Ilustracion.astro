@@ -1,0 +1,32 @@
+---
+// El panel negro publicado (sigla, gráfico animado, leyenda y pausa), uno por área. Mismos valores que en DiagnosticExperience.
+import { diagnosticSignals } from "../data/home-signals";
+import DiagnosticArtwork from "../components/DiagnosticArtwork.astro";
+interface Props { area: keyof typeof diagnosticSignals }
+const { area } = Astro.props;
+const signal = diagnosticSignals[area];
+---
+
+<div class="ilus" data-ilus data-motion="paused">
+  <div class="ilus-dentro" aria-hidden="true">
+    <div class="ilus-cabeza"><strong>{signal.metric}</strong><span>{signal.detail}</span></div>
+    <DiagnosticArtwork only={area} />
+    <div class="ilus-claves">{signal.checks.map((check) => <span>{check.label}</span>)}</div>
+  </div>
+  <button class="ilus-pausa" type="button" data-pausa aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
+</div>
+
+<style is:global>
+  .ilus{--signal-color:var(--c);--diagnostic-motion-state:paused;position:relative;width:100%;aspect-ratio:1/1;container:diagnostic-visual/inline-size;overflow:hidden;background:radial-gradient(90% 70% at 85% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),#11151b}
+  .ilus[data-motion="running"]{--diagnostic-motion-state:running}
+  .ilus-dentro{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0;padding:20px}
+  .ilus-cabeza strong{display:block;padding-right:24px;color:var(--c);font-family:var(--titulo);font-size:3.6rem;font-weight:600;line-height:1}
+  .ilus-cabeza>span{display:block;margin-top:8px;color:#a7adb4;font-size:.69rem;line-height:1.5;text-transform:uppercase}
+  .ilus-claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:0;color:#a7adb4;font-size:.66rem;line-height:1.45;text-transform:uppercase}
+  .ilus-claves>span:nth-child(2){text-align:center}.ilus-claves>span:last-child{text-align:right}
+  .ilus .scene-legend{color:#c3c9d1;font-size:.75rem}
+  .pm .ilus-pausa{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border-radius:5px;color:#a7adb4}
+  .ilus-pausa>span{width:3px;height:12px;margin-right:6px;background:currentColor;box-shadow:6px 0 0 currentColor}
+  .ilus-pausa[aria-pressed="true"]>span{width:0;height:0;margin-right:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor;background:none;box-shadow:none}
+  @media(prefers-reduced-motion:reduce){.ilus-pausa{display:none!important}}
+</style>

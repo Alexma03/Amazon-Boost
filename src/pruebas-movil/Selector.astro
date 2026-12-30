@@ -1,16 +1,19 @@
 ---
 // Barra de la vista previa para cambiar de versión. No llega a la web publicada.
-const grupos = [{ id: "dx", ancla: "diagnostico", nombre: "Diagnóstico" }, { id: "sx", ancla: "services", nombre: "Servicios" }];
+const grupos = [
+  { id: "dx", ancla: "diagnostico", nombre: "Diagnóstico", versiones: [["0", "Hoy"], ["1", "1"], ["3", "3"]] },
+  { id: "sx", ancla: "services", nombre: "Servicios", versiones: [["0", "Hoy"], ["3", "Nuevo"]] },
+];
 ---
 <div class="sel" data-sel>
   <div class="sel-secciones">{grupos.map((g) => <button type="button" data-ancla={g.ancla} data-grupo={g.id}>{g.nombre}</button>)}</div>
-  <div class="sel-versiones" role="group" aria-label="Versión">{["Hoy", "1", "2", "3"].map((v, i) => <button type="button" data-version={i}>{v}</button>)}</div>
+  {grupos.map((g) => <div class="sel-versiones" role="group" aria-label={`Versión de ${g.nombre}`} data-de={g.id}>{g.versiones.map(([valor, nombre]) => <button type="button" data-version={valor}>{nombre}</button>)}</div>)}
 </div>
 <p class="sel-pc">Estas pruebas solo cambian el móvil. <button type="button" data-ver-pc>Verlas en pantallas de móvil</button></p>
 <style is:global>
   .sel{position:fixed;z-index:60;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));display:none;justify-content:space-between;gap:6px;padding:5px;border-radius:12px;background:#0b0b0b;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.45);font:600 14px/1 Inter,sans-serif}
   .sel button{min-height:44px;padding:0 9px;border:0;border-radius:8px;background:none;color:#b9b9b2;font:inherit;cursor:pointer}
-  .sel-secciones,.sel-versiones{display:flex}
+  .sel-secciones,.sel-versiones{display:flex}.sel-versiones[hidden]{display:none}
   .sel-versiones button{min-width:38px}
   .sel button[aria-pressed="true"]{color:#fff}
   .sel-versiones button[aria-pressed="true"]{background:#ff9900;color:#0b0b0b}
@@ -23,7 +26,7 @@ const grupos = [{ id: "dx", ancla: "diagnostico", nombre: "Diagnóstico" }, { id
 <script is:inline>
   // antes de pintar: qué versión toca, por la dirección (?d=1&s=2) o por la última elegida
   (function () {
-    var q = new URLSearchParams(location.search), raiz = document.documentElement, dx = q.get('d') || '1', sx = q.get('s') || '1', solo = q.get('solo');
+    var q = new URLSearchParams(location.search), raiz = document.documentElement, dx = q.get('d') || '1', sx = q.get('s') || '3', solo = q.get('solo');
     raiz.dataset.dx = dx; raiz.dataset.sx = sx;
     if (solo) { raiz.dataset.solo = solo; var s = document.getElementById(solo); if (s) s.setAttribute('data-solo-esta', ''); document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('src'); v.querySelectorAll('source').forEach(function (f) { f.remove(); }); v.load(); }); }
   })();
@@ -34,7 +37,8 @@ const grupos = [{ id: "dx", ancla: "diagnostico", nombre: "Diagnóstico" }, { id
   let grupo = 'dx';
   const pintar = () => {
     secciones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.grupo === grupo)));
-    versiones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.version === raiz.dataset[grupo])));
+    barra.querySelectorAll<HTMLElement>('[data-de]').forEach((caja) => { caja.hidden = caja.dataset.de !== grupo; });
+    versiones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.version === raiz.dataset[(b.parentElement as HTMLElement).dataset.de!])));
   };
   const ver = (id: string, suave: boolean) => { const y = document.getElementById(id)!.getBoundingClientRect().top + scrollY - 64; scrollTo({ top: y, behavior: suave ? 'smooth' : 'instant' }); };
   secciones.forEach((b) => b.addEventListener('click', () => { grupo = b.dataset.grupo!; ver(b.dataset.ancla!, true); pintar(); }));

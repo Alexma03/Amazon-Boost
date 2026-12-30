@@ -1,73 +1,18 @@
 ---
-// Tres versiones de los servicios, solo para el móvil. Todo el texto sigue en el HTML.
+// Servicios en el móvil: el mecanismo. Cada servicio es un engranaje con vídeo real que encaja al deslizar. Todo el texto está en el HTML.
 import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import Icon from "../components/Icon.astro";
 interface Service { step: string; name: string; copy: string; tags: string[]; href: string }
 interface Props { services: Service[] }
 const { services } = Astro.props;
-
-// Engranaje: dos ruedas con el mismo paso de diente, así que encajan de verdad. Medidas sobre 390 px de ancho.
-const PASO = 24.7, GRANDE = 84, CHICA = 16, SALTO = 360 / 14;
-const radio = (dientes: number) => (dientes * PASO) / (2 * Math.PI);
-const punto = (r: number, a: number) => `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`;
-function rueda(dientes: number) {
-  const r = radio(dientes), a = (2 * Math.PI) / dientes, base = r - PASO * .4, punta = r + PASO * .32;
-  return Array.from({ length: dientes }, (_, i) => {
-    const c = i * a;
-    return `${i ? "L" : "M"}${punto(base, c - a * .3)}L${punto(punta, c - a * .16)}L${punto(punta, c + a * .16)}L${punto(base, c + a * .3)}A${base.toFixed(2)} ${base.toFixed(2)} 0 0 1 ${punto(base, c + a * .7)}`;
-  }).join("") + "Z";
-}
-const R = radio(GRANDE), r = radio(CHICA), TIP = PASO * .32, lado = 2 * (R + TIP), ladoChica = 2 * (r + TIP);
-const PHI = (26 * Math.PI) / 180; // dónde se tocan, contado desde arriba
-const chicaX = 195 + (R + r) * Math.sin(PHI), chicaY = R + TIP - (R + r) * Math.cos(PHI);
-const encaje = ((PHI + Math.PI + (R * PHI - PASO / 2) / r) * 180) / Math.PI; // gira la pequeña hasta que un hueco recibe un diente
-const cq = (px: number) => `${((px / 390) * 100).toFixed(3)}cqw`;
-const verbos = [...services, ...services].map((service) => service.step);
+const clips = ["detectar", "resolver", "rentabilizar", "convertir", "vender", "formar", "escalar"];
 ---
 
-{/* 1 · Lista que se abre: los siete servicios de un vistazo y el detalle al tocar */}
-<div class="pm pm-s1" data-acordeon>
-  {services.map((service, index) => (
-    <div class="s1-fila" data-fila>
-      <h3><button type="button" aria-expanded="false" aria-controls={`servicio-${index}`}><span>{service.name}</span><i class="pm-mas" aria-hidden="true"></i></button></h3>
-      <div class="pm-cuerpo" id={`servicio-${index}`}><div>
-        <p>{service.copy}</p>
-        <a class="pm-enlace" href={service.href}>Ver servicio <Icon name="arrow-up-right" size={18} /></a>
-      </div></div>
-    </div>
-  ))}
-</div>
-
-{/* 2 · Verbos gigantes sobre naranja, uno por servicio, que se pasan con el dedo */}
-<div class="pm pm-s2" data-carrusel>
-  <div class="s2-pista" data-pista>
-    {services.map((service) => (
-      <article class="s2-panel" data-panel>
-        <p class="s2-verbo">{service.step}</p>
-        <h3>{service.name}</h3>
-        <p>{service.copy}</p>
-        <a class="pm-enlace" href={service.href}>Ver servicio <Icon name="arrow-up-right" size={18} /></a>
-      </article>
-    ))}
-  </div>
-  <div class="pm-mandos"><span data-cuenta>1 / {services.length}</span><button type="button" data-mover="-1" aria-label="Servicio anterior"><ArrowLeft size={24} aria-hidden="true" /></button><button type="button" data-mover="1" aria-label="Servicio siguiente"><Icon name="arrow-right" size={24} /></button></div>
-</div>
-
-{/* 3 · El mecanismo: una rueda dentada que gira al pasar el dedo y mueve a la pequeña */}
-<div class="pm pm-s3" data-carrusel data-vuelta style={`--salto:${SALTO.toFixed(4)}deg;--relacion:${(R / r).toFixed(4)};--encaje:${(encaje % 360).toFixed(3)}deg`}>
-  <div class="s3-ruedas" aria-hidden="true">
-    <svg class="s3-grande" viewBox={`${-lado / 2} ${-lado / 2} ${lado} ${lado}`} style={`width:${cq(lado)}`}>
-      <path d={rueda(GRANDE)} />
-      <circle r={R - 66} />
-      {verbos.map((verbo, i) => <text data-verbo={i} transform={`rotate(${(i * SALTO).toFixed(3)}) translate(0 ${-(R - 42)})`}>{verbo}</text>)}
-    </svg>
-    <svg class="s3-chica" viewBox={`${-ladoChica / 2} ${-ladoChica / 2} ${ladoChica} ${ladoChica}`} style={`width:${cq(ladoChica)};left:${cq(chicaX - ladoChica / 2)};top:calc(var(--alza) + ${cq(chicaY - ladoChica / 2)})`}>
-      <path d={`${rueda(CHICA)}M0 -20a20 20 0 1 0 .01 0Z`} fill-rule="evenodd" />
-    </svg>
-  </div>
+<div class="pm pm-s3" data-carrusel data-mecanismo data-clips={clips.join(" ")}>
+  <div class="s3-escena" aria-hidden="true"><canvas data-lienzo></canvas></div>
   <div class="s3-pista" data-pista>
-    {services.map((service, k) => (
-      <article class="s3-panel" data-panel style={`--k:${k}`}>
+    {services.map((service) => (
+      <article class="s3-panel" data-panel>
         <p class="s3-verbo">{service.step}</p>
         <h3>{service.name}</h3>
         <p>{service.copy}</p>
@@ -75,5 +20,6 @@ const verbos = [...services, ...services].map((service) => service.step);
       </article>
     ))}
   </div>
-  <div class="pm-mandos"><button type="button" data-mover="-1" aria-label="Servicio anterior"><ArrowLeft size={24} aria-hidden="true" /></button><span data-cuenta>1 / {services.length}</span><button type="button" data-mover="1" aria-label="Servicio siguiente"><Icon name="arrow-right" size={24} /></button></div>
+  <button class="ilus-pausa s3-pausa" type="button" data-pausa aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <div class="pm-mandos"><span data-cuenta>1 / {services.length}</span><button type="button" data-mover="-1" aria-label="Servicio anterior"><ArrowLeft size={24} aria-hidden="true" /></button><button type="button" data-mover="1" aria-label="Servicio siguiente"><Icon name="arrow-right" size={24} /></button></div>
 </div>

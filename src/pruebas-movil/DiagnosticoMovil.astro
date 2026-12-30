@@ -1,21 +1,20 @@
 ---
-// Tres versiones del diagnóstico, solo para el móvil. La que se elija sustituye a las otras dos.
+// Dos versiones del diagnóstico para el móvil, las dos con el dibujo animado publicado.
 import { diagnosticSignals } from "../data/home-signals";
 import Icon from "../components/Icon.astro";
 import LayoutGrid from "@lucide/astro/icons/layout-grid";
 import Megaphone from "@lucide/astro/icons/megaphone";
 import MousePointerClick from "@lucide/astro/icons/mouse-pointer-click";
 import Package from "@lucide/astro/icons/package";
-import Escena from "./Escena.astro";
-import { lecturas } from "./datos";
+import Ilustracion from "./Ilustracion.astro";
 
 type Area = keyof typeof diagnosticSignals;
 const areas = Object.entries(diagnosticSignals) as [Area, (typeof diagnosticSignals)[Area]][];
 const iconos = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid, stock: Package };
 ---
 
-{/* 1 · Pestañas y pantalla negra: como en el ordenador, pero todo cabe en una pantalla del móvil */}
-<div class="pm pm-d1" data-carrusel>
+{/* 1 · Cuatro pestañas arriba y, debajo, el panel de siempre con su texto. Se toca o se desliza */}
+<div class="pm pm-d1" data-carrusel data-ilustraciones>
   <div class="d1-tabs" role="group" aria-label="Áreas de diagnóstico">
     {areas.map(([id, area], index) => {
       const Dibujo = iconos[id];
@@ -25,9 +24,7 @@ const iconos = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid
   <div class="d1-pista" data-pista>
     {areas.map(([id, area]) => (
       <article class={`d1-panel tono-${id}`} data-panel aria-label={area.label}>
-        <p class="d1-sigla" aria-hidden="true">{area.metric}</p>
-        <Escena id={id} />
-        <p class="esc-pie" aria-hidden="true"><span>{lecturas[id][0]}</span><span>{lecturas[id][1]}</span></p>
+        <Ilustracion area={id} />
         <h3>{area.title}</h3>
         <p class="d1-texto">{area.text}</p>
         <a class="pm-boton" href="#auditoria">Analizar mi cuenta <Icon name="arrow-right" size={18} /></a>
@@ -36,32 +33,14 @@ const iconos = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid
   </div>
 </div>
 
-{/* 2 · Tarjetas de color que se pasan con el dedo */}
-<div class="pm pm-d2" data-carrusel>
-  <div class="d2-pista" data-pista>
-    {areas.map(([id, area]) => (
-      <article class={`d2-panel tono-${id}`} data-panel>
-        <p class="d2-area">{area.label}</p>
-        <h3>{area.title}</h3>
-        <div class="d2-dibujo"><Escena id={id} /><p class="esc-pie" aria-hidden="true"><span>{lecturas[id][0]}</span><span>{lecturas[id][1]}</span></p></div>
-        <p class="d2-texto">{area.text}</p>
-        <a class="pm-boton" href="#auditoria">Analizar mi cuenta <Icon name="arrow-right" size={18} /></a>
-      </article>
-    ))}
-  </div>
-  <div class="d2-marcas" role="group" aria-label="Áreas de diagnóstico">
-    {areas.map(([id, area], index) => <button type="button" class={`tono-${id}`} data-ir={index} aria-pressed={index === 0 ? "true" : "false"} aria-label={area.label}><i></i></button>)}
-  </div>
-</div>
-
-{/* 3 · Las cuatro fugas a la vista, una debajo de otra; al tocar una, se abre */}
-<div class="pm pm-d3" data-acordeon>
-  {areas.map(([id, area]) => (
-    <article class={`d3-fuga tono-${id}`} data-fila>
-      <h3><button type="button" aria-expanded="false" aria-controls={`fuga-${id}`}><small>{area.label}</small><span>{area.title}</span><i class="pm-mas" aria-hidden="true"></i></button></h3>
+{/* 3 · Los cuatro problemas a la vista con su dibujo en pequeño; al tocar, ese mismo dibujo crece y ocupa el ancho */}
+<div class="pm pm-d3" data-acordeon data-ilustraciones>
+  {areas.map(([id, area], index) => (
+    <article class={`d3-fuga tono-${id}`} data-fila style={`--diagnostic-offset:${(-3.6 - index * 1.5).toFixed(1)}s`}>
+      <h3 data-cabeza><button type="button" aria-expanded="false" aria-controls={`fuga-${id}`}><small>{area.label}</small><span>{area.title}</span><i class="d3-cerrar" aria-hidden="true"></i></button></h3>
+      <div class="d3-marco"><Ilustracion area={id} /></div>
       <div class="pm-cuerpo" id={`fuga-${id}`}><div>
-        <Escena id={id} />
-        <p class="esc-pie" aria-hidden="true"><span>{lecturas[id][0]}</span><span>{lecturas[id][1]}</span></p>
+        <div class="d3-hueco"></div>
         <p class="d3-texto">{area.text}</p>
         <a class="pm-boton" href="#auditoria">Analizar mi cuenta <Icon name="arrow-right" size={18} /></a>
       </div></div>

@@ -83,7 +83,7 @@ test('continuous motion pauses offscreen, in hidden tabs and at the visitor requ
   assert.equal(f.root.dataset.motion, 'paused');
   assert.equal(f.toggle.attributes['aria-label'], 'Reanudar animación');
   f.buttons[2].emit('click');
-  assert.equal(f.root.dataset.motion, 'paused');
+  assert.equal(f.root.dataset.motion, 'still', 'En pausa, el dibujo nuevo sale completo, no vacío');
   assert.equal(f.groups[0].animations.length, 0);
   f.toggle.emit('click');
   assert.equal(f.root.dataset.motion, 'running');
@@ -142,10 +142,10 @@ test('each area has a distinct decorative scene without numerical datasets or da
   for (const animation of ['ads-profitable-growth', 'conversion-growth', 'conversion-order', 'catalog-expand', 'catalog-rotate', 'stock-replenish', 'stock-arrival']) {
     assert.match(artwork, new RegExp(`@keyframes ${animation}`));
   }
-  assert.match(artwork, /animation-play-state: var\(--diagnostic-motion-state, paused\)/);
   assert.match(component, /data-motion="running".*--diagnostic-motion-state: running/);
   assert.match(component, /prefers-reduced-motion: reduce/);
-  assert.match(artwork, /\[data-loop\] \{ animation: none; \}/);
+  assert.match(artwork, /\[data-loop\] \{ animation: none !important; \}/);
+  assert.match(artwork, /animation-play-state: var\(--diagnostic-motion-state, paused\) !important/, 'La pausa tiene que llegar a los cuatro dibujos');
   assert.match(component, /data-motion-toggle/);
   const cases = readFileSync(new URL('../src/components/FeaturedCases.astro', import.meta.url), 'utf8');
   assert.match(cases, /chart\.js\/auto/);

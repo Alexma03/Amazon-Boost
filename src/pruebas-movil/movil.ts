@@ -1,3 +1,5 @@
+import { mecanismo } from './mecanismo';
+
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Pista horizontal con el desplazamiento propio del móvil: el dedo, la inercia y el tope los pone el navegador.
@@ -6,8 +8,6 @@ function carrusel(root: HTMLElement) {
   const paneles = [...pista.querySelectorAll<HTMLElement>('[data-panel]')];
   const botones = root.querySelectorAll<HTMLButtonElement>('[data-ir]');
   const cuenta = root.querySelector<HTMLElement>('[data-cuenta]');
-  const verbos = root.querySelectorAll<SVGTextElement>('[data-verbo]');
-  const vuelta = root.hasAttribute('data-vuelta');
   let actual = -1, pedido = 0;
 
   const marcar = () => {
@@ -22,22 +22,18 @@ function carrusel(root: HTMLElement) {
     actual = i;
     paneles.forEach((panel, k) => panel.classList.toggle('is-on', k === i));
     botones.forEach((boton, k) => boton.setAttribute('aria-pressed', String(k === i)));
-    verbos.forEach((verbo, k) => verbo.classList.toggle('is-on', k === i));
     if (cuenta) cuenta.textContent = `${i + 1} / ${paneles.length}`;
-    if (!vuelta) root.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((boton) => { boton.disabled = boton.dataset.mover === '1' ? i === paneles.length - 1 : i === 0; });
+    root.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((boton) => { boton.disabled = boton.dataset.mover === '1' ? i === paneles.length - 1 : i === 0; });
   };
   const ir = (i: number) => {
-    const total = paneles.length, destino = vuelta ? (i + total) % total : Math.min(total - 1, Math.max(0, i));
+    const destino = Math.min(paneles.length - 1, Math.max(0, i));
     pista.scrollTo({ left: paneles[destino].offsetLeft - paneles[0].offsetLeft, behavior: quieto.matches ? 'instant' : 'smooth' });
   };
 
   pista.addEventListener('scroll', () => { pedido ||= requestAnimationFrame(marcar); }, { passive: true });
   botones.forEach((boton) => boton.addEventListener('click', () => ir(Number(boton.dataset.ir))));
   root.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((boton) => boton.addEventListener('click', () => ir(actual + Number(boton.dataset.mover))));
-  if (vuelta) pista.addEventListener('click', (evento) => {
-    const caja = pista.getBoundingClientRect(), x = (evento.clientX - caja.left) / caja.width;
-    if (evento.clientY - caja.top < caja.width * .24 && (x < .36 || x > .64)) ir(actual + (x < .5 ? -1 : 1));
-  });
+  root.addEventListener('ir', (evento) => ir((evento as CustomEvent<number>).detail));
   new ResizeObserver(marcar).observe(pista);
 }
 
@@ -63,10 +59,38 @@ function acordeon(root: HTMLElement) {
   });
 }
 
+// Los dibujos solo se mueven cuando se ven. Al entrar en pantalla empiezan de nuevo; la pausa vale para todos.
+function ilustraciones(root: HTMLElement) {
+  const paneles = [...root.querySelectorAll<HTMLElement>('[data-ilus]')], botones = root.querySelectorAll<HTMLButtonElement>('[data-pausa]');
+  const visibles = new Set<HTMLElement>(), seguir = !root.hasAttribute('data-carrusel');
+  let pausado = false;
+  // En pausa, el dibujo que ya se veía se congela; el que aparece después sale completo, no vacío.
+  const poner = (panel: HTMLElement) => { panel.dataset.motion = quieto.matches ? 'still' : !pausado ? (visibles.has(panel) ? 'running' : 'paused') : visibles.has(panel) && panel.dataset.motion === 'paused' ? 'paused' : 'still'; };
+  const vista = new IntersectionObserver((entradas) => entradas.forEach(({ target, isIntersecting }) => {
+    const panel = target as HTMLElement;
+    if (isIntersecting) {
+      if (!visibles.has(panel) && !seguir) panel.getAnimations({ subtree: true }).forEach((animacion) => { animacion.currentTime = 0; });
+      visibles.add(panel);
+    } else visibles.delete(panel);
+    poner(panel);
+  }), { threshold: .04 });
+  paneles.forEach((panel) => vista.observe(panel));
+  botones.forEach((boton) => boton.addEventListener('click', () => {
+    pausado = !pausado;
+    paneles.forEach((panel) => { panel.dataset.motion = pausado ? (visibles.has(panel) ? 'paused' : 'still') : visibles.has(panel) ? 'running' : 'paused'; });
+    botones.forEach((otro) => { otro.setAttribute('aria-pressed', String(pausado)); otro.setAttribute('aria-label', pausado ? 'Reanudar animación' : 'Pausar animación'); });
+  }));
+}
+
+// La cabecera de cada fila mide lo que mida su texto: el dibujo abierto se coloca justo debajo.
+function medirCabezas(root: HTMLElement) {
+  const medir = new ResizeObserver((entradas) => entradas.forEach(({ target }) => target.parentElement!.style.setProperty('--cabeza', `${(target as HTMLElement).offsetHeight}px`)));
+  root.querySelectorAll<HTMLElement>('[data-cabeza]').forEach((cabeza) => medir.observe(cabeza));
+}
+
 export function montar() {
   document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach(carrusel);
-  document.querySelectorAll<HTMLElement>('[data-acordeon]').forEach(acordeon);
-  // Los dibujos se animan la primera vez que se ven, no antes
-  const visto = new IntersectionObserver((entradas) => entradas.forEach((entrada) => { if (entrada.isIntersecting) { entrada.target.classList.add('is-visto'); visto.unobserve(entrada.target); } }), { threshold: .3 });
-  document.querySelectorAll('[data-carrusel]').forEach((root) => visto.observe(root));
+  document.querySelectorAll<HTMLElement>('[data-acordeon]').forEach((root) => { acordeon(root); medirCabezas(root); });
+  document.querySelectorAll<HTMLElement>('[data-ilustraciones]').forEach(ilustraciones);
+  document.querySelectorAll<HTMLElement>('[data-mecanismo]').forEach(mecanismo);
 }
