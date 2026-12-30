@@ -35,8 +35,8 @@ const icons = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid,
   </div>
 
   <div class="ab-stage-track" data-track>
-    {areas.map(([id, area]) => (
-      <article class={`ab-stage-panel is-${id}`} data-panel>
+    {areas.map(([id, area], index) => (
+      <article class:list={["ab-stage-panel", `is-${id}`, { "is-current": index === 0 }]} data-panel>
         <div class="ab-stage-slot" data-slot></div>
         <h3>{area.title}</h3>
         <p>{area.text}</p>

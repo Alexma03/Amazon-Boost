@@ -14,7 +14,11 @@ test('the desktop version is decided before painting and never without what it n
   for (const need of ['min-width: 1024px', 'min-height: 540px', 'prefers-reduced-motion: no-preference', 'WebGL2RenderingContext', 'CSS.supports("overflow", "clip")']) assert.ok(stage[1].includes(need), need);
   // sin JavaScript no hay ninguna de las dos clases: se ven el panel y las filas publicados
   assert.doesNotMatch(html, /class="[^"]*has-(stage|gears)/);
-  assert.match(read('src/lib/home-desktop.ts'), /import\('\.\/diagnostic-diorama'\)[^]*catch\(\(\) => section\.classList\.remove\('has-stage'\)\)/);
+  // sin 3D, tanto si se sabe antes como si falla al montarlo, vuelve el panel de siempre
+  const mount = read('src/lib/home-desktop.ts');
+  assert.match(mount, /const drop = \(\) => \{[^}]*section\.classList\.remove\('has-stage'\)/);
+  assert.match(mount, /import\('\.\/diagnostic-diorama'\)[^]*\.catch\(drop\)/);
+  assert.match(mount, /if \(!hasGraphics\(\)\) \{ drop\(\)/);
   assert.doesNotMatch(read('src/lib/home-desktop.ts'), /from '(three|\.\/diagnostic-diorama)'/);
 });
 

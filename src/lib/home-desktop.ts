@@ -5,19 +5,47 @@ import { stageScroll } from './stage-scroll';
 
 export function mountHomeDesktop() {
   const section = document.querySelector<HTMLElement>('#diagnostico.has-stage');
-  if (section) {
-    const stage = section.querySelector<HTMLElement>('[data-stage]')!;
-    splitTitles(stage);
-    const { position } = stageScroll(section.querySelector<HTMLElement>('[data-stage-rail]')!, stage);
-    const near = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      near.disconnect();
-      import('./diagnostic-diorama')
-        .then(({ diorama }) => diorama(stage, { position, frame: stage.querySelector<HTMLElement>('[data-frame]')! }))
-        .catch(() => section.classList.remove('has-stage')); // sin 3D, el panel de siempre
-    }, { rootMargin: '900px 0px' });
-    near.observe(stage);
-  }
+  if (section) mountStage(section);
   const gears = document.querySelector<HTMLElement>('.has-gears [data-gears]');
   if (gears) serviceMechanism(gears);
+}
+
+function mountStage(section: HTMLElement) {
+  const stage = section.querySelector<HTMLElement>('[data-stage]')!;
+  splitTitles(stage);
+  const { position } = stageScroll(section.querySelector<HTMLElement>('[data-stage-rail]')!, stage);
+
+  // Sin 3D vuelve el panel de siempre, que es más bajo: quien ya esté más abajo sigue viendo lo mismo
+  const drop = () => {
+    const next = section.nextElementSibling!;
+    const before = next.getBoundingClientRect().top;
+    section.classList.remove('has-stage');
+    if (before < innerHeight) scrollBy({ top: next.getBoundingClientRect().top - before, behavior: 'instant' });
+  };
+  const near = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    near.disconnect();
+    import('./diagnostic-diorama')
+      .then(({ diorama }) => diorama(stage, { position, frame: stage.querySelector<HTMLElement>('[data-frame]')! }))
+      .catch(drop);
+  }, { rootMargin: '1200px 0px' });
+
+  // El escenario está justo debajo de la cabecera: para no competir con ella, se mira si el equipo puede con él en un rato libre
+  // y se descarga con el primer movimiento de la página
+  const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 300));
+  idle(() => {
+    if (!hasGraphics()) { drop(); return; }
+    const watch = () => near.observe(stage);
+    if (scrollY > 0) watch(); else addEventListener('scroll', watch, { once: true, passive: true });
+  });
+}
+
+// Sin tarjeta gráfica, el navegador dibuja el 3D con el procesador y va a tirones
+function hasGraphics() {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|software|basic render/i.test(name);
 }

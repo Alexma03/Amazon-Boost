@@ -250,15 +250,6 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     minimo = root.querySelector<HTMLElement>('[data-mark="minimum"]')!,
     boton = renew<HTMLButtonElement>(root, ':scope > [data-pause]');
   const renderer = new WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  if (frame) {
-    // en un ordenador sin tarjeta gráfica el 3D iría a tirones: se avisa con un error y se queda el panel de siempre
-    const gl = renderer.getContext(),
-      tarjeta = gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
-    if (/swiftshader|llvmpipe|software|basic render/i.test(tarjeta)) {
-      renderer.dispose();
-      throw new Error(`Sin aceleración gráfica: ${tarjeta}`);
-    }
-  }
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;

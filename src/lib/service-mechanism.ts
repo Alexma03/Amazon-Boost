@@ -8,7 +8,7 @@ import { pauseButton, renew } from './pause-button';
 const RUEDA = PIEZAS, // el último servicio es la rueda
   SITIOS = [0, 1, 5, 2, 4, 3].map((turno) => turno * SEPARACION), // de arriba abajo, en el orden de la lista
   RADIO = RS + 2 * RP + DIENTE, // del centro a la punta del último diente
-  CERCA = 0.16, // cuánto se acerca la cámara
+  CERCA = 0.13, // cuánto se acerca la cámara
   BAJADA = 1.1; // segundos que tarda en posarse cada pieza
 
 export function serviceMechanism(root: HTMLElement) {
