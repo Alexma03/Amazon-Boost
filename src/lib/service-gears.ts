@@ -266,15 +266,12 @@ export function serviceGears(root: HTMLElement, ir: (servicio: number) => void) 
         medir();
       }
     }
+    const marcha = visible && !pausado && !quieto.matches;
     turno = !turno;
-    if (listo && turno && entrada === 1 && ahora - movido > 250 && ritmo < 0.5) {
-      if (visible && !pausado && !quieto.matches) pedir();
-      return;
-    }
+    if (listo && marcha && turno && entrada === 1 && ahora - movido > 250 && ritmo < 0.5) return pedir();
     const dt = Math.min(0.05, (ahora - antes) / 1000 || 0);
     antes = ahora;
     if (!listo || !ancho) return;
-    const marcha = visible && !pausado && !quieto.matches;
     // al completarse arranca con fuerza y luego se asienta
     const lleno = pista.scrollLeft > paso * 5.6;
     if (lleno !== completo) {
