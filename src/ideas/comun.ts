@@ -21,6 +21,7 @@ export function pelicula(ruta: string, cartel: string, en: HTMLElement) {
     v,
     get imagen(): CanvasImageSource | undefined { return v.readyState >= 2 ? v : quieta.complete && quieta.naturalWidth ? quieta : undefined; },
     get medidas(): [number, number] { return v.readyState >= 2 ? [v.videoWidth, v.videoHeight] : [quieta.naturalWidth || 1, quieta.naturalHeight || 1]; },
+    desdeElPrincipio() { try { v.currentTime = 0.5; } catch { /* aún no ha cargado */ } }, // justo después del fundido con el que se cierra el bucle
     mover(si: boolean) { if (si && v.paused) v.play().catch(() => {}); if (!si && !v.paused) v.pause(); },
   };
 }

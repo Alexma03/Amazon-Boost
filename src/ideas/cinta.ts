@@ -61,7 +61,7 @@ export async function cinta(root: HTMLElement, { wide, quiet }: Mando) {
     else if (!quietaCinta || mano !== null) { // antes de moverse, baja la pantalla y se cierra la caja
       if (sube > 0) sube = Math.max(0, sube - dt / 0.36); if (sube < 0.5 && abierta > 0) abierta = Math.max(0, abierta - dt / 0.42);
       if (mano !== null) donde += (mano - donde) * (1 - Math.exp(-dt * 22));
-      else if (abierta < 0.35) { if (viaje === 1) { desde = donde; viaje = 0; } viaje = Math.min(1, viaje + dt / (0.75 + Math.min(1.1, Math.abs(hasta - desde) * 0.22))); donde = mezcla(desde, hasta, muySuave(viaje)); if (viaje === 1) { donde = hasta; k = elige.k; kit.mirar(k); } }
+      else if (abierta < 0.35) { if (viaje === 1) { desde = donde; viaje = 0; } viaje = Math.min(1, viaje + dt / (0.75 + Math.min(1.1, Math.abs(hasta - desde) * 0.22))); donde = mezcla(desde, hasta, muySuave(viaje)); if (viaje === 1) { donde = hasta; k = elige.k; kit.clips[k].desdeElPrincipio(); kit.mirar(k); } }
     } else if (espera <= 0) { if (abierta < 1) abierta = Math.min(1, abierta + dt / 0.85); if (abierta > 0.5 && sube < 1) sube = Math.min(1, sube + dt / 1.15); if (visible && sube === 1) elige.pasa(marcha ? dt : 0); }
     qx += (px - qx) * (1 - Math.exp(-dt * 4)); if (Math.random() < 0.05) kit.mirar(k);
     kit.clips.forEach((c, i) => c.mover(marcha && !quiet && i === elige.k));

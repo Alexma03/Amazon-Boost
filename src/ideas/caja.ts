@@ -42,7 +42,7 @@ export async function caja(root: HTMLElement, { wide, quiet }: Mando) {
       if (elige.k !== k && viene < 0) viene = 0;
       if (viene >= 0) { // baja la que estaba, y sube la nueva
         viene += dt; sube = 1 - muySuave(viene / 0.42);
-        if (viene >= 0.42) { k = elige.k; viene = -1; sube = 0; kit.mirar(k); }
+        if (viene >= 0.42) { k = elige.k; viene = -1; sube = 0; kit.clips[k].desdeElPrincipio(); kit.mirar(k); }
       } else if (abierta > 0.52 && sube < 1) sube = Math.min(1, sube + dt / 1.25);
       if (visible && sube === 1) elige.pasa(marcha ? dt : 0);
     } else if (quiet && elige.k !== k) k = elige.k;

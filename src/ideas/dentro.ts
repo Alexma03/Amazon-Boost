@@ -35,7 +35,7 @@ export async function dentro(root: HTMLElement, { wide, quiet }: Mando) {
     const cambia = elige.k !== k;
     if (quiet) { if (cambia) k = elige.k; }
     else if (espera <= 0) {
-      if (cambia) { abre = Math.max(0, abre - dt / 0.5); if (abre === 0) k = elige.k; }
+      if (cambia) { abre = Math.max(0, abre - dt / 0.5); if (abre === 0) { k = elige.k; clips[k].desdeElPrincipio(); } }
       else if (abre < 1) abre = Math.min(1, abre + dt / 1.15);
       else if (visible) elige.pasa(marcha ? dt : 0);
     }

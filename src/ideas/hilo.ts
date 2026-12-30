@@ -94,7 +94,8 @@ void main(){ if(vU>uP) discard; float calor=smoothstep(.12,.95,vU), borde=1.-vS*
     bola = dibuja < 1 ? d : bola + (meta - bola) * (1 - Math.exp(-dt * 7)); if (quiet) bola = meta; void fin; u.uBola.value = bola;
     // la cifra es siempre la de un mes de verdad: la del más cercano
     const i = Math.round(bola * (p.v.length - 1)), texto = `${euros(p.v[i])}|${p.meses[i]}`;
-    if (texto !== dicho && pasa === caso) { dicho = texto; cifra.textContent = euros(p.v[i]); nombre.textContent = p.meses[i]; p.pasos.forEach((el, n) => el.classList.toggle('is-on', n === i)); }
+    if (texto !== dicho && Math.abs(pasa - caso) <= 0.04) { dicho = texto; cifra.textContent = euros(p.v[i]); nombre.textContent = p.meses[i]; p.pasos.forEach((el, n) => el.classList.toggle('is-on', n === i)); }
+    punto.classList.toggle('is-cambio', Math.abs(pasa - caso) > 0.04);
     qx += (px - qx) * (1 - Math.exp(-dt * 3)); grupo.rotation.y = qx * 0.035;
     if (ancho) pintar();
     return marcha || dibuja < 1 || pasa !== caso || Math.abs(meta - bola) > 0.0008;
