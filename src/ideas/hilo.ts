@@ -32,7 +32,7 @@ export async function hilo(root: HTMLElement, { position, wide, quiet }: Mando) 
   const gl = new WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: 'high-performance' }); gl.setClearColor(0, 0);
   tex.minFilter = tex.magFilter = gl.extensions.has('OES_texture_float_linear') ? LinearFilter : NearestFilter;
   const mundo = new Scene(), camara = new PerspectiveCamera(26, 1, 0.1, 60), grupo = new Group(); mundo.add(grupo);
-  const u = { uCurva: { value: tex }, uCaso: { value: position() }, uT: { value: 0 }, uP: { value: 0 }, uSuelto: { value: 1 }, uPx: { value: new Vector2(1, 1) }, uFondo: { value: 1 }, uBola: { value: 0 }, uA: { value: new Color('#ff7a00') }, uB: { value: new Color('#ffb23e') }, uC: { value: new Color('#fff1da') } };
+  const u = { uCurva: { value: tex }, uCaso: { value: position() }, uT: { value: 0 }, uP: { value: 0 }, uSuelto: { value: 1 }, uPx: { value: new Vector2(1, 1) }, uFondo: { value: 1 }, uBola: { value: 0 }, uHondo: { value: 0 }, uA: { value: new Color('#ff7a00') }, uB: { value: new Color('#ffb23e') }, uC: { value: new Color('#fff1da') } };
 
   // los hilos: tiras muy finas, de grosor fijo en pantalla
   const tiras = new BufferGeometry(), nv = HILOS * (TRAMOS + 1) * 2, au = new Float32Array(nv), aj = new Float32Array(nv), ar = new Float32Array(nv), as = new Float32Array(nv), idx: number[] = [];
@@ -42,14 +42,14 @@ export async function hilo(root: HTMLElement, { position, wide, quiet }: Mando) 
   const mHilos = new ShaderMaterial({ ...comun, vertexShader: `attribute float aU,aJ,aR,aS; varying float vU,vS,vR,vY; ${FORMA}
 void main(){ float d=.004; vec3 a=hilo(aU-d,aJ,aR), b=hilo(aU+d,aJ,aR), p=hilo(aU,aJ,aR); vec4 ca=projectionMatrix*modelViewMatrix*vec4(a,1.), cb=projectionMatrix*modelViewMatrix*vec4(b,1.), c=projectionMatrix*modelViewMatrix*vec4(p,1.);
  vec2 t=normalize((cb.xy/cb.w-ca.xy/ca.w)*uPx+1e-6), n=vec2(-t.y,t.x); float g=mix(.85,1.5,smoothstep(.2,.95,aU))*(.7+aR*.6); c.xy+=n*aS*g*1.35/uPx*c.w; gl_Position=c; vU=aU; vS=aS; vR=aR; vY=p.y; }`,
-    fragmentShader: `uniform float uT,uP,uFondo,uBola; uniform vec3 uA,uB,uC; varying float vU,vS,vR,vY;
+    fragmentShader: `uniform float uT,uP,uFondo,uBola,uHondo; uniform vec3 uA,uB,uC; varying float vU,vS,vR,vY;
 void main(){ if(vU>uP) discard; float calor=smoothstep(.12,.95,vU), borde=1.-vS*vS, pulso=pow(fract(vU*1.15-uT*(.10+vR*.09)+vR*7.),26.), cabeza=exp(-pow((vU-uP)*16.,2.))*step(uP,.999), punto=exp(-pow((vU-uBola)*20.,2.));
- vec3 c=mix(uA,uB,calor); c=mix(c,uC,clamp(pulso*.75+cabeza+calor*.16+punto*.55,0.,1.)); float a=(mix(.20,.40,calor)*(.35+vR*.85)+pulso*.8+cabeza*.9+punto*.25)*borde*smoothstep(0.,.05,vU)*smoothstep(1.,.985,vU)*uFondo; gl_FragColor=vec4(c*a,a); }` });
+ vec3 c=mix(uA,uB,calor); c=mix(c,uC,clamp(pulso*.75+cabeza+calor*.16+punto*.55,0.,1.)); float a=(mix(.20,.40,calor)*(.35+vR*.85)+pulso*.8+cabeza*.9+punto*.25)*borde*smoothstep(0.,.05,vU)*smoothstep(1.,.985,vU)*uFondo*mix(1.,exp(-vY*2.1),uHondo); gl_FragColor=vec4(c*a,a); }` });
   grupo.add(new Mesh(tiras, mHilos));
 
   // el resplandor alrededor y la cortina de luz hasta el suelo
   const banda = (alto: string, frag: string, extra = '') => { const g = new BufferGeometry(), n = (TRAMOS + 1) * 2, U = new Float32Array(n), S = new Float32Array(n), ix: number[] = []; for (let i = 0; i <= TRAMOS; i++) { U[i * 2] = U[i * 2 + 1] = i / TRAMOS; S[i * 2] = 0; S[i * 2 + 1] = 1; if (i < TRAMOS) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); } g.setAttribute('position', new BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('aU', new BufferAttribute(U, 1)); g.setAttribute('aS', new BufferAttribute(S, 1)); g.setIndex(ix);
-    return new Mesh(g, new ShaderMaterial({ ...comun, vertexShader: `attribute float aU,aS; varying float vU,vS,vH; ${FORMA} void main(){ float h=altura(aU); vec3 p=vec3((aU-.5)*${ANCHO.toFixed(1)},0.,0.); ${alto} vU=aU; vS=aS; vH=h; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`, fragmentShader: `uniform float uT,uP,uFondo,uBola; uniform vec3 uA,uB,uC; varying float vU,vS,vH; ${extra} void main(){ if(vU>uP) discard; ${frag} }` })); };
+    return new Mesh(g, new ShaderMaterial({ ...comun, vertexShader: `attribute float aU,aS; varying float vU,vS,vH; ${FORMA} void main(){ float h=altura(aU); vec3 p=vec3((aU-.5)*${ANCHO.toFixed(1)},0.,0.); ${alto} vU=aU; vS=aS; vH=h; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`, fragmentShader: `uniform float uT,uP,uFondo,uBola,uHondo; uniform vec3 uA,uB,uC; varying float vU,vS,vH; ${extra} void main(){ if(vU>uP) discard; ${frag} gl_FragColor*=mix(1.,exp(-vH*vS*2.1),uHondo); }` })); };
   const cortina = banda('p.y=h*aS;', `float rayo=.55+.45*r(floor(vU*260.)+.5), ancho=.6+.4*r(floor(vU*34.)+9.), a=pow(vS,1.7)*.62*rayo*ancho*smoothstep(.10,.95,vU)*smoothstep(1.,.96,vU)*uFondo; a+=exp(-pow((vU-uBola)*300.,2.))*pow(vS,.55)*.75*uFondo; gl_FragColor=vec4(mix(uA,uB,vS)*a,a);`, 'float r(float n){return fract(sin(n*12.9898)*43758.5453);}');
   const aura = banda('float g=mix(.55,1.05,smoothstep(.1,1.,aU)); p.y=h+(aS-.5)*2.*g;', 'float d=(vS-.5)*2., a=exp(-d*d*7.)*mix(.05,.34,smoothstep(.1,.95,vU))*uFondo; a*=1.+exp(-pow((vU-uBola)*9.,2.))*.7; gl_FragColor=vec4(uA*a,a);');
   aura.renderOrder = -2; cortina.renderOrder = -1; grupo.add(aura, cortina);
@@ -74,9 +74,9 @@ void main(){ if(vU>uP) discard; float calor=smoothstep(.12,.95,vU), borde=1.-vS*
     pedir();
   };
   const pintar = () => {
-    grupo.updateMatrixWorld(true); gl.autoClear = true; u.uFondo.value = 1; gl.render(mundo, camara);
+    grupo.updateMatrixWorld(true); gl.autoClear = true; u.uFondo.value = 1; u.uHondo.value = 0; gl.render(mundo, camara);
     // el suelo lo refleja
-    gl.autoClear = false; const e = grupo.scale.y; grupo.scale.y = -e * 0.55; u.uFondo.value = 0.15; gl.render(mundo, camara); grupo.scale.y = e; grupo.updateMatrixWorld(true);
+    gl.autoClear = false; const e = grupo.scale.y; grupo.scale.y = -e * 0.55; u.uFondo.value = 0.34; u.uHondo.value = 1; gl.render(mundo, camara); grupo.scale.y = e; grupo.updateMatrixWorld(true);
     const [x, y] = aPantalla(bola, altura(bola)), dcha = x < (wide ? 330 : 190);
     // si la curva viene de más arriba, la cifra se pone por encima de ella
     let tapa = y; for (let i = 1; i <= 8; i++) { const [cx, cy] = aPantalla(Math.max(0, bola - (i / 8) * ((wide ? 300 : 150) / ancho)), altura(Math.max(0, bola - (i / 8) * ((wide ? 300 : 150) / ancho)))); if (cx > x - (wide ? 300 : 150)) tapa = Math.min(tapa, cy); }
@@ -92,8 +92,8 @@ void main(){ if(vU>uP) discard; float calor=smoothstep(.12,.95,vU), borde=1.-vS*
     const p = paneles[caso], fin = p.meta / (p.v.length - 1), d = suave(dibuja) * 0.25 + frena(dibuja, 2) * 0.75; u.uP.value = d >= 1 ? 1.001 : d;
     const meta = dibuja < 1 ? d : (mes >= 0 ? mes : p.meta) / (p.v.length - 1);
     bola = dibuja < 1 ? d : bola + (meta - bola) * (1 - Math.exp(-dt * 7)); if (quiet) bola = meta; void fin; u.uBola.value = bola;
-    // la cifra es siempre la de un mes de verdad: la del más cercano
-    const i = Math.round(bola * (p.v.length - 1)), texto = `${euros(p.v[i])}|${p.meses[i]}`;
+    // la cifra es siempre la de un mes de verdad: mientras se dibuja, la del último al que ha llegado
+    const i = Math.min(p.v.length - 1, dibuja < 1 ? Math.floor(bola * (p.v.length - 1) + 0.04) : Math.round(bola * (p.v.length - 1))), texto = `${euros(p.v[i])}|${p.meses[i]}`;
     if (texto !== dicho && Math.abs(pasa - caso) <= 0.04) { dicho = texto; cifra.textContent = euros(p.v[i]); nombre.textContent = p.meses[i]; p.pasos.forEach((el, n) => el.classList.toggle('is-on', n === i)); }
     punto.classList.toggle('is-cambio', Math.abs(pasa - caso) > 0.04);
     qx += (px - qx) * (1 - Math.exp(-dt * 3)); grupo.rotation.y = qx * 0.035;
