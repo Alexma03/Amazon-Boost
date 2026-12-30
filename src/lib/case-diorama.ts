@@ -483,7 +483,8 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     suelo = 0,
     nivel = 0,
     media = 16,
-    visible = false,
+    visible = false, // se ve lo bastante para contar su historia
+    asoma = false, // se ve algo: lo que está a medias se termina
     pausado = false,
     tiempo = 0,
     reloj = 0, // desde que se llega
@@ -652,7 +653,8 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     antes = ahora;
     if (!ancho) return;
     const dt = Math.min(0.05, Math.max(0, entre / 1000 || 0)),
-      marcha = visible && !pausado;
+      marcha = visible && !pausado,
+      cuenta = visible || (asoma && reloj > 0);
     if (entre < 400 && reloj > FIN) {
       media += (entre - media) * 0.05;
       if (media > (wide ? [27, 40, 1e9] : [42, 60, 1e9])[nivel]) {
@@ -662,7 +664,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
       }
     }
     if (marcha) tiempo += dt;
-    if (visible) reloj += dt;
+    if (cuenta) reloj += dt;
     // los paquetes pesan: siguen al dedo o a la rueda con inercia, y al cambiar de pestaña da tiempo a ver el vuelo
     const meta = position(),
       falta = meta - avance,
@@ -688,11 +690,11 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
       r.z += ((arrastre.activo ? 0 : raton.cerca) - r.z) * (1 - Math.exp(-dt * 5));
       elegir(dt);
     }
-    const mueve = reloj < FIN || avance !== meta || u.uOnda.value.y < 1.6 || u.uRoce.value.z > 0.004;
+    const mueve = (cuenta && reloj < FIN) || avance !== meta || u.uOnda.value.y < 1.6 || u.uRoce.value.z > 0.004;
     sombras ||= mueve;
     pintar();
     sombras = mueve;
-    if (marcha || (visible && mueve)) pedir();
+    if (marcha || (asoma && mueve)) pedir();
   };
   function pedir() {
     pedido ||= requestAnimationFrame(cuadro);
@@ -707,13 +709,16 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     },
     { passive: true },
   );
+  const umbral = wide ? 0.6 : 0.3;
   new IntersectionObserver(
-    ([entrada]) => {
-      visible = entrada.isIntersecting;
+    (vistas) => {
+      const vista = vistas.at(-1)!;
+      asoma = vista.isIntersecting;
+      visible = vista.intersectionRatio >= umbral;
       antes = performance.now();
-      if (visible) pedir();
+      if (asoma) pedir();
     },
-    { threshold: wide ? 0.6 : 0.3 },
+    { threshold: [0, umbral] },
   ).observe(lienzo);
 
   /* ---------- Tocar los hace saltar en onda; con ratón, además, se asoman y la escena se gira arrastrando ---------- */

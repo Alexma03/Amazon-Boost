@@ -352,7 +352,8 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     lejania = 26,
     nivel = 0,
     media = 16,
-    visible = false,
+    visible = false, // se ve lo bastante para que caigan los paquetes
+    asoma = false, // se ve algo: lo que está a medias se termina
     pausado = false,
     tiempo = 2.4,
     entrada = 0,
@@ -568,7 +569,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
       }
     }
     if (marcha) tiempo += dt;
-    if (visible) entrada = Math.min(1, entrada + dt / 2.1);
+    if (visible || (asoma && entrada > 0)) entrada = Math.min(1, entrada + dt / 2.1);
     // los paquetes pesan: siguen al dedo o a la rueda con inercia y un cambio de pestaña dura lo justo para ver el vuelo
     const meta = position(),
       falta = meta - avance,
@@ -590,7 +591,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
       roce.fuerza += (raton.cerca - roce.fuerza) * (1 - Math.exp(-dt * 5));
     }
     pintar();
-    if (marcha || (visible && (entrada < 1 || toque < 1.4 || avance !== meta))) pedir();
+    if (marcha || (asoma && ((entrada > 0 && entrada < 1) || toque < 1.4 || avance !== meta))) pedir();
   };
   function pedir() {
     pedido ||= requestAnimationFrame(cuadro);
@@ -605,13 +606,16 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     },
     { passive: true },
   );
+  const umbral = frame ? 0.6 : 0.22; // en ordenador los paquetes están abajo: caen cuando ya se ve su sitio
   new IntersectionObserver(
-    ([v]) => {
-      visible = v.isIntersecting;
+    (vistas) => {
+      const vista = vistas.at(-1)!;
+      asoma = vista.isIntersecting;
+      visible = vista.intersectionRatio >= umbral;
       antes = performance.now();
-      if (visible) pedir();
+      if (asoma) pedir();
     },
-    { threshold: frame ? 0.6 : 0.22 }, // en ordenador los paquetes están abajo: caen cuando ya se ve su sitio
+    { threshold: [0, umbral] },
   ).observe(lienzo);
   // tocar los paquetes los hace saltar, en onda desde el dedo
   root.addEventListener('click', (ev) => {
