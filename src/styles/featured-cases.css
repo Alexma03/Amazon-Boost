@@ -1,93 +1,99 @@
-/* Casos de éxito de la portada. Lo que comparte con el diagnóstico está en home-scenes.css, home-mobile.css y home-desktop.css;
-   aquí, lo propio: los dos casos seguidos con sus barras (sin 3D, sin JavaScript y en tabletas) y su sitio en cada escenario. */
+/* Casos de éxito de la portada. Lo que comparte con el diagnóstico está en home-scenes.css, home-mobile.css y home-desktop.css; aquí, lo propio:
+   1. los dos casos seguidos, con sus barras hechas de un dibujo de paquetes (tabletas y ordenadores sin 3D o sin JavaScript);
+   2. su sitio en el escenario del móvil; 3. su sitio en el de ordenador. */
 .ab-case-section{scroll-margin-top:64px}
-.ab-case-section .ab-section-intro{margin-bottom:var(--cabeza)}
-.ab-stage.ab-cases{--areas:2;display:block}
-.ab-cases:not(.is-live)>.ab-motion{display:none}
+.ab-cases{--areas:2}
 .ab-cases .ab-stage-panel:nth-child(even){--c:#fff1dc} /* naranja y blanco, alternos, como sus paquetes */
-.ab-cases .ab-stage-panel>*{margin:0}
-.ab-cases .ab-stage-panel h3{text-wrap:balance;font-size:var(--t-2);line-height:1.04;letter-spacing:-.03em}
-.ab-cases .ab-stage-panel>p{color:var(--body);font-size:var(--t-entrada);line-height:1.55}
-.ab-cases .ab-stage-panel>.ab-button{justify-self:start;gap:28px}
-.ab-cases .ab-stage-panel>.ab-cases-note{color:var(--soft);font-size:var(--t-nota);line-height:1.5}
-/* cada barra es un nombre y su cifra; la cifra va encima */
+.ab-cases .ab-stage-panel>.ab-button{gap:28px}
+.ab-cases .ab-stage-panel>.ab-cases-note{color:#a3a8ad;font-size:var(--t-nota);line-height:1.5}
+
+/* Cada barra tiene su cifra y, debajo, su nombre; encima, tantas filas de paquetes como le tocan */
+.ab-cases-bars{--wide:3;--box:30px;display:grid;grid-template-columns:repeat(var(--bars),minmax(0,1fr));align-items:end;gap:0 10px;margin:0}
+.ab-cases-bars>div{display:grid;justify-items:center;gap:2px;color:#b3b7bb;font-size:var(--t-menor);line-height:1.3;text-align:center}
+.ab-cases-bars>div::before{content:"";width:calc(var(--box) * var(--wide));height:calc(var(--box) * .72 * var(--rows));margin-bottom:8px;background:url(/images/casos/paquetes.webp) 0 100%/calc(var(--box) * 2) calc(var(--box) * 1.44)}
+.ab-cases-bars>div:nth-last-child(2):first-child,.ab-cases-bars>div:last-child:nth-child(2){--wide:6} /* dos barras: más anchas */
 .ab-cases-bars dt{order:1}
-.ab-cases-bars dd{position:relative;margin:0;font-weight:600;color:#fff;font-size:var(--t-texto);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ab-cases-bars dd{position:relative;margin:0;color:#fff;font-size:var(--t-texto);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-/* ---------- Sin 3D: los paquetes de las barras son un dibujo que se repite ---------- */
-.ab-cases:not(.is-live) .ab-cases-bars{display:grid;grid-template-columns:repeat(var(--bars),minmax(0,1fr));align-items:end;gap:0 10px}
-.ab-cases:not(.is-live) .ab-cases-bars div{--wide:3;display:grid;justify-items:center;color:var(--soft);font-size:var(--t-menor);line-height:1.35;text-align:center}
-.ab-cases:not(.is-live) .ab-cases-bars div::before{content:"";width:calc(30px * var(--wide));height:calc(22px * var(--rows));margin-bottom:10px;background:url(/images/casos/paquetes.webp) 0 100%/60px 44px}
-.ab-cases:not(.is-live) .ab-cases-bars div:nth-last-child(2):first-child,.ab-cases:not(.is-live) .ab-cases-bars div:last-child:nth-child(2){--wide:6} /* dos barras: más anchas */
-
+/* ---------- 1. Los dos casos, seguidos ---------- */
 @media(min-width:761px){
-  .ab-stage.ab-cases:not(.is-live){overflow:visible;background:none}
-  .ab-cases:not(.is-live) :is(.ab-stage-tabs,.ab-stage-scene){display:none}
-  .ab-cases:not(.is-live) .ab-stage-track{display:grid;gap:var(--seccion)}
-  .ab-cases:not(.is-live) .ab-stage-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--entrada) clamp(32px,6vw,104px);align-items:start}
-  .ab-cases:not(.is-live) :is(.ab-cases-bars,.ab-cases-note){grid-column:1/-1}
-  .ab-cases:not(.is-live) .ab-stage-panel>h3{grid-row:1/span 2}
+  .ab-case-section .ab-section-intro{margin-bottom:var(--cabeza)}
+  .ab-stage.ab-cases{display:block;overflow:visible;background:none}
+  .ab-cases :is(.ab-stage-tabs,.ab-stage-scene),.ab-stage.ab-cases>.ab-motion{display:none}
+  .ab-cases .ab-stage-track{display:grid;gap:var(--seccion)}
+  .ab-cases .ab-stage-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--entrada) clamp(32px,6vw,104px);align-items:start}
+  .ab-cases .ab-stage-panel>*{margin:0}
+  .ab-cases .ab-stage-panel>h3{grid-row:1/span 2;font-size:var(--t-2);line-height:1.04;letter-spacing:-.03em}
+  .ab-cases .ab-stage-panel>p:not(.ab-cases-note){color:var(--body);font-size:var(--t-entrada);line-height:1.55}
+  .ab-cases .ab-stage-panel>.ab-button{justify-self:start}
+  .ab-cases :is(.ab-cases-bars,.ab-cases-note){grid-column:1/-1}
 }
 @media(min-width:1024px){
-  .ab-cases:not(.is-live) .ab-stage-panel{grid-template:"h b" auto "p b" auto "a b" 1fr "n b" auto/minmax(0,1fr) minmax(0,1.15fr)}
-  .ab-cases:not(.is-live) .ab-stage-panel>h3{grid-area:h}
-  .ab-cases:not(.is-live) .ab-stage-panel>p{grid-area:p;max-width:34em}
-  .ab-cases:not(.is-live) .ab-stage-panel>.ab-button{grid-area:a}
-  .ab-cases:not(.is-live) .ab-stage-panel>.ab-cases-bars{grid-area:b}
-  .ab-cases:not(.is-live) .ab-stage-panel>.ab-cases-note{grid-area:n}
+  .ab-cases .ab-stage-panel{grid-template:"h b" auto "p b" auto "a b" 1fr "n b" auto/minmax(0,1fr) minmax(0,1.15fr)}
+  .ab-cases .ab-stage-panel>h3{grid-area:h}
+  .ab-cases .ab-stage-panel>p:not(.ab-cases-note){grid-area:p;max-width:34em}
+  .ab-cases .ab-stage-panel>.ab-button{grid-area:a}
+  .ab-cases .ab-stage-panel>.ab-cases-bars{grid-area:b}
+  .ab-cases .ab-stage-panel>.ab-cases-note{grid-area:n}
 }
 
-/* ---------- Con 3D: la lista de barras cubre el lienzo y el motor deja cada nombre al pie de la suya (--x y --y) ---------- */
-.is-live .ab-cases-bars div{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:2px;translate:calc(var(--x,-999px) - 50%) calc(var(--y,0px) + 10px);color:#b9bec4;font-size:var(--t-menor);line-height:1.3;text-align:center;opacity:0}
-.is-live .ab-cases-bars :is(dd,dt){transition:color .3s}
-.is-live .ab-cases-bars dd[data-figure]{color:transparent!important}
-.is-live .ab-cases-bars dd[data-figure]::after{content:attr(data-figure);position:absolute;inset:0;display:flex;justify-content:center;color:#fff} /* la cifra que va subiendo; la de verdad no cambia */
-
+/* ---------- 2. El escenario del móvil: las barras van donde la escena y, cuando llega el 3D, son sus nombres ---------- */
 @media(max-width:760px){
   .ab-case-section{padding-block:var(--seccion) 0;background:#08090b}
   .ab-case-section .ab-section-intro{margin-bottom:2px}
-  .ab-cases .ab-stage-panel>.ab-cases-bars{order:-1;position:relative;height:112vw;height:112cqw;margin:0 calc(var(--gutter) * -1) 18px}
-  .ab-cases .ab-stage-panel>p{margin-top:10px;font-size:var(--t-texto);color:#c3c9d1}
-  .ab-cases .ab-stage-panel>.ab-button{justify-self:stretch;margin:24px 0 0}
-  .ab-cases .ab-stage-panel>.ab-cases-note{margin-top:18px}
-  .ab-cases-bars dd{font-size:var(--t-etiqueta);letter-spacing:-.01em}
-  .ab-cases-bars div:nth-last-child(2):first-child dd,.ab-cases-bars div:last-child:nth-child(2) dd{font-size:var(--t-texto)}
-  .ab-cases .ab-cases-bars div{font-size:var(--t-etiqueta)}
   .ab-cases .ab-stage-scene{inset:0 0 auto;height:calc(84px + 112vw);height:calc(84px + 112cqw)} /* la luz del rótulo pasa también por detrás de las pestañas */
   .ab-cases-frame{position:absolute;inset:88px 8px 68px}
-  .ab-cases:not(.is-live) .ab-cases-bars{padding:0 var(--gutter) 12px;gap:0 4px}
-  .ab-cases:not(.is-live) .ab-cases-bars div{--wide:2}
-  .ab-cases:not(.is-live) .ab-cases-bars div::before{width:calc(26px * var(--wide));height:calc(19px * var(--rows));background-size:52px 38px}
-  .is-live .ab-cases-bars div{translate:calc(var(--x,-999px) - 50%) calc(var(--y,0px) + 6px)}
-  .is-live .ab-cases-bars div:nth-last-child(2):first-child,.is-live .ab-cases-bars div:last-child:nth-child(2){width:44vw}
+  .ab-cases .ab-stage-panel>.ab-cases-note{margin:18px 0 0}
+
+  .ab-cases-bars{--wide:2;--box:26px;order:-1;position:relative;height:112vw;height:112cqw;margin:0 calc(var(--gutter) * -1) 18px;padding:0 var(--gutter) 12px;gap:0 4px}
+  .ab-cases-bars>div{font-size:var(--t-etiqueta)}
+  .ab-cases-bars dd{font-size:var(--t-etiqueta);letter-spacing:-.01em}
+  .ab-cases-bars>div:is(:nth-last-child(2):first-child,:last-child:nth-child(2)) dd{font-size:var(--t-texto)}
+
+  .is-live .ab-cases-bars>div{position:absolute;left:0;top:0;translate:calc(var(--x,-999px) - 50%) calc(var(--y,0px) + 6px);opacity:var(--ve,0)}
+  .is-live .ab-cases-bars>div::before{display:none}
+  .is-live .ab-cases-bars dd[data-figure]{color:transparent}
 }
 
+/* ---------- 3. El escenario de ordenador ---------- */
 @media(min-width:1024px) and (min-height:540px){
   .ab-case-section.has-stage{--travel:80svh}
-  .has-stage .ab-cases{--below:clamp(204px,25cqh,300px)} /* los nombres de las barras quedan por encima del botón de WhatsApp */
+  .has-stage .ab-section-intro{margin:0}
+  .has-stage .ab-stage.ab-cases{--below:clamp(204px,25cqh,300px);overflow:clip;background:#08090b} /* los nombres de las barras quedan por encima del botón de WhatsApp */
+  .has-stage .ab-cases .ab-stage-tabs{display:grid}
   .has-stage .ab-cases .ab-stage-lamp::before{inset-inline:30%}
-  .has-stage .ab-cases .ab-stage-scene{inset:0}
+  .has-stage .ab-cases .ab-stage-scene{display:block;inset:0}
   .has-stage .ab-cases .ab-stage-scene::before{display:none}
   .has-stage .ab-cases-frame{position:absolute;inset:calc(var(--tabs) + 6px) var(--gutter) var(--below)}
   .has-stage .ab-cases.is-live{cursor:grab}
+  .has-stage .ab-cases.is-live>.ab-motion{display:grid}
   .has-stage .ab-cases.is-turning{cursor:grabbing;user-select:none}
 
   /* el texto, arriba a la izquierda, sobre las barras bajas; cada panel cubre el escenario para que sus nombres caigan en su sitio */
   .has-stage .ab-cases .ab-stage-track{inset:0;display:block;width:auto}
-  .has-stage .ab-cases .ab-stage-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 var(--gutter) calc(var(--below) + clamp(20px,20px + (100cqh - 700px) * .45,150px))}
-  .has-stage .ab-cases .ab-stage-panel :is(h3,p){cursor:auto}
-  .has-stage .ab-cases .ab-stage-panel h3{max-width:var(--column);margin:0 0 clamp(10px,2cqh,18px);font-size:var(--t-2-caso);line-height:1.03}
-  .has-stage .ab-cases .ab-stage-panel>p{max-width:min(30em,var(--column));margin:0 0 clamp(14px,2.8cqh,24px);color:#c3c9d1;font-size:var(--t-entrada);line-height:1.5}
-  .has-stage .ab-cases .ab-stage-panel>.ab-cases-note{position:absolute;left:var(--gutter);bottom:clamp(18px,3.6cqh,34px);max-width:min(56em,100% - 2 * var(--gutter) - 290px);margin:0;color:#a3a8ad;font-size:var(--t-nota);line-height:1.5}
-  .has-stage .ab-cases .ab-cases-bars{position:absolute;inset:0;display:block;pointer-events:none}
-  .has-stage .ab-cases:not(.is-live) .ab-cases-bars{visibility:hidden}
-  .is-live .ab-cases-bars dd{font-size:clamp(.875rem,1.28cqw,1.15rem)}
-  .is-live .ab-cases-bars:has(.is-on) div:not(.is-on) :is(dd,dt){color:#74787d}
-  .is-live .ab-cases-bars div.is-on dt{color:#fff}
+  .has-stage .ab-cases .ab-stage-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:0 var(--gutter) calc(var(--below) + clamp(20px,20px + (100cqh - 700px) * .45,150px))}
+  .has-stage .ab-cases .ab-stage-panel>:is(h3,p){cursor:auto}
+  .has-stage .ab-cases .ab-stage-panel>h3{max-width:var(--column);margin:0 0 clamp(10px,2cqh,18px);font-size:var(--t-2-caso);line-height:1.03}
+  .has-stage .ab-cases .ab-stage-panel>p:not(.ab-cases-note){max-width:min(30em,var(--column));margin:0 0 clamp(14px,2.8cqh,24px);color:#c3c9d1;line-height:1.5}
+  .has-stage .ab-cases .ab-stage-panel>.ab-cases-note{position:absolute;margin:0;left:var(--gutter);bottom:clamp(18px,3.6cqh,34px);max-width:min(56em,100% - 2 * var(--gutter) - 290px)}
+
+  .has-stage .ab-cases-bars{position:absolute;inset:0;display:block;visibility:hidden;pointer-events:none}
+  .has-stage .is-live .is-current .ab-cases-bars{visibility:visible}
+  .has-stage .ab-cases-bars>div{position:absolute;left:0;top:0;translate:calc(var(--x,-999px) - 50%) calc(var(--y,0px) + 10px);opacity:var(--ve,0)}
+  .has-stage .ab-cases-bars>div::before{display:none}
+  .has-stage .ab-cases-bars :is(dd,dt){transition:color .3s}
+  .has-stage .ab-cases-bars dd{font-size:clamp(.875rem,1.28cqw,1.15rem)}
+  .has-stage .ab-cases-bars:has(.is-on)>div:not(.is-on) :is(dd,dt){color:#74787d}
+  .has-stage .ab-cases-bars>.is-on dt{color:#fff}
+  .has-stage .ab-cases-bars dd[data-figure]{color:transparent!important}
 }
 @media(min-width:1024px) and (min-height:540px) and (max-height:739px){
   /* ventanas bajas: el texto a la izquierda y las barras a su lado, como en el diagnóstico */
-  .has-stage .ab-cases{--below:176px}
+  .has-stage .ab-stage.ab-cases{--below:176px}
   .has-stage .ab-cases-frame{left:calc(var(--gutter) + var(--column) + 12px)}
   .has-stage .ab-cases .ab-stage-panel{padding-bottom:clamp(84px,15cqh,100px)}
 }
+
+/* La cifra que va subiendo se pinta encima; la de verdad está en la página y no cambia */
+.is-live .ab-cases-bars dd[data-figure]::after{content:attr(data-figure);position:absolute;inset:0;display:flex;justify-content:center;color:#fff}
+@media(min-width:761px) and (max-width:1023px){.ab-cases-bars dd[data-figure]::after{display:none}}

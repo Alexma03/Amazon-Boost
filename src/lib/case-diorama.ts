@@ -14,6 +14,7 @@ import {
   DirectionalLight,
   FloatType,
   Group,
+  HalfFloatType,
   HemisphereLight,
   InstancedBufferAttribute,
   InstancedBufferGeometry,
@@ -35,6 +36,7 @@ import {
   Scene,
   ShaderMaterial,
   SRGBColorSpace,
+  UnsignedByteType,
   Vector2,
   Vector3,
   WebGLRenderer,
@@ -370,7 +372,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     const foco = luz('gl_FragColor = vec4(uColor * texture2D(uMapa, vUv).r * uEnciende, 1.);');
     raiz.add(letras);
     escenaLuz.add(foco);
-    return { letras, foco, enciende, sitio, hasta: caso };
+    return { letras, foco, enciende, sitio };
   });
   const tapa = new Mesh(
     forma,
@@ -383,9 +385,11 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
   tapa.frustumCulled = false;
   tapa.renderOrder = -1;
   escenaLuz.add(tapa);
-  const [bulto, rayos] = [true, false].map(
-    (depthBuffer) => new WebGLRenderTarget(8, 8, { depthBuffer, minFilter: LinearFilter, magFilter: LinearFilter }),
-  );
+  // en coma flotante los degradados de la luz salen sin escalones
+  const type = ['EXT_color_buffer_float', 'EXT_color_buffer_half_float'].some((e) => renderer.extensions.has(e)) ? HalfFloatType : UnsignedByteType,
+    [bulto, tramos, rayos] = [true, false, false].map(
+      (depthBuffer) => new WebGLRenderTarget(8, 8, { depthBuffer, type, minFilter: LinearFilter, magFilter: LinearFilter }),
+    );
   const llena = (fragmentShader: string, uniforms: ShaderMaterial['uniforms'], suma = false) => {
     const s = new Scene(),
       m = new Mesh(
@@ -405,15 +409,17 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     return s;
   };
   const desde = { value: new Vector2(0.5, 0.5) },
-    fuerza = { value: 0.62 },
     recta = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const escenaRayos = llena(
-    `uniform sampler2D uBulto; uniform vec2 uDesde; varying vec2 vUv; ${RUIDO} void main(){ vec2 paso = (uDesde - vUv) * .92 / 56., p = vUv + paso * ruido(gl_FragCoord.xy); vec3 s = vec3(0.); float peso = 1.; for (int i = 0; i < 56; i++){ s += texture2D(uBulto, p).rgb * peso; peso *= .972; p += paso; } gl_FragColor = vec4(s / 22., 1.); }`,
-    { uBulto: { value: bulto.texture }, uDesde: desde },
-  );
+  // la luz se estira desde el rótulo en dos veces, a saltos y luego entre salto y salto: 24 lecturas valen por 144
+  const estirar = (de: WebGLRenderTarget, encoge: number, baja: number) =>
+    llena(
+      `uniform sampler2D uDe; uniform vec2 uDesde; varying vec2 vUv; void main(){ vec2 d = vUv - uDesde; vec3 s = vec3(0.); float peso = 1., total = 0.; for (int i = 0; i < 12; i++){ s += texture2D(uDe, uDesde + d).rgb * peso; total += peso; d *= ${encoge}; peso *= ${(encoge * baja).toFixed(6)}; } gl_FragColor = vec4(s / total, 1.); }`,
+      { uDe: { value: de.texture }, uDesde: desde },
+    );
+  const escenasRayos = [estirar(bulto, 0.81, 0.876), estirar(tramos, 0.982594, 0.989)];
   const escenaAire = llena(
-    `uniform sampler2D uRayos; uniform sampler2D uBulto; uniform float uFuerza; varying vec2 vUv; ${RUIDO} void main(){ vec3 q = texture2D(uBulto, vUv).rgb; vec3 r = texture2D(uRayos, vUv).rgb * uFuerza * (1. - .8 * min(1., max(q.r, q.g))) * smoothstep(1., .9, vUv.y) * smoothstep(0., .12, vUv.y); gl_FragColor = vec4(r + (ruido(gl_FragCoord.xy) - .5) / 255. * step(.002, r.r), 1.); }`,
-    { uRayos: { value: rayos.texture }, uBulto: { value: bulto.texture }, uFuerza: fuerza },
+    `uniform sampler2D uRayos; uniform sampler2D uBulto; varying vec2 vUv; ${RUIDO} void main(){ vec3 q = texture2D(uBulto, vUv).rgb; vec3 r = texture2D(uRayos, vUv).rgb * .8 * (1. - .8 * min(1., max(q.r, q.g))) * smoothstep(1., .9, vUv.y) * smoothstep(0., .12, vUv.y); gl_FragColor = vec4(r + (ruido(gl_FragCoord.xy) - .5) / 255. * step(.002, r.r), 1.); }`,
+    { uRayos: { value: rayos.texture }, uBulto: { value: bulto.texture } },
     true,
   );
 
@@ -490,6 +496,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     picado = 0,
     subida = 0,
     sombras = true,
+    cuadros = 0,
     actual = -1;
   const FIN = Math.max(...casos[0].grupos.map((g) => g.turno[0] + g.turno[1])) + CAIDA + 0.3, // segundos que tarda en llegar todo
     CUMBRE = (() => {
@@ -527,7 +534,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     const nitidez = wide ? Math.min(2, Math.sqrt(3.2e6 / (ancho * alto))) * [1, 0.75, 0.55][nivel] : [2, 1.5, 1.1][nivel];
     renderer.setPixelRatio(Math.min(nitidez, devicePixelRatio || 1));
     renderer.setSize(ancho, alto, false);
-    for (const r of [bulto, rayos]) r.setSize(Math.round(ancho / 3), Math.round(alto / 3));
+    for (const r of [bulto, tramos, rayos]) r.setSize(Math.round(ancho / 3), Math.round(alto / 3));
     aire.uPunto.value = (renderer.getPixelRatio() * unidad) / (wide ? 82 : 46);
     // los nombres de las barras, todos a la misma altura: justo debajo de la que tiene el pie más bajo
     encuadrar(base, 0.13);
@@ -588,13 +595,17 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
     contraB.intensity = 0.4 + luz * 1.5;
     aire.uHora.value = tiempo;
 
-    // 1: el rótulo con los paquetes delante, en pequeño; 2: esa luz, estirada desde el rótulo
-    renderer.setClearColor(0, 1);
-    renderer.setRenderTarget(bulto);
-    renderer.clear();
-    renderer.render(escenaLuz, camara);
-    renderer.setRenderTarget(rayos);
-    renderer.render(escenaRayos, recta);
+    // 1: el rótulo con los paquetes delante, en pequeño; 2: esa luz, estirada. Si nada se mueve, un cuadro sí y otro no
+    if (sombras || ++cuadros % 2) {
+      renderer.setClearColor(0, 1);
+      renderer.setRenderTarget(bulto);
+      renderer.clear();
+      renderer.render(escenaLuz, camara);
+      [tramos, rayos].forEach((destino, i) => {
+        renderer.setRenderTarget(destino);
+        renderer.render(escenasRayos[i], recta);
+      });
+    }
     // 3: el suelo, que es la escena del revés; 4: la escena; 5: la luz del aire
     renderer.setRenderTarget(null);
     renderer.setClearColor(NEGRO, 1);
@@ -610,7 +621,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
       const ve = caso === de ? limite(1 - paso * 4) : caso === de + 1 ? limite((paso - 0.55) * 5) : 0;
       grupos.forEach((g) => {
         const parte = llegado(caso, g, de, paso);
-        g.fila.style.opacity = String(ve * limite(parte * 6));
+        g.fila.style.setProperty('--ve', (ve * limite(parte * 6)).toFixed(3));
         if (!ve) return;
         escribir(g, parte);
         g.fila.style.setProperty('--x', `${enPantalla(g.x, 0, g.frente)[0].toFixed(1)}px`);
@@ -759,7 +770,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
   await Promise.all([
     renderer.compileAsync(escena, camara),
     renderer.compileAsync(escenaLuz, camara),
-    renderer.compileAsync(escenaRayos, recta),
+    ...escenasRayos.map((e) => renderer.compileAsync(e, recta)),
     renderer.compileAsync(escenaAire, recta),
   ]);
   root.classList.add('is-live');

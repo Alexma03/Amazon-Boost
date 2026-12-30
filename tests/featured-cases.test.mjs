@@ -64,7 +64,7 @@ test('without 3D the bars are drawn with CSS and keep their proportions', () => 
     for (const { packs, rows } of bars) assert.ok(rows >= 1 && Math.abs(rows - (15 * packs) / most) <= 0.5, `${packs}: ${rows}`);
   }
   assert.ok(existsSync(new URL('../public/images/casos/paquetes.webp', import.meta.url)));
-  assert.match(read('src/styles/featured-cases.css'), /\.ab-cases:not\(\.is-live\) \.ab-cases-bars div::before\{[^}]*height:calc\(22px \* var\(--rows\)\)/);
+  assert.match(read('src/styles/featured-cases.css'), /\.ab-cases-bars>div::before\{[^}]*height:calc\(var\(--box\) \* \.72 \* var\(--rows\)\)/);
 });
 
 test('the figure that counts up is painted apart: the real one never changes in the page', () => {
