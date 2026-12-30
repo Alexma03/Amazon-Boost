@@ -1,9 +1,9 @@
 ---
 import { caseLabel, casePath, type CaseStudy } from '../data/case-studies/catalogue';
 import { pharmaCase } from '../data/home-showcase';
+import { euros } from '../lib/spanish-number';
 interface Props { study: CaseStudy }
 const { study } = Astro.props;
-const euro = (amount: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' }).format(amount);
 ---
 <article class="case-summary" data-case-summary={study.slug}>
   <div class="case-summary-visual">
@@ -12,8 +12,8 @@ const euro = (amount: number) => new Intl.NumberFormat('es-ES', { style: 'curren
       <strong>27.778,49 €</strong>
       <p>Ventas en el periodo comparado</p>
       <dl>
-        <div><dt>Mismo intervalo del año anterior</dt><dd>{euro(pharmaCase.previousSales)}</dd><i style={`--bar-width:${pharmaCase.previousSales / pharmaCase.currentSales * 100}%`} aria-hidden="true"></i></div>
-        <div><dt>Periodo trabajado</dt><dd>{euro(pharmaCase.currentSales)}</dd><i style="--bar-width:100%" aria-hidden="true"></i></div>
+        <div><dt>Mismo intervalo del año anterior</dt><dd>{euros(pharmaCase.previousSales)}</dd><i style={`--bar-width:${pharmaCase.previousSales / pharmaCase.currentSales * 100}%`} aria-hidden="true"></i></div>
+        <div><dt>Periodo trabajado</dt><dd>{euros(pharmaCase.currentSales)}</dd><i style="--bar-width:100%" aria-hidden="true"></i></div>
       </dl>
       <small>Finales de oct. 2025 a finales de jul. 2026 frente al mismo intervalo anterior.</small>
     </div>}

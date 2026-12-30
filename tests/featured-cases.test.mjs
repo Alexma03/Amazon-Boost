@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { EUROS_PER_PACK, homeCases } from '../src/data/home-cases.ts';
 import { caseChartSeries, homeShowcase, pharmaCase } from '../src/data/home-showcase.ts';
+import { euros, spanishNumber } from '../src/lib/spanish-number.ts';
 import { casePath, featuredCaseStudies } from '../src/data/case-studies/catalogue.ts';
 
 const { parse } = createRequire(import.meta.resolve('astro'))('parse5');
@@ -71,4 +72,10 @@ test('the figure that counts up is painted apart: the real one never changes in 
   assert.match(engine, /cifra\.dataset\.figure = /);
   assert.doesNotMatch(engine, /cifra\.(textContent|innerHTML|innerText) ?=/);
   assert.match(read('src/styles/featured-cases.css'), /dd\[data-figure\]::after\{content:attr\(data-figure\)/);
+});
+
+test('thousands always carry their dot, whatever builds or opens the page', () => {
+  for (const [amount, written] of [[600, '600'], [1080, '1.080'], [5904.74, '5.904,74'], [788.6, '788,60'], [27778.49, '27.778,49'], [1234567, '1.234.567']]) assert.equal(spanishNumber(amount), written);
+  assert.equal(euros(600, 2), '600,00\u00a0€');
+  for (const path of ['src/data/home-cases.ts', 'src/lib/case-diorama.ts', 'src/components/CaseSummary.astro', 'src/components/CaseSalesChart.astro']) assert.doesNotMatch(read(path), /Intl\.NumberFormat|toLocaleString/, path);
 });

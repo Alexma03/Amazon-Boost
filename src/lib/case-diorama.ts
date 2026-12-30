@@ -42,6 +42,7 @@ import {
 } from 'three';
 import { azar, cargarCarton, estudioDeLuz, forrar, limite, suave } from './parcel-kit';
 import { pauseButton, renew } from './pause-button';
+import { spanishNumber } from './spanish-number';
 
 const LADO = 0.4, // ancho de un paquete
   ALTO = LADO * 0.72 * 1.004,
@@ -548,9 +549,7 @@ export async function cases(root: HTMLElement, { position, frame, wide }: Mando)
       delete g.cifra.dataset.figure;
       return;
     }
-    const n = g.valor * parte;
-    g.cifra.dataset.figure =
-      n.toLocaleString('es-ES', { useGrouping: true, minimumFractionDigits: g.decimales, maximumFractionDigits: g.decimales }) + g.resto;
+    g.cifra.dataset.figure = spanishNumber(g.valor * parte, g.decimales) + g.resto;
   };
 
   const pintar = () => {
