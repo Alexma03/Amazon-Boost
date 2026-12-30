@@ -3,12 +3,24 @@
 export const HOVER_WAIT = 130;
 const MOVING = .2; // px por milisegundo; por debajo, la página se da por parada
 
+// Milisegundos que lleva parada la página
+export function pageRest() {
+  let moved = -1e4, lastY = scrollY, lastTime = performance.now();
+  addEventListener('scroll', () => {
+    const now = performance.now(), y = scrollY;
+    if (Math.abs(y - lastY) / Math.max(1, now - lastTime) > MOVING) moved = now;
+    lastY = y; lastTime = now;
+  }, { passive: true });
+  return () => performance.now() - moved;
+}
+
 export function hoverIntent(list: HTMLElement, rows: string, on = 'is-on', wait = HOVER_WAIT) {
-  let row: Element | null = null, timer = 0, moved = -1e4, lastY = scrollY, lastTime = performance.now();
+  let row: Element | null = null, timer = 0;
+  const rest = pageRest();
   const leave = () => { clearTimeout(timer); row?.classList.remove(on); row = null; };
   const arm = () => {
     clearTimeout(timer);
-    timer = window.setTimeout(() => { if (performance.now() - moved < wait) arm(); else row?.classList.add(on); }, wait);
+    timer = window.setTimeout(() => { if (rest() < wait) arm(); else row?.classList.add(on); }, wait);
   };
   list.addEventListener('pointerover', (event) => {
     if (event.pointerType !== 'mouse') return;
@@ -17,9 +29,4 @@ export function hoverIntent(list: HTMLElement, rows: string, on = 'is-on', wait 
     leave(); row = next; if (row) arm();
   });
   list.addEventListener('pointerleave', leave);
-  addEventListener('scroll', () => {
-    const now = performance.now(), y = scrollY;
-    if (Math.abs(y - lastY) / Math.max(1, now - lastTime) > MOVING) moved = now;
-    lastY = y; lastTime = now;
-  }, { passive: true });
 }

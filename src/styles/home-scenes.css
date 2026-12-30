@@ -1,0 +1,39 @@
+/* Las dos escenas de la portada, «Diagnóstico inicial» en 3D y el mecanismo de «Servicios»: lo que comparten todas las pantallas.
+   home-mobile.css las coloca hasta 760 px y home-desktop.css desde 1024. Entre medias, o si no se pueden pintar,
+   se ven DiagnosticExperience y la lista de servicios en filas. */
+.ab-stage,.ab-gears-scene,.ab-gears>.ab-motion,.ab-gears-controls,.ab-service-go,.ab-services-cta{display:none}
+.ab-services-end{display:contents}
+.ab-stage button,.ab-gears button,.ab-services-end button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* Botón de pausa */
+:is(.ab-stage,.ab-gears) .ab-motion{position:absolute;z-index:2;place-items:center;width:44px;height:44px;border-radius:5px;color:#c9cbc6}
+.ab-motion>span{width:3px;height:12px;margin-right:6px;background:currentColor;box-shadow:6px 0 0 currentColor}
+.ab-motion[aria-pressed="true"]>span{width:0;height:0;margin-right:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor;background:none;box-shadow:none}
+
+/* ---------- Diagnóstico: un escenario negro; la pestaña activa es el foco que lo ilumina. --c y --view los mueve el motor ---------- */
+.ab-stage{--c:var(--ab-orange);--view:0;isolation:isolate;overflow:hidden;overflow:clip;background:#08090b;color:#fff}
+.ab-stage :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:4px}
+.ab-stage .is-ads{--c:var(--ab-orange)}.ab-stage .is-listing{--c:var(--ab-lime)}.ab-stage .is-catalog{--c:var(--ab-blue)}.ab-stage .is-stock{--c:var(--ab-red)}
+.ab-stage-tabs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ab-stage .ab-stage-tabs button{color:#a3a8ad;font-weight:600;transition:color .3s}
+.ab-stage .ab-stage-tabs button[aria-pressed="true"]{color:#fff}
+.ab-stage-lamp{position:absolute;bottom:0;height:2px;translate:calc(var(--view) * 100%) 0;pointer-events:none}
+.ab-stage-lamp::before{content:"";position:absolute;border-radius:2px;background:color-mix(in srgb,var(--c) 40%,#fff)}
+.ab-stage-scene{position:absolute;z-index:-1;pointer-events:none}
+.ab-stage-scene canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.ab-stage-metrics strong{position:absolute;color:transparent;background:linear-gradient(var(--c) 8%,color-mix(in srgb,var(--c) 10%,transparent) 92%);-webkit-background-clip:text;background-clip:text;font-family:var(--titulo);line-height:.9;letter-spacing:-.065em;text-align:center;will-change:transform}
+.ab-stage-details span{position:absolute;z-index:1;color:#b9bec4;line-height:1.5}
+:is(.ab-stage-metrics strong,.ab-stage-details span):not(:first-child){opacity:0} /* el motor las cruza al cambiar de área */
+.ab-stage-mark{position:absolute;z-index:1;left:0;top:0;opacity:0;line-height:1}
+.ab-stage-mark b{position:absolute;left:0;bottom:8px;font-weight:500}
+.ab-stage-mark.is-centered b{bottom:auto;translate:-50% -50%}
+.ab-stage-panel>.ab-button{background:var(--c);color:#131513}
+.ab-stage-word{display:inline-block;overflow:hidden;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.ab-stage-word>span{display:inline-block}
+
+/* ---------- Servicios: la lista de siempre y, detrás o al lado, el mecanismo ---------- */
+.ab-gears{position:relative;isolation:isolate}
+.ab-gears-scene{position:absolute;z-index:-1;overflow:hidden;overflow:clip;pointer-events:none}
+.ab-gears-scene canvas{display:block;opacity:0;transition:opacity .5s}
+.is-live :is(.ab-stage-scene,.ab-gears-scene) canvas{opacity:1}
+.ab-gears-video{position:absolute;left:50%;top:50%;width:2px;height:2px;opacity:.01}

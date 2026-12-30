@@ -45,10 +45,12 @@ test('the four diagnostic areas can be read in the HTML without running the 3D s
   assert.deepEqual(scenes.map((node) => attr(node, 'data-diagnostic-scene')), Object.keys(diagnosticSignals));
 });
 
-test('the desktop downloads nothing of the mobile version, and the 3D waits until it is needed', () => {
+test('each screen downloads only its own version, and the 3D waits until it is needed', () => {
   const page = read('src/components/HomeRedesign.astro');
-  assert.match(page, /if \(!narrow\.matches\) return;[^]*import\("\.\.\/lib\/home-mobile"\)/);
-  assert.doesNotMatch(page, /^\s*import .*home-mobile"/m);
+  assert.match(page, /if \(media\.matches\) void mount\(media\)/);
+  assert.match(page, /mountOn\("\(max-width: 760px\)", [^\n]*import\("\.\.\/lib\/home-mobile"\)/);
+  assert.match(page, /mountOn\("\(min-width: 1024px\)", [^\n]*import\("\.\.\/lib\/home-desktop"\)/);
+  assert.doesNotMatch(page, /^\s*import .*home-(mobile|desktop)"/m);
   const stage = read('src/lib/diagnostic-stage.ts');
   assert.match(stage, /prefers-reduced-motion: reduce/);
   assert.match(stage, /import\('\.\/diagnostic-diorama'\)[^]*catch\(drawings\)/);

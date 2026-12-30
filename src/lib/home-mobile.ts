@@ -1,14 +1,17 @@
-// Montaje de la portada en el móvil. HomeRedesign.astro lo pide solo por debajo de 760 px.
+// Montaje de la portada en el móvil. HomeRedesign.astro lo pide por debajo de 760 px, cada vez que la ventana pasa a ese tamaño.
 import { diagnosticStage } from './diagnostic-stage';
 import { serviceGears } from './service-gears';
 import { swipeTrack } from './swipe-track';
 
+let folded = false;
+
 export function mountHomeMobile(narrow: MediaQueryList) {
   const stage = document.querySelector<HTMLElement>('[data-stage]');
   const gears = document.querySelector<HTMLElement>('[data-gears]');
-  if (stage) { swipeTrack(stage); diagnosticStage(stage); }
+  if (stage) diagnosticStage(stage, swipeTrack(stage).position);
   if (gears) serviceGears(gears, swipeTrack(gears).go);
-  foldServicesAnswer(narrow);
+  if (!folded) foldServicesAnswer(narrow);
+  folded = true;
 }
 
 // La respuesta larga de «Servicios» cierra la sección en el móvil, plegada. En ordenador vuelve a su sitio, junto al título.

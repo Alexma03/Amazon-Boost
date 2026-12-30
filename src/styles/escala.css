@@ -21,6 +21,7 @@
   --t-1-largo:clamp(2.15rem,1.6rem + 2.45vw,4.1rem);  /* título de página largo o en pregunta: 35 → 61 */
   --t-2-portada:clamp(2.6rem,2rem + 2.86vw,5.2rem);   /* títulos grandes de la portada: 43 → 73 */
   --t-2:clamp(2.1rem,1.66rem + 1.9vw,3.5rem);         /* título de sección: 34 → 54 */
+  --t-2-escena:clamp(2.4rem,min(4.78vw,8.8svh),4.88rem); /* título junto a una escena a pantalla completa: 49 → 78, según el alto de la ventana */
   --t-dato:clamp(3rem,2rem + 4.6vw,6.1rem);           /* la cifra protagonista de un caso: 50 → 98 */
   --t-3:clamp(1.65rem,1.4rem + 1.1vw,2.6rem);         /* subtítulo: 27 → 38 */
   --t-cifra:clamp(1.5rem,1.35rem + .55vw,1.9rem);     /* cifras de apoyo: 24 → 30 */

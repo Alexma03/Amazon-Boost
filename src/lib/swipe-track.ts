@@ -34,5 +34,6 @@ export function swipeTrack(root: HTMLElement) {
   steps.forEach((step) => step.addEventListener('click', () => go(current + Number(step.dataset.step))));
   new ResizeObserver(update).observe(track);
   root.classList.add('is-track'); // sin esto se leen todos los paneles, por si el script no llega
-  return { go };
+  const position = () => track.scrollLeft / (panels[1].offsetLeft - panels[0].offsetLeft || 1);
+  return { go, position };
 }

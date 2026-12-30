@@ -1,5 +1,6 @@
 // «Diagnóstico inicial» en 3D: un escenario con 36 paquetes y 25 luces, siempre los mismos, que se recolocan al deslizar.
 // Ventas (1+2+…+8), pedidos (5 pilas), catálogo (9 productos de 4 variantes) y stock (FBA y FBM, 18 y 18) suman 36.
+// En el móvil la formación ocupa todo el lienzo; en ordenador el lienzo es la pantalla entera y la formación va en `frame`.
 import {
   ACESFilmicToneMapping,
   AdditiveBlending,
@@ -28,16 +29,18 @@ import {
   ShaderMaterial,
   SRGBColorSpace,
   TextureLoader,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { pauseButton } from './pause-button';
+import { pauseButton, renew } from './pause-button';
 
 const PAQUETES = 36,
   LUCES = 25,
-  MOTAS = 70,
   H = 0.735,
+  MIRA = 2.12, // altura a la que mira
+  LADO = 10.2, // unidades que ocupa la formación de lado a lado, con su aire
   TAU = Math.PI * 2;
 const limite = (n: number) => Math.min(1, Math.max(0, n));
 const suave = (n: number) => {
@@ -233,17 +236,29 @@ function caja() {
   return g;
 }
 
-export async function diorama(root: HTMLElement) {
-  const lienzo = root.querySelector<HTMLCanvasElement>('[data-canvas]')!,
-    pista = root.querySelector<HTMLElement>('[data-track]')!,
-    paneles = [...pista.querySelectorAll<HTMLElement>('[data-panel]')];
+export interface Mando {
+  position: () => number; // área que toca, de 0 a 3, con decimales a mitad de camino
+  frame?: HTMLElement; // solo en ordenador: la caja de la formación; su base es el suelo
+}
+
+export async function diorama(root: HTMLElement, { position, frame }: Mando) {
+  const lienzo = renew<HTMLCanvasElement>(root, '[data-canvas]');
   const siglas = [...root.querySelectorAll<HTMLElement>('[data-metric]')],
     datos = [...root.querySelectorAll<HTMLElement>('[data-detail]')],
     zonas = root.querySelector<HTMLElement>('[data-zones]')!,
     linea = root.querySelector<HTMLElement>('[data-mark="investment"]')!,
     minimo = root.querySelector<HTMLElement>('[data-mark="minimum"]')!,
-    boton = root.querySelector<HTMLButtonElement>(':scope > [data-pause]')!;
+    boton = renew<HTMLButtonElement>(root, ':scope > [data-pause]');
   const renderer = new WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  if (frame) {
+    // en un ordenador sin tarjeta gráfica el 3D iría a tirones: se avisa con un error y se queda el panel de siempre
+    const gl = renderer.getContext(),
+      tarjeta = gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+    if (/swiftshader|llvmpipe|software|basic render/i.test(tarjeta)) {
+      renderer.dispose();
+      throw new Error(`Sin aceleración gráfica: ${tarjeta}`);
+    }
+  }
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
@@ -283,19 +298,24 @@ export async function diorama(root: HTMLElement) {
   escena.environmentIntensity = 0.2;
 
   const tono = { value: new Color('#ff9900') },
-    reflejo = { value: 0 };
+    reflejo = { value: 0 },
+    borde = { value: frame ? 4.7 : 1e3 }; // en ordenador, lo que sale por los lados se pierde en la oscuridad
   const material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, bumpMap: relieve, bumpScale: 0.7, metalness: 0 });
   material.onBeforeCompile = (s) => {
     s.uniforms.uTono = tono;
     s.uniforms.uReflejo = reflejo;
+    s.uniforms.uBorde = borde;
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying float vAlto;')
+      .replace('#include <common>', '#include <common>\nvarying float vAlto; varying float vLado;')
       .replace(
         '#include <project_vertex>',
-        '#include <project_vertex>\nvec4 sitio = vec4(transformed, 1.); \n#ifdef USE_INSTANCING\nsitio = instanceMatrix * sitio;\n#endif\nvAlto = (modelMatrix * sitio).y;',
+        '#include <project_vertex>\nvec4 sitio = vec4(transformed, 1.); \n#ifdef USE_INSTANCING\nsitio = instanceMatrix * sitio;\n#endif\nvAlto = (modelMatrix * sitio).y; vLado = abs(sitio.x);',
       );
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vAlto; uniform vec3 uTono; uniform float uReflejo;')
+      .replace(
+        '#include <common>',
+        '#include <common>\nvarying float vAlto; varying float vLado; uniform vec3 uTono; uniform float uReflejo; uniform float uBorde;',
+      )
       .replace(
         '#include <map_fragment>',
         'if (uReflejo > .5 ? vAlto > 0. : vAlto < 0.) discard;\n#include <map_fragment>\nfloat cinta = texture2D(roughnessMap, vRoughnessMapUv).b; diffuseColor.rgb = mix(diffuseColor.rgb, uTono * (diffuseColor.r * 1.25), cinta);',
@@ -304,7 +324,10 @@ export async function diorama(root: HTMLElement) {
         '#include <opaque_fragment>',
         'float canto = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); outgoingLight += uTono * canto * .42 + uTono * cinta * .07;\n#include <opaque_fragment>',
       )
-      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif (uReflejo > .5) gl_FragColor *= .42 * exp(vAlto * .8);');
+      .replace(
+        '#include <dithering_fragment>',
+        '#include <dithering_fragment>\nif (uReflejo > .5) gl_FragColor *= .42 * exp(vAlto * .8);\ngl_FragColor *= smoothstep(uBorde + 1.5, uBorde, vLado);',
+      );
   };
   const paquetes = new InstancedMesh(caja(), material, PAQUETES);
   paquetes.castShadow = paquetes.receiveShadow = true;
@@ -337,11 +360,13 @@ export async function diorama(root: HTMLElement) {
   resplandor.frustumCulled = false;
   raiz.add(resplandor);
 
-  const motas = new BufferGeometry(),
+  const MOTAS = frame ? 220 : 70,
+    [izquierda, derecha] = frame ? [-13, 6] : [-5.5, 5.5],
+    motas = new BufferGeometry(),
     sitios = new Float32Array(MOTAS * 3),
     rasgos = new Float32Array(MOTAS * 2);
   for (let i = 0; i < MOTAS; i++) {
-    sitios.set([(azar(i, 50) - 0.5) * 11, azar(i, 51) * 7.6 + 0.1, azar(i, 52) * 6 - 2.4], i * 3);
+    sitios.set([izquierda + azar(i, 50) * (derecha - izquierda), azar(i, 51) * 7.6 + 0.1, azar(i, 52) * 6 - 2.4], i * 3);
     rasgos.set([1.1 + azar(i, 53) ** 3 * 2.6, azar(i, 54)], i * 2);
   }
   motas.setAttribute('position', new BufferAttribute(sitios, 3));
@@ -351,9 +376,17 @@ export async function diorama(root: HTMLElement) {
     premultipliedAlpha: true,
     depthWrite: false,
     blending: AdditiveBlending,
-    uniforms: { uTono: tono, uHora: { value: 0 }, uFoco: { value: 0 }, uPunto: { value: 1 }, uSale: { value: 0 } },
+    uniforms: {
+      uTono: tono,
+      uHora: { value: 0 },
+      uFoco: { value: new Vector2(0, 8.6) }, // dónde está la lámpara
+      uHacia: { value: new Vector2(0, -1) }, // hacia dónde mira
+      uCono: { value: frame ? new Vector2(0.34, 0.05) : new Vector2(0.62, 0.1) },
+      uPunto: { value: 1 },
+      uSale: { value: 0 },
+    },
     vertexShader:
-      'attribute vec2 aRasgo; uniform float uHora; uniform float uFoco; uniform float uPunto; varying float vLuz; void main(){ vec3 p = position; float f = aRasgo.y * 6.283; p.x += sin(uHora * .21 + f) * .5 + sin(uHora * .5 + f * 3.) * .12; p.y = mod(p.y - uHora * (.05 + aRasgo.y * .09), 7.7) + .05; p.z += cos(uHora * .17 + f) * .4; float angulo = atan(abs(p.x - uFoco), 8.6 - p.y); vLuz = smoothstep(.62, .1, angulo) * smoothstep(0., 1.4, p.y) * (.55 + .45 * sin(uHora * 1.3 + f * 5.)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_PointSize = aRasgo.x * uPunto * (26. / gl_Position.w); }',
+      'attribute vec2 aRasgo; uniform float uHora; uniform vec2 uFoco; uniform vec2 uHacia; uniform vec2 uCono; uniform float uPunto; varying float vLuz; void main(){ vec3 p = position; float f = aRasgo.y * 6.283; p.x += sin(uHora * .21 + f) * .5 + sin(uHora * .5 + f * 3.) * .12; p.y = mod(p.y - uHora * (.05 + aRasgo.y * .09), 7.7) + .05; p.z += cos(uHora * .17 + f) * .4; vec2 d = p.xy - uFoco; float angulo = atan(abs(d.x * uHacia.y - d.y * uHacia.x), dot(d, uHacia)); vLuz = smoothstep(uCono.x, uCono.y, angulo) * smoothstep(0., 1.4, p.y) * (.55 + .45 * sin(uHora * 1.3 + f * 5.)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_PointSize = aRasgo.x * uPunto * (26. / gl_Position.w); }',
     fragmentShader:
       'uniform vec3 uTono; uniform float uSale; varying float vLuz; void main(){ float d = length(gl_PointCoord - .5) * 2.; float g = smoothstep(1., .1, d) * vLuz * uSale; gl_FragColor = vec4(mix(uTono, vec3(1.), .45) * g * .85, 0.); }',
   });
@@ -365,7 +398,7 @@ export async function diorama(root: HTMLElement) {
   const foco = new DirectionalLight('#ffeacb', 2.7);
   foco.position.set(-6.5, 10, 6.4);
   foco.castShadow = true;
-  foco.shadow.mapSize.set(1024, 1024);
+  foco.shadow.mapSize.setScalar(frame ? 2048 : 1024);
   foco.shadow.bias = -0.0006;
   foco.shadow.normalBias = 0.02;
   foco.shadow.radius = 5;
@@ -381,7 +414,10 @@ export async function diorama(root: HTMLElement) {
 
   let ancho = 0,
     alto = 0,
-    paso = 1,
+    unidad = 1, // píxeles por unidad, a la altura de la formación
+    centro = 0, // dónde cae la formación en el lienzo
+    suelo = 0,
+    lejania = 26,
     nivel = 0,
     media = 16,
     visible = false,
@@ -392,20 +428,40 @@ export async function diorama(root: HTMLElement) {
     pedido = 0,
     avance = 0,
     giroY = 0,
+    picado = 0,
     subida = 0,
     toqueX = 0,
     toque = 9;
+  const lampara = { x: 0, y: 0, paso: 0 }, // solo en ordenador: la primera pestaña y lo que hay hasta la siguiente
+    raton = { x: 0, y: 0, cerca: 0 }, // en el lienzo, de -1 a 1
+    roce = { x: 0, y: 0, fuerza: 0 }; // en la escena
   const medir = () => {
     const c = lienzo.getBoundingClientRect();
     if (!c.width) return;
     ancho = c.width;
     alto = c.height;
-    paso = paneles[1].offsetLeft - paneles[0].offsetLeft || 1;
-    renderer.setPixelRatio(Math.min([2, 1.5, 1.1][nivel], devicePixelRatio || 1));
-    renderer.setSize(ancho, alto, false);
-    aire.uniforms.uPunto.value = (renderer.getPixelRatio() * ancho) / 390;
     camara.aspect = ancho / alto;
-    camara.updateProjectionMatrix();
+    if (frame) {
+      const f = frame.getBoundingClientRect(),
+        [uno, dos] = [...root.querySelectorAll('[data-go]')].map((b) => b.getBoundingClientRect());
+      unidad = f.width / LADO;
+      centro = f.left - c.left + f.width / 2;
+      suelo = f.bottom - c.top;
+      lejania = 23;
+      camara.fov = (Math.atan(alto / unidad / 2 / lejania) * 360) / Math.PI; // siempre a la misma distancia: cambia el objetivo, no la perspectiva
+      Object.assign(lampara, { x: uno.left - c.left + uno.width / 2, y: uno.bottom - c.top, paso: dos.left - uno.left });
+      // la cámara mira de frente a la formación aunque esté a un lado: se mueve el encuadre, no la cámara
+      camara.setViewOffset(ancho, alto, ancho / 2 - centro, alto / 2 + MIRA * unidad - suelo, ancho, alto);
+    } else {
+      unidad = ancho / 10.4;
+      centro = ancho / 2;
+      lejania = 26 * Math.max(1, 0.92 / camara.aspect);
+      camara.updateProjectionMatrix();
+    }
+    const nitidez = frame ? Math.min(2, Math.sqrt(3.2e6 / (ancho * alto))) * [1, 0.75, 0.55][nivel] : [2, 1.5, 1.1][nivel];
+    renderer.setPixelRatio(Math.min(nitidez, devicePixelRatio || 1));
+    renderer.setSize(ancho, alto, false);
+    aire.uniforms.uPunto.value = (renderer.getPixelRatio() * unidad) / 37.5;
     pedir();
   };
 
@@ -459,6 +515,14 @@ export async function diorama(root: HTMLElement) {
         p.y += sube * (0.25 + p.y * 0.16);
         p.rz += sube * (azar(i, 40) - 0.5) * 0.5;
       }
+      if (roce.fuerza > 0.004) {
+        const dx = p.x - roce.x,
+          dy = p.y - roce.y,
+          n = roce.fuerza * Math.exp(-(dx * dx + dy * dy) / 1.3);
+        p.z += n * 0.85;
+        p.ry += dx * n * 0.42;
+        p.rx -= dy * n * 0.36;
+      }
       m.compose(pos.set(p.x, p.y, p.z), q.setFromEuler(e.set(p.rx, p.ry, p.rz)), esc.setScalar(p.s));
       paquetes.setMatrixAt(i, m);
     }
@@ -494,19 +558,32 @@ export async function diorama(root: HTMLElement) {
       my += LA.y / LUCES;
       mz += LA.z / LUCES;
     }
-    Object.assign(aire.uniforms.uHora, { value: tiempo });
-    aire.uniforms.uFoco.value = (a - 1.5) * 2.44;
+    aire.uniforms.uHora.value = tiempo;
     aire.uniforms.uSale.value = suave(entrada * 1.4 - 0.4);
-    foco.position.set(-7 + a * 4.7, 10, 6.2); // el foco está en la pestaña activa: al deslizar, las sombras giran
+    // el foco está en la pestaña activa: al pasar de una a otra, las sombras giran
+    if (frame) {
+      const x = lampara.x + lampara.paso * a,
+        dx = centro - x,
+        dy = suelo - MIRA * unidad - lampara.y,
+        d = Math.hypot(dx, dy);
+      aire.uniforms.uFoco.value.set(-dx / unidad, (suelo - lampara.y) / unidad);
+      aire.uniforms.uHacia.value.set(dx / d, -dy / d);
+      foco.position.set((-dx / unidad) * 0.72, 10, 6.2);
+      root.style.setProperty('--lamp', `${x.toFixed(1)}px`);
+      root.style.setProperty('--tilt', `${(-Math.atan2(dx, dy)).toFixed(4)}rad`);
+    } else {
+      aire.uniforms.uFoco.value.x = (a - 1.5) * 2.44;
+      foco.position.set(-7 + a * 4.7, 10, 6.2);
+    }
     nucleo.instanceMatrix.needsUpdate = resplandor.instanceMatrix.needsUpdate = medidas.needsUpdate = true;
     punto.position.set(mx, my, mz + 1.6);
 
     // la cámara gira un poco con el dedo y baja al bajar la página
-    const lejos = 26 * Math.max(1, 0.92 / camara.aspect) + Math.sin(Math.PI * u) * 1.6,
+    const lejos = lejania + Math.sin(Math.PI * u) * 1.6,
       az = (a - 1.5) * -0.1 + Math.sin(tiempo * 0.23) * 0.035 + giroY,
-      el = 0.13 + subida * 0.14;
+      el = 0.13 + subida * 0.14 + picado;
     camara.position.set(Math.sin(az) * Math.cos(el) * lejos, 2.35 + Math.sin(el) * lejos, Math.cos(az) * Math.cos(el) * lejos);
-    camara.lookAt(0, 2.12, 0);
+    camara.lookAt(0, MIRA, 0);
 
     renderer.clear();
     raiz.scale.y = -1;
@@ -539,10 +616,12 @@ export async function diorama(root: HTMLElement) {
       s.style.opacity = String(limite(1 - Math.abs(i - a) * 2.6));
     });
     zonas.style.opacity = String(limite(1 - (3 - a) * 3));
+    if (frame) [...zonas.children].forEach((zona, i) => clavar(zona as HTMLElement, i ? 2.42 : -2.42, -0.62, 0.45, 1));
   };
 
   const cuadro = (ahora: number) => {
     pedido = 0;
+    if (!lienzo.isConnected) return renderer.dispose(); // otra versión ha ocupado el sitio
     const entre = ahora - antes;
     antes = ahora;
     if (!ancho) return;
@@ -550,7 +629,7 @@ export async function diorama(root: HTMLElement) {
       marcha = visible && !pausado;
     if (entre < 400 && entrada === 1) {
       media += (entre - media) * 0.05;
-      if (media > [42, 60, 1e9][nivel]) {
+      if (media > (frame ? [27, 40, 1e9] : [42, 60, 1e9])[nivel]) {
         nivel++;
         media = 16;
         medir();
@@ -558,23 +637,35 @@ export async function diorama(root: HTMLElement) {
     }
     if (marcha) tiempo += dt;
     if (visible) entrada = Math.min(1, entrada + dt / 2.1);
-    // los paquetes pesan: siguen al dedo con inercia y un cambio de pestaña dura lo justo para ver el vuelo
-    const falta = pista.scrollLeft / paso - avance,
+    // los paquetes pesan: siguen al dedo o a la rueda con inercia y un cambio de pestaña dura lo justo para ver el vuelo
+    const meta = position(),
+      falta = meta - avance,
       tope = dt * (1.25 + Math.abs(falta) * 0.95),
       mueve = falta * (1 - Math.exp(-dt * 7.5));
-    avance = Math.abs(falta) < 0.0015 ? pista.scrollLeft / paso : avance + Math.min(tope, Math.max(-tope, mueve));
+    avance = Math.abs(falta) < 0.0015 ? meta : avance + Math.min(tope, Math.max(-tope, mueve));
     toque += dt;
     const caja = lienzo.getBoundingClientRect();
     subida += (Math.min(1, Math.max(-1, (caja.top + caja.height / 2 - innerHeight / 2) / innerHeight)) - subida) * 0.12;
+    if (frame) {
+      giroY += (raton.x * -0.07 - giroY) * (1 - Math.exp(-dt * 3));
+      picado += (raton.y * -0.045 - picado) * (1 - Math.exp(-dt * 3));
+      // el rayo del ratón, donde corta el frente de los paquetes
+      pos.set(raton.x, raton.y, 0.5).unproject(camara).sub(camara.position);
+      const t = (0.4 - camara.position.z) / pos.z,
+        k = 1 - Math.exp(-dt * 11);
+      roce.x += (camara.position.x + pos.x * t - roce.x) * k;
+      roce.y += (camara.position.y + pos.y * t - roce.y) * k;
+      roce.fuerza += (raton.cerca - roce.fuerza) * (1 - Math.exp(-dt * 5));
+    }
     pintar();
-    if (marcha || (visible && (entrada < 1 || toque < 1.4 || avance !== pista.scrollLeft / paso))) pedir();
+    if (marcha || (visible && (entrada < 1 || toque < 1.4 || avance !== meta))) pedir();
   };
   function pedir() {
     pedido ||= requestAnimationFrame(cuadro);
   }
 
   new ResizeObserver(medir).observe(lienzo);
-  pista.addEventListener('scroll', pedir, { passive: true });
+  root.addEventListener('scroll', pedir, { passive: true, capture: true }); // la pista del móvil, que está dentro
   addEventListener(
     'scroll',
     () => {
@@ -588,17 +679,31 @@ export async function diorama(root: HTMLElement) {
       antes = performance.now();
       if (visible) pedir();
     },
-    { threshold: 0.22 },
+    { threshold: frame ? 0.6 : 0.22 }, // en ordenador los paquetes están abajo: caen cuando ya se ve su sitio
   ).observe(lienzo);
   // tocar los paquetes los hace saltar, en onda desde el dedo
-  pista.addEventListener('click', (ev) => {
+  root.addEventListener('click', (ev) => {
     const c = lienzo.getBoundingClientRect(),
-      y = (ev.clientY - c.top) / c.height;
-    if ((ev.target as HTMLElement).closest('a') || y < 0 || y > 0.8) return;
-    toqueX = ((ev.clientX - c.left) / c.width - 0.5) * 10.4;
+      y = (ev.clientY - c.top) / c.height,
+      x = (ev.clientX - c.left - centro) / unidad;
+    if ((ev.target as HTMLElement).closest('a, button') || y < 0 || y > (frame ? 1 : 0.8) || Math.abs(x) > 5.6) return;
+    toqueX = x;
     toque = 0;
     pedir();
   });
+  // con ratón, la cámara lo acompaña y los paquetes que tiene cerca se asoman
+  if (frame) {
+    root.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType !== 'mouse') return;
+      const c = lienzo.getBoundingClientRect();
+      raton.x = ((ev.clientX - c.left) / ancho) * 2 - 1;
+      raton.y = 1 - ((ev.clientY - c.top) / alto) * 2;
+      raton.cerca = 1;
+    });
+    root.addEventListener('pointerleave', () => {
+      raton.x = raton.y = raton.cerca = 0;
+    });
+  }
   pauseButton(boton, (pausa) => {
     pausado = pausa;
     antes = performance.now();

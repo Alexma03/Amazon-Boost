@@ -1,7 +1,7 @@
 ---
-// Diagnóstico inicial en el móvil: un escenario en 3D donde los mismos 36 paquetes forman las ventas, los pedidos,
-// el catálogo y el stock. En ordenador se ve DiagnosticExperience. Los cuatro textos están en el HTML.
-// lib/diagnostic-stage.ts lo pone en marcha; si el móvil no puede con el 3D, pone los dibujos animados de siempre.
+// Diagnóstico inicial: un escenario en 3D donde los mismos 36 paquetes forman las ventas, los pedidos, el catálogo y el stock.
+// En el móvil se desliza (lib/home-mobile.ts); en ordenador se queda fijo y avanza al bajar la página (lib/home-desktop.ts).
+// Si no hay 3D, se ven los dibujos animados de siempre (DiagnosticExperience). Los cuatro textos están en el HTML.
 import LayoutGrid from "@lucide/astro/icons/layout-grid";
 import Megaphone from "@lucide/astro/icons/megaphone";
 import MousePointerClick from "@lucide/astro/icons/mouse-pointer-click";
@@ -14,6 +14,7 @@ const areas = Object.entries(diagnosticSignals) as [Area, (typeof diagnosticSign
 const icons = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid, stock: Package };
 ---
 
+<div class="ab-stage-rail" data-stage-rail>
 <div class="ab-stage" data-stage>
   <div class="ab-stage-tabs" role="group" aria-label="Áreas de diagnóstico">
     {areas.map(([id, area], index) => {
@@ -25,7 +26,7 @@ const icons = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid,
 
   <div class="ab-stage-scene" aria-hidden="true">
     <div class="ab-stage-beam"></div>
-    <div class="ab-stage-metrics">{areas.map(([, area]) => <strong data-metric>{area.metric}</strong>)}</div>
+    <div class="ab-stage-metrics" data-frame>{areas.map(([, area]) => <strong data-metric>{area.metric}</strong>)}</div>
     <canvas data-canvas></canvas>
     <div class="ab-stage-details">{areas.map(([, area]) => <span data-detail>{area.detail}</span>)}</div>
     <div class="ab-stage-zones" data-zones><span>FBA</span><span>FBM</span></div>
@@ -45,3 +46,9 @@ const icons = { ads: Megaphone, listing: MousePointerClick, catalog: LayoutGrid,
   </div>
   <button class="ab-motion" type="button" data-pause aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
 </div>
+</div>
+
+<script is:inline>
+  // En ordenador el escenario sustituye al panel si hay 3D. Se decide aquí, antes de pintar, para que la página no cambie de alto después.
+  if (matchMedia("(min-width: 1024px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)").matches && "WebGL2RenderingContext" in window && CSS.supports("overflow", "clip")) document.getElementById("diagnostico").classList.add("has-stage");
+</script>

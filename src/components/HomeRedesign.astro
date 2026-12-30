@@ -13,7 +13,9 @@ import X2 from "./cabeceras/X2.astro";
 import PhoneFrame from "./PhoneFrame.astro";
 import "../styles/home-nuevo.css";
 import "../styles/phone-form.css";
+import "../styles/home-scenes.css";
 import "../styles/home-mobile.css";
+import "../styles/home-desktop.css";
 
 const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20hablar%20sobre%20mi%20cuenta%20de%20Amazon.";
 
@@ -214,15 +216,15 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     const serviceList = document.querySelector<HTMLElement>('.ab-service-list');
     if (serviceList) hoverIntent(serviceList, '.ab-service-row');
 
-    // «Diagnóstico inicial» y «Servicios» tienen montaje propio en el móvil; en ordenador no se descarga
-    const narrow = window.matchMedia("(max-width: 760px)");
-    const mountNarrow = () => {
-      if (!narrow.matches) return;
-      narrow.removeEventListener("change", mountNarrow);
-      void import("../lib/home-mobile").then(({ mountHomeMobile }) => mountHomeMobile(narrow)).catch(() => {});
+    // «Diagnóstico inicial» y «Servicios» se montan de una forma en el móvil y de otra en ordenador; cada uno descarga solo la suya
+    const mountOn = (query: string, mount: (media: MediaQueryList) => Promise<void>) => {
+      const media = window.matchMedia(query);
+      const check = () => { if (media.matches) void mount(media).catch(() => {}); };
+      media.addEventListener("change", check);
+      check();
     };
-    narrow.addEventListener("change", mountNarrow);
-    mountNarrow();
+    mountOn("(max-width: 760px)", (narrow) => import("../lib/home-mobile").then(({ mountHomeMobile }) => mountHomeMobile(narrow)));
+    mountOn("(min-width: 1024px)", () => import("../lib/home-desktop").then(({ mountHomeDesktop }) => mountHomeDesktop()));
 
     document.querySelectorAll<HTMLFormElement>(".audit-form").forEach((form) => {
       form.addEventListener("submit", async (event) => {
@@ -322,9 +324,9 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     <h2>No gestionamos piezas sueltas. Gestionamos el mecanismo completo.</h2>
     <div class="ab-services-answer" data-services-answer><h3>¿Qué servicios ofrece Amznboost como agencia de Amazon?</h3><p>Amznboost ofrece siete servicios a marcas privadas que venden en Amazon España y Europa: auditoría de cuenta, desbloqueo de cuentas e incidencias, gestión de PPC y Amazon Ads, optimización de listings, imágenes de producto, formación para equipos y gestión integral de Seller Central. Se pueden contratar por separado o como gestión completa de la cuenta.</p></div>
   </header>
-  {/* En ordenador, una lista de filas; en el móvil, la misma lista es la pista del mecanismo de engranajes */}
+  {/* La misma lista sirve para todo: en el móvil es la pista del mecanismo de engranajes, en ordenador va a su lado y en tabletas son filas */}
   <div class="ab-gears" data-gears data-clips={services.map((service) => service.step.toLowerCase()).join(" ")}>
-    <div class="ab-gears-scene" aria-hidden="true"><canvas data-canvas></canvas></div>
+    <div class="ab-gears-scene" aria-hidden="true"><canvas data-canvas></canvas><div class="ab-gears-frame" data-frame></div></div>
     <div class="ab-service-list" data-track>
       {services.map((service) => (
         <a class="ab-service-row" href={service.href} data-panel>
@@ -349,6 +351,14 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     <p class="ab-services-more"><a class="ab-link" href="/servicios/"><span>Ver todos los servicios<span class="ab-wide-only">, incluidos lanzamiento de marca y expansión en Europa</span></span> <Icon name="arrow-up-right" size={18} /></a></p>
   </div>
 </section>
+
+<script is:inline>
+  // En ordenador, los verbos y el mecanismo sustituyen a las filas. Se decide aquí, antes de pintar, para que la página no cambie de alto después.
+  if (matchMedia("(min-width: 1024px)").matches) {
+    document.getElementById("services").classList.add("has-gears");
+    document.querySelector(".ab-service-row:last-child").classList.add("is-open");
+  }
+</script>
 
 <section class="ab-method-section" id="direccion-estrategica" aria-labelledby="ab-strategy-title">
   <div class="ab-strategy-shell">

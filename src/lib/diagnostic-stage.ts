@@ -1,6 +1,6 @@
 // Decide qué ve cada móvil en «Diagnóstico inicial»: el escenario en 3D o, si no puede con él o pide menos movimiento,
 // los dibujos animados de siempre. El 3D pesa, así que se pide al acercarse a la sección.
-export function diagnosticStage(root: HTMLElement) {
+export function diagnosticStage(root: HTMLElement, position: () => number) {
   splitTitles(root);
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const drawings = () => { void import('./diagnostic-drawings').then(({ showDrawings }) => showDrawings(root, quiet)).catch(() => {}); };
@@ -8,13 +8,13 @@ export function diagnosticStage(root: HTMLElement) {
   const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();
-    import('./diagnostic-diorama').then(({ diorama }) => diorama(root)).catch(drawings);
+    import('./diagnostic-diorama').then(({ diorama }) => diorama(root, { position })).catch(drawings);
   }, { rootMargin: '600px 0px' });
   near.observe(root);
 }
 
 // Cada palabra del título sube por su cuenta al llegar a su panel. Se parten aquí: en el HTML, el título es una frase entera.
-function splitTitles(root: HTMLElement) {
+export function splitTitles(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-panel] h3').forEach((title) => {
     const words = title.textContent!.trim().split(/\s+/).map((word, index) => {
       const mask = document.createElement('span');
