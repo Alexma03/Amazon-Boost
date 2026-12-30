@@ -51,6 +51,7 @@ export function serviceMechanism(root: HTMLElement) {
     cy = m.top - caja.top + m.height / 2;
     const nitidez = Math.min(2, Math.sqrt(3.6e6 / (ancho * alto))) * [1, 0.75, 0.55][nivel];
     kit.medir(ancho, alto, Math.min(nitidez, devicePixelRatio || 1), 0, nivel < 2);
+    turno = true; // al cambiar de tamaño el lienzo se borra: el siguiente cuadro no se salta
     pedir();
   };
 

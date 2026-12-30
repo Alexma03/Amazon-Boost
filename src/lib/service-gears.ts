@@ -37,6 +37,7 @@ export function serviceGears(root: HTMLElement, ir: (servicio: number) => void) 
     alza = parseFloat(getComputedStyle(root).getPropertyValue('--rise')) || 0;
     paso = paneles[1].offsetLeft - paneles[0].offsetLeft || 1;
     kit.medir(ancho, alto, Math.min([2, 1.5, 1.1][nivel], devicePixelRatio || 1), alza, nivel < 2);
+    turno = true; // al cambiar de tamaño el lienzo se borra: el siguiente cuadro no se salta
     pedir();
   };
 
