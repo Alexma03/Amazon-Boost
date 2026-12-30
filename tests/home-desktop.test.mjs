@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { stageFlight } from '../src/lib/stage-flight.ts';
 import { stageScroll } from '../src/lib/stage-scroll.ts';
 
 const { parse } = createRequire(import.meta.url)('postcss');
@@ -33,6 +34,30 @@ test('nothing of the desktop version leaks below 1024 px, and it needs its class
   assert.equal(sheet.nodes.find((node) => node.type === 'atrule').params, '(min-width:1024px) and (min-height:540px)', 'la misma ventana que decide la página');
 });
 
+test('every change of area is a whole flight: it starts where the parcels are and always lands', () => {
+  // cuatro formaciones de mentira, con sus paquetes desordenados y moviéndose
+  const formations = [0, 1, 2, 3].map((area) => (i, time, into) => Object.assign(into, { x: ((i * (area * 7 + 5)) % 36) / 4 - 4.5, y: (i % (area + 2)) * .7, z: Math.sin(time) * .1, rx: 0, ry: area === 2 ? Math.PI * 2 : 0, rz: 0, s: 1 - area * .05 }));
+  const tones = [[36, 1, .5], [78, 1, .6], [219, 1, .7], [365, 1, .7]];
+  const flight = stageFlight(formations, 36, tones, 0);
+  const all = () => Array.from({ length: 36 }, (_, i) => { const into = {}; flight.place(i, into); return into; });
+  const key = (list) => list.map(({ x, y }) => `${x.toFixed(3)},${y.toFixed(3)}`).sort().join(' ');
+  const slotsOf = (area) => key(Array.from({ length: 36 }, (_, i) => { const into = {}; formations[area](i, 0, into); return into; }));
+  const land = () => { let steps = 0; while (flight.flying) { flight.step(1 / 60, true); all(); steps++; assert.ok(steps < 90, 'menos de segundo y medio'); } };
+
+  all(); assert.equal(key(all()), slotsOf(0));
+  for (const area of [1, 2, 3, 0, 2]) {
+    flight.go(area); land();
+    assert.equal(key(all()), slotsOf(area), `los 36 en su sitio, sin dos en el mismo: ${area}`);
+    assert.deepEqual(flight.now.presence.map(Math.round), [0, 1, 2, 3].map((item) => Number(item === area)));
+    for (const [value, end] of [[flight.now.glow, 1], [flight.now.light, 1], [flight.now.way, area]]) assert.ok(Math.abs(value - end) < 1e-6, `${value} → ${end}`);
+  }
+  // cambiar de idea en pleno vuelo no da un salto
+  flight.go(0); for (let i = 0; i < 25; i++) { flight.step(1 / 60, true); all(); }
+  const before = all(); flight.go(3); flight.step(1 / 60, true);
+  all().forEach((pose, i) => assert.ok(Math.hypot(pose.x - before[i].x, pose.y - before[i].y, pose.z - before[i].z) < .12, `paquete ${i}`));
+  land(); assert.equal(key(all()), slotsOf(3));
+});
+
 test('scrolling takes the stage through the four areas and every tab goes to its own', () => {
   const kept = {};
   const page = { y: 0, listeners: {} };
@@ -58,8 +83,8 @@ test('scrolling takes the stage through the four areas and every tab goes to its
     for (let y = 1100; y <= 2500; y += 10) {
       scrollTo({ top: y });
       const now = position();
-      assert.ok(now >= before && now <= 3, `${y}: ${before} → ${now}`); // nunca va hacia atrás
-      assert.equal(shown(), String(Math.round(now)), `${y}`); // un solo texto, el del área que toca
+      assert.ok(Number.isInteger(now) && now >= before && now <= before + 1, `${y}: ${before} → ${now}`); // siempre un área entera, y sin saltarse ninguna
+      assert.equal(shown(), String(now), `${y}`); // un solo texto, el suyo
       before = now;
     }
     assert.equal(before, 3);

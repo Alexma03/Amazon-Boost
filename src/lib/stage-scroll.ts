@@ -1,10 +1,7 @@
 // En ordenador el escenario se queda fijo bajo la cabecera y, al bajar la página, pasa de un área a la siguiente.
-// El desplazamiento es el de siempre: aquí solo se lee por dónde va. Las pestañas ([data-go]) llevan al punto de su área.
+// El desplazamiento es el de siempre: aquí solo se lee qué área toca, y el cambio lo hace cada escena entero, por su cuenta: aunque la página
+// se quede entre dos, en pantalla siempre hay una. Las pestañas ([data-go]) llevan al punto de su área.
 const HOLD = .3; // lo que descansan la primera y la última, en tramos
-const REST = .16; // lo que descansa cada área antes y después de cambiar
-
-const limit = (n: number, top = 1) => Math.min(top, Math.max(0, n));
-const ease = (n: number) => { const t = limit(n); return t * t * (3 - 2 * t); };
 
 export function stageScroll(rail: HTMLElement, stage: HTMLElement) {
   const panels = [...stage.querySelectorAll<HTMLElement>('[data-panel]')];
@@ -16,7 +13,7 @@ export function stageScroll(rail: HTMLElement, stage: HTMLElement) {
 
   const start = () => (parseFloat(getComputedStyle(stage).top) || 0) - rail.getBoundingClientRect().top; // lo que se ha bajado desde que se fija
   const travel = () => rail.offsetHeight - stage.offsetHeight;
-  const leg = () => limit((start() / (travel() || 1)) * legs - HOLD, last);
+  const leg = () => Math.min(last, Math.max(0, (start() / (travel() || 1)) * legs - HOLD));
 
   const update = () => {
     frame = 0;
@@ -36,12 +33,6 @@ export function stageScroll(rail: HTMLElement, stage: HTMLElement) {
   tabs.forEach((tab) => tab.addEventListener('click', () => go(Number(tab.dataset.go))));
   update();
 
-  return {
-    go,
-    position: () => {
-      if (travel() < 1) return Math.max(0, current); // con la ventana más estrecha, el 3D espera donde estaba
-      const now = leg(), from = Math.min(last - 1, Math.floor(now));
-      return from + ease((now - from - REST) / (1 - 2 * REST));
-    },
-  };
+  // con la ventana más estrecha, el escenario no está fijo y la escena espera donde estaba
+  return { go, position: () => Math.max(0, current) };
 }

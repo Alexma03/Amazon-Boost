@@ -1,6 +1,7 @@
 // «Diagnóstico inicial» en 3D: un escenario con 36 paquetes y 25 luces, siempre los mismos, que se recolocan al deslizar.
 // Ventas (1+2+…+8), pedidos (5 pilas), catálogo (9 productos de 4 variantes) y stock (FBA y FBM, 18 y 18) suman 36.
-// En el móvil la formación ocupa todo el lienzo; en ordenador el lienzo es la pantalla entera y la formación va en `frame`.
+// En el móvil la formación ocupa todo el lienzo y los paquetes siguen al dedo; en ordenador el lienzo es la pantalla entera, la formación
+// va en `frame` y cada cambio de área es un vuelo entero, que no se puede quedar a medias (stage-flight.ts).
 import {
   ACESFilmicToneMapping,
   AdditiveBlending,
@@ -33,6 +34,7 @@ import {
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { azar, cargarCarton, estudioDeLuz, forrar, frena, limite, rebota, suave, TAU } from './parcel-kit';
 import { pauseButton, renew } from './pause-button';
+import { type Pose, pose, stageFlight } from './stage-flight';
 
 const PAQUETES = 36,
   LUCES = 25,
@@ -53,8 +55,6 @@ const mezclar = (c: Color, a: number) => {
     v = (j: number) => x[j] + (y[j] - x[j]) * t;
   return c.setHSL((v(0) % 360) / 360, v(1), v(2), SRGBColorSpace);
 };
-type Pose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number };
-const pose = (): Pose => ({ x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 });
 const poner = (p: Pose, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, s = 1) => {
   p.x = x;
   p.y = y;
@@ -133,9 +133,10 @@ const formar: ((i: number, t: number, p: Pose) => void)[] = [
       r = i % 18,
       c = r % 3,
       f = Math.floor(r / 3),
-      g = (((t + 1.1 - zona * 4) % 8) + 8) % 8;
+      desde = t + 1.1 - zona * 4,
+      g = desde % 8;
     poner(p, dir * 2.42 + (c - 1) * 1.05 + (azar(i) - 0.5) * 0.03, (f + 0.5) * H, (azar(i, 1) - 0.5) * 0.07, 0, (azar(i, 2) - 0.5) * 0.08);
-    if (f < 3) return;
+    if (f < 3 || desde < 0) return; // hasta que le toca, la zona está llena
     const va = g - 0.3 - ((5 - f) * 3 + (zona ? 2 - c : c)) * 0.34,
       sale = limite(va / 0.85),
       sube = limite((va - 0.85) / 0.1),
@@ -199,7 +200,7 @@ const encender: ((i: number, t: number, l: Luz) => void)[] = [
 const caja = () => forrar(new RoundedBoxGeometry(1, 0.72, 0.86, 3, 0.028));
 
 export interface Mando {
-  position: () => number; // área que toca, de 0 a 3, con decimales a mitad de camino
+  position: () => number; // área que toca, de 0 a 3; en el móvil, con decimales mientras se desliza
   frame?: HTMLElement; // solo en ordenador: la caja de la formación; su base es el suelo
 }
 
@@ -398,6 +399,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     pedir();
   };
 
+  const vuelo = frame && stageFlight(formar, PAQUETES, TONOS, position()); // solo en ordenador
   const A = pose(),
     B = pose(),
     LA: Luz = { ...pose(), largo: 1 },
@@ -410,22 +412,23 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     c1 = new Color(),
     blanco = new Color('#ffffff');
   const pintar = () => {
-    const a = limite(avance / 3) * 3,
+    const a = vuelo ? vuelo.now.way : limite(avance / 3) * 3,
       k = Math.min(2, Math.floor(a)),
-      u = a - k;
+      u = a - k,
+      luz = vuelo ? vuelo.now.glow : 1;
     let mx = 0,
       my = 0,
       mz = 0;
     for (let i = 0; i < PAQUETES; i++) {
-      formar[k](i, tiempo, A);
-      let p = A;
-      if (u > 0.0005) {
+      if (vuelo) vuelo.place(i, A);
+      else formar[k](i, tiempo, A);
+      const p = A;
+      if (!vuelo && u > 0.0005) {
         formar[k + 1](i, tiempo, B);
         const v = suave((u - azar(i, 9) * 0.4) / 0.6),
           arco = Math.sin(Math.PI * v),
           vx = Math.round(azar(i, 11) * 2 - 1) || 1,
           vy = Math.round(azar(i, 12) * 2 - 1);
-        p = A;
         A.x += (B.x - A.x) * v;
         A.y += (B.y - A.y) * v + arco * (0.5 + azar(i, 13) * 2.4);
         A.z += (B.z - A.z) * v + arco * (1.2 + azar(i, 14) * 6.2);
@@ -460,15 +463,23 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
       paquetes.setMatrixAt(i, m);
     }
     paquetes.instanceMatrix.needsUpdate = true;
-    mezclar(c1, a);
+    if (vuelo) {
+      const [h, s, l] = vuelo.now.tone;
+      c1.setHSL((((h % 360) + 360) % 360) / 360, s, l, SRGBColorSpace);
+    } else mezclar(c1, a);
     tono.value.copy(c1);
     contraA.color.copy(c1);
     contraB.color.copy(c1);
     punto.color.copy(c1);
+    contraA.intensity = 2.6 * (0.3 + 0.7 * luz);
+    contraB.intensity = 2 * (0.3 + 0.7 * luz);
+    punto.intensity = 3.2 * luz;
+    foco.intensity = 2.7 * (0.55 + 0.45 * luz);
     (nucleo.material as MeshBasicMaterial).color.lerpColors(c1, blanco, 0.62);
     for (let i = 0; i < LUCES; i++) {
-      encender[k](i, tiempo, LA);
-      if (u > 0.0005) {
+      if (vuelo) encender[vuelo.now.lightArea](i, vuelo.clock[vuelo.now.lightArea], LA);
+      else encender[k](i, tiempo, LA);
+      if (!vuelo && u > 0.0005) {
         encender[k + 1](i, tiempo, LB);
         const v = suave((u - azar(i, 30) * 0.3) / 0.7),
           arco = Math.sin(Math.PI * v);
@@ -480,7 +491,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
         LA.s += (LB.s - LA.s) * v;
         LA.largo += (LB.largo - LA.largo) * v;
       }
-      const s = LA.s * limite(entrada * 5 - 3.4 - i * 0.05);
+      const s = LA.s * limite(entrada * 5 - 3.4 - i * 0.05) * (vuelo ? suave(vuelo.now.light * 1.5 - i * 0.02) : 1);
       q.setFromEuler(e.set(0, LA.ry, LA.rz));
       m.compose(pos.set(LA.x, LA.y, LA.z), q, esc.set(LA.largo * s, s, s));
       nucleo.setMatrixAt(i, m);
@@ -492,7 +503,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
       mz += LA.z / LUCES;
     }
     aire.uniforms.uHora.value = tiempo;
-    aire.uniforms.uSale.value = suave(entrada * 1.4 - 0.4);
+    aire.uniforms.uSale.value = suave(entrada * 1.4 - 0.4) * luz;
     // el foco está en la pestaña activa: al pasar de una a otra, las sombras giran
     if (frame) {
       const x = lampara.x + lampara.paso * a,
@@ -512,7 +523,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     punto.position.set(mx, my, mz + 1.6);
 
     // la cámara gira un poco con el dedo y baja al bajar la página
-    const lejos = lejania + Math.sin(Math.PI * u) * 1.6,
+    const lejos = lejania + (vuelo ? 0 : Math.sin(Math.PI * u) * 1.6),
       az = (a - 1.5) * -0.1 + Math.sin(tiempo * 0.23) * 0.035 + giroY,
       el = 0.13 + subida * 0.14 + picado;
     camara.position.set(Math.sin(az) * Math.cos(el) * lejos, 2.35 + Math.sin(el) * lejos, Math.cos(az) * Math.cos(el) * lejos);
@@ -531,10 +542,12 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
 
     root.style.setProperty('--c', c1.getStyle());
     root.style.setProperty('--view', a.toFixed(4));
+    // cuánto se ve de cada área: en el móvil depende del dedo; en ordenador, del vuelo
+    const ve = (i: number, filo: number) => (vuelo ? vuelo.now.presence[i] : limite(1 - Math.abs(i - a) * filo));
     siglas.forEach((s, i) => {
-      const d = i - a;
-      s.style.opacity = String(limite(1 - Math.abs(d) * 2.1));
-      s.style.transform = `translate3d(${(d * 46).toFixed(2)}%,0,0)`;
+      const sale = vuelo ? (1 - ve(i, 0)) * (i === vuelo.target ? vuelo.direction : -vuelo.direction) * 8 : (i - a) * 46;
+      s.style.opacity = String(ve(i, 2.1));
+      s.style.transform = `translate3d(${sale.toFixed(2)}%,0,0)`;
     });
     const clavar = (el: HTMLElement, x: number, y: number, z: number, ve: number) => {
       el.style.opacity = String(ve);
@@ -543,13 +556,16 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
         el.style.transform = `translate3d(${(((pos.x + 1) / 2) * ancho).toFixed(1)}px,${(((1 - pos.y) / 2) * alto).toFixed(1)}px,0)`;
       }
     };
-    clavar(linea, -4.72, 1.66, 0.66, limite(1 - a * 4) * limite(entrada * 5 - 4));
-    clavar(minimo, 0, 3 * H, 0.62, limite(1 - (3 - a) * 3) * limite(entrada * 5 - 4));
+    clavar(linea, -4.72, 1.66, 0.66, ve(0, 4) * limite(entrada * 5 - 4));
+    clavar(minimo, 0, 3 * H, 0.62, ve(3, 3) * limite(entrada * 5 - 4));
     datos.forEach((s, i) => {
-      s.style.opacity = String(limite(1 - Math.abs(i - a) * 2.6));
+      s.style.opacity = String(ve(i, 2.6));
     });
-    zonas.style.opacity = String(limite(1 - (3 - a) * 3));
-    if (frame) [...zonas.children].forEach((zona, i) => clavar(zona as HTMLElement, i ? 2.42 : -2.42, -0.62, 0.45, 1));
+    zonas.style.opacity = String(ve(3, 3));
+    if (frame) {
+      root.style.setProperty('--on', luz.toFixed(3));
+      [...zonas.children].forEach((zona, i) => clavar(zona as HTMLElement, i ? 2.42 : -2.42, -0.62, 0.45, 1));
+    }
   };
 
   const cuadro = (ahora: number) => {
@@ -570,12 +586,16 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
     }
     if (marcha) tiempo += dt;
     if (visible || (asoma && entrada > 0)) entrada = Math.min(1, entrada + dt / 2.1);
-    // los paquetes pesan: siguen al dedo o a la rueda con inercia y un cambio de pestaña dura lo justo para ver el vuelo
+    // en ordenador, cada cambio es un vuelo entero; en el móvil, los paquetes pesan y siguen al dedo con inercia
     const meta = position(),
       falta = meta - avance,
       tope = dt * (1.25 + Math.abs(falta) * 0.95),
       mueve = falta * (1 - Math.exp(-dt * 7.5));
-    avance = Math.abs(falta) < 0.0015 ? meta : avance + Math.min(tope, Math.max(-tope, mueve));
+    if (vuelo) {
+      vuelo.go(meta);
+      vuelo.step(dt, marcha);
+    } else avance = Math.abs(falta) < 0.0015 ? meta : avance + Math.min(tope, Math.max(-tope, mueve));
+    const cambia = vuelo ? vuelo.flying : avance !== meta;
     toque += dt;
     const caja = lienzo.getBoundingClientRect();
     subida += (Math.min(1, Math.max(-1, (caja.top + caja.height / 2 - innerHeight / 2) / innerHeight)) - subida) * 0.12;
@@ -591,7 +611,7 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
       roce.fuerza += (raton.cerca - roce.fuerza) * (1 - Math.exp(-dt * 5));
     }
     pintar();
-    if (marcha || (asoma && ((entrada > 0 && entrada < 1) || toque < 1.4 || avance !== meta))) pedir();
+    if (marcha || (asoma && ((entrada > 0 && entrada < 1) || toque < 1.4 || cambia))) pedir();
   };
   function pedir() {
     pedido ||= requestAnimationFrame(cuadro);
