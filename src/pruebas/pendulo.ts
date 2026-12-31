@@ -59,7 +59,7 @@ vec3 mira(vec3 o, vec3 d, out float quien){
     int i; float t = cerca(o, d, no, i); vec3 n; float s = fondo(o, d, n).x;
     if (i < 0 || (s < t)) {
       if (r == 0 && s < 1e8) { // el papel, un poco satinado: las bolas se adivinan en él
-        vec3 p = o + d * s, c = pinta(o, d, uLod); if (n.y > .9) { vec3 e = reflect(d, n); int j; float k = cerca(p, e, -1, j); if (j >= 0) { vec3 q = p + e * k, m = normalize(q - uBola[j]); vec3 v = estudio(q, reflect(e, m)); if (reflect(e, m).z < 0.) v = uPapel * .8; c = mix(c, v * uTono[j], .17 * exp(-k * .42) * (1. - max(0., -d.y) * .7)); } }
+        vec3 p = o + d * s, c = pinta(o, d, uLod); if (n.y > .9) { vec3 e = reflect(d, n); int j; float k = cerca(p, e, -1, j); if (j >= 0) { vec3 q = p + e * k, m = normalize(q - uBola[j]); vec3 v = estudio(q, reflect(e, m)); if (reflect(e, m).z < 0.) v = uPapel * .8; c = mix(c, v * uTono[j], .13 * exp(-k * .85) * (1. - max(0., -d.y) * .7)); } }
         return suma + luz * c;
       }
       return suma + luz * pinta(o, d, r == 0 ? uLod : 5.);

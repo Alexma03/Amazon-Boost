@@ -17,7 +17,7 @@ main .ab-case-section{--view:0;--tabs:clamp(60px,10svh,76px);position:relative;d
 .ab-case{display:grid;grid-template:"copy proof" auto "side proof" 1fr/minmax(0,5fr) minmax(0,7fr);gap:0 clamp(40px,6.4vw,108px);align-items:start}
 .ab-case-copy{grid-area:copy}
 .ab-case-copy h3 span{color:var(--ab-orange);white-space:nowrap}
-.ab-case-copy h3{margin:0;font-size:var(--t-2);line-height:1.04;letter-spacing:-.034em;text-wrap:balance}
+.ab-case-copy h3{margin:0;font-size:var(--t-2-caso);line-height:1.04;letter-spacing:-.034em;text-wrap:balance}
 .ab-case-copy p{max-width:32em;margin:clamp(14px,1.5vw,22px) 0 clamp(20px,2vw,28px);color:#c3c9d1;font-size:var(--t-entrada);line-height:1.55}
 .ab-case-copy .ab-button{gap:28px;background:var(--ab-orange);color:#131513}
 
@@ -44,7 +44,7 @@ main .ab-case-section{--view:0;--tabs:clamp(60px,10svh,76px);position:relative;d
 .ab-case-reading strong{color:var(--ab-orange);font-family:var(--titulo);font-size:clamp(1.7rem,1.2rem + 1.7vw,2.8rem);font-weight:600;line-height:1;letter-spacing:-.045em}
 
 /* La gráfica: 1000 × 400 estirados al hueco; los puntos y los nombres son HTML, para que no se deformen */
-.ab-case-plot{--drawn:1;position:relative;flex:1 0 clamp(230px,24vw,372px);max-height:560px;margin:clamp(10px,1vw,16px) 10px 34px 46px;touch-action:pan-y;cursor:crosshair}
+.ab-case-plot{--drawn:1;position:relative;flex:1 1 clamp(230px,24vw,372px);min-height:200px;max-height:560px;margin:clamp(10px,1vw,16px) 10px 34px 46px;touch-action:pan-y;cursor:crosshair}
 .ab-case-line{position:absolute;left:0;right:-10px;height:1px;background:rgb(244 244 239/.1)}
 .ab-case-line:last-of-type{background:rgb(244 244 239/.26)}
 .ab-case-line b{font-style:normal;position:absolute;right:100%;margin-right:12px;translate:0 -50%;color:#a3a8ad;font-size:var(--t-nota);font-weight:400;white-space:nowrap}
@@ -72,6 +72,18 @@ main .ab-case-section{--view:0;--tabs:clamp(60px,10svh,76px);position:relative;d
   .is-ready .ab-case.is-current{transition-delay:0s}
   .is-ready .ab-case>*{transition:opacity .55s .16s,transform .9s var(--out) .16s}
   .is-ready .ab-case:not(.is-current)>*{opacity:0;transform:translateY(18px);transition:opacity .25s,transform 0s .3s}
+}
+/* En ordenador, el caso entero cabe en la ventana: la foto y la gráfica toman el alto que queda */
+@media(min-width:1024px){
+  main .ab-case-section{--libre:calc(100svh - 64px - var(--tabs));padding-bottom:clamp(28px,4.6svh,52px)}
+  .ab-case-section .ab-overline#ab-cases-title{margin-top:clamp(18px,3.4svh,34px)}
+  .ab-cases-track{margin-top:clamp(12px,1.8svh,18px)}
+  .is-ready .ab-cases-track{min-height:min(calc(var(--libre) - clamp(28px,4.6svh,52px) - clamp(18px,3.4svh,34px) - 36px),820px)}
+  .ab-case-plot{flex-basis:200px}
+  .ab-case-product{width:auto;max-width:100%;height:clamp(210px,calc(var(--libre) - 470px),430px);margin-top:clamp(12px,2.2svh,26px)}
+  .ab-case-changes{margin-top:clamp(20px,3.4svh,48px)}
+  .ab-case-changes li{padding:clamp(9px,1.5svh,16px) 0}
+  .ab-case-metrics{margin-bottom:clamp(18px,3svh,40px);padding-bottom:clamp(14px,2.2svh,26px)}
 }
 @media(max-width:1239px){.ab-case-months.is-dense span:nth-child(even):not(.is-on){opacity:0}}
 @media(min-width:761px) and (max-width:1023px){
