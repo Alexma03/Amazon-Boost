@@ -1,12 +1,10 @@
-/* Las escenas de la portada, los dos escenarios de paquetes y el mecanismo de «Servicios»: lo que comparten todas las pantallas.
-   home-mobile.css las coloca hasta 760 px y home-desktop.css desde 1024. Entre medias, o si no se pueden pintar,
-   se ven DiagnosticExperience, los casos con sus barras (featured-cases.css) y la lista de servicios en filas. */
-.ab-stage,.ab-gears-scene,.ab-gears>.ab-motion,.ab-gears-controls,.ab-service-go,.ab-services-cta{display:none}
-.ab-services-end{display:contents}
-.ab-stage button,.ab-gears button,.ab-services-end button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* El escenario de «Diagnóstico inicial»: lo que comparten todas las pantallas. home-mobile.css lo coloca hasta 760 px y home-desktop.css
+   desde 1024. Entre medias, o si no se puede pintar, se ve DiagnosticExperience. */
+.ab-stage{display:none}
+.ab-stage button,.ab-services-end button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 /* Botón de pausa */
-:is(.ab-stage,.ab-gears) .ab-motion{position:absolute;z-index:2;place-items:center;width:44px;height:44px;border-radius:5px;color:#c9cbc6}
+.ab-stage .ab-motion{position:absolute;z-index:2;place-items:center;width:44px;height:44px;border-radius:5px;color:#c9cbc6}
 .ab-motion>span{width:3px;height:12px;margin-right:6px;background:currentColor;box-shadow:6px 0 0 currentColor}
 .ab-motion[aria-pressed="true"]>span{width:0;height:0;margin-right:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor;background:none;box-shadow:none}
 
@@ -30,10 +28,4 @@
 .ab-stage-panel>.ab-button{background:var(--c);color:#131513}
 .ab-stage-word{display:inline-block;overflow:hidden;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
 .ab-stage-word>span{display:inline-block}
-
-/* ---------- Servicios: la lista de siempre y, detrás o al lado, el mecanismo ---------- */
-.ab-gears{position:relative;isolation:isolate}
-.ab-gears-scene{position:absolute;z-index:-1;overflow:hidden;overflow:clip;pointer-events:none}
-.ab-gears-scene canvas{display:block;opacity:0;transition:opacity .5s}
-.is-live :is(.ab-stage-scene,.ab-gears-scene) canvas{opacity:1}
-.ab-gears-video{position:absolute;left:50%;top:50%;width:2px;height:2px;opacity:.01}
+.is-live .ab-stage-scene canvas{opacity:1}

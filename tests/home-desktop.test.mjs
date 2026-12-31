@@ -31,7 +31,7 @@ test('the desktop version is decided before painting and never without what it n
 test('nothing of the desktop version leaks below 1024 px, and it needs its class', () => {
   const sheet = parse(read('src/styles/home-desktop.css'));
   sheet.each((node) => { if (node.type !== 'comment') assert.match(`${node.name} ${node.params}`, /^media \(min-width:1024px\)/); });
-  sheet.walkRules((rule) => rule.selectors.forEach((selector) => assert.match(selector, /^(main$|\.has-(stage|gears)[ .{]?|\.has-(stage|gears)$)/, selector)));
+  sheet.walkRules((rule) => rule.selectors.forEach((selector) => assert.match(selector, /^(main$|\.has-stage([ .{]|$))/, selector)));
   assert.equal(sheet.nodes.find((node) => node.type === 'atrule').params, '(min-width:1024px) and (min-height:540px)', 'la misma ventana que decide la página');
 });
 

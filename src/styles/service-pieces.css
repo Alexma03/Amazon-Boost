@@ -1,0 +1,65 @@
+/* «Servicios»: el verbo de cada servicio, de lado a lado, sobre el papel de la página. Lo coloca esta hoja, como texto; la escena
+   (lib/service-pieces.ts) lo mide y pone las piezas justo encima. Sin JavaScript se leen los siete servicios seguidos. */
+.ab-pieces{--view:0;margin-top:var(--cabeza)}
+:is(.ab-pieces-tabs,.ab-pieces-scene,.ab-pieces-steps,.ab-pieces>.ab-motion),.ab-services-cta{display:none}
+.ab-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px clamp(24px,4vw,72px);align-items:baseline;padding-block:clamp(16px,2vw,28px)}
+.ab-piece-word{font-family:var(--titulo);font-size:var(--t-2);font-weight:600;line-height:1;letter-spacing:-.048em}
+.ab-piece-text h3{margin:0;font-size:var(--t-4);line-height:1.2}
+.ab-piece-text p{margin:8px 0 0;color:var(--body);font-size:var(--t-entrada);line-height:1.5}
+.ab-piece-text a{display:inline-flex;align-items:center;gap:10px;margin-top:12px;color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--ab-orange);text-decoration-thickness:2px;text-underline-offset:6px}
+.ab-piece-text a:hover{text-decoration-thickness:4px}
+.ab-piece-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ab-pieces button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){.ab-piece{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Un servicio cada vez ---------- */
+.has-pieces .ab-pieces{--side:var(--gutter);--width:calc(100cqw - 2 * var(--side));--shadow:calc(var(--width) * .128);position:relative;container-type:inline-size;margin:0 calc(var(--gutter) * -1);overflow:clip;isolation:isolate;touch-action:pan-y pinch-zoom}
+.has-pieces .ab-pieces-tabs{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,1fr);height:var(--tabs);padding-inline:var(--gutter)}
+.has-pieces .ab-pieces-tabs button{color:var(--soft);font-size:1.05rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:color .3s}
+.has-pieces .ab-pieces-tabs button:is(:hover,[aria-pressed="true"]){color:var(--text)}
+.ab-pieces-lamp{position:absolute;left:var(--gutter);bottom:0;width:calc((100% - 2 * var(--gutter)) / 7);height:2px;translate:calc(var(--view) * 100%) 0;transition:translate .7s var(--out);pointer-events:none}
+.ab-pieces-lamp::before{content:"";position:absolute;inset:0 18%;border-radius:2px;background:var(--ab-orange)}
+.has-pieces .ab-pieces-scene{display:block;position:absolute;z-index:-1;inset:var(--tabs) 0 auto;pointer-events:none}
+.ab-pieces-scene canvas{display:block;width:100%;height:100%}
+.has-pieces .ab-pieces-list{display:grid}
+.has-pieces .ab-piece{grid-area:1/1;display:block;padding-block:0;visibility:hidden;transition:visibility 0s .3s}
+.has-pieces .ab-piece.is-current{visibility:visible;transition-delay:0s}
+/* el renglón está en --floor; 13,6 % es lo que baja de él la caja de esta letra */
+.has-pieces .ab-piece-word{position:absolute;z-index:-1;left:calc(var(--side) - var(--b) * 1em);top:var(--floor);translate:0 -86.4%;font-size:var(--size);white-space:nowrap}
+.has-pieces .is-live .ab-piece-word{opacity:0} /* lo pinta la escena, en el mismo sitio */
+.has-pieces .ab-piece-text>*{opacity:0;translate:0 14px;transition:opacity .25s,translate 0s .3s}
+.has-pieces .is-current .ab-piece-text>*{opacity:1;translate:none;transition:opacity .5s .3s,translate .9s var(--out) .3s}
+.has-pieces .ab-pieces>.ab-motion{position:absolute;display:grid;place-items:center;width:44px;height:44px;border-radius:5px;color:var(--soft)}
+.has-pieces .ab-pieces :is(a,button):focus-visible{outline:2px solid var(--text);outline-offset:-4px;border-radius:4px}
+.has-pieces .ab-piece-text a:focus-visible{outline-offset:6px}
+
+@media(min-width:1024px){
+  .has-pieces .ab-pieces{--tabs:clamp(58px,9svh,74px);--foot:clamp(98px,13.6svh,120px);--tall:clamp(500px,calc(100svh - 64px),900px);--floor:calc(var(--tall) - var(--foot) - var(--shadow));height:var(--tall)}
+  .has-pieces .ab-piece{--size:min(var(--width) / var(--w),(var(--floor) - var(--tabs) - 28px) / .74)}
+  .has-pieces .ab-pieces-scene{height:calc(var(--tall) - var(--tabs))}
+  .has-pieces .ab-piece-text{position:absolute;inset:auto var(--gutter) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:0 clamp(28px,4vw,72px);align-items:baseline;align-content:start;height:var(--foot)}
+  .has-pieces .ab-piece-text h3{font-size:var(--t-3);line-height:1.08}
+  .has-pieces .ab-piece-text p{margin:0}
+  .has-pieces .ab-piece-text a{margin:0;white-space:nowrap}
+  .has-pieces .ab-pieces>.ab-motion{top:calc(var(--tabs) + 14px);right:calc(var(--gutter) - 14px)}
+}
+/* en pantallas grandes el verbo sale de la columna, para que siga siendo enorme */
+@media(min-width:1800px){.has-pieces .ab-pieces{--side:calc((100cqw - min(84cqw,1800px)) / 2)}}
+
+@media(max-width:1023px){
+  .has-pieces .ab-pieces{--tabs:58px;--scene:calc(var(--width) * .3 + 116px);--floor:calc(var(--tabs) + var(--scene) - var(--shadow));}
+  .has-pieces .ab-piece{--size:calc(var(--width) / var(--w));padding-inline:var(--gutter)}
+  .has-pieces .ab-pieces-tabs{display:flex;gap:4px;padding-inline:calc(var(--gutter) - 12px);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom}
+  .has-pieces .ab-pieces-tabs::-webkit-scrollbar{display:none}
+  .has-pieces .ab-pieces-tabs button{flex:none;padding-inline:12px;border-bottom:2px solid transparent;font-size:1rem}
+  .has-pieces .ab-pieces-tabs button[aria-pressed="true"]{border-bottom-color:var(--ab-orange)}
+  .ab-pieces-lamp{display:none}
+  .has-pieces .ab-pieces-scene{height:var(--scene)}
+  .has-pieces .ab-pieces-list{margin-top:calc(var(--scene) + 14px)}
+  .has-pieces .ab-piece-text p{font-size:var(--t-texto)}
+  .has-pieces .ab-pieces-steps{display:flex;align-items:center;gap:4px;padding:10px calc(var(--gutter) - 12px) 0}
+  .has-pieces .ab-pieces-steps button{display:grid;place-items:center;width:48px;height:48px}
+  .has-pieces .ab-pieces-steps span{margin-left:10px;color:var(--soft);font-variant-numeric:tabular-nums}
+  .has-pieces .ab-pieces>.ab-motion{right:6px;bottom:2px}
+}
+@media(prefers-reduced-motion:reduce){.ab-pieces *,.ab-pieces ::before{transition:none!important}.has-pieces .ab-pieces>.ab-motion{display:none}}

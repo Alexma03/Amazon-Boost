@@ -1,10 +1,10 @@
-/* Portada en el móvil: «Diagnóstico inicial» en 3D y «Servicios» como un mecanismo de engranajes, los dos deslizando. */
+/* Portada en el móvil: «Diagnóstico inicial» en 3D, deslizando, y el cierre de «Servicios». */
 
 @media(max-width:760px){
-  :is(.ab-stage,.ab-gears) [data-track]{position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-  :is(.ab-stage,.ab-gears) [data-track]::-webkit-scrollbar{display:none}
-  :is(.ab-stage,.ab-gears) [data-panel]{min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
-  :is(.ab-stage,.ab-gears) .ab-motion{display:grid}
+  .ab-stage [data-track]{position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .ab-stage [data-track]::-webkit-scrollbar{display:none}
+  .ab-stage [data-panel]{min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  .ab-stage .ab-motion{display:grid}
 
   /* ---------- Diagnóstico: un escenario negro de lado a lado; la pestaña activa es el foco que lo ilumina ---------- */
   #diagnostico{padding-bottom:0}
@@ -51,40 +51,8 @@
   .ab-drawing .scene-legend{color:#c3c9d1;font-size:var(--t-etiqueta)}
   .ab-drawing>.ab-motion{top:8px;right:8px}
 
-  /* ---------- Servicios: la lista es la pista del mecanismo. Las medidas crecen con el ancho del móvil ---------- */
-  #services{padding-bottom:0}
-  #services .ab-head{margin-bottom:44px}
-  .ab-gears,.ab-services-end{--text:#fff;--body:#d0d0c8;--soft:#fff;margin-inline:calc(var(--gutter) * -1);background:#0b0b0b;color:#fff}
-  :is(.ab-gears,.ab-services-end) :is(a,button):focus-visible{outline-color:#fff;outline-offset:-3px;border-radius:4px}
-  .ab-gears{--rise:44px;container-type:inline-size}
-  .ab-gears-scene{inset:calc(var(--rise) * -1) 0 0;display:block}
-  .ab-gears-scene canvas{width:100%;height:calc(var(--rise) + 156vw);height:calc(var(--rise) + 156cqw)}
-  .ab-gears-video{top:calc(var(--rise) + 36vw)}
-  .ab-gears-scene::after{content:"";position:absolute;inset:calc(var(--rise) + 80vw) 0 0;inset:calc(var(--rise) + 80cqw) 0 0;background:linear-gradient(transparent,rgba(11,11,11,.74) 11vw,#0b0b0b 62vw)}
-
-  .ab-service-list{gap:20px;margin-inline:0;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
-  .ab-service-row{flex:0 0 calc(100% - 32px);grid-template-columns:auto minmax(0,1fr);gap:0;align-content:start;align-items:center;justify-items:start;padding:87vw 0 0;padding-top:87cqw}
-  .ab-service-row:last-child{flex-basis:100%} /* el último llega también al margen */
-  .ab-service-row::before,.ab-service-row .ab-service-tags{display:none}
-  .ab-service-row>*{grid-column:1/-1}
-  .ab-service-step{margin:0 0 14px;color:var(--text);font-family:var(--titulo);font-size:clamp(3rem,17.6vw,4.6rem);font-weight:600;line-height:.95;letter-spacing:-.05em}
-  .ab-service-row h3{margin:0 0 6px;font-size:var(--t-4);line-height:1.15;letter-spacing:-.018em}
-  .ab-service-row p{margin:0 0 4px;line-height:1.5}
-  .ab-service-row:is(:focus-visible,:active,.is-on) p{color:var(--body)}
-  .ab-service-row:is(:focus-visible,:active,.is-on) span{color:var(--text)}
-  .ab-service-go{grid-column:1;display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--ab-orange);text-decoration-thickness:2px;text-underline-offset:6px}
-  .ab-service-row>.ab-icon{grid-column:2;grid-row:auto;align-self:center;justify-self:start;width:18px;height:18px;margin:0 0 0 10px}
-  .ab-gears .ab-service-row>*{transition:opacity .35s}
-  .is-track .ab-service-row:not(.is-current)>.ab-service-step{opacity:.42}
-  .is-track .ab-service-row:not(.is-current)>:not(.ab-service-step){opacity:0}
-
-  .ab-gears>.ab-motion{top:10px;right:6px}
-  .ab-gears-controls{display:flex;align-items:center;gap:4px;margin-top:2px;padding-inline:calc(var(--gutter) - 12px) var(--gutter)} /* a la izquierda: a la derecha flota el botón de WhatsApp */
-  .ab-gears-controls button{display:grid;place-items:center;width:48px;height:48px}
-  .ab-gears-controls button:disabled{opacity:.35}
-  .ab-gears-controls span{margin-left:10px;font-size:var(--t-texto);font-variant-numeric:tabular-nums}
-
-  .ab-services-end{display:grid;gap:8px;padding:18px var(--gutter) var(--seccion)}
+  /* ---------- Servicios: el botón, el resto de servicios y la respuesta larga, plegada ---------- */
+  .ab-services-end{display:grid;gap:8px;padding:18px 0 var(--seccion)}
   .ab-services-cta{display:flex}
   .ab-services-more{margin:0}
   .ab-services-more .ab-link{min-height:44px}
@@ -97,6 +65,6 @@
 }
 
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
-  :is(.ab-stage,.ab-gears) :is(*,::before,::after),.ab-services-end button::after{transition:none!important}
-  :is(.ab-stage,.ab-gears) .ab-motion{display:none}
+  .ab-stage :is(*,::before,::after),.ab-services-end button::after{transition:none!important}
+  .ab-stage .ab-motion{display:none}
 }

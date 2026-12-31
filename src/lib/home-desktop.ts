@@ -1,5 +1,4 @@
 // Montaje de la portada en ordenador. HomeRedesign.astro lo pide desde 1024 px, cada vez que la ventana pasa a ese tamaño.
-import { serviceMechanism } from './service-mechanism';
 import { splitTitles } from './split-titles';
 import { stageScroll } from './stage-scroll';
 
@@ -10,8 +9,6 @@ interface Control {
 
 export function mountHomeDesktop() {
   mountStage('#diagnostico.has-stage', (stage, control) => import('./diagnostic-diorama').then(({ diorama }) => diorama(stage, control)));
-  const gears = document.querySelector<HTMLElement>('.has-gears [data-gears]');
-  if (gears) serviceMechanism(gears);
 }
 
 function mountStage(query: string, load: (stage: HTMLElement, control: Control) => Promise<void>) {
