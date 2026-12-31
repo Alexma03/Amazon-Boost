@@ -5,6 +5,7 @@ import { stageScroll } from './stage-scroll';
 
 interface Control {
   position: () => number;
+  frame: HTMLElement;
 }
 
 export function mountHomeDesktop() {
@@ -31,7 +32,7 @@ function mountStage(query: string, load: (stage: HTMLElement, control: Control) 
   const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();
-    if (able()) load(stage, { position }).catch(drop);
+    if (able()) load(stage, { position, frame: stage.querySelector<HTMLElement>('[data-frame]')! }).catch(drop);
     else drop();
   }, { rootMargin: '1200px 0px' });
 

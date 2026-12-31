@@ -1,6 +1,6 @@
 // Los cambios de área del diagnóstico en ordenador. Cada uno es un vuelo entero: sale de donde esté cada paquete en ese momento y acaba
 // en su sitio nuevo, así que la escena nunca se queda a medio camino. Los paquetes van en orden, cada uno al hueco que le pilla más cerca.
-import { azar, limite, suave } from './parcel-kit.ts';
+import { azar, limite, suave } from './motion-curves.ts';
 
 export type Pose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number };
 export const pose = (): Pose => ({ x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 });

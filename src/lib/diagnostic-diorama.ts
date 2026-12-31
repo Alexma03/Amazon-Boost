@@ -31,8 +31,8 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { azar, cargarCarton, estudioDeLuz, forrar, frena, limite, rebota, suave, TAU } from './parcel-kit';
+import { azar, frena, limite, rebota, suave, TAU } from './motion-curves';
+import { cadaUnaSuFrente, cajas, cargarCaja, estudioDeLuz, matiz } from './parcel-box';
 import { pauseButton, renew } from './pause-button';
 import { type Pose, pose, stageFlight } from './stage-flight';
 
@@ -196,9 +196,6 @@ const encender: ((i: number, t: number, l: Luz) => void)[] = [
   },
 ];
 
-// el paquete: una caja de cantos redondeados
-const caja = () => forrar(new RoundedBoxGeometry(1, 0.72, 0.86, 3, 0.028));
-
 export interface Mando {
   position: () => number; // área que toca, de 0 a 3; en el móvil, con decimales mientras se desliza
   frame?: HTMLElement; // solo en ordenador: la caja de la formación; su base es el suelo
@@ -220,29 +217,27 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
 
-  const [piel, relieve] = await cargarCarton();
-
   const escena = new Scene(),
     raiz = new Group(),
     camara = new PerspectiveCamera(24, 1, 1, 60);
   escena.add(raiz);
-  escena.environment = estudioDeLuz(renderer);
-  escena.environmentIntensity = 0.2;
 
   const tono = { value: new Color('#ff9900') },
     reflejo = { value: 0 },
     borde = { value: frame ? 4.7 : 1e3 }; // en ordenador, lo que sale por los lados se pierde en la oscuridad
-  const material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, bumpMap: relieve, bumpScale: 0.7, metalness: 0 });
+  const [piel, relieve] = await cargarCaja();
+  const material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, bumpMap: relieve, bumpScale: 0.35, metalness: 0 });
   material.onBeforeCompile = (s) => {
     s.uniforms.uTono = tono;
     s.uniforms.uReflejo = reflejo;
     s.uniforms.uBorde = borde;
-    s.vertexShader = s.vertexShader
+    s.vertexShader = cadaUnaSuFrente(s.vertexShader)
       .replace('#include <common>', '#include <common>\nvarying float vAlto; varying float vLado;')
       .replace(
         '#include <project_vertex>',
         '#include <project_vertex>\nvec4 sitio = vec4(transformed, 1.); \n#ifdef USE_INSTANCING\nsitio = instanceMatrix * sitio;\n#endif\nvAlto = (modelMatrix * sitio).y; vLado = abs(sitio.x);',
       );
+    // la cinta toma el color del área y brilla más que el cartón; las cajas de arriba, más cerca del foco, un poco más claras
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',
@@ -250,25 +245,24 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
       )
       .replace(
         '#include <map_fragment>',
-        'if (uReflejo > .5 ? vAlto > 0. : vAlto < 0.) discard;\n#include <map_fragment>\nfloat cinta = texture2D(roughnessMap, vRoughnessMapUv).b; diffuseColor.rgb = mix(diffuseColor.rgb, uTono * (diffuseColor.r * 1.25), cinta);',
+        'if (uReflejo > .5 ? vAlto > 0. : vAlto < 0.) discard;\n#include <map_fragment>\nfloat cinta = texture2D(roughnessMap, vRoughnessMapUv).b; vec3 tinta = mix(uTono, uTono * uTono, .42); diffuseColor.rgb = mix(diffuseColor.rgb, tinta * (diffuseColor.r * 1.12), cinta);',
       )
       .replace(
         '#include <opaque_fragment>',
-        'float canto = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); outgoingLight += uTono * canto * .42 + uTono * cinta * .07;\n#include <opaque_fragment>',
+        'float canto = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); outgoingLight += uTono * canto * .42 + tinta * cinta * diffuseColor.r * .24; outgoingLight *= mix(.74, 1.12, smoothstep(-.2, 5.2, abs(vAlto)));\n#include <opaque_fragment>',
       )
       .replace(
         '#include <dithering_fragment>',
         '#include <dithering_fragment>\nif (uReflejo > .5) gl_FragColor *= .42 * exp(vAlto * .8);\ngl_FragColor *= smoothstep(uBorde + 1.5, uBorde, vLado);',
       );
   };
-  const paquetes = new InstancedMesh(caja(), material, PAQUETES);
+  escena.environment = estudioDeLuz(renderer);
+  escena.environmentIntensity = 0.3;
+  const paquetes = new InstancedMesh(cajas(PAQUETES), material, PAQUETES);
   paquetes.castShadow = paquetes.receiveShadow = true;
   paquetes.frustumCulled = false;
   raiz.add(paquetes);
-  for (let i = 0; i < PAQUETES; i++) {
-    const b = 0.9 + azar(i, 5) * 0.16;
-    paquetes.setColorAt(i, new Color(b * (1 + azar(i, 6) * 0.04), b, b * (1 - azar(i, 7) * 0.05)));
-  }
+  for (let i = 0; i < PAQUETES; i++) paquetes.setColorAt(i, new Color(...matiz(i)));
 
   const nucleo = new InstancedMesh(new BoxGeometry(1, 0.062, 0.062), new MeshBasicMaterial({ toneMapped: false }), LUCES);
   nucleo.frustumCulled = false;
