@@ -1,0 +1,32 @@
+---
+// Rama de pruebas: las cinco ideas para los siete servicios. Todas llevan los mismos textos; solo se ve una.
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import Icon from "../components/Icon.astro";
+import { PRUEBAS } from "./datos";
+import "./pruebas.css";
+interface Props { services: { step: string; name: string; copy: string; href: string }[] }
+const { services } = Astro.props;
+---
+{PRUEBAS.map(({ id, fondo }, i) => (
+  <div class:list={["srv", `srv-${id}`, `is-${fondo}`]} data-idea={id} data-verbos={JSON.stringify(services.map((s) => s.step))} hidden={i > 0}>
+    <div class="srv-lista" role="group" aria-label="Servicios" data-lista>
+      {services.map((s, k) => <button type="button" data-go={k} aria-pressed={k === 0 ? "true" : "false"}>{s.step}</button>)}
+      <i class="srv-luz" aria-hidden="true"></i>
+    </div>
+    <div class="srv-escena" aria-hidden="true"><canvas data-canvas></canvas></div>
+    <div class="srv-fichas">
+      {services.map((s, k) => (
+        <article class:list={["srv-ficha", { "is-open": k === 0 }]} data-fila>
+          <strong class="srv-verbo">{s.step}</strong>
+          <div class="srv-texto"><h3>{s.name}</h3><p>{s.copy}</p><a href={s.href}>Ver servicio <Icon name="arrow-up-right" size={18} /></a></div>
+        </article>
+      ))}
+    </div>
+    <div class="srv-pasos">
+      <button type="button" data-paso="-1" aria-label="Servicio anterior"><ArrowLeft size={22} aria-hidden="true" /></button>
+      <button type="button" data-paso="1" aria-label="Servicio siguiente"><Icon name="arrow-right" size={22} /></button>
+      <span data-cuenta>1 / {services.length}</span>
+    </div>
+    <button class="ab-motion" type="button" data-pause aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
+  </div>
+))}

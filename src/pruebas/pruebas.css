@@ -1,0 +1,104 @@
+/* Rama de pruebas: lo común a las cinco ideas de servicios. Cada una ajusta lo suyo al final */
+.srv{--fondo:#08090b;--tinta:#fff;--cuerpo:#c9cdd2;--suave:#a3a8ad;--raya:rgb(255 255 255/.14);--luz:#ff9900;--view:0;--barra:clamp(58px,9svh,74px);position:relative;margin-inline:calc(var(--gutter) * -1);background:var(--fondo);color:var(--tinta);overflow:clip;touch-action:pan-y;isolation:isolate}
+.srv[hidden]{display:none}
+.srv.is-claro{--fondo:var(--ab-paper);--tinta:#0b0b0b;--cuerpo:#33332f;--suave:#5b5b54;--raya:rgb(8 8 8/.16)}
+.srv canvas{position:absolute;inset:0;width:100%;height:100%}
+.srv-lista{position:absolute;z-index:3;inset:0 0 auto;display:grid;grid-template-columns:repeat(7,1fr);height:var(--barra);padding-inline:var(--gutter)}
+.srv-lista button{padding:0 6px;border:0;background:none;color:var(--suave);font:600 1.05rem/1 'Inter',sans-serif;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:color .3s;-webkit-tap-highlight-color:transparent}
+.srv-lista button:is(:hover,[aria-pressed="true"]){color:var(--tinta)}
+.srv.is-oscuro .srv-lista::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgb(8 9 11/.96),rgb(8 9 11/.86) 58%,transparent)}
+.srv-luz{position:absolute;left:var(--gutter);bottom:0;width:calc((100% - 2 * var(--gutter)) / 7);height:2px;translate:calc(var(--view) * 100%) 0;transition:translate .7s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.srv-luz::before{content:"";position:absolute;inset:0 18%;border-radius:2px;background:#ffd699;box-shadow:0 0 14px 1px var(--luz),0 0 36px 5px var(--luz)}
+.srv.is-claro .srv-luz::before{background:var(--luz);box-shadow:none}
+.srv-fichas{position:absolute;z-index:2;display:grid}
+.srv-ficha{grid-area:1/1;visibility:hidden;transition:visibility 0s .35s}
+.srv-ficha.is-open{visibility:visible;transition-delay:0s}
+.srv-verbo{display:block;font-family:var(--titulo);font-weight:600;line-height:.9;letter-spacing:-.055em;white-space:nowrap}
+.srv-ficha>*{opacity:0;transform:translateY(22px);transition:opacity .28s,transform 0s .3s}
+.srv-ficha.is-open>*{opacity:1;transform:none;transition:opacity .6s .3s,transform 1s cubic-bezier(.16,1,.3,1) .3s}
+.srv-ficha.is-open>.srv-texto{transition-delay:.42s}
+.srv-texto h3{margin:0;font-size:var(--t-4);line-height:1.2}
+.srv-texto p{max-width:27em;margin:10px 0 0;color:var(--cuerpo);font-size:var(--t-entrada);line-height:1.5}
+.srv-texto a{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:var(--tinta);font-weight:600;text-decoration:underline;text-decoration-color:var(--luz);text-decoration-thickness:2px;text-underline-offset:6px}
+.srv :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:4px}
+.srv-texto a:focus-visible{outline-offset:6px!important}
+.srv>.ab-motion{position:absolute;z-index:3;right:calc(var(--gutter) - 14px);bottom:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:5px;color:var(--suave)}
+.srv-pasos{display:none}
+/* el verbo que ya se ve dentro de la escena sigue en la página para quien la oye o la lee sin imágenes */
+:is(.srv-valla,.srv-pendulo,.srv-piezas,.srv-muro).is-live .srv-verbo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.srv~.ab-services-end{padding-top:var(--cabeza)}
+.srv.is-claro:not([hidden])~.ab-services-end{--text:#0b0b0b;--body:#33332f;--soft:#0b0b0b;background:var(--ab-paper);color:#0b0b0b}
+
+@media(min-width:1024px){
+  .srv{height:clamp(560px,calc(100svh - 64px),900px)}
+  .srv-escena{position:absolute;inset:0}
+  .srv-fichas{left:var(--gutter);bottom:clamp(30px,6svh,58px);width:min(44%,600px)}
+  .srv-verbo{margin:0 0 clamp(16px,2.6svh,26px) -.04em;font-size:clamp(3.6rem,min(7.3vw,13svh),7.4rem)}
+}
+@media(max-width:1023px){
+  .srv{--barra:58px;padding-top:var(--barra)}
+  .srv-lista{display:flex;gap:4px;padding-inline:calc(var(--gutter) - 10px);overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+  .srv-lista::-webkit-scrollbar{display:none}
+  .srv-lista button{flex:none;padding:0 12px;border-bottom:2px solid transparent;font-size:1rem}
+  .srv-lista button[aria-pressed="true"]{border-bottom-color:var(--luz)}
+  .srv-luz{display:none}
+  .srv-escena{position:relative;height:min(108vw,74svh)}
+  .srv-fichas{position:relative;margin-top:18px;padding-inline:var(--gutter)}
+  .srv-verbo{margin:0 0 12px -.04em;font-size:min(16.4vw,6.4rem)}
+  .srv-texto p{font-size:var(--t-texto)}
+  .srv-pasos{display:flex;align-items:center;gap:4px;padding:12px calc(var(--gutter) - 12px) 20px}
+  .srv-pasos button{display:grid;place-items:center;width:48px;height:48px;border:0;background:none;color:inherit}
+  .srv-pasos span{margin-left:10px;color:var(--suave);font-variant-numeric:tabular-nums}
+  .srv>.ab-motion{right:6px;bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){.srv :is(*,::before){transition:none!important}}
+
+/* ---------- La valla: el panel a todo el ancho y, debajo, una franja con lo que hace falta leer ---------- */
+@media(min-width:1024px){
+  .srv-valla{--pie:clamp(112px,17svh,148px)}
+  .srv-valla .srv-escena{inset:var(--barra) 0 var(--pie)}
+  .srv-valla .srv-fichas{left:var(--gutter);right:calc(var(--gutter) + 40px);bottom:0;width:auto;height:var(--pie);align-items:center}
+  .srv-valla .srv-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:0 clamp(28px,4vw,72px);align-items:center}
+  .srv-valla .srv-texto h3{font-size:var(--t-3);line-height:1.08}
+  .srv-valla .srv-texto :is(p,a){max-width:none;margin:0}
+  .srv-valla .srv-texto a{white-space:nowrap}
+  .srv-valla .srv-lista::before{display:none}
+}
+@media(max-width:1023px){.srv-valla .srv-escena{height:min(120vw,72svh)}}
+/* ---------- El péndulo: cada bola cuelga de su pestaña; el texto, abajo a la izquierda sobre el papel ---------- */
+.srv-pendulo .srv-escena{cursor:default}
+@media(min-width:1024px){
+  .srv-pendulo .srv-lista{padding-inline:calc((100% - min(70%,143.5svh))/2)}
+  .srv-pendulo .srv-luz{left:calc((100% - min(70%,143.5svh))/2);width:calc(min(70%,143.5svh)/7)}
+  .srv-pendulo .srv-escena{inset:var(--barra) 0 0}
+  .srv-pendulo .srv-fichas{left:var(--gutter);right:calc(var(--gutter) + 40px);width:auto;bottom:clamp(20px,3.6svh,34px)}
+  .srv-pendulo .srv-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:0 clamp(28px,4vw,72px);align-items:center}
+  .srv-pendulo .srv-texto h3{font-size:var(--t-3);line-height:1.08}
+  .srv-pendulo .srv-texto :is(p,a){max-width:none;margin:0}
+  .srv-pendulo .srv-texto a{white-space:nowrap}
+}
+/* ---------- Las piezas: el verbo es la escena; el texto, en una fila abajo ---------- */
+@media(min-width:1024px){
+  .srv-piezas .srv-escena{inset:var(--barra) 0 0}
+  .srv-piezas .srv-fichas{left:var(--gutter);right:calc(var(--gutter) + 40px);width:auto;bottom:clamp(20px,3.6svh,34px)}
+  .srv-piezas .srv-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:0 clamp(28px,4vw,72px);align-items:center}
+  .srv-piezas .srv-texto h3{font-size:var(--t-3);line-height:1.08}
+  .srv-piezas .srv-texto :is(p,a){max-width:none;margin:0}
+  .srv-piezas .srv-texto a{white-space:nowrap}
+}
+/* ---------- El muro: los discos a todo el ancho y, debajo, la franja con el texto ---------- */
+@media(min-width:1024px){
+  .srv-muro{--pie:clamp(112px,17svh,148px)}
+  .srv-muro .srv-escena{inset:var(--barra) 0 var(--pie)}
+  .srv-muro .srv-fichas{left:var(--gutter);right:calc(var(--gutter) + 40px);bottom:0;width:auto;height:var(--pie);align-items:center}
+  .srv-muro .srv-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:0 clamp(28px,4vw,72px);align-items:center}
+  .srv-muro .srv-texto h3{font-size:var(--t-3);line-height:1.08}
+  .srv-muro .srv-texto :is(p,a){max-width:none;margin:0}
+  .srv-muro .srv-texto a{white-space:nowrap}
+  .srv-muro .srv-lista::before{display:none}
+}
+@media(max-width:1023px){.srv-muro .srv-escena{height:min(120vw,72svh)}}
+/* ---------- El producto: la escena a sangre y el texto encima, a la izquierda ---------- */
+.srv-producto{--fondo:#050506}
+@media(min-width:1024px){.srv-producto .srv-texto p{max-width:min(31vw,27em)}}
+@media(max-width:1023px){.srv-producto .srv-escena{height:min(114vw,76svh)}.srv-producto .srv-escena::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--fondo))}.srv-producto .srv-fichas{margin-top:-6px}}
