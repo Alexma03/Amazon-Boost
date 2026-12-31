@@ -52,12 +52,12 @@ test('each screen downloads only its own version, and the 3D waits until it is n
   assert.match(page, /mountOn\("\(min-width: 1024px\)", [^\n]*import\("\.\.\/lib\/home-desktop"\)/);
   assert.doesNotMatch(page, /^\s*import .*home-(mobile|desktop)"/m);
   const stages = read('src/lib/mobile-stages.ts');
-  for (const engine of ['diagnostic-diorama', 'case-diorama']) assert.ok(stages.includes(`import('./${engine}')`), engine);
+  assert.ok(stages.includes("import('./diagnostic-diorama')"));
   assert.match(stages, /if \(quiet \|\| !\('WebGL2RenderingContext' in window\)\) \{ still\(quiet\); return; \}/);
   assert.match(stages, /prefers-reduced-motion: reduce/);
   assert.match(stages, /load\(\)\.catch\(\(\) => still\(\)\)/);
-  assert.doesNotMatch(stages, /from '(three|\.\/(diagnostic|case)-diorama)'/);
-  assert.doesNotMatch(read('dist/index.html'), /(diagnostic|case)-diorama|pruebas-movil/);
+  assert.doesNotMatch(stages, /from '(three|\.\/diagnostic-diorama)'/);
+  assert.doesNotMatch(read('dist/index.html'), /diagnostic-diorama|pruebas-movil/);
 });
 
 test('the swipe track keeps tabs, arrows and count in step with the panel in front', () => {

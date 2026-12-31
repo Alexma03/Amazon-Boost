@@ -5,12 +5,10 @@ import { stageScroll } from './stage-scroll';
 
 interface Control {
   position: () => number;
-  frame: HTMLElement;
 }
 
 export function mountHomeDesktop() {
   mountStage('#diagnostico.has-stage', (stage, control) => import('./diagnostic-diorama').then(({ diorama }) => diorama(stage, control)));
-  mountStage('#caso-real.has-stage', (stage, control) => import('./case-diorama').then(({ cases }) => cases(stage, { ...control, wide: true })));
   const gears = document.querySelector<HTMLElement>('.has-gears [data-gears]');
   if (gears) serviceMechanism(gears);
 }
@@ -33,7 +31,7 @@ function mountStage(query: string, load: (stage: HTMLElement, control: Control) 
   const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();
-    if (able()) load(stage, { position, frame: stage.querySelector<HTMLElement>('[data-frame]')! }).catch(drop);
+    if (able()) load(stage, { position }).catch(drop);
     else drop();
   }, { rootMargin: '1200px 0px' });
 

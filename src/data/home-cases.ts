@@ -1,52 +1,49 @@
-// Los dos casos de la portada. Sus barras se hacen con paquetes: `packs` dice cuántos y la nota, qué vale cada uno.
-// Las cifras son las publicadas en home-showcase.ts; aquí solo se cuentan.
+// Los dos casos de la portada: textos y cifras son los publicados en home-showcase.ts.
 import { euros, spanishNumber } from '../lib/spanish-number.ts';
 import { caseChartSeries, homeShowcase, pharmaCase } from './home-showcase.ts';
 
 const together = (copy: string) => copy.replaceAll(' €', '\u00a0€'); // la cifra y su símbolo no se separan al cambiar de línea
-const units = (amount: number) => `${spanishNumber(amount)} unidades`;
-
-export const EUROS_PER_PACK = 20;
 const { featuredCase } = homeShowcase;
 
 export interface HomeCase {
   id: string;
   tab: string;
-  sign: string;
-  prefix?: string;
   title: string;
+  figure: string; // la cifra del título que va en naranja: a lo que se llegó
   text: string;
   href: string;
-  bars: { value: string; label: string; packs: number }[];
-  note: string;
+  metrics: { value: string; until?: string; label: string }[]; // con «until», de una cifra a otra
+  chart: { title: string; source: string; peak: string; labels: readonly string[]; values: readonly number[] };
+  image?: { src: string; width: number; height: number; alt: string };
+  changes?: readonly { title: string; text: string }[];
 }
 
 export const homeCases: HomeCase[] = [
   {
     id: 'caso-organico',
     tab: 'Crecimiento orgánico',
-    sign: '10x', // «Casi 10x», como en la métrica publicada
-    prefix: 'casi',
     title: together(featuredCase.title),
+    figure: '6.000\u00a0€',
     text: together(featuredCase.description),
     href: featuredCase.href,
-    bars: caseChartSeries.organic.labels.map((label, index) => {
-      const amount = caseChartSeries.organic.values[index];
-      return { value: euros(amount), label, packs: Math.round(amount / EUROS_PER_PACK) };
-    }),
-    note: `Cada paquete, ${EUROS_PER_PACK}\u00a0€ de facturación mensual. Reconstrucción a partir de Seller Central, con valores aproximados.`,
+    metrics: featuredCase.metrics.map(({ value, label }) => ({ value: together(value), label })),
+    chart: { title: 'Facturación mensual', source: 'Reconstrucción a partir de Seller Central, con valores aproximados', peak: 'Pico máximo', ...caseChartSeries.organic },
+    // la misma foto de siempre, sin los nombres de marcas ajenas que se leían en los envases
+    image: { src: '/images/caso-exito-canastilla.webp', width: 732, height: 634, alt: 'El producto del caso: una canastilla con productos para bebé' },
   },
   {
     id: 'caso-farmaceutico',
     tab: 'Marca farmacéutica',
-    sign: '+994%',
     title: `De ${euros(pharmaCase.previousSales)} a ${euros(pharmaCase.currentSales)}`,
-    text: `${pharmaCase.growthSummary} ${pharmaCase.description}`,
+    figure: euros(pharmaCase.currentSales),
+    text: pharmaCase.description,
     href: '/casos-de-exito/crecimiento-marca-farmaceutica-amazon/',
-    bars: [
-      { value: units(pharmaCase.previousUnits), label: 'El año anterior', packs: pharmaCase.previousUnits },
-      { value: units(pharmaCase.currentUnits), label: 'Con Amznboost', packs: pharmaCase.currentUnits },
+    metrics: [
+      { value: pharmaCase.metrics[0].value, label: 'ventas frente al mismo periodo del año anterior' },
+      { value: spanishNumber(pharmaCase.previousUnits), until: spanishNumber(pharmaCase.currentUnits), label: 'unidades en el periodo comparado' },
+      { value: pharmaCase.metrics[2].value, label: pharmaCase.metrics[2].label },
     ],
-    note: `Cada paquete, una unidad vendida. ${pharmaCase.period}, frente al mismo periodo del año anterior. Datos de Seller Central. Identidad de la marca reservada por confidencialidad.`,
+    chart: { title: 'Facturación mensual', source: 'Datos de Seller Central. Identidad de la marca reservada por confidencialidad', peak: 'Julio 2026', ...caseChartSeries.pharma },
+    changes: pharmaCase.decisions,
   },
 ];

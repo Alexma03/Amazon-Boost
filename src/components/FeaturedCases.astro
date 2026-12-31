@@ -1,53 +1,75 @@
 ---
-// Casos de éxito: un escenario en 3D donde las ventas de cada caso se cuentan en paquetes (lib/case-diorama.ts).
-// En el móvil se desliza (lib/home-mobile.ts); en ordenador se queda fijo y avanza al bajar la página (lib/home-desktop.ts).
-// Sin 3D, sin JavaScript o en tabletas, los dos casos se ven seguidos y con sus barras dibujadas con CSS. El HTML es el mismo.
+// Casos de éxito: dos pestañas y, en cada caso, el producto o lo que cambió, las cifras y su gráfica de facturación (lib/case-charts.ts).
+// La gráfica se dibuja aquí, en el servidor: sin JavaScript se ven los dos casos seguidos y completos.
 import FlaskConical from "@lucide/astro/icons/flask-conical";
 import Sprout from "@lucide/astro/icons/sprout";
 import { homeCases } from "../data/home-cases";
+import { euros } from "../lib/spanish-number";
+import { salesCurve } from "../lib/sales-curve";
+import "../styles/featured-cases.css";
 import Icon from "./Icon.astro";
 
 const icons = [Sprout, FlaskConical];
-const ROWS = 15; // la barra más alta, en filas de paquetes
+const TOP = 6600; // un poco por encima de la última línea, para que el punto más alto respire
+const lines = [6000, 4000, 2000, 0];
 ---
 
-<section class="ab-case-section" id="caso-real" aria-labelledby="ab-cases-title">
-  <div class="ab-section-intro"><h2 class="ab-overline" id="ab-cases-title"><span></span> Casos de éxito</h2></div>
-  <div class="ab-stage-rail" data-stage-rail>
-    <div class="ab-stage ab-cases" data-stage>
-      <div class="ab-stage-tabs" role="group" aria-label="Elegir caso de éxito">
-        {homeCases.map((item, index) => {
-          const TabIcon = icons[index];
-          return <button type="button" data-go={index} aria-pressed={index === 0 ? "true" : "false"}><TabIcon size={22} stroke-width={1.75} aria-hidden="true" /><span>{item.tab}</span></button>;
-        })}
-        <i class="ab-stage-lamp" aria-hidden="true"></i>
-      </div>
-      <div class="ab-stage-scene" aria-hidden="true"><canvas data-canvas></canvas><div class="ab-cases-frame" data-frame></div></div>
-      <div class="ab-stage-track" data-track>
-        {homeCases.map((item, index) => {
-          const most = Math.max(...item.bars.map((bar) => bar.packs));
-          return (
-            <article class:list={["ab-stage-panel", { "is-current": index === 0 }]} id={item.id} data-panel data-sign={item.sign} data-prefix={item.prefix}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <a class="ab-button" href={item.href}>Ampliar el caso <Icon name="arrow-right" size={18} /></a>
-              <dl class:list={["ab-cases-bars", { "is-dense": item.bars.length > 3 }]} style={`--bars:${item.bars.length}`}>
-                {item.bars.map((bar) => {
-                  const [, figure, unit] = bar.value.match(/^([\d.,]+)(.*)$/)!;
-                  return <div data-packs={bar.packs} style={`--rows:${Math.max(1, Math.round((ROWS * bar.packs) / most))}`}><dt>{bar.label}</dt><dd data-unit={unit}>{figure}<span>{unit}</span></dd></div>;
-                })}
-              </dl>
-              <p class="ab-cases-note">{item.note}</p>
-            </article>
-          );
-        })}
-      </div>
-      <button class="ab-motion" type="button" data-pause aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
-    </div>
+<section class="ab-case-section" id="caso-real" aria-labelledby="ab-cases-title" data-cases>
+  <h2 class="ab-overline" id="ab-cases-title"><span></span> Casos de éxito</h2>
+  <div class="ab-cases-tabs" role="group" aria-label="Elegir caso de éxito">
+    {homeCases.map((item, index) => {
+      const TabIcon = icons[index];
+      return <button type="button" data-go={index} aria-pressed={index === 0 ? "true" : "false"}><TabIcon size={22} stroke-width={1.75} aria-hidden="true" /><span>{item.tab}</span></button>;
+    })}
+    <i class="ab-cases-lamp" aria-hidden="true"></i>
+  </div>
+  <div class="ab-cases-track" data-track>
+    {homeCases.map((item, index) => {
+      const { labels, values, title, source, peak } = item.chart;
+      const { line, area, points } = salesCurve(values, TOP);
+      const top = values.indexOf(Math.max(...values));
+      const last = labels.length - 1;
+      const [before, after] = item.title.split(item.figure);
+      return (
+        <article class:list={["ab-case", { "is-current": index === 0 }]} id={item.id} data-case>
+          <div class="ab-case-copy">
+            <h3>{before}<span>{item.figure}</span>{after}</h3>
+            <p>{item.text}</p>
+            <a class="ab-button" href={item.href}>Ampliar el caso <Icon name="arrow-right" size={18} /></a>
+          </div>
+          {item.image && <img class="ab-case-product" src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt} loading="lazy" draggable="false" />}
+          {item.changes && <ul class="ab-case-changes" aria-label="Qué cambió en la cuenta">{item.changes.map((change) => <li><strong>{change.title}</strong><span>{change.text}</span></li>)}</ul>}
+          <div class="ab-case-proof">
+            <dl class="ab-case-metrics">{item.metrics.map((metric) => <div><dt>{metric.label}</dt><dd>{metric.value}{metric.until && <Fragment><span class="ab-case-until"><Icon name="arrow-right" size={24} /><span> a </span></span>{metric.until}</Fragment>}</dd></div>)}</dl>
+            <figure class="ab-case-figure" data-chart data-values={JSON.stringify(values)} data-labels={JSON.stringify(labels)} data-top={TOP} data-peak={top} data-peak-label={peak}>
+              <figcaption><strong>{title}</strong><span>{source}</span></figcaption>
+              <div class="ab-case-reading" aria-hidden="true"><span data-reading-label>{peak}</span><strong data-reading>{euros(values[top])}</strong></div>
+              <div class="ab-case-plot" data-plot aria-hidden="true">
+                {lines.map((amount) => <i class="ab-case-line" style={`top:${(100 * (1 - amount / TOP)).toFixed(3)}%`}><b>{amount ? `${amount / 1000}k\u00a0€` : "0\u00a0€"}</b></i>)}
+                <svg viewBox="0 0 1000 400" preserveAspectRatio="none" focusable="false">
+                  <defs><linearGradient id={`${item.id}-luz`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9900" stop-opacity=".42" /><stop offset="1" stop-color="#ff9900" stop-opacity="0" /></linearGradient></defs>
+                  <path class="ab-case-area" d={area} fill={`url(#${item.id}-luz)`} />
+                  <path class="ab-case-glow" d={line} pathLength="1" />
+                  <path class="ab-case-curve" d={line} pathLength="1" data-curve />
+                </svg>
+                <span class="ab-case-beam" data-beam style={`left:${points[top].x / 10}%;top:${points[top].y / 4}%`}></span>
+                <span class="ab-case-dot" data-dot style={`left:${points[top].x / 10}%;top:${points[top].y / 4}%`}></span>
+                <div class:list={["ab-case-months", { "is-dense": last > 6 }]}>{labels.map((label, month) => <span class:list={{ "is-on": month === top }} style={`left:${(100 * month) / last}%`}>{label}</span>)}</div>
+              </div>
+              <table class="ab-case-data"><caption>{title}</caption><thead><tr><th scope="col">Mes</th><th scope="col">Facturación</th></tr></thead><tbody>{labels.map((label, month) => <tr><th scope="row">{label}</th><td>{euros(values[month])}</td></tr>)}</tbody></table>
+            </figure>
+          </div>
+        </article>
+      );
+    })}
   </div>
 </section>
 
 <script is:inline>
-  // Igual que el diagnóstico: si allí hay escenario en 3D, aquí también. Antes de pintar, para que la página no cambie de alto después.
-  if (document.querySelector("#diagnostico.has-stage")) document.getElementById("caso-real").classList.add("has-stage");
+  // Antes de pintar: un caso cada vez, para que la página no cambie de alto después
+  document.getElementById("caso-real").classList.add("is-ready");
+</script>
+<script>
+  import { caseCharts } from "../lib/case-charts";
+  document.querySelectorAll<HTMLElement>("[data-cases]").forEach(caseCharts);
 </script>

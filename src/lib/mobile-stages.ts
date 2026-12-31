@@ -1,15 +1,9 @@
-// Decide qué ve cada móvil en los dos escenarios de paquetes: el 3D o, si no puede con él o pide menos movimiento, lo de siempre:
-// en «Diagnóstico inicial», los dibujos animados; en «Casos de éxito», las barras dibujadas con CSS, que ya están en la página.
+// Decide qué ve cada móvil en «Diagnóstico inicial»: el 3D o, si no puede con él o pide menos movimiento, los dibujos animados de siempre.
 import { splitTitles } from './split-titles';
 
 export function diagnosticStage(root: HTMLElement, position: () => number) {
   const drawings = (quiet = false) => { void import('./diagnostic-drawings').then(({ showDrawings }) => showDrawings(root, quiet)).catch(() => {}); };
   whenNear(root, position, () => import('./diagnostic-diorama').then(({ diorama }) => diorama(root, { position })), drawings);
-}
-
-export function caseStage(root: HTMLElement, position: () => number) {
-  const frame = root.querySelector<HTMLElement>('[data-frame]')!;
-  whenNear(root, position, () => import('./case-diorama').then(({ cases }) => cases(root, { position, frame, wide: false })));
 }
 
 // El 3D pesa, así que se pide al acercarse a la sección
