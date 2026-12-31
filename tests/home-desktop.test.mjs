@@ -20,6 +20,9 @@ test('the desktop version is decided before painting and never without what it n
   assert.match(mount, /const drop = \(\) => \{[^}]*section\.classList\.remove\('has-stage'\)/);
   assert.match(mount, /graphics \?\?= hasGraphics\(\)/);
   assert.ok(mount.includes("import('./diagnostic-diorama')"));
+  // sin el marco, los paquetes se montarían en medio de la pantalla, encima del texto
+  assert.match(mount, /load\(stage, \{ position, frame: stage\.querySelector<HTMLElement>\('\[data-frame\]'\)! \}\)/);
+  assert.match(html, /id="diagnostico"[\s\S]*?data-frame/);
   assert.match(mount, /if \(able\(\)\) load\([^\n]*\.catch\(drop\);\s*else drop\(\);/);
   assert.match(mount, /const early = \(\) => \{ if \(!able\(\)\) drop\(\); \}/);
   assert.doesNotMatch(mount, /from '(three|\.\/diagnostic-diorama)'/);

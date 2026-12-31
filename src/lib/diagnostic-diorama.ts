@@ -33,6 +33,7 @@ import {
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { azar, cargarCarton, estudioDeLuz, forrar, frena, limite, rebota, suave, TAU } from './parcel-kit';
+import { cadaUnaSuFrente, cajaNueva, cargarCajaNueva, estudioDeCajas, luzPropia, matiz } from './parcel-box';
 import { pauseButton, renew } from './pause-button';
 import { type Pose, pose, stageFlight } from './stage-flight';
 
@@ -220,20 +221,27 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
 
-  const [piel, relieve] = await cargarCarton();
-
   const escena = new Scene(),
     raiz = new Group(),
     camara = new PerspectiveCamera(24, 1, 1, 60);
   escena.add(raiz);
-  escena.environment = estudioDeLuz(renderer);
-  escena.environmentIntensity = 0.2;
 
   const tono = { value: new Color('#ff9900') },
     reflejo = { value: 0 },
     borde = { value: frame ? 4.7 : 1e3 }; // en ordenador, lo que sale por los lados se pierde en la oscuridad
-  const material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, bumpMap: relieve, bumpScale: 0.7, metalness: 0 });
-  material.onBeforeCompile = (s) => {
+  // Rama de pruebas: las cajas de siempre («actuales») y las nuevas, sobre el mismo escenario
+  const vestido = async (nuevas: boolean) => {
+    const [piel, relieve] = await (nuevas ? cargarCajaNueva() : cargarCarton()),
+      material = new MeshStandardMaterial({ map: piel, roughnessMap: relieve, roughness: 1, bumpMap: relieve, bumpScale: nuevas ? 0.35 : 0.7, metalness: 0 });
+    material.onBeforeCompile = (s) => {
+      sombrear(s);
+      if (nuevas) Object.assign(s, { vertexShader: cadaUnaSuFrente(s.vertexShader), fragmentShader: luzPropia(s.fragmentShader) });
+    };
+    material.customProgramCacheKey = () => (nuevas ? 'nuevas' : 'actuales');
+    return { material, geometria: nuevas ? cajaNueva(PAQUETES) : caja() };
+  };
+  type Sombreador = Parameters<MeshStandardMaterial['onBeforeCompile']>[0];
+  const sombrear = (s: Sombreador) => {
     s.uniforms.uTono = tono;
     s.uniforms.uReflejo = reflejo;
     s.uniforms.uBorde = borde;
@@ -261,14 +269,29 @@ export async function diorama(root: HTMLElement, { position, frame }: Mando) {
         '#include <dithering_fragment>\nif (uReflejo > .5) gl_FragColor *= .42 * exp(vAlto * .8);\ngl_FragColor *= smoothstep(uBorde + 1.5, uBorde, vLado);',
       );
   };
-  const paquetes = new InstancedMesh(caja(), material, PAQUETES);
+  const cuales = () => root.dataset.cajas !== 'actuales';
+  const primero = await vestido(cuales()),
+    paquetes = new InstancedMesh(primero.geometria, primero.material, PAQUETES);
   paquetes.castShadow = paquetes.receiveShadow = true;
   paquetes.frustumCulled = false;
   raiz.add(paquetes);
-  for (let i = 0; i < PAQUETES; i++) {
-    const b = 0.9 + azar(i, 5) * 0.16;
-    paquetes.setColorAt(i, new Color(b * (1 + azar(i, 6) * 0.04), b, b * (1 - azar(i, 7) * 0.05)));
-  }
+  const colorear = () => {
+    escena.environment = cuales() ? estudioDeCajas(renderer) : estudioDeLuz(renderer);
+    escena.environmentIntensity = cuales() ? 0.3 : 0.2;
+    for (let i = 0; i < PAQUETES; i++) {
+      const b = 0.9 + azar(i, 5) * 0.16;
+      paquetes.setColorAt(i, cuales() ? new Color(...matiz(i)) : new Color(b * (1 + azar(i, 6) * 0.04), b, b * (1 - azar(i, 7) * 0.05)));
+    }
+    paquetes.instanceColor!.needsUpdate = true;
+  };
+  colorear();
+  root.addEventListener('cajas', async () => {
+    const { material, geometria } = await vestido(cuales());
+    Object.assign(paquetes, { material, geometry: geometria });
+    colorear();
+    await renderer.compileAsync(escena, camara);
+    pedir();
+  });
 
   const nucleo = new InstancedMesh(new BoxGeometry(1, 0.062, 0.062), new MeshBasicMaterial({ toneMapped: false }), LUCES);
   nucleo.frustumCulled = false;
