@@ -13,18 +13,16 @@ test('the desktop version is decided before painting and never without what it n
   const stage = html.match(/if \((matchMedia\([^{;]*)\) document\.getElementById\("diagnostico"\)\.classList\.add\("has-stage"\)/);
   assert.ok(stage, 'el escenario se decide en la propia página');
   for (const need of ['min-width: 1024px', 'min-height: 540px', 'prefers-reduced-motion: no-preference', 'WebGL2RenderingContext', 'CSS.supports("overflow", "clip")']) assert.ok(stage[1].includes(need), need);
-  // los casos llevan escenario solo si lo lleva el diagnóstico, y se decide igual de pronto
-  assert.match(html, /<\/section>\s*<script>[^<]*if \(document\.querySelector\("#diagnostico\.has-stage"\)\) document\.getElementById\("caso-real"\)\.classList\.add\("has-stage"\)/);
-  // sin JavaScript no hay ninguna de las dos clases: se ven el panel, los casos y las filas sin escenario
+  // sin JavaScript no hay ninguna de las dos clases: se ven el panel y las filas sin escenario
   assert.doesNotMatch(html, /class="[^"]*has-(stage|gears)/);
   // sin 3D, tanto si se sabe antes como si falla al montarlo, vuelve lo que hay debajo
   const mount = read('src/lib/home-desktop.ts');
   assert.match(mount, /const drop = \(\) => \{[^}]*section\.classList\.remove\('has-stage'\)/);
   assert.match(mount, /graphics \?\?= hasGraphics\(\)/);
-  for (const engine of ['diagnostic-diorama', 'case-diorama']) assert.ok(mount.includes(`import('./${engine}')`), engine);
+  assert.ok(mount.includes("import('./diagnostic-diorama')"));
   assert.match(mount, /if \(able\(\)\) load\([^\n]*\.catch\(drop\);\s*else drop\(\);/);
   assert.match(mount, /const early = \(\) => \{ if \(!able\(\)\) drop\(\); \}/);
-  assert.doesNotMatch(mount, /from '(three|\.\/(diagnostic|case)-diorama)'/);
+  assert.doesNotMatch(mount, /from '(three|\.\/diagnostic-diorama)'/);
 });
 
 test('nothing of the desktop version leaks below 1024 px, and it needs its class', () => {

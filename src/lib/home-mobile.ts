@@ -1,5 +1,5 @@
 // Montaje de la portada en el móvil. HomeRedesign.astro lo pide por debajo de 760 px, cada vez que la ventana pasa a ese tamaño.
-import { caseStage, diagnosticStage } from './mobile-stages';
+import { diagnosticStage } from './mobile-stages';
 import { serviceGears } from './service-gears';
 import { swipeTrack } from './swipe-track';
 
@@ -7,10 +7,8 @@ let folded = false;
 
 export function mountHomeMobile(narrow: MediaQueryList) {
   const stage = document.querySelector<HTMLElement>('#diagnostico [data-stage]');
-  const cases = document.querySelector<HTMLElement>('#caso-real [data-stage]');
   const gears = document.querySelector<HTMLElement>('[data-gears]');
   if (stage) diagnosticStage(stage, swipeTrack(stage).position);
-  if (cases) caseStage(cases, swipeTrack(cases).position);
   if (gears) serviceGears(gears, swipeTrack(gears).go);
   if (!folded) foldServicesAnswer(narrow);
   folded = true;

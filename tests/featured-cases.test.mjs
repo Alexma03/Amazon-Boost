@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { EUROS_PER_PACK, homeCases } from '../src/data/home-cases.ts';
+import { homeCases } from '../src/data/home-cases.ts';
 import { caseChartSeries, homeShowcase, pharmaCase } from '../src/data/home-showcase.ts';
+import { salesCurve } from '../src/lib/sales-curve.ts';
 import { euros, spanishNumber } from '../src/lib/spanish-number.ts';
 import { casePath, featuredCaseStudies } from '../src/data/case-studies/catalogue.ts';
 
@@ -11,74 +12,79 @@ const { parse } = createRequire(import.meta.resolve('astro'))('parse5');
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const attr = (node, key) => node.attrs?.find((item) => item.name === key)?.value;
 const all = (node, check) => [...(check(node) ? [node] : []), ...(node.childNodes ?? []).flatMap((child) => all(child, check))];
+const tags = (node, name) => all(node, (item) => item.tagName === name);
 const raw = (node) => (node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(raw).join(''));
-const text = (node) => raw(node).replaceAll('\u00a0', ' ').replace(/\s+/g, ' ').trim();
-const plain = (copy) => copy.replaceAll('\u00a0', ' ');
-const number = (copy) => Number(copy.match(/[\d.]+(,\d+)?/)[0].replaceAll('.', '').replace(',', '.'));
+const plain = (copy) => copy.replaceAll('\u00a0', ' ').replace(/\s+/g, ' ').trim();
+const text = (node) => plain(raw(node));
 const section = all(parse(read('dist/index.html')), (node) => attr(node, 'id') === 'caso-real')[0];
-const panels = all(section, (node) => attr(node, 'data-panel') !== undefined);
-const barsOf = (panel) => all(panel, (node) => attr(node, 'data-packs') !== undefined);
+const articles = all(section, (node) => attr(node, 'data-case') !== undefined);
 
-test('both cases can be read in the HTML, once, without running the 3D stage', () => {
-  assert.equal(text(all(section, (node) => node.tagName === 'h2')[0]), 'Casos de éxito');
-  assert.equal(panels.length, homeCases.length);
+test('both cases can be read in the HTML, once, without running anything', () => {
+  assert.equal(text(tags(section, 'h2')[0]), 'Casos de éxito');
+  assert.equal(articles.length, homeCases.length);
   homeCases.forEach((item, index) => {
-    const panel = panels[index], copy = text(panel);
-    assert.equal(attr(panel, 'id'), item.id);
-    assert.equal(text(all(panel, (node) => node.tagName === 'h3')[0]), plain(item.title));
-    for (const piece of [item.text, item.note]) assert.ok(copy.includes(plain(piece)), piece);
-    const bars = barsOf(panel);
-    for (const [tag, key] of [['dt', 'label'], ['dd', 'value']]) assert.deepEqual(bars.map((bar) => text(all(bar, (node) => node.tagName === tag)[0])), item.bars.map((bar) => plain(bar[key])));
-    assert.deepEqual(bars.map((bar) => Number(attr(bar, 'data-packs'))), item.bars.map((bar) => bar.packs));
+    const article = articles[index], copy = text(article);
+    assert.equal(attr(article, 'id'), item.id);
+    assert.equal(text(tags(article, 'h3')[0]), plain(item.title));
     assert.equal(text(section).split(plain(item.title)).length, 2, 'una sola vez');
+    for (const piece of [item.text, item.chart.title, item.chart.source, ...(item.changes ?? []).flatMap((change) => [change.title, change.text])]) assert.ok(copy.includes(plain(piece)), piece);
+    const metrics = tags(article, 'dl')[0];
+    assert.deepEqual(tags(metrics, 'dt').map(text), item.metrics.map((metric) => metric.label));
+    assert.deepEqual(tags(metrics, 'dd').map(text), item.metrics.map((metric) => plain([metric.value, metric.until].filter(Boolean).join(' a '))));
   });
   assert.deepEqual(all(section, (node) => attr(node, 'data-go') !== undefined).map(text), homeCases.map((item) => item.tab));
 });
 
-test('the figures are the published ones and every bar has the parcels its note says', () => {
-  const [organic, pharma] = homeCases;
-  assert.deepEqual(organic.bars.map((bar) => number(bar.value)), caseChartSeries.organic.values);
-  organic.bars.forEach((bar, index) => assert.ok(Math.abs(bar.packs * EUROS_PER_PACK - caseChartSeries.organic.values[index]) <= EUROS_PER_PACK / 2, bar.label));
-  assert.ok(plain(organic.note).startsWith(`Cada paquete, ${EUROS_PER_PACK} € de facturación mensual.`));
-  assert.match(organic.note, /valores aproximados/);
-  assert.equal(`${organic.prefix} ${organic.sign}`, homeShowcase.featuredCase.metrics[0].value.toLowerCase());
-
-  assert.deepEqual(pharma.bars.map((bar) => bar.packs), [pharmaCase.previousUnits, pharmaCase.currentUnits]);
-  assert.deepEqual(pharma.bars.map((bar) => number(bar.value)), [190, 2169]);
-  assert.match(pharma.note, /una unidad vendida/); assert.ok(pharma.note.includes(pharmaCase.period));
-  assert.ok(plain(pharma.title).includes('2.537,70 €') && plain(pharma.title).includes('27.778,49 €'));
-  // el rótulo es el porcentaje publicado, sin redondear al alza
-  assert.ok(pharmaCase.growthSummary.startsWith(pharma.sign.slice(0, -1)));
-  assert.equal(Math.floor((pharmaCase.currentSales / pharmaCase.previousSales - 1) * 100), 994);
-});
-
-test('each case leads to its own page and no brand is named', () => {
-  assert.deepEqual(panels.map((panel) => attr(all(panel, (node) => node.tagName === 'a')[0], 'href')), featuredCaseStudies.map(casePath));
-  assert.match(text(panels[1]), /Identidad de la marca reservada/);
-  assert.equal(all(section, (node) => node.tagName === 'img').length, 0, 'sin fotos de producto: en ellas se leen marcas');
-});
-
-test('without 3D the bars are drawn with CSS and keep their proportions', () => {
-  for (const panel of panels) {
-    const bars = barsOf(panel).map((node) => ({ packs: Number(attr(node, 'data-packs')), rows: Number(attr(node, 'style').match(/--rows:(\d+)/)[1]) }));
-    const most = Math.max(...bars.map((bar) => bar.packs));
-    for (const { packs, rows } of bars) assert.ok(rows >= 1 && Math.abs(rows - (15 * packs) / most) <= 0.5, `${packs}: ${rows}`);
+test('every chart carries its months and its figures in a table, and they are the published ones', () => {
+  for (const [index, series] of [caseChartSeries.organic, caseChartSeries.pharma].entries()) {
+    const rows = tags(tags(articles[index], 'tbody')[0], 'tr').map((row) => [text(tags(row, 'th')[0]), text(tags(row, 'td')[0])]);
+    assert.deepEqual(rows, series.labels.map((label, month) => [label, plain(euros(series.values[month]))]));
+    const chart = all(articles[index], (node) => attr(node, 'data-chart') !== undefined)[0];
+    assert.deepEqual(JSON.parse(attr(chart, 'data-values')), [...series.values]);
+    // la cifra grande y el punto están en el mes más alto antes de que se mueva nada
+    const best = Math.max(...series.values);
+    assert.equal(text(all(chart, (node) => attr(node, 'data-reading') !== undefined)[0]), plain(euros(best)));
+    assert.equal(series.values[Number(attr(chart, 'data-peak'))], best);
+    assert.ok(best < Number(attr(chart, 'data-top')));
   }
-  assert.ok(existsSync(new URL('../public/images/casos/paquetes.webp', import.meta.url)));
-  assert.match(read('src/styles/featured-cases.css'), /\.ab-cases-bars>div::before\{[^}]*height:calc\(var\(--box\) \* \.72 \* var\(--rows\)\)/);
+  assert.match(homeCases[0].chart.source, /valores aproximados/);
+  assert.equal(homeCases[0].metrics[0].value, homeShowcase.featuredCase.metrics[0].value);
+  assert.equal(plain(homeCases[1].title), 'De 2.537,70 € a 27.778,49 €');
+  for (const item of homeCases) assert.equal(item.title.split(item.figure).length, 2, item.figure);
+  assert.deepEqual([homeCases[1].metrics[1].value, homeCases[1].metrics[1].until], [pharmaCase.previousUnits, pharmaCase.currentUnits].map((units) => spanishNumber(units)));
+  assert.equal(((pharmaCase.currentSales / pharmaCase.previousSales - 1) * 100).toFixed(1), '994.6');
 });
 
-test('the figure that counts up is painted apart: the real one never changes in the page', () => {
-  const engine = read('src/lib/case-diorama.ts');
-  assert.match(engine, /cifra\.dataset\.figure = /);
-  assert.doesNotMatch(engine, /cifra\.(textContent|innerHTML|innerText) ?=/);
-  assert.match(read('src/styles/featured-cases.css'), /dd\[data-figure\]::after\{content:attr\(data-figure\) attr\(data-unit\)/);
-  // la unidad va aparte para poder quitarla de la vista en teléfonos sin quitarla de la página
-  for (const node of all(section, (item) => attr(item, 'data-unit') !== undefined)) assert.ok(raw(node).endsWith(attr(node, 'data-unit')), text(node));
+test('the curve goes through every month and never rises above or falls below its neighbours', () => {
+  for (const { values } of [caseChartSeries.organic, caseChartSeries.pharma]) {
+    const { line, points } = salesCurve(values, 6600);
+    points.forEach(({ y }, month) => assert.ok(Math.abs(6600 * (1 - y / 400) - values[month]) < 1, `mes ${month}`));
+    const parts = line.split('C').slice(1).map((part) => part.trim().split(/[\s,]+/).map(Number));
+    assert.equal(parts.length, values.length - 1);
+    parts.forEach(([, first, , second], month) => {
+      const [low, high] = [points[month].y, points[month + 1].y].sort((a, b) => a - b);
+      for (const y of [first, second]) assert.ok(y >= low - .5 && y <= high + .5, `tramo ${month}`);
+    });
+  }
+});
+
+test('each case leads to its own page, and neither the text nor the photo names a brand', () => {
+  assert.deepEqual(articles.map((article) => attr(tags(article, 'a')[0], 'href')), featuredCaseStudies.map(casePath));
+  assert.match(text(articles[1]), /Identidad de la marca reservada/);
+  // en la foto publicada antes se leían marcas ajenas en los envases: en la portada va la retocada
+  assert.deepEqual(tags(section, 'img').map((image) => attr(image, 'src')), ['/images/caso-exito-canastilla.webp']);
+  assert.ok(existsSync(new URL('../public/images/caso-exito-canastilla.webp', import.meta.url)));
+});
+
+test('one case at a time only when there is JavaScript, and it is decided before painting', () => {
+  assert.doesNotMatch(attr(section, 'class'), /is-ready/);
+  assert.match(read('dist/index.html'), /<script>[^<]*document\.getElementById\("caso-real"\)\.classList\.add\("is-ready"\)/);
+  const styles = read('src/styles/featured-cases.css');
+  for (const rule of styles.match(/[^{}]*\{[^{}]*visibility:hidden/g)) assert.match(rule, /\.is-ready/);
 });
 
 test('thousands always carry their dot, whatever builds or opens the page', () => {
   for (const [amount, written] of [[600, '600'], [1080, '1.080'], [5904.74, '5.904,74'], [788.6, '788,60'], [27778.49, '27.778,49'], [1234567, '1.234.567']]) assert.equal(spanishNumber(amount), written);
   assert.equal(euros(600, 2), '600,00\u00a0€');
-  for (const path of ['src/data/home-cases.ts', 'src/lib/case-diorama.ts', 'src/components/CaseSummary.astro', 'src/components/CaseSalesChart.astro']) assert.doesNotMatch(read(path), /Intl\.NumberFormat|toLocaleString/, path);
+  for (const path of ['src/data/home-cases.ts', 'src/lib/case-charts.ts', 'src/components/FeaturedCases.astro', 'src/components/CaseSummary.astro', 'src/components/CaseSalesChart.astro']) assert.doesNotMatch(read(path), /Intl\.NumberFormat|toLocaleString/, path);
 });
