@@ -66,7 +66,7 @@ export async function piezas(root: HTMLElement, { wide, quiet }: { wide: boolean
     const orbita = vuela ? sentido * (t < 0.47 ? muySuave(t / 0.47 / 2) * 2 : -(1 - muySuave(((t - 0.47) / 0.53) / 2 + 0.5)) * 2) * 0.80 : 0;
     // casi todo el rato el verbo está entero; cada tanto la cámara se aparta, se ve que eran piezas, y vuelve
     const c = (calma % 8) - 2.4, respira = quiet || c < 0 || c > 3.4 ? 0 : Math.sin((Math.PI * c) / 3.4) ** 2 * (wide ? 0.125 : 0.075) * (Math.floor(calma / 8) % 2 ? -1 : 1) * (1 - r.cerca), hueco = (v: number) => Math.sign(v) * Math.max(0, Math.abs(v) - 0.14) * 1.16;
-    const az = orbita + (wide ? hueco(r.x) * 0.26 : 0) * (vuela ? 0.3 : 1) + respira, el = wide ? hueco(r.y) * 0.10 : 0, foco = new Vector3(0, OJO, 0);
+    const az = orbita + (wide ? hueco(r.x) * 0.20 : 0) * (vuela ? 0.3 : 1) + respira, el = wide ? hueco(r.y) * 0.10 : 0, foco = new Vector3(0, OJO, 0);
     camara.position.set(Math.sin(az) * Math.cos(el) * D, OJO + Math.sin(el) * D, Math.cos(az) * Math.cos(el) * D); camara.lookAt(foco); suelo.position.y = wide ? -0.62 : -0.7;
     renderer.render(escena, camara);
     return !quiet ? marcha || sigue || vuela : vuela;

@@ -1,5 +1,6 @@
 ---
 // Rama de pruebas: para pasar de una prueba a otra con toda la portada delante.
+import X from "@lucide/astro/icons/x";
 import { PRUEBAS } from "./datos";
 const grupos = [["cajas", "Cajas", [{ id: "nuevas", nombre: "Nuevas" }, { id: "actuales", nombre: "Las de antes" }]], ["servicios", "Servicios", PRUEBAS]] as const;
 ---
@@ -7,7 +8,7 @@ const grupos = [["cajas", "Cajas", [{ id: "nuevas", nombre: "Nuevas" }, { id: "a
   {grupos.map(([clave, titulo, lista]) => (
     <div><span>{titulo}</span>{lista.map((x, i) => <button type="button" data-elige={`${clave}-${x.id}`} aria-pressed={i === 0 ? "true" : "false"} aria-label={`${titulo}: ${x.nombre}`}>{clave === "servicios" && <b>{i + 1}</b>}<i class:list={{ "es-corta": clave === "cajas" }}>{x.nombre}</i></button>)}</div>
   ))}
-  <button type="button" class="prueba-cierra" data-cierra aria-label="Plegar el selector" aria-expanded="true"><b>×</b><i>Pruebas</i></button>
+  <button type="button" class="prueba-cierra" data-cierra aria-label="Plegar el selector" aria-expanded="true"><b><X size={16} aria-hidden="true" /></b><i>Pruebas</i></button>
 </div>
 <script>
   import { arrancar } from "./pruebas";

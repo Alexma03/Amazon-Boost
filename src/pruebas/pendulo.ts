@@ -7,14 +7,14 @@ import { mando } from './mando';
 
 const SOMBRA = `
 uniform vec3 uBola[7]; uniform vec3 uTono[7]; uniform float uRadio; uniform vec3 uOjo; uniform vec4 uVista; uniform float uHora; uniform float uMovil;
-uniform sampler2D uVerboA; uniform sampler2D uVerboB; uniform float uPaso; uniform vec4 uPared; uniform sampler2D uPeli; uniform float uPeliLuz; uniform vec2 uRaton; uniform vec3 uPapel; uniform float uTecho; uniform float uHilo[7]; uniform vec2 uGiro[7];
+uniform sampler2D uVerboA; uniform sampler2D uVerboB; uniform float uPaso; uniform vec4 uPared; uniform sampler2D uPeli; uniform float uPeliLuz; uniform vec2 uRaton; uniform vec3 uPapel; uniform float uTecho; uniform float uHilo[7]; uniform vec2 uGiro[7]; uniform float uLod;
 const float PI = 3.14159265;
 float azar(vec2 p){ p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
 float corta(vec3 o, vec3 d, vec3 c, float r){ vec3 q = o - c; float b = dot(q, d), h = b * b - dot(q, q) + r * r; if (h < 0.) return -1.; h = sqrt(h); return -b - h; }
 // cuánta luz tapa una bola a un punto con normal n
 float tapa(vec3 p, vec3 n, vec3 c, float r){ vec3 d = c - p; float l = length(d), nl = dot(n, d / l), h = l / r, h2 = h * h, k2 = 1. - h2 * nl * nl; float res = max(0., nl) / h2; if (k2 > .001) res = pow(clamp(.5 * (nl * h + 1.) / h2, 0., 1.), 1.5); return clamp(res, 0., 1.); }
 float ventana(vec2 p, vec2 m, float s){ vec2 q = smoothstep(m + s, m - s, abs(p)); return q.x * q.y; }
-float verbo(vec2 p){ vec2 uv = (p - uPared.xy) / uPared.zw; if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return 0.; float a = texture(uVerboA, uv).r, b = texture(uVerboB, uv).r; float corte = smoothstep(-.06, .06, uPaso * 1.12 - .06 - uv.x); return mix(a, b, corte); }
+float verbo(vec2 p, float lod){ vec2 uv = (p - uPared.xy) / uPared.zw; if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return 0.; float a = textureLod(uVerboA, uv, lod).r, b = textureLod(uVerboB, uv, lod).r; float corte = smoothstep(-.06, .06, uPaso * 1.12 - .06 - uv.x); return mix(a, b, corte); }
 // el suelo y la pared son un mismo papel que sube en curva; lo impreso está en la pared
 vec3 papel(vec3 p, vec3 n){
   float t = 1., s = 1.;
@@ -33,9 +33,9 @@ vec2 fondo(vec3 o, vec3 d, out vec3 n){
   if (h > 0.) { float k = (-b + sqrt(h)) / a; vec2 q = oc + d.yz * k; if (k > 0. && k < t && q.x < 0. && q.y < 0.) { t = k; n = vec3(0., -q / RC); } }
   return vec2(t, 0.);
 }
-vec3 pinta(vec3 o, vec3 d){
+vec3 pinta(vec3 o, vec3 d, float lod){
   vec3 n; float t = fondo(o, d, n).x;
-  if (t < 1e8) { vec3 p = o + d * t; vec3 c = papel(p, n); float v = p.y > RC * .55 ? verbo(p.xy) : 0.; return mix(c, vec3(.0045) + .012 * c, v); }
+  if (t < 1e8) { vec3 p = o + d * t; vec3 c = papel(p, n); float v = p.y > RC * .55 ? verbo(p.xy, lod) : 0.; return mix(c, vec3(.0045) + .012 * c, v); }
   return estudio(o, d);
 }
 // lo que hay detrás de la cámara y arriba: ventanas de luz, dos paños negros y la pantalla con el vídeo
@@ -59,10 +59,10 @@ vec3 mira(vec3 o, vec3 d, out float quien){
     int i; float t = cerca(o, d, no, i); vec3 n; float s = fondo(o, d, n).x;
     if (i < 0 || (s < t)) {
       if (r == 0 && s < 1e8) { // el papel, un poco satinado: las bolas se adivinan en él
-        vec3 p = o + d * s, c = pinta(o, d); if (n.y > .9) { vec3 e = reflect(d, n); int j; float k = cerca(p, e, -1, j); if (j >= 0) { vec3 q = p + e * k, m = normalize(q - uBola[j]); vec3 v = estudio(q, reflect(e, m)); if (reflect(e, m).z < 0.) v = uPapel * .8; c = mix(c, v * uTono[j], .17 * exp(-k * .42) * (1. - max(0., -d.y) * .7)); } }
+        vec3 p = o + d * s, c = pinta(o, d, uLod); if (n.y > .9) { vec3 e = reflect(d, n); int j; float k = cerca(p, e, -1, j); if (j >= 0) { vec3 q = p + e * k, m = normalize(q - uBola[j]); vec3 v = estudio(q, reflect(e, m)); if (reflect(e, m).z < 0.) v = uPapel * .8; c = mix(c, v * uTono[j], .17 * exp(-k * .42) * (1. - max(0., -d.y) * .7)); } }
         return suma + luz * c;
       }
-      return suma + luz * pinta(o, d);
+      return suma + luz * pinta(o, d, r == 0 ? uLod : 5.);
     }
     vec3 p = o + d * t, m = (p - uBola[i]) / uRadio; if (r == 0) quien = float(i);
     float f = pow(1. - max(0., dot(m, -d)), 5.); luz *= mix(uTono[i], vec3(1.), f * .8) * .965;
@@ -124,7 +124,7 @@ export async function pendulo(root: HTMLElement, { wide, quiet }: { wide: boolea
     if (escrito[0] !== de) { letra[0].sube(rotulo(de)); escrito[0] = de; } if (escrito[1] !== a) { letra[1].sube(rotulo(a)); escrito[1] = a; }
     for (const [k, v] of vivas) v.mover(marcha && k === a); const v = vivas.get(a); if (v?.lista) { peli.sube(v.v); peliLuz = limite(peliLuz + dt * 1.6); }
     const sigue = r.sigue(dt, 3);
-    p.u({ uBola: { v: 3, de: bolas }, uTono: { v: 3, de: tonos }, uRadio: R, uOjo: [ojo[0] + r.x * 0.5, ojo[1], ojo[2]], uVista: [vista[0] - 0, vista[1], 1, vista[3]], uHora: hora, uPaso: frena(cambio, 3), uPared: pared, uPeliLuz: peliLuz, uRaton: [r.x, r.y], uPapel: [0.9075, 0.9075, 0.8671], uTecho: techo, uHilo: { v: 1, de: hilo }, uGiro: { v: 2, de: giro } }); p.dibuja();
+    p.u({ uBola: { v: 3, de: bolas }, uTono: { v: 3, de: tonos }, uRadio: R, uOjo: [ojo[0] + r.x * 0.5, ojo[1], ojo[2]], uVista: [vista[0] - 0, vista[1], 1, vista[3]], uHora: hora, uPaso: frena(cambio, 3), uPared: pared, uPeliLuz: peliLuz, uRaton: [r.x, r.y], uPapel: [0.9075, 0.9075, 0.8671], uTecho: techo, uLod: Math.max(0, Math.log2(2048 / (((pared[2] * vista[3]) / (ojo[2] + 5.2)) * (lienzo.width / p.ancho)))), uHilo: { v: 1, de: hilo }, uGiro: { v: 2, de: giro } }); p.dibuja();
     return !quiet ? marcha || sigue || cambio < 1 : cambio < 1;
   });
   trae(0); setTimeout(() => verbos.forEach((_, k) => trae(k)), 3000);

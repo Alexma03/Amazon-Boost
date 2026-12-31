@@ -30,7 +30,7 @@
 .srv.is-claro:not([hidden])~.ab-services-end{--text:#0b0b0b;--body:#33332f;--soft:#0b0b0b;background:var(--ab-paper);color:#0b0b0b}
 
 @media(min-width:1024px){
-  .srv{height:clamp(560px,calc(100svh - 64px),900px)}
+  .srv{height:clamp(540px,calc(100svh - 128px),860px)} /* deja sitio al selector de pruebas, para que no tape el texto */
   .srv-escena{position:absolute;inset:0}
   .srv-fichas{left:var(--gutter);bottom:clamp(30px,6svh,58px);width:min(44%,600px)}
   .srv-verbo{margin:0 0 clamp(16px,2.6svh,26px) -.04em;font-size:clamp(3.6rem,min(7.3vw,13svh),7.4rem)}

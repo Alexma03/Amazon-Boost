@@ -75,7 +75,7 @@ export async function muro(root: HTMLElement, { wide, quiet }: { wide: boolean; 
       if (nuevo && ahora) { const o = i * 4; luz[i] += ((ahora[o] * 0.3 + ahora[o + 1] * 0.59 + ahora[o + 2] * 0.11) / 255 - luz[i]) * 0.5; }
       // lo claro, de frente; lo medio, de canto, que tapa menos; lo oscuro, por detrás. El verbo, siempre de frente y en blanco
       const v = Math.min(1, Math.max(0, (luz[i] - bajo) / (alta - bajo))); let meta = texto ? 0 : marca === 2 || v < 0.16 ? 0.97 : Math.acos(Math.min(1, 0.16 + v * 0.86)) / Math.PI; if (llega > 0 && llega < 26) meta = llega < 13 ? 0.02 : meta; // el frente de la ola enseña la cara naranja
-      const dx = c - mx, dy = j - my, cerca = r.cerca * Math.exp(-(dx * dx + dy * dy) / (wide ? 46 : 20)); if (cerca > 0.02) meta += (0.5 + 0.5 * Math.sin(Math.hypot(dx, dy) * 0.85 - hora * 9) - meta) * Math.min(1, cerca * 1.3);
+      const dx = c - mx, dy = j - my, cerca = r.cerca * Math.exp(-(dx * dx + dy * dy) / (wide ? 170 : 40)); if (cerca > 0.02) meta += (0.5 + 0.5 * Math.sin(Math.hypot(dx, dy) * 0.62 - hora * 8) - meta) * Math.min(1, cerca * 1.3);
       // cada disco pesa: arranca, se pasa y se asienta
       const f = (meta - giro[i]) * 150 - vel[i] * 17; vel[i] += f * H; giro[i] += vel[i] * H; if (Math.abs(vel[i]) > 0.02) quieto = false; blanco[i] += ((texto && (llega > 18 || !nuevo) ? 1 : 0) - blanco[i]) * Math.min(1, H * 14);
       const o = ((filas - 1 - j) * COLS + c) * 4; datos[o] = Math.min(255, Math.max(0, giro[i] * 255)); datos[o + 1] = blanco[i] * 255; datos[o + 3] = 255;
