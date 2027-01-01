@@ -13,12 +13,6 @@ test('audit clicks reach the phone and do not discard campaign query', () => {
   assert.match(home, /pushState\(null, '', '#auditoria'\)/);
   assert.doesNotMatch(home, /pushState\(null, '', '\/#auditoria'\)/);
 });
-test('charts load only when the case section approaches the viewport', () => {
-  const cases = readFileSync(new URL('../src/components/FeaturedCases.astro', import.meta.url), 'utf8');
-  assert.match(cases, /await import\('chart.js\/auto'\)/);
-  assert.match(cases, /rootMargin: '400px'/);
-});
-
 test('home prioritizes WhatsApp without removing the audit form or its anchor', () => {
   const hero = readFileSync(new URL('../src/components/cabeceras/Acciones.astro', import.meta.url), 'utf8');
   assert.match(hero, /ab-button-primary ab-button-whatsapp[^>]*href=\{whatsappUrl\}/);

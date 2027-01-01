@@ -1,0 +1,70 @@
+/* Portada en el móvil: «Diagnóstico inicial» en 3D, deslizando, y el cierre de «Servicios». */
+
+@media(max-width:760px){
+  .ab-stage [data-track]{position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .ab-stage [data-track]::-webkit-scrollbar{display:none}
+  .ab-stage [data-panel]{min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  .ab-stage .ab-motion{display:grid}
+
+  /* ---------- Diagnóstico: un escenario negro de lado a lado; la pestaña activa es el foco que lo ilumina ---------- */
+  #diagnostico{padding-bottom:0}
+  #diagnostico .diagnostic-experience{display:none}
+  #diagnostico .ab-section-intro>p:last-child{font-size:var(--t-texto);line-height:1.55}
+  .ab-stage{position:relative;display:block;container-type:inline-size;margin-inline:calc(var(--gutter) * -1)}
+
+  .ab-stage-tabs{padding-inline:8px}
+  .ab-stage .ab-stage-tabs button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:84px;font-size:var(--t-etiqueta);line-height:1.2}
+  .ab-stage-lamp{left:8px;width:calc((100% - 16px) / var(--areas,4))}
+  .ab-stage-lamp::before{inset:0 18%;box-shadow:0 0 10px 1px var(--c),0 0 26px 4px var(--c)}
+
+  .ab-stage-scene{inset:84px 0 auto;height:112vw;height:112cqw}
+  .ab-stage-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#08090b,transparent 4%,transparent 80%,#08090b 97%)}
+  .ab-stage-beam{position:absolute;inset:0;background:radial-gradient(64% 30% at 50% 78%,color-mix(in srgb,var(--c) 26%,transparent),transparent 72%)}
+  .ab-stage-beam::before{content:"";position:absolute;top:-1px;left:calc(8px + (100% - 16px) / 8 + var(--view) * (100% - 16px) / 4);width:240cqw;height:100%;margin-left:-120cqw;background:conic-gradient(from 146deg at 50% -5cqw,transparent,color-mix(in srgb,var(--c) 60%,transparent) 32deg,color-mix(in srgb,var(--c) 60%,transparent) 36deg,transparent 68deg);-webkit-mask:linear-gradient(#000,transparent 86%);mask:linear-gradient(#000,transparent 86%);opacity:.72}
+  .ab-stage-metrics{position:absolute;inset:0}
+  .ab-stage-metrics strong{inset:5cqw 0 auto;font-size:43cqw}
+  .ab-stage-metrics strong:nth-child(3){font-size:36cqw;line-height:1.07}
+  .ab-stage-details span{inset:auto var(--gutter) 2px;font-size:var(--t-menor);text-align:center}
+  .ab-stage-zones{position:absolute;z-index:1;inset:73.5% 0 auto;display:grid;grid-template-columns:1fr 1fr;padding-inline:3cqw;opacity:0;font-size:var(--t-texto);font-weight:600;text-align:center}
+  .ab-stage-mark{font-size:var(--t-menor)}
+  .ab-stage>.ab-motion{top:92px;right:6px}
+  .ab-stage:not(.is-live)>.ab-motion,.has-drawings .ab-stage-scene{display:none}
+
+  .ab-stage-panel{flex:0 0 100%;display:flex;flex-direction:column;padding:0 var(--gutter) 34px}
+  .ab-stage-slot{display:grid;align-items:center;height:112vw;height:112cqw;margin-bottom:18px}
+  .ab-stage-panel h3{margin:0 0 10px;text-wrap:balance;font-size:var(--t-2);line-height:1.04}
+  .ab-stage-panel>p{margin:0 0 24px;color:#c3c9d1;font-size:var(--t-texto);line-height:1.55}
+  .ab-stage-panel>.ab-button{margin-top:auto}
+  .ab-stage-word>span{transition:translate .7s var(--out);transition-delay:calc(var(--n) * 38ms)}
+  .ab-stage-panel>:is(p,a){transition:opacity .4s .12s,translate .6s var(--out) .12s}
+  .is-track .ab-stage-panel:not(.is-current) .ab-stage-word>span{translate:0 115%;transition-duration:.3s;transition-delay:0s}
+  .is-track .ab-stage-panel:not(.is-current)>:is(p,a){opacity:0;translate:0 16px;transition-delay:0s}
+
+  /* Sin 3D: el panel publicado, con su dibujo animado, uno por área */
+  .ab-drawing{--signal-color:var(--c);--diagnostic-motion-state:paused;position:relative;container:diagnostic-visual/inline-size;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:6px;background:radial-gradient(90% 70% at 85% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),#11151b}
+  .ab-drawing[data-motion="running"]{--diagnostic-motion-state:running}
+  .ab-drawing-inner{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-height:0;padding:20px}
+  .ab-drawing-head strong{display:block;color:var(--c);font-family:var(--titulo);font-size:3.6rem;line-height:1}
+  .ab-drawing-head span{display:block;margin-top:8px;color:#a7adb4;font-size:var(--t-etiqueta);line-height:1.5}
+  .ab-drawing-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;color:#a7adb4;font-size:var(--t-etiqueta);line-height:1.4}
+  .ab-drawing-keys span:nth-child(2){text-align:center}.ab-drawing-keys span:last-child{text-align:right}
+  .ab-drawing .scene-legend{color:#c3c9d1;font-size:var(--t-etiqueta)}
+  .ab-drawing>.ab-motion{top:8px;right:8px}
+
+  /* ---------- Servicios: el botón, el resto de servicios y la respuesta larga, plegada ---------- */
+  .ab-services-end{display:grid;gap:8px;padding:18px 0 var(--seccion)}
+  .ab-services-cta{display:flex}
+  .ab-services-more{margin:0}
+  .ab-services-more .ab-link{min-height:44px}
+  .ab-wide-only{display:none}
+  .ab-services-end .ab-services-answer h3{margin:0;font-family:'Inter',sans-serif;font-size:var(--t-texto);line-height:1.35;letter-spacing:0}
+  .ab-services-answer button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:52px;text-align:left}
+  .ab-services-answer button::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 2.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/2.5px 100% no-repeat;transition:background-size .35s var(--out)}
+  .ab-services-answer button[aria-expanded="true"]::after{background-size:100% 2.5px,2.5px 0}
+  .ab-services-end .ab-services-answer p{margin:4px 0 0}
+}
+
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  .ab-stage :is(*,::before,::after),.ab-services-end button::after{transition:none!important}
+  .ab-stage .ab-motion{display:none}
+}

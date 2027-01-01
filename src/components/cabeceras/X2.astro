@@ -11,9 +11,8 @@ import { kicker, statement, description } from './comun';
 ---
 <section class="x2" id="inicio" data-x2 data-pista={JSON.stringify(pista)}>
   <div class="x2-cine" aria-hidden="true">
-    <video class="x2-video" muted playsinline preload="none" poster="/videos/almacen-v2-inicio.jpg" data-final="/videos/almacen-v2-final.jpg" data-ancho="/videos/almacen-v2-1920.mp4" data-estrecho="/videos/almacen-v2-960.mp4"></video>
+    <video class="x2-video" muted playsinline preload="none" poster="/videos/almacen-v3-inicio.jpg" data-final="/videos/almacen-v3-final.jpg" data-ancho="/videos/almacen-v3-1920.mp4" data-estrecho="/videos/almacen-v3-960.mp4"></video>
     <div class="x2-pantalla" data-pantalla><Viva espera /><i class="x2-brillo"></i></div>
-    <div class="x2-avisos" data-avisos></div>
   </div>
   <div class="x2-velo" aria-hidden="true"></div>
   <div class="x2-texto">
@@ -32,7 +31,7 @@ import { kicker, statement, description } from './comun';
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) void Promise.all([import('gsap'), import('../../lib/control-scroll')]).then(([{ gsap }, { controlScroll }]) => controlScroll(root, gsap)).catch(() => {});
     const track = JSON.parse(root.dataset.pista!) as { fps: number; frames: number; paso: number; enciende: number; quads: number[][][] };
-    const cine = root.querySelector<HTMLElement>('.x2-cine')!, video = root.querySelector<HTMLVideoElement>('video')!, glass = root.querySelector<HTMLElement>('[data-pantalla]')!, stack = root.querySelector<HTMLElement>('[data-avisos]')!;
+    const cine = root.querySelector<HTMLElement>('.x2-cine')!, video = root.querySelector<HTMLVideoElement>('video')!, glass = root.querySelector<HTMLElement>('[data-pantalla]')!;
     const VW = 1920, VH = 1080, BW = 1000, BH = 574;
     const last = track.quads[track.quads.length - 1], middle = [0, 1].map((axis) => last.reduce((sum, point) => sum + point[axis], 0) / 4);
     let scale = 1, ox = 0, oy = 0, frame = calm ? track.frames - 1 : 0;
@@ -58,10 +57,9 @@ import { kicker, statement, description } from './comun';
     const paint = () => {
       const quad = corners(frame).map(([x, y]) => [ox + x * VW * scale, oy + y * VH * scale]);
       glass.style.transform = solve(quad);
-      stack.style.transform = `translate(${quad[1][0].toFixed(1)}px, ${quad[1][1].toFixed(1)}px) scale(${Math.max(.8, (quad[1][0] - quad[0][0]) / 700).toFixed(4)})`;
     };
     const fit = () => {
-      const w = cine.offsetWidth, h = cine.offsetHeight, wide = w > 1000; scale = Math.max(w / VW, h / VH) * (wide ? 1.07 : 1.06);
+      const w = cine.offsetWidth, h = cine.offsetHeight, wide = w > 1000; scale = Math.max(w / VW, h / VH) * (wide ? 1.055 : 1.06);
       // Al recortar, se mantiene a la vista el portátil del último fotograma.
       ox = Math.min(0, Math.max(w - VW * scale, (wide ? .685 : .5) * w - middle[0] * VW * scale)); oy = Math.min(0, Math.max(h - VH * scale, (wide ? .43 : .47) * h - middle[1] * VH * scale));
       video.style.width = VW * scale + 'px'; video.style.height = VH * scale + 'px'; video.style.transform = `translate(${ox}px, ${oy}px)`;
@@ -86,17 +84,6 @@ import { kicker, statement, description } from './comun';
       video.play().catch(give);
       setTimeout(() => { if (video.readyState < 2) give(); }, 4000);
     }
-
-    // Avisos que salen del borde de la pantalla.
-    const notes = ['Pedido nuevo', 'Buy Box recuperada', 'Reseña de 5 estrellas', 'Stock repuesto en FBA', 'Puja ajustada', 'Pedido nuevo', 'Nueva palabra clave en primera página'];
-    let note = 0, visible = true; new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(root);
-    const push = () => {
-      if (!visible || document.hidden || !root.classList.contains('is-llegado')) return;
-      const card = document.createElement('p'), dot = document.createElement('i'), text = document.createElement('span'), when = document.createElement('small'); text.dataset.t = notes[note++ % notes.length]; when.dataset.t = 'ahora';
-      card.append(dot, text, when); stack.prepend(card); requestAnimationFrame(() => requestAnimationFrame(() => [...stack.children].forEach((item, index) => ((item as HTMLElement).dataset.pos = String(index)))));
-      [...stack.children].slice(3).forEach((item) => item.remove());
-    };
-    if (!calm) setInterval(push, 3100);
 
     // Ratón y scroll: la cámara cede un poco y el plano se acerca al bajar.
     seguirRaton(root);
@@ -134,7 +121,7 @@ import { kicker, statement, description } from './comun';
   .x2 { --s: 0; position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: max(calc(100svh - 118px), 640px); overflow: hidden; background: #080808; color: #f4f4ef; }
   .x2-cine { position: absolute; inset: 0; overflow: hidden; transform-origin: 63% 55%; transform: scale(calc(1.015 + var(--s) * .1)) translate(calc(var(--mx, 0) * -.6%), calc(var(--my, 0) * -.5%)); }
   .x2-video { position: absolute; left: 0; top: 0; max-width: none; display: block; }
-  .x2-pantalla { position: absolute; left: 0; top: 0; width: 1000px; height: 574px; transform-origin: 0 0; font-size: 10.35px; overflow: hidden; background: #0e0e0d; will-change: transform; opacity: 0; box-shadow: 0 0 140px 20px rgba(255, 153, 0, 0); transition: opacity .28s, box-shadow 1.5s; }
+  .x2-pantalla { position: absolute; left: 0; top: 0; width: 1000px; height: 574px; transform-origin: 0 0; font-size: 12px; overflow: hidden; background: #0e0e0d; will-change: transform; opacity: 0; box-shadow: 0 0 140px 20px rgba(255, 153, 0, 0); transition: opacity .28s, box-shadow 1.5s; }
   .is-llegado .x2-pantalla { opacity: 1; box-shadow: 0 0 140px 20px rgba(255, 153, 0, .16); }
   .x2-pantalla .vv { opacity: 0; transition: opacity .45s; } .x2-pantalla .vv.is-vivo { opacity: 1; }
   .x2-brillo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, .07) 0 22%, transparent 22.3% 100%), radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(0, 0, 0, .25)); }
@@ -154,16 +141,6 @@ import { kicker, statement, description } from './comun';
   .x2 .ab-button-whatsapp { transition: translate .35s var(--out), background .2s; }
   .x2 .cab-prueba { z-index: 4; } .x2 .cab-prueba strong { font-variant-numeric: tabular-nums; } .x2 .cab-prueba span { color: #c9c9c1; }
 
-  .x2-avisos { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; font-family: 'Inter', sans-serif; pointer-events: none; }
-  .x2-avisos p { position: absolute; left: -190px; top: 70px; width: 290px; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 13px 15px; border: 1px solid rgba(244, 244, 239, .18); border-radius: 12px; background: rgba(20, 20, 19, .72); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 18px 40px rgba(0, 0, 0, .55); opacity: 0; transform: translateY(40px) scale(.9); transition: transform .7s cubic-bezier(.2, 1.2, .3, 1), opacity .5s; }
-  .x2-avisos p[data-pos='0'] { opacity: 1; transform: none; }
-  .x2-avisos p[data-pos='1'] { opacity: .55; transform: translateY(-62px) scale(.94); }
-  .x2-avisos p[data-pos='2'] { opacity: 0; transform: translateY(-118px) scale(.88); }
-  .x2-avisos i { width: 10px; height: 10px; border-radius: 50%; background: #25d366; box-shadow: 0 0 0 4px rgba(37, 211, 102, .18); }
-  .x2-avisos span { font-size: 15px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .x2-avisos small { color: #a3a39c; font-size: 12px; }
-  .x2-avisos [data-t]::before { content: attr(data-t); }
-
   @media (max-width: 1000px) {
     .x2 { grid-template-rows: auto auto auto; }
     .x2-texto { grid-row: 1; padding-bottom: 8px; background: radial-gradient(120% 70% at 85% 105%, rgba(255, 153, 0, .2), transparent 62%), #080808; }
@@ -172,7 +149,6 @@ import { kicker, statement, description } from './comun';
     .x2-cine::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(8, 8, 8, .55), transparent 18%, transparent 84%, #080808); }
     .x2 h1 { font-size: clamp(5rem, calc(27 * var(--u)), 13rem); }
     .x2-desc { max-width: 34em; }
-    .x2-avisos { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .x2 * { animation: none !important; } .x2-cine { transform: none; } }
 </style>

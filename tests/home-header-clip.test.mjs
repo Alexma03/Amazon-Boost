@@ -19,6 +19,18 @@ test('the laptop turns on soon and the camera only moves forward', () => {
   }
 });
 
+test('the laptop stays back and nothing floats over it', () => {
+  const end = track.quads.at(-1);
+  assert.ok(width(end) / 1920 < .4, 'el portátil ocupa menos de dos quintas partes del plano');
+  assert.ok(Math.max(...end.map(([, y]) => y)) < .75, 'debajo de la pantalla caben el teclado y el cuerpo entero');
+  const page = read('dist/index.html');
+  assert.doesNotMatch(page, /Buy Box recuperada|Reseña de 5 estrellas|Pedido nuevo|x2-avisos/);
+  // Dentro de la pantalla, pocas cosas y grandes: dos cifras como mucho en cada vista.
+  const views = read('src/components/cabeceras/Viva.astro').split('data-vista=').slice(1).map((view) => view.split('data-vista=')[0].split('<div class="vv-cursor"')[0]);
+  assert.equal(views.length, 3);
+  for (const view of views) assert.ok((view.match(/<strong /g) ?? []).length <= 2);
+});
+
 test('the clip, its stills and its versions exist, and reduced motion loads no video', () => {
   const header = read('src/components/cabeceras/X2.astro');
   const files = [...header.matchAll(/\/videos\/[\w-]+\.(?:mp4|jpg)/g)].map((match) => match[0]);

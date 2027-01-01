@@ -1,129 +1,75 @@
 ---
-import { homeShowcase, pharmaCase, caseChartSeries } from "../data/home-showcase";
+// Casos de éxito: dos pestañas y, en cada caso, el producto o lo que cambió, las cifras y su gráfica de facturación (lib/case-charts.ts).
+// La gráfica se dibuja aquí, en el servidor: sin JavaScript se ven los dos casos seguidos y completos.
+import FlaskConical from "@lucide/astro/icons/flask-conical";
+import Sprout from "@lucide/astro/icons/sprout";
+import { homeCases } from "../data/home-cases";
+import { euros } from "../lib/spanish-number";
+import { salesCurve } from "../lib/sales-curve";
 import "../styles/featured-cases.css";
 import Icon from "./Icon.astro";
 
-const original = homeShowcase.featuredCase;
-const productImage = original.lifestyleImage === '/images/caso-exito-bebe-producto-negro-v2.png' ? '/images/caso-exito-bebe-producto-flotante.webp' : original.lifestyleImage;
-const euro = (amount: number) => new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" }).format(amount);
+const icons = [Sprout, FlaskConical];
+const TOP = 6600; // un poco por encima de la última línea, para que el punto más alto respire
+const lines = [6000, 4000, 2000, 0];
 ---
 
-<section class="ab-case-section ab-case-carousel" id="caso-real" data-case-carousel role="region" aria-roledescription="carrusel" aria-label="Casos de éxito de Amznboost">
-  <div class="ab-case-navigation">
-    <div class="ab-case-selector" role="group" aria-label="Elegir caso de éxito">
-      <button type="button" data-case-select="0" aria-controls="caso-organico" aria-pressed="true">Crecimiento orgánico</button>
-      <button type="button" data-case-select="1" aria-controls="caso-farmaceutico" aria-pressed="false">Marca farmacéutica</button>
-    </div>
-    <div class="ab-case-controls">
-      <span data-case-status aria-live="polite" aria-atomic="true">1 / 2</span>
-      <button type="button" data-case-step="-1" aria-label="Caso anterior" title="Caso anterior" disabled><img src="/icons/lucide/arrow-left.svg" width="22" height="22" alt="" /></button>
-      <button type="button" data-case-step="1" aria-label="Siguiente caso" title="Siguiente caso"><img src="/icons/lucide/arrow-right.svg" width="22" height="22" alt="" /></button>
-    </div>
+<section class="ab-case-section" id="caso-real" aria-labelledby="ab-cases-title" data-cases>
+  <h2 class="ab-overline" id="ab-cases-title"><span></span> Casos de éxito</h2>
+  <div class="ab-cases-tabs" role="group" aria-label="Elegir caso de éxito">
+    {homeCases.map((item, index) => {
+      const TabIcon = icons[index];
+      return <button type="button" data-go={index} aria-pressed={index === 0 ? "true" : "false"}><TabIcon size={22} stroke-width={1.75} aria-hidden="true" /><span>{item.tab}</span></button>;
+    })}
+    <i class="ab-cases-lamp" aria-hidden="true"></i>
   </div>
-  <div class="ab-case-viewport" data-case-viewport tabindex="0" aria-label="Casos de éxito">
-    <article class="ab-case-slide" id="caso-organico" data-case-slide role="group" aria-roledescription="diapositiva" aria-label="1 de 2: Crecimiento orgánico">
-      <div class="ab-case-heading"><p class="ab-kicker">{original.status}</p><h2>{original.title}</h2><p class="ab-case-description">{original.description}</p></div>
-      <div class="ab-case-layout">
-        <div class="ab-case-product-stage"><img class="ab-case-lifestyle" src={productImage} width="1254" height="706" alt="Composición del producto del caso de éxito" loading="lazy" draggable="false" /></div>
-        <div class="ab-case-evidence"><div class="ab-case-numbers">{original.metrics.map((metric) => <div><strong>{metric.value}</strong><span>{metric.label}</span></div>)}</div><figure><figcaption><span>Facturación mensual</span><small>Reconstrucción a partir de Seller Central · valores aproximados</small></figcaption><div class="ab-case-chart"><canvas data-case-chart="organic" role="img" aria-label="Evolución aproximada de la facturación mensual desde 600 euros hasta un máximo de 5.904,74 euros"></canvas><span>Pico máximo <strong>5.904,74 €</strong></span></div></figure><a class="ab-link" href={original.href}>Ampliar el caso <Icon name="arrow-up-right" size={18} /></a></div>
-      </div>
-      <div class="ab-case-client-voice">
-        <p class="ab-kicker">La voz detrás del resultado</p>
-        <blockquote class="ab-client-quote"><p>«{original.reviews[0].title}. {original.reviews[0].quote}»</p></blockquote>
-        <div class="ab-case-voice-by">
-          <p>{original.reviews[1].author}, cliente de Amznboost</p>
-          <a class="ab-link" href={original.reviews[0].url} target="_blank" rel="noopener noreferrer">Reseña en Trustpilot <Icon name="arrow-up-right" size={16} /></a>
-          <a class="ab-link" href={original.reviews[1].url} target="_blank" rel="noopener noreferrer">Leer su experiencia en LinkedIn <Icon name="arrow-up-right" size={16} /></a>
-        </div>
-      </div>
-    </article>
-
-    <article class="ab-case-slide ab-case-pharma" id="caso-farmaceutico" data-case-slide role="group" aria-roledescription="diapositiva" aria-label="2 de 2: Marca farmacéutica">
-      <div class="ab-case-heading">
-        <p class="ab-kicker">Caso de éxito en el sector farmacéutico</p>
-        <h2 class="ab-case-sales-headline"><span>De {euro(pharmaCase.previousSales)} a</span><strong>{euro(pharmaCase.currentSales)}</strong></h2>
-        <p class="ab-case-growth-summary">{pharmaCase.growthSummary} <span>Aproximadamente nueve meses de actividad comparados.</span></p>
-        <p class="ab-case-description">{pharmaCase.description}</p>
-      </div>
-      <div class="ab-case-layout">
-        <div class="ab-case-comparison">
-          <p class="ab-kicker">Una marca con más de 100 años</p>
-          <h3>La misma autoridad. <br />Una nueva dimensión en Amazon.</h3>
-          <p class="ab-case-period">{pharmaCase.period}.</p>
-          <span class="ab-case-confidential">Identidad de la marca reservada por confidencialidad</span>
-        </div>
-        <div class="ab-case-evidence">
-          <figure>
-            <figcaption><span>Facturación mensual</span><small>Sep 2025 a jul 2026 · Datos aportados de Seller Central</small></figcaption>
-            <div class="ab-case-chart"><canvas data-case-chart="pharma" role="img" aria-label="Facturación mensual: de 1.116,15 euros en septiembre de 2025 a 5.044,01 euros en julio de 2026, con un mínimo de 788,60 euros en febrero de 2026"></canvas><span>Julio 2026 <strong>5.044,01 €</strong></span></div>
-          </figure>
-          <details class="ab-case-source-data">
-            <summary>Ver datos mensuales</summary>
-            <table><caption>Ventas de productos encargados</caption><thead><tr><th scope="col">Mes</th><th scope="col">Ventas</th></tr></thead><tbody>{caseChartSeries.pharma.labels.map((label, i) => <tr><th scope="row">{label}</th><td>{euro(caseChartSeries.pharma.values[i])}</td></tr>)}</tbody></table>
-          </details>
-          <p class="ab-case-unit-note">De <strong>{pharmaCase.previousUnits}</strong> a <strong>{pharmaCase.currentUnits.toLocaleString("es-ES")}</strong> unidades en el periodo comparado.</p>
-        </div>
-      </div>
-      <div class="ab-case-decisions">
-        <p class="ab-kicker">Qué cambió en la cuenta</p>
-        <div>{pharmaCase.decisions.map((decision) => <div><h3>{decision.title}</h3><p>{decision.text}</p></div>)}</div>
-      </div>
-    </article>
-  </div>
-  <div class="ab-case-bottom-navigation">
-    <a class="ab-link" href="/casos-de-exito/">Ver más casos de éxito <Icon name="arrow-up-right" size={18} /></a>
-    <div class="ab-case-controls">
-      <button type="button" data-case-step="-1" aria-label="Caso anterior" title="Caso anterior" disabled><img src="/icons/lucide/arrow-left.svg" width="22" height="22" alt="" /></button>
-      <button type="button" data-case-step="1" aria-label="Siguiente caso" title="Siguiente caso"><img src="/icons/lucide/arrow-right.svg" width="22" height="22" alt="" /></button>
-    </div>
+  <div class="ab-cases-track" data-track>
+    {homeCases.map((item, index) => {
+      const { labels, values, title, source, peak } = item.chart;
+      const { line, area, points } = salesCurve(values, TOP);
+      const top = values.indexOf(Math.max(...values));
+      const last = labels.length - 1;
+      const [before, after] = item.title.split(item.figure);
+      return (
+        <article class:list={["ab-case", { "is-current": index === 0 }]} id={item.id} data-case>
+          <div class="ab-case-copy">
+            <h3>{before}<span>{item.figure}</span>{after}</h3>
+            <p>{item.text}</p>
+            <a class="ab-button" href={item.href}>Ampliar el caso <Icon name="arrow-right" size={18} /></a>
+          </div>
+          {item.image && <img class="ab-case-product" src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt} loading="lazy" draggable="false" />}
+          {item.changes && <ul class="ab-case-changes" aria-label="Qué cambió en la cuenta">{item.changes.map((change) => <li><strong>{change.title}</strong><span>{change.text}</span></li>)}</ul>}
+          <div class="ab-case-proof">
+            <dl class="ab-case-metrics">{item.metrics.map((metric) => <div><dt>{metric.label}</dt><dd>{metric.value}{metric.until && <Fragment><span class="ab-case-until"><Icon name="arrow-right" size={24} /><span> a </span></span>{metric.until}</Fragment>}</dd></div>)}</dl>
+            <figure class="ab-case-figure" data-chart data-values={JSON.stringify(values)} data-labels={JSON.stringify(labels)} data-top={TOP} data-peak={top} data-peak-label={peak}>
+              <figcaption><strong>{title}</strong><span>{source}</span></figcaption>
+              <div class="ab-case-reading" aria-hidden="true"><span data-reading-label>{peak}</span><strong data-reading>{euros(values[top])}</strong></div>
+              <div class="ab-case-plot" data-plot aria-hidden="true">
+                {lines.map((amount) => <i class="ab-case-line" style={`top:${(100 * (1 - amount / TOP)).toFixed(3)}%`}><b>{amount ? `${amount / 1000}k\u00a0€` : "0\u00a0€"}</b></i>)}
+                <svg viewBox="0 0 1000 400" preserveAspectRatio="none" focusable="false">
+                  <defs><linearGradient id={`${item.id}-luz`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9900" stop-opacity=".42" /><stop offset="1" stop-color="#ff9900" stop-opacity="0" /></linearGradient></defs>
+                  <path class="ab-case-area" d={area} fill={`url(#${item.id}-luz)`} />
+                  <path class="ab-case-glow" d={line} pathLength="1" />
+                  <path class="ab-case-curve" d={line} pathLength="1" data-curve />
+                </svg>
+                <span class="ab-case-beam" data-beam style={`left:${points[top].x / 10}%;top:${points[top].y / 4}%`}></span>
+                <span class="ab-case-dot" data-dot style={`left:${points[top].x / 10}%;top:${points[top].y / 4}%`}></span>
+                <div class:list={["ab-case-months", { "is-dense": last > 6 }]}>{labels.map((label, month) => <span class:list={{ "is-on": month === top }} style={`left:${(100 * month) / last}%`}>{label}</span>)}</div>
+              </div>
+              <table class="ab-case-data"><caption>{title}</caption><thead><tr><th scope="col">Mes</th><th scope="col">Facturación</th></tr></thead><tbody>{labels.map((label, month) => <tr><th scope="row">{label}</th><td>{euros(values[month])}</td></tr>)}</tbody></table>
+            </figure>
+          </div>
+        </article>
+      );
+    })}
   </div>
 </section>
 
+<script is:inline>
+  // Antes de pintar: un caso cada vez, para que la página no cambie de alto después
+  document.getElementById("caso-real").classList.add("is-ready");
+</script>
 <script>
-  import type { Chart } from "chart.js/auto";
-  import { caseChartSeries } from "../data/home-showcase";
-  import { mountCaseCarousel } from "../lib/case-carousel";
-
-  document.querySelectorAll<HTMLElement>("[data-case-carousel]").forEach((root) => {
-    const cleanup = mountCaseCarousel(root);
-    const euro = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
-    const charts: Chart<"line">[] = [];
-    const initializeCharts = async () => {
-    const { Chart } = await import('chart.js/auto');
-    root.querySelectorAll<HTMLCanvasElement>("[data-case-chart]").forEach((canvas) => {
-      const key = canvas.dataset.caseChart as keyof typeof caseChartSeries;
-      const series = caseChartSeries[key];
-      if (!series || Chart.getChart(canvas)) return;
-      const peak = [...series.values].indexOf(Math.max(...series.values));
-      charts.push(new Chart(canvas, {
-        type: "line",
-        data: {
-          labels: [...series.labels],
-          datasets: [{ data: [...series.values], borderColor: "#ff9900", backgroundColor: "#ff9900", borderWidth: 3, pointBackgroundColor: "#ff9900", pointBorderWidth: 0, pointRadius: (context) => context.dataIndex === peak ? 7 : 0, pointHoverRadius: 8, pointHitRadius: 24, tension: series.approximate ? .3 : 0, clip: 10, fill: false }],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 900 },
-          interaction: { mode: "nearest", axis: "x", intersect: false },
-          plugins: {
-            legend: { display: false },
-            tooltip: { displayColors: false, backgroundColor: "#f4f4ef", titleColor: "#5b5b54", bodyColor: "#0b0b0b", cornerRadius: 3, padding: 12, callbacks: { label: (context) => `${series.approximate ? "Facturación aprox." : "Facturación"}: ${euro.format(context.parsed.y ?? 0)}` } },
-          },
-          scales: {
-            x: { grid: { display: false }, border: { display: false }, ticks: { color: "#a3a39c", maxRotation: 0, maxTicksLimit: 6, font: { size: 13 } } },
-            y: { beginAtZero: true, suggestedMax: 6000, border: { display: false }, grid: { color: "rgba(244,244,239,.12)" }, ticks: { color: "#a3a39c", stepSize: 2000, font: { size: 13 }, callback: (value) => `${Number(value) / 1000}k €` } },
-          },
-        },
-      }));
-    });
-    };
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      void initializeCharts().catch(error => console.warn('Case charts unavailable', error));
-    }, { rootMargin: '400px' });
-    observer.observe(root);
-    document.addEventListener("astro:before-swap", () => { observer.disconnect(); cleanup?.(); charts.forEach((chart) => chart.destroy()); }, { once: true });
-  });
+  import { caseCharts } from "../lib/case-charts";
+  document.querySelectorAll<HTMLElement>("[data-cases]").forEach(caseCharts);
 </script>

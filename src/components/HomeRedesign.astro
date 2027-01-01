@@ -6,11 +6,17 @@ import { homeShowcase, publicReviews, trustpilotProfileUrl, websiteReviews } fro
 import FeaturedCases from "./FeaturedCases.astro";
 import ReviewCard from "./ReviewCard.astro";
 import DiagnosticExperience from "./DiagnosticExperience.astro";
+import DiagnosticStage from "./DiagnosticStage.astro";
 import Icon from "./Icon.astro";
 import X2 from "./cabeceras/X2.astro";
 import PhoneFrame from "./PhoneFrame.astro";
+import ServicePieces from "./ServicePieces.astro";
 import "../styles/home-nuevo.css";
 import "../styles/phone-form.css";
+import "../styles/home-scenes.css";
+import "../styles/home-mobile.css";
+import "../styles/home-desktop.css";
+import "../styles/featured-cases.css";
 
 const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20hablar%20sobre%20mi%20cuenta%20de%20Amazon.";
 
@@ -18,13 +24,13 @@ const whatsappUrl = "https://wa.me/34650606400?text=Hola%20Sergio%2C%20quiero%20
 const tickerItems = ["Amazon Ads", "Catálogo y A+", "Stock FBA", "Rentabilidad", "Europa"];
 
 const services = [
-  { step: "Detectar", name: "Auditoría de cuenta", copy: "Leemos Seller Central para detectar qué frena ventas, margen y posicionamiento.", tags: ["Cuenta", "Catálogo", "Oportunidades"], href: "/servicios/auditoria-de-cuenta/" },
-  { step: "Resolver", name: "Desbloqueos e incidencias", copy: "Ordenamos la documentación y la respuesta para cuentas bloqueadas, fondos retenidos e incidencias críticas.", tags: ["Suspensiones", "Fondos retenidos", "Apelaciones"], href: "/servicios/desbloqueos-amazon/" },
-  { step: "Rentabilizar", name: "PPC y Amazon Ads", copy: "Estrategia publicitaria conectada con posicionamiento, ventas y margen.", tags: ["ACOS", "TACOS", "ROAS"], href: "/servicios/gestion-de-ppc/" },
-  { step: "Convertir", name: "Listings que convierten", copy: "SEO, copy, imágenes y A+ para ganar clics, convertir y mejorar el ranking orgánico.", tags: ["SEO Amazon", "CTR", "Conversión"], href: "/servicios/optimizacion-de-listados/" },
-  { step: "Vender", name: "Imágenes que ayudan a vender", copy: "Imagen principal, infografías y A+ para explicar el producto y facilitar la decisión de compra.", tags: ["Creatividad", "Infografías", "A+"], href: "/servicios/imagenes-para-amazon/" },
-  { step: "Formar", name: "Formación para equipos", copy: "Programas prácticos para que tu equipo aprenda a gestionar Amazon sobre vuestra propia cuenta.", tags: ["Equipos", "Seller Central", "Programas"], href: "/servicios/formacion-amazon-empresas/" },
-  { step: "Escalar", name: "Gestión integral", copy: "Decisiones semanales sobre Amazon Ads, stock, precio, catálogo y Amazon Europa.", tags: ["Seller Central", "FBA / FBM", "Europa"], href: "/servicios/gestion-de-cuenta/" },
+  { step: "Detectar", name: "Auditoría de cuenta", copy: "Leemos Seller Central para detectar qué frena ventas, margen y posicionamiento.", href: "/servicios/auditoria-de-cuenta/" },
+  { step: "Resolver", name: "Desbloqueos e incidencias", copy: "Ordenamos la documentación y la respuesta para cuentas bloqueadas, fondos retenidos e incidencias críticas.", href: "/servicios/desbloqueos-amazon/" },
+  { step: "Rentabilizar", name: "PPC y Amazon Ads", copy: "Estrategia publicitaria conectada con posicionamiento, ventas y margen.", href: "/servicios/gestion-de-ppc/" },
+  { step: "Convertir", name: "Listings que convierten", copy: "SEO, copy, imágenes y A+ para ganar clics, convertir y mejorar el ranking orgánico.", href: "/servicios/optimizacion-de-listados/" },
+  { step: "Vender", name: "Imágenes que ayudan a vender", copy: "Imagen principal, infografías y A+ para explicar el producto y facilitar la decisión de compra.", href: "/servicios/imagenes-para-amazon/" },
+  { step: "Formar", name: "Formación para equipos", copy: "Programas prácticos para que tu equipo aprenda a gestionar Amazon sobre vuestra propia cuenta.", href: "/servicios/formacion-amazon-empresas/" },
+  { step: "Escalar", name: "Gestión integral", copy: "Decisiones semanales sobre Amazon Ads, stock, precio, catálogo y Amazon Europa.", href: "/servicios/gestion-de-cuenta/" },
 ];
 
 const process = [
@@ -78,7 +84,6 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 
 <script>
   import { mountMacbookScroll } from "../lib/macbook-scroll";
-  import { hoverIntent } from "../lib/hover-intent";
 
   const initHomeExperience = async () => {
     const heroAxis = document.querySelector<HTMLElement>("[data-hero-axis]");
@@ -208,8 +213,15 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
     }), { threshold: 0.12 });
     document.querySelectorAll("[data-reveal], [data-phone-rise]").forEach((element) => observer.observe(element));
 
-    const serviceList = document.querySelector<HTMLElement>('.ab-service-list');
-    if (serviceList) hoverIntent(serviceList, '.ab-service-row');
+    // «Diagnóstico inicial» se monta de una forma en el móvil y de otra en ordenador; cada uno descarga solo la suya
+    const mountOn = (query: string, mount: (media: MediaQueryList) => Promise<void>) => {
+      const media = window.matchMedia(query);
+      const check = () => { if (media.matches) void mount(media).catch(() => {}); };
+      media.addEventListener("change", check);
+      check();
+    };
+    mountOn("(max-width: 760px)", (narrow) => import("../lib/home-mobile").then(({ mountHomeMobile }) => mountHomeMobile(narrow)));
+    mountOn("(min-width: 1024px)", () => import("../lib/home-desktop").then(({ mountHomeDesktop }) => mountHomeDesktop()));
 
     document.querySelectorAll<HTMLFormElement>(".audit-form").forEach((form) => {
       form.addEventListener("submit", async (event) => {
@@ -264,6 +276,7 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 <section class="ab-signal-section" id="diagnostico">
   <div class="ab-section-intro" data-reveal><p class="ab-overline ab-overline-dark"><span></span> Diagnóstico inicial</p><h2><span>¿Dónde se está escapando </span><span>el crecimiento?</span></h2><p>Analizamos dónde se pierden ventas y rentabilidad para decidir qué cambiar primero.</p></div>
   <DiagnosticExperience />
+  <DiagnosticStage />
 </section>
 
 <FeaturedCases />
@@ -306,20 +319,13 @@ const sellerBars = [42, 46, 39, 24, 31, 44, 41, 32, 30, 50, 19, 35, 41, 34, 27, 
 <section class="ab-services-section" id="services">
   <header class="ab-head">
     <h2>No gestionamos piezas sueltas. Gestionamos el mecanismo completo.</h2>
-    <div class="ab-services-answer"><h3>¿Qué servicios ofrece Amznboost como agencia de Amazon?</h3><p>Amznboost ofrece siete servicios a marcas privadas que venden en Amazon España y Europa: auditoría de cuenta, desbloqueo de cuentas e incidencias, gestión de PPC y Amazon Ads, optimización de listings, imágenes de producto, formación para equipos y gestión integral de Seller Central. Se pueden contratar por separado o como gestión completa de la cuenta.</p></div>
+    <div class="ab-services-answer" data-services-answer><h3>¿Qué servicios ofrece Amznboost como agencia de Amazon?</h3><p>Amznboost ofrece siete servicios a marcas privadas que venden en Amazon España y Europa: auditoría de cuenta, desbloqueo de cuentas e incidencias, gestión de PPC y Amazon Ads, optimización de listings, imágenes de producto, formación para equipos y gestión integral de Seller Central. Se pueden contratar por separado o como gestión completa de la cuenta.</p></div>
   </header>
-  <div class="ab-service-list">
-    {services.map((service) => (
-      <a class="ab-service-row" href={service.href}>
-        <span class="ab-service-step">{service.step}</span>
-        <h3>{service.name}</h3>
-        <p>{service.copy}</p>
-        <p class="ab-service-tags">{service.tags.join(", ")}</p>
-        <Icon name="arrow-up-right" size={24} />
-      </a>
-    ))}
+  <ServicePieces services={services} />
+  <div class="ab-services-end" data-services-end>
+    <a class="ab-button ab-button-primary ab-services-cta" href="#auditoria">Solicitar auditoría gratuita <Icon name="arrow-right" size={18} /></a>
+    <p class="ab-services-more"><a class="ab-link" href="/servicios/"><span>Ver todos los servicios<span class="ab-wide-only">, incluidos lanzamiento de marca y expansión en Europa</span></span> <Icon name="arrow-up-right" size={18} /></a></p>
   </div>
-  <p class="ab-services-more"><a class="ab-link" href="/servicios/">Ver todos los servicios, incluidos lanzamiento de marca y expansión en Europa <Icon name="arrow-up-right" size={18} /></a></p>
 </section>
 
 <section class="ab-method-section" id="direccion-estrategica" aria-labelledby="ab-strategy-title">

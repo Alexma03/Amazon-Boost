@@ -1,0 +1,57 @@
+---
+// «Servicios»: el verbo de cada servicio, hecho de piezas que solo encajan desde un punto (lib/service-pieces.ts).
+// Los siete textos están en el HTML: sin JavaScript se leen seguidos, y sin 3D el verbo es texto.
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import words from "../data/service-words.json";
+import Icon from "./Icon.astro";
+import "../styles/service-pieces.css";
+
+interface Props { services: { step: string; name: string; copy: string; href: string }[] }
+const { services } = Astro.props;
+const word = (step: string) => words[step as keyof typeof words];
+---
+
+<div class="ab-pieces" data-pieces>
+  <div class="ab-pieces-tabs" role="group" aria-label="Servicios" data-tabs>
+    {services.map(({ step }, index) => <button type="button" data-go={index} aria-pressed={index === 0 ? "true" : "false"}>{step}</button>)}
+    <i class="ab-pieces-lamp" aria-hidden="true"></i>
+  </div>
+  <div class="ab-pieces-scene" aria-hidden="true"><canvas data-canvas></canvas></div>
+  <div class="ab-pieces-list">
+    {services.map(({ step, name, copy, href }, index) => (
+      <article class:list={["ab-piece", { "is-current": index === 0 }]} style={`--w:${word(step).w / 1000};--b:${word(step).b / 1000}`} data-service>
+        <strong class="ab-piece-word" data-word>{step}</strong>
+        <div class="ab-piece-text">
+          <h3>{name}</h3>
+          <p>{copy}</p>
+          <a href={href}><span>Ver servicio<span class="ab-piece-name">: {name}</span></span> <Icon name="arrow-up-right" size={18} /></a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="ab-pieces-steps">
+    <button type="button" data-step="-1" aria-label="Servicio anterior"><ArrowLeft size={24} aria-hidden="true" /></button>
+    <button type="button" data-step="1" aria-label="Servicio siguiente"><Icon name="arrow-right" size={24} /></button>
+    <span data-count>1 / {services.length}</span>
+  </div>
+  <button class="ab-motion" type="button" data-pause aria-label="Pausar animación" aria-pressed="false"><span aria-hidden="true"></span></button>
+</div>
+
+<script is:inline>
+  // Antes de pintar: un servicio cada vez, para que la página no cambie de alto después
+  document.getElementById("services").classList.add("has-pieces");
+</script>
+<script>
+  // La escena se pide al acercarse. Sin 3D, el verbo sigue siendo texto y las pestañas funcionan igual.
+  const root = document.querySelector<HTMLElement>("[data-pieces]");
+  if (root) {
+    const plain = () => import("../lib/service-picker").then(({ servicePicker }) => { servicePicker(root, { every: 8, onChange: () => {} }); });
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      if (!("WebGL2RenderingContext" in window)) { void plain(); return; }
+      import("../lib/service-pieces").then(({ servicePieces }) => servicePieces(root)).catch(() => { if (!root.classList.contains("is-live")) void plain(); });
+    }, { rootMargin: "900px 0px" });
+    near.observe(root);
+  }
+</script>
