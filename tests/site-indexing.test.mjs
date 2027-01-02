@@ -7,6 +7,7 @@ import { serviceAliases } from '../src/data/service-pages.ts';
 import { excludedCasePaths } from '../src/data/case-studies/catalogue.ts';
 import { allBlogPosts } from '../src/data/blog/index.ts';
 import { legalPagePaths } from '../src/data/legal-status.ts';
+import { sitemapSections, sitemapSection } from '../src/integrations/mapas-por-seccion.mjs';
 
 const require = createRequire(import.meta.resolve('astro'));
 const { parse } = require('parse5');
@@ -114,6 +115,22 @@ test('sitemap matches the intended public collection exactly and uses real blog 
   }
   assert.equal(sitemapLastModified('/'), undefined);
   assert.equal(sitemapLastModified('/guias/'), undefined);
+});
+
+test('the index lists one sitemap per kind of page, and each public page is in exactly one', () => {
+  const pages = (name) => tag(parse(source(`dist/sitemap-${name}.xml`)), 'url');
+  const address = (node) => content(tag(node, 'loc')[0]);
+  assert.deepEqual(tag(parse(source('dist/sitemap-index.xml')), 'loc').map(content), sitemapSections.map((name) => `${siteUrl}/sitemap-${name}.xml`));
+  const listed = sitemapSections.flatMap((name) => pages(name).map((node) => {
+    assert.equal(sitemapSection(new URL(address(node)).pathname), name);
+    return address(node);
+  }));
+  assert.deepEqual(listed.sort(), indexablePaths.map((path) => siteUrl + path).sort());
+  assert.equal(sitemapSection('/precios/'), 'servicios');
+  assert.equal(sitemapSection('/guias/'), 'guias');
+  // La fecha de cada página pasa tal cual al mapa de su sección.
+  const dates = (nodes) => new Map(nodes.map((node) => [address(node), content(tag(node, 'lastmod')[0] ?? {})]));
+  assert.deepEqual(dates(sitemapSections.flatMap(pages)), dates(pages('0')));
 });
 
 test('hosting serves generated sitemap files directly without the page fallback swallowing them', () => {

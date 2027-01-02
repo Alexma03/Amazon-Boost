@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { siteUrl, indexablePaths, isIndexablePath, sitemapLastModified } from './src/data/site-index.ts';
 import { serviceAliases } from './src/data/service-pages.ts';
 import keepFigures from './src/integrations/cifras-juntas.mjs';
+import sitemapsBySection from './src/integrations/mapas-por-seccion.mjs';
 
 export default defineConfig({
   site: siteUrl,
@@ -17,7 +18,7 @@ export default defineConfig({
       const lastmod = sitemapLastModified(new URL(item.url).pathname);
       return lastmod ? { ...item, lastmod } : item;
     },
-  }), keepFigures()],
+  }), sitemapsBySection(), keepFigures()],
   output: 'static',
   vite: {
     server: {
